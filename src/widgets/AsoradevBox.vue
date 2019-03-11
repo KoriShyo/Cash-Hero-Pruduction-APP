@@ -29,7 +29,7 @@
 
 <script>
 export default {
-  name: 'va-box',
+  name: 'AsoradevBox',
   props: {
     widgetType: {
       type: String,

@@ -1,1 +1,24 @@
-{}
+{
+  "dashboard": "កិច្ចការទូទៅ", 
+  "locale": {
+    "english": "អង់គ្លេស", 
+    "khmer": "ខ្មែរ"
+  }, 
+  "menu": {
+    "home": "ទំព័រដើម"
+  }, 
+  "profile": {
+    "followers": "អ្នកតាមដាន", 
+    "friends": "មិត្តភក្តី", 
+    "sales": "លក់", 
+    "signOut": "ចាកចេញ", 
+    "title": "ចំណងជើង"
+  }, 
+  "text": {
+    "simple": {
+      "about": "អំពីយើង", 
+      "home": "ទំព័រដើម"
+    }
+  }, 
+  "version": "ជំនាន់"
+}

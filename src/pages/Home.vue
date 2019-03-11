@@ -1,6 +1,6 @@
 <template>
   <div class="hello">
-    <h1>Place your content here.</h1>
+    <h1>{{ $t('text.simple.home') }}</h1>
   </div>
 </template>
 

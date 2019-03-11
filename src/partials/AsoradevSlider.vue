@@ -25,7 +25,6 @@
       <!-- /.search form -->
       <!-- sidebar menu: : style can be found in sidebar.less -->
       <ul data-widget="tree" class="sidebar-menu">
-
         <asoradev-slide-item
           v-for="(item,index) in slideMenuItems"
           :data="item"

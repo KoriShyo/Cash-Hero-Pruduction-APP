@@ -1,1 +1,24 @@
-{}
+{
+  "dashboard": "Dashboard", 
+  "locale": {
+    "english": "English", 
+    "khmer": "Khmer"
+  }, 
+  "menu": {
+    "home": "Home"
+  }, 
+  "profile": {
+    "followers": "Followers", 
+    "friends": "Friends", 
+    "sales": "Sales", 
+    "signOut": "Sign out", 
+    "title": "Title"
+  }, 
+  "text": {
+    "simple": {
+      "about": "About", 
+      "home": "Home"
+    }
+  }, 
+  "version": "Version"
+}
