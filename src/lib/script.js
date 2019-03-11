@@ -10,3 +10,6 @@ import 'admin-lte'
 import 'chart.js'
 
 // import 'bootstrap3-wysihtml5-bower/dist/amd/bootstrap3-wysihtml5.all.js'
+
+import 'datatables.net/js/jquery.dataTables.min'
+import 'datatables.net-bs/js/dataTables.bootstrap.min'

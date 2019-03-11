@@ -1,6 +1,46 @@
 <template>
-  <div class="hello">
-    <h1>{{ $t('text.simple.home') }}</h1>
+  <div class="home">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('list.users') }}</h3>
+      </div>
+      <div class="box-body">
+        <div class="table-responsive">
+          <table id="user-table" class="table table-hover table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>{{ $t('table.no') }}</th>
+              <th>{{ $t('table.name') }}</th>
+              <th>{{ $t('table.sex') }}</th>
+              <th>{{ $t('table.email') }}</th>
+              <th>{{ $t('table.phone') }}</th>
+              <th>{{ $t('table.actions') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="(item, key) in 1000">
+              <td>{{ key+1 }}</td>
+              <td>Alexder Alie</td>
+              <td>M</td>
+              <td>alexder.alie{{key+1}}.gmail.com</td>
+              <td>(+855) 96 24 49 031</td>
+              <th>
+                <button class="btn btn-primary btn-xs">
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button class="btn btn-info btn-xs">
+                  <i class="fa fa-eye"></i>
+                </button>
+                <button class="btn btn-danger btn-xs">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </th>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -10,6 +50,13 @@
     metaInfo: {
       title: 'Asoradev',
       titleTemplate: '%s | Home'
+    },
+    mounted () {
+      $(function () {
+        $('#user-table').DataTable({
+          stateSave: true
+        })
+      })
     }
   }
 </script>
