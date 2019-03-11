@@ -1,102 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="a091e9f3-78c2-4bc1-84ab-6bd84e4a1fda" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/capture.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/dev.env.js" beforeDir="false" afterPath="$PROJECT_DIR$/config/dev.env.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/css/app.fa6034a9f48e853cfca2a06d23cd2698.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/css/app.fa6034a9f48e853cfca2a06d23cd2698.css.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/fontawesome-webfont.674f50d.eot" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/fontawesome-webfont.af7ae50.woff2" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/fontawesome-webfont.b06871f.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/fontawesome-webfont.fee66e7.woff" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/glyphicons-halflings-regular.448c34a.woff2" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/glyphicons-halflings-regular.e18bbf6.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/glyphicons-halflings-regular.f4769f9.eot" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/fonts/glyphicons-halflings-regular.fa27723.woff" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/avatar.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/avatar04.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/avatar2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/avatar3.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/avatar5.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/boxed-bg.7799dec.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/boxed-bg.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/boxed-bg.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/american-express.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/cirrus.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/mastercard.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/mestro.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/paypal.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/paypal2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/credit/visa.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/default-50x50.gif" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/fontawesome-webfont.912ec66.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/glyphicons-halflings-regular.8988968.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/icons.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/photo1.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/photo2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/photo3.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/photo4.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user1-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user2-160x160.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user3-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user4-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user5-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user6-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user7-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/img/user8-128x128.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/app.b1dd06f54f4024a42ad3.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/app.b1dd06f54f4024a42ad3.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/manifest.528a5f132d2e2d961c7d.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/manifest.528a5f132d2e2d961c7d.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/vendor.338ebbd737b0a6792fa1.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/static/js/vendor.338ebbd737b0a6792fa1.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mock-server/index.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/App.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ContentWrap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/partials/AsoradevContentWrap.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/NaviBar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/partials/AsoradevBoxNavbar.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Slider.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/partials/AsoradevSlider.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/assets/logo.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Hello.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Modal.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/Sample.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Sample.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAAccordion.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAAlert.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAButton.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VACallout.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VACarousel.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAChart.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VACheckBox.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAColorPaletteSet.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VACustomTab.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAFormGroup.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAInput.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAInputGroup.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VANavibarItem.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAProgressBar.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VARadio.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VASelect.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VASlideItem.vue" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/AsoradevSlideItem.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VAText.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VATextarea.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/VATextareaGroup.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/APIExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/AlertExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/ChartExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/Dashboard.v1.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/Dashboard.v2.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/InfoBoxExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/ModalExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/examples/WidgetsExample.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/slideMenuItems.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/slideMenuItems.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/router/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/vuex/modules/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/vuex/modules/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/vue2-admin-lte-logo.png" beforeDir="false" />
-    </list>
+    <list default="true" id="a091e9f3-78c2-4bc1-84ab-6bd84e4a1fda" name="Default Changelist" comment="" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -115,7 +20,7 @@
         <counts>
           <entry key="HTML" value="2" />
           <entry key="Image" value="2" />
-          <entry key="JavaScript" value="17" />
+          <entry key="JavaScript" value="20" />
           <entry key="Markdown" value="1" />
           <entry key="PLAIN_TEXT" value="1" />
           <entry key="Vue.js" value="36" />
@@ -249,12 +154,12 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1552315348954</updated>
-      <workItem from="1552315352116" duration="2268000" />
+      <workItem from="1552315352116" duration="2492000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="2268000" />
+    <option name="totallyTimeSpent" value="2492000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1280" height="800" extended-state="0" />
@@ -287,6 +192,18 @@
   </component>
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/mock-server/index.js</url>
+          <line>39</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/docs/index.html">
@@ -526,10 +443,24 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/node_modules/json-server/lib/cli/index.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-92">
+          <caret line="5" column="25" selection-start-line="5" selection-start-column="25" selection-end-line="5" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/node_modules/json-server/lib/cli/run.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-2859">
+          <caret line="9" column="19" selection-start-line="9" selection-start-column="19" selection-end-line="9" selection-end-column="19" />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/mock-server/index.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="176">
-          <caret line="8" column="26" selection-start-line="8" selection-start-column="26" selection-end-line="8" selection-end-column="26" />
+        <state relative-caret-position="204">
+          <caret line="36" lean-forward="true" selection-start-line="36" selection-end-line="36" />
         </state>
       </provider>
     </entry>
