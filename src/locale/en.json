@@ -1,0 +1,34 @@
+{
+  "dashboard": "Dashboard", 
+  "list": {
+    "users": "Users"
+  }, 
+  "locale": {
+    "english": "English", 
+    "khmer": "Khmer"
+  }, 
+  "menu": {
+    "home": "Home"
+  }, 
+  "profile": {
+    "followers": "Followers", 
+    "friends": "Friends", 
+    "sales": "Sales", 
+    "signOut": "Sign out", 
+    "title": "Title"
+  }, 
+  "table": {
+    "actions": "Actions", 
+    "email": "Email", 
+    "name": "Name", 
+    "no": "No", 
+    "phone": "Phone", 
+    "sex": "Sex"
+  }, 
+  "text": {
+    "simple": {
+      "about": "About"
+    }
+  }, 
+  "version": "Version"
+}
