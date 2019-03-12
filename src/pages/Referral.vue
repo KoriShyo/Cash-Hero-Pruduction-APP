@@ -1,12 +1,12 @@
 <template>
-  <div class="home">
+  <div class="referral">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.users') }}</h3>
+        <h3 class="box-title">{{ $t('list.referral') }}</h3>
       </div>
       <div class="box-body">
         <div class="table-responsive">
-          <table id="user-table" class="table table-hover table-striped table-bordered">
+          <table id="referral-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
               <th>{{ $t('table.no') }}</th>
@@ -46,17 +46,21 @@
 
 <script>
   export default {
-    name: 'Home',
+    name: 'Referral',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Home'
+      titleTemplate: '%s | Referral'
     },
     mounted () {
       $(function () {
-        $('#user-table').DataTable({
+        $('#referral-table').DataTable({
           stateSave: true
         })
       })
     }
   }
 </script>
+
+<style scoped>
+
+</style>

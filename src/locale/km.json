@@ -1,21 +1,44 @@
 {
+  "button": {
+    "signin": "ចូលប្រព័ន្ធ"
+  },
   "dashboard": "កិច្ចការទូទៅ",
+  "email": "អ៊ីម៉ែល",
+  "label": {
+    "mainFeatures": "មុខងារសំខាន់ៗ",
+    "mainNavigation": "កិច្ចទូទៅ",
+    "rememberMe": "ចងចំាខ្ញុំ",
+    "report": "របាយការណ័",
+    "reportManually": "ប្រចាំឆ្នាំ",
+    "reportMonthly": "ប្រចាំខែ",
+    "search": "ស្វែងរក"
+  },
   "list": {
-    "users": "បញ្ជើនៃអ្នកប្រើប្រាស់"
+    "Investors": "អ្នកវិនិយោគ",
+    "borrowers": "អ្នកកម្ចី",
+    "referral": "អ្នកណែនាំ"
   },
   "locale": {
     "english": "អង់គ្លេស",
     "khmer": "ខ្មែរ"
   },
   "menu": {
-    "home": "ទំព័រដើម"
+    "borrow": "ខ្ចី",
+    "dashboard": "កិច្ចទូទៅ",
+    "home": "ទំព័រដើម",
+    "invest": "វិនិយោគ",
+    "referral": "ណែនាំ"
   },
+  "password": "លេខសង្ងាត់",
   "profile": {
     "followers": "អ្នកតាមដាន",
     "friends": "មិត្តភក្តី",
     "sales": "លក់",
     "signOut": "ចាកចេញ",
     "title": "ចំណងជើង"
+  },
+  "string": {
+    "login": "ចូលប្រព័ន្ធ"
   },
   "table": {
     "actions": "ប្រតិបត្តិការ",
@@ -24,11 +47,6 @@
     "no": "លេខរៀង",
     "phone": "ទូរស័ព្ធ",
     "sex": "ភេទ"
-  },
-  "text": {
-    "simple": {
-      "about": "អំពីយើង"
-    }
   },
   "version": "ជំនាន់"
 }

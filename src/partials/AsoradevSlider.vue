@@ -9,13 +9,16 @@
         </div>
         <div class="pull-left info">
           <p>{{ currentUser.name }}</p>
-          <a href="#"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{ currentUser.state.name }}</a>
+          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{ currentUser.state.name }}</a>
         </div>
       </div>
       <!-- search form -->
-      <form action="#" method="get" class="sidebar-form">
+      <form action="javascript:void(0)" method="get" class="sidebar-form">
         <div class="input-group">
-          <input type="text" name="q" class="form-control" placeholder="Search...">
+          <input type="text"
+                 name="q"
+                 class="form-control"
+                 :placeholder="$t('label.search')">
               <span class="input-group-btn">
                 <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
                 </button>
@@ -24,20 +27,42 @@
       </form>
       <!-- /.search form -->
       <!-- sidebar menu: : style can be found in sidebar.less -->
-      <ul data-widget="tree" class="sidebar-menu">
-        <asoradev-slide-item
-          v-for="(item,index) in slideMenuItems"
-          :data="item"
-          :key="index"
-          :type="item.type"
-          :isHeader="item.isHeader"
-          :icon="item.icon"
-          :name="item.name"
-          :badge="item.badge"
-          :items="item.items"
-          :router="item.router"
-          :link="item.link"
-        />
+      <ul class="sidebar-menu tree" data-widget="tree">
+        <li class="header">{{ $t('label.mainNavigation') }}</li>
+        <li :class="$route.name === 'Dashboard' ? 'active' : ''">
+          <router-link :to="{name: 'Dashboard'}">
+            <i class="fa fa-dashboard"></i> <span>{{ $t('menu.dashboard') }}</span>
+          </router-link>
+        </li>
+        <li class="header">{{ $t('label.mainFeatures') }}</li>
+        <li :class="$route.name === 'Borrow' ? 'active' : ''">
+          <router-link :to="{name: 'Borrow'}">
+            <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrow') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.name === 'Invest' ? 'active' : ''">
+          <router-link :to="{name: 'Invest'}">
+            <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.name === 'Referral' ? 'active' : ''">
+          <router-link :to="{name: 'Referral'}">
+            <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
+          </router-link>
+        </li>
+        <li class="header">{{ $t('label.report') }}</li>
+        <li class="treeview">
+          <a href="javascript:void(0)">
+            <i class="fa fa-bar-chart"></i> <span>{{ $t('label.report') }}</span>
+            <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+          </a>
+          <ul class="treeview-menu">
+            <li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportMonthly') }}</a></li>
+            <li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportManually') }}</a></li>
+          </ul>
+        </li>
       </ul>
     </section>
     <!-- /.sidebar -->

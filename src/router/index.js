@@ -3,8 +3,9 @@ import Router from 'vue-router'
 import Primary from './../layouts/Primary'
 import Secondary from './../layouts/Secondary'
 import Dashboard from './../pages/Dashboard'
-import Home from './../pages/Home'
-import About from './../pages/About'
+import Borrow from './../pages/Borrow'
+import Invest from './../pages/Invest'
+import Referral from './../pages/Referral'
 
 // auth
 import Login from './../pages/auth/Login'
@@ -30,14 +31,19 @@ export default new Router({
           component: Dashboard
         },
         {
-          path: 'home',
-          name: 'Home',
-          component: Home
+          path: 'borrow',
+          name: 'Borrow',
+          component: Borrow
         },
         {
-          path: 'about',
-          name: 'About',
-          component: About
+          path: 'invest',
+          name: 'Invest',
+          component: Invest
+        },
+        {
+          path: 'referral',
+          name: 'Referral',
+          component: Referral
         }
       ]
     },

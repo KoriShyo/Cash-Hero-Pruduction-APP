@@ -1,21 +1,44 @@
 {
+  "button": {
+    "signin": "Sign In"
+  }, 
   "dashboard": "Dashboard", 
+  "email": "Email", 
+  "label": {
+    "mainFeatures": "MAIN FEATURES", 
+    "mainNavigation": "MAIN NAVIGATION", 
+    "rememberMe": "Remember Me", 
+    "report": "Report", 
+    "reportManually": "Report Manually", 
+    "reportMonthly": "Report Monthly", 
+    "search": "Search"
+  }, 
   "list": {
-    "users": "Users"
+    "Investors": "Investors", 
+    "borrowers": "Borrowers", 
+    "referral": "Referral"
   }, 
   "locale": {
     "english": "English", 
     "khmer": "Khmer"
   }, 
   "menu": {
-    "home": "Home"
+    "borrow": "Borrow", 
+    "dashboard": "Dashboard", 
+    "home": "Home", 
+    "invest": "Invest", 
+    "referral": "Referral"
   }, 
+  "password": "Password", 
   "profile": {
     "followers": "Followers", 
     "friends": "Friends", 
     "sales": "Sales", 
     "signOut": "Sign out", 
     "title": "Title"
+  }, 
+  "string": {
+    "login": "Sign in to start your session"
   }, 
   "table": {
     "actions": "Actions", 
@@ -24,11 +47,6 @@
     "no": "No", 
     "phone": "Phone", 
     "sex": "Sex"
-  }, 
-  "text": {
-    "simple": {
-      "about": "About"
-    }
   }, 
   "version": "Version"
 }
