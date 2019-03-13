@@ -2,16 +2,26 @@
     <div class="row">
       <div class="col-md-12">
         <div class="row">
-          <template v-for="(box, key) in items">
-            <cash-hero-info-box :info-box-type="box.type"
-                                :number="box.number"
-                                :symbol="box.symbol"
-                                :title="box.title"/>
+          <template v-for="(item, key) in items">
+            <template v-if="Object.keys(item).length > 0">
+              <template v-for="(subItem, subKey) in item">
+                <cash-hero-info-box :title="key"
+                                    info-box-type="bg-red"
+                                    :sub-title="subKey"
+                                    symbol=""
+                                    :number="subItem"/>
+              </template>
+            </template>
+            <template v-else>
+              <cash-hero-info-box :title="key"
+                                  symbol=""
+                                  :number="item"/>
+            </template>
           </template>
         </div>
 
         <div class="row">
-          <div class="col-md-8">
+          <div class="col-md-12">
             <!-- MAP & BOX PANE -->
             <div class="box box-success">
               <div class="box-header with-border">
@@ -26,8 +36,63 @@
               <!-- /.box-header -->
               <div class="box-body">
                 <div class="row">
+                  <div class="col-md-12 margin-bottom">
+                    <div class="form-inline">
+                      <div class="input-group">
+                        <datepicker input-class="form-control"
+                                    @input="fetchFilterRecords"
+                                    v-model="filter.start"/>
+                      </div>
+                      <div class="input-group">
+                        <datepicker input-class="form-control"
+                                    @input="fetchFilterRecords"
+                                    v-model="filter.end"/>
+                      </div>
+                    </div>
+                  </div>
                   <div class="col-md-12">
-                    <p>No records</p>
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-striped table-hover">
+                        <thead>
+                        <tr>
+                          <th>Types</th>
+                          <th>Total Records</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <template v-if="filterItems !== null">
+                          <tr>
+                            <td>Borrow Pending</td>
+                            <td>{{ filterItems.borrows_pending }}</td>
+                          </tr>
+                          <tr>
+                            <td>Borrow Approved</td>
+                            <td>{{ filterItems.borrows_approved }}</td>
+                          </tr>
+
+                          <tr>
+                            <td>Borrow Rejected</td>
+                            <td>{{ filterItems.borrows_rejected }}</td>
+                          </tr>
+
+                          <tr>
+                            <td>Invest</td>
+                            <td>{{ filterItems.invests }}</td>
+                          </tr>
+
+                          <tr>
+                            <td>Referral</td>
+                            <td>{{ filterItems.referrals }}</td>
+                          </tr>
+                        </template>
+                        <template v-else>
+                          <tr>
+                            <td colspan="2" class="text-center">No records</td>
+                          </tr>
+                        </template>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
                 <!-- /.row -->
@@ -36,121 +101,57 @@
             </div>
             <!-- /.box -->
           </div>
-
-          <div class="col-md-4">
-            <!-- Info Boxes Style 2 -->
-            <div class="info-box bg-yellow">
-              <span class="info-box-icon"><i class="ion ion-ios-pricetag-outline"></i></span>
-
-              <div class="info-box-content">
-                <span class="info-box-text">Inventory</span>
-                <span class="info-box-number">5,200</span>
-
-                <div class="progress">
-                  <div class="progress-bar" style="width: 50%"></div>
-                </div>
-                <span class="progress-description">
-                    50% Increase in 30 Days
-                  </span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-            <div class="info-box bg-green">
-              <span class="info-box-icon"><i class="ion ion-ios-heart-outline"></i></span>
-
-              <div class="info-box-content">
-                <span class="info-box-text">Mentions</span>
-                <span class="info-box-number">92,050</span>
-
-                <div class="progress">
-                  <div class="progress-bar" style="width: 20%"></div>
-                </div>
-                <span class="progress-description">
-                    20% Increase in 30 Days
-                  </span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-            <div class="info-box bg-red">
-              <span class="info-box-icon"><i class="ion ion-ios-cloud-download-outline"></i></span>
-
-              <div class="info-box-content">
-                <span class="info-box-text">Downloads</span>
-                <span class="info-box-number">114,381</span>
-
-                <div class="progress">
-                  <div class="progress-bar" style="width: 70%"></div>
-                </div>
-                <span class="progress-description">
-                    70% Increase in 30 Days
-                  </span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-            <div class="info-box bg-aqua">
-              <span class="info-box-icon"><i class="ion-ios-chatbubble-outline"></i></span>
-
-              <div class="info-box-content">
-                <span class="info-box-text">Direct Messages</span>
-                <span class="info-box-number">163,921</span>
-
-                <div class="progress">
-                  <div class="progress-bar" style="width: 40%"></div>
-                </div>
-                <span class="progress-description">
-                    40% Increase in 30 Days
-                  </span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-          </div>
         </div>
       </div>
     </div>
 </template>
 
 <script>
+  import Datepicker from 'vuejs-datepicker'
   import CashHeroInfoBox from '../components/CashHeroInfoBox'
+
   export default {
     name: 'Dashboard',
-    components: {CashHeroInfoBox},
+    components: {CashHeroInfoBox, Datepicker},
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Dashboard'
     },
     data () {
       return {
-        items: [
-          {
-            type: 'bg-aqua',
-            title: 'CPU Traffic',
-            number: 90,
-            symbol: '%'
-          },
-          {
-            type: 'bg-red',
-            title: 'Likes',
-            number: 41410,
-            symbol: ''
-          },
-          {
-            type: 'bg-green',
-            title: 'Sales',
-            number: 760,
-            symbol: ''
-          },
-          {
-            type: 'bg-yellow',
-            title: 'New Members',
-            number: 2000,
-            symbol: ''
-          }
-        ]
+        items: null,
+        filter: {
+          start: new Date(),
+          end: new Date()
+        },
+        filterItems: null
       }
+    },
+    methods: {
+      fetchTotalRecords () {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report')
+          .then((response) => {
+            if (response.data.code === 1) {
+              this.items = response.data.data
+            }
+          })
+      },
+      fetchFilterRecords () {
+        var start = this.$moment(this.filter.start).format('YYYY-MM-DD')
+        var end = this.$moment(this.filter.end).format('YYYY-MM-DD')
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/filter-records', {
+          start: start,
+          end: end
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.filterItems = response.data.data
+          }
+        })
+      }
+    },
+    mounted () {
+      this.fetchTotalRecords()
+      this.fetchFilterRecords()
     }
   }
 </script>

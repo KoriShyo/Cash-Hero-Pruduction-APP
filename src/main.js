@@ -12,6 +12,14 @@ import axios from 'axios'
 import {i18n} from './locale'
 import Meta from 'vue-meta'
 
+// vue moment js
+const moment = require('moment')
+require('moment/locale/en-au')
+
+Vue.use(require('vue-moment'), {
+  moment
+})
+
 Vue.prototype.$bus = EventBus
 Vue.prototype.$axios = axios
 

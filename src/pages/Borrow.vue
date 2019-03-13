@@ -53,29 +53,6 @@
           ]
         })
       })
-
-      // 'id' => 'required',
-      //   'name' => 'required',
-      //   'phone' => 'required',
-      //   'national_id_number' => 'required',
-      //   'date_of_birth' => 'required',
-      //   'gender' => 'required',
-      //   'address' => 'required',
-      //   'how_long_have_been_living_there' => 'required',
-      //   'why_are_you_applying_for_this_load' => 'required',
-      //   'occupation' => 'required',
-      //   'company_name' => 'required',
-      //   'gross_monthly_income' => 'required',
-      //   'company_contact_name' => 'required',
-      //   'company_contact_phone' => 'required',
-      //   'relative_name' => 'required',
-      //   'relative_contact_phone' => 'required',
-      //   'relative_type' => 'required',
-      //   'borrower_photo' => 'required',
-      //   'bank_account_number' => 'required',
-      //   'bank_name' => 'required',
-      //   'facebook_name' => 'required',
-      //   'facebook_link' => 'required',
     }
   }
 </script>

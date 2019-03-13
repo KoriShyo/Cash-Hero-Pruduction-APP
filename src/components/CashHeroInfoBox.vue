@@ -5,7 +5,13 @@
 
       <div class="info-box-content">
         <span class="info-box-text">{{ title }}</span>
-        <span class="info-box-number">{{ number }}<small>{{ symbol }}</small></span>
+        <span class="info-box-number">
+          {{ number }}
+          <template v-if="subTitle != ''">
+            <small>{{ subTitle }}</small>
+          </template>
+          <small>{{ symbol }}</small>
+        </span>
       </div>
       <!-- /.info-box-content -->
     </div>
@@ -23,6 +29,10 @@
       },
       title: {
         type: String
+      },
+      subTitle: {
+        type: String,
+        default: ''
       },
       number: {
         type: Number
