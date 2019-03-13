@@ -10,6 +10,7 @@
       <form action="javascript:void(0)" method="post">
         <div class="form-group has-feedback">
           <input type="email"
+                 v-model="credentials.username"
                  class="form-control"
                  :placeholder="$t('email')">
           <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
@@ -17,25 +18,16 @@
         <div class="form-group has-feedback">
           <input type="password"
                  class="form-control"
+                 v-model="credentials.password"
                  :placeholder="$t('password')">
           <span class="glyphicon glyphicon-lock form-control-feedback"></span>
         </div>
         <div class="row">
-          <div class="col-xs-8">
-            <div class="checkbox icheck">
-              <label>
-                <div class="icheckbox_square-blue" aria-checked="false" aria-disabled="false" style="position: relative;">
-                  <input type="checkbox"
-                         style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;">
-                  <ins class="iCheck-helper" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                </div> {{ $t('label.rememberMe') }}
-              </label>
-            </div>
-          </div>
-          <!-- /.col -->
-          <div class="col-xs-4">
-            <router-link :to="{path: 'admin'}"
-                         class="btn btn-primary btn-block btn-flat">{{ $t('button.signin') }}</router-link>
+          <div class="col-xs-12">
+            <button class="btn btn-primary btn-block btn-flat"
+                    @click="onClickLogin">{{ $t('button.signin') }}</button>
+            <br/>
+            <router-link to="/register">Register</router-link>
           </div>
           <!-- /.col -->
         </div>
@@ -54,7 +46,25 @@
     },
     data () {
       return {
-        appName: process.env.VUE_APP_NAME
+        appName: process.env.VUE_APP_NAME,
+        credentials: {
+          grant_type: 'password',
+          username: '',
+          password: '',
+          client_id: 2,
+          client_secret: 'YCBw34WE0Pm0KGEsV6R1I0xipBVWSFFj2PSh1sua'
+        }
+      }
+    },
+    methods: {
+      onClickLogin (e) {
+        e.preventDefault()
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/oauth/token', this.credentials)
+          .then((response) => {
+            this.$isLoading(false)
+            console.log(response)
+          })
       }
     }
   }

@@ -11,6 +11,7 @@ import EventBus from './lib/eventBus.js'
 import axios from 'axios'
 import {i18n} from './locale'
 import Meta from 'vue-meta'
+import loading from './plugins/loading/index'
 
 // vue moment js
 const moment = require('moment')
@@ -24,6 +25,7 @@ Vue.prototype.$bus = EventBus
 Vue.prototype.$axios = axios
 
 Vue.use(Meta)
+Vue.use(loading)
 
 /* eslint-disable no-new */
 new Vue({
