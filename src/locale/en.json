@@ -1,13 +1,21 @@
 {
   "button": {
+    "register": "Register", 
     "signin": "Sign In"
   }, 
   "dashboard": "Dashboard", 
   "email": "Email", 
+  "fields": {
+    "email": "Email", 
+    "name": "Name", 
+    "password": "Password", 
+    "retypePassword": "Retype password"
+  }, 
   "label": {
+    "back": "Back", 
     "mainFeatures": "MAIN FEATURES", 
     "mainNavigation": "MAIN NAVIGATION", 
-    "rememberMe": "Remember Me", 
+    "register": "Register", 
     "report": "Report", 
     "reportManually": "Report Manually", 
     "reportMonthly": "Report Monthly", 
@@ -39,6 +47,9 @@
   }, 
   "string": {
     "login": "Sign in to start your session"
+  }, 
+  "strings": {
+    "register": "Register a new membership"
   }, 
   "table": {
     "action": "Action", 

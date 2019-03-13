@@ -1,19 +1,19 @@
 <template>
   <header class="main-header">
     <!-- Logo -->
-    <a href="javascript:void(0)" class="logo">
+    <router-link :to="{name: 'Dashboard'}" class="logo">
       <!-- mini logo for sidebar mini 50x50 pixels -->
       <span class="logo-mini"><b>C </b>Hero</span>
       <!-- logo for regular state and mobile devices -->
       <span class="logo-lg"><b>{{  appName }} </b>Inc.</span>
-    </a>
+    </router-link>
 
     <!-- Header Navbar: style can be found in header.less -->
     <nav class="navbar navbar-static-top">
       <!-- Sidebar toggle button-->
-      <a href="javascript:void(0)" class="sidebar-toggle" data-toggle="push-menu" role="button">
+      <router-link :to="{name: 'Dashboard'}" class="sidebar-toggle" data-toggle="push-menu" role="button">
         <span class="sr-only">Toggle navigation</span>
-      </a>
+      </router-link>
       <!-- Navbar Right Menu -->
       <div class="navbar-custom-menu">
         <ul class="nav navbar-nav">
@@ -69,14 +69,19 @@
                   <a href="javascript:void(0)" class="btn btn-default btn-flat">{{ $t('profile.title') }}</a>
                 </div>
                 <div class="pull-right">
-                  <a href="javascript:void(0)" class="btn btn-default btn-flat">{{ $t('profile.signOut') }}</a>
+                  <a href="javascript:void(0)"
+                     @click="signOut"
+                     class="btn btn-default btn-flat">{{ $t('profile.signOut') }}</a>
                 </div>
               </li>
             </ul>
           </li>
           <!-- Control Sidebar Toggle Button -->
            <li>
-            <a href="javascript:void(0)" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+            <router-link :to="{name: 'Login'}"
+                         data-toggle="control-sidebar">
+                <i class="fa fa-gears"></i>
+            </router-link>
           </li>
         </ul>
       </div>
@@ -85,7 +90,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { mapGetters, mapActions } from 'vuex'
 
 export default {
   name: 'AsoradevBoxNavbar',
@@ -104,6 +109,9 @@ export default {
     ])
   },
   methods: {
+    ...mapActions([
+      'setToken'
+    ]),
     onChangeLocale () {
       if (this.locale === 'en') {
         this.locale = 'km'
@@ -117,6 +125,14 @@ export default {
         this.$i18n.locale = 'en'
         this.locale = 'en'
       }
+      localStorage.setItem('locale', this.$i18n.locale)
+    },
+    signOut () {
+      this.$axios.get(process.env.VUE_APP_API + '/api/auth/logout')
+        .then(() => {
+          this.setToken(null)
+          this.$router.push({name: 'Login'})
+        })
     }
   }
 }

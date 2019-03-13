@@ -1,59 +1,70 @@
 {
   "button": {
+    "register": "ចុះឈ្មោះ",
     "signin": "ចូលប្រព័ន្ធ"
-  }, 
-  "dashboard": "កិច្ចការទូទៅ", 
-  "email": "អ៊ីម៉ែល", 
+  },
+  "dashboard": "កិច្ចការទូទៅ",
+  "email": "អ៊ីម៉ែល",
+  "fields": {
+    "email": "អ៊ីម៉ែល",
+    "name": "ឈ្មោះ",
+    "password": "អក្សរសង្ងាត់",
+    "retypePassword": "បញ្ចូលអក្សរសង្ងាត់សារជាថ្មី"
+  },
   "label": {
-    "mainFeatures": "មុខងារសំខាន់ៗ", 
-    "mainNavigation": "កិច្ចទូទៅ", 
-    "rememberMe": "ចងចំាខ្ញុំ", 
-    "report": "របាយការណ័", 
-    "reportManually": "ប្រចាំឆ្នាំ", 
-    "reportMonthly": "ប្រចាំខែ", 
+    "back": "ត្រលប់",
+    "mainFeatures": "មុខងារសំខាន់ៗ",
+    "mainNavigation": "កិច្ចទូទៅ",
+    "register": "ទៅកាន់ទម្រង់ចុះឈ្មោះ",
+    "report": "របាយការណ័",
+    "reportManually": "ប្រចាំឆ្នាំ",
+    "reportMonthly": "ប្រចាំខែ",
     "search": "ស្វែងរក"
-  }, 
+  },
   "list": {
-    "Investors": "អ្នកវិនិយោគ", 
-    "borrowers": "អ្នកកម្ចី", 
+    "Investors": "អ្នកវិនិយោគ",
+    "borrowers": "អ្នកកម្ចី",
     "referral": "អ្នកណែនាំ"
-  }, 
+  },
   "locale": {
-    "english": "អង់គ្លេស", 
+    "english": "អង់គ្លេស",
     "khmer": "ខ្មែរ"
-  }, 
+  },
   "menu": {
-    "borrow": "ខ្ចី", 
-    "dashboard": "កិច្ចទូទៅ", 
-    "home": "ទំព័រដើម", 
-    "invest": "វិនិយោគ", 
+    "borrow": "ខ្ចី",
+    "dashboard": "កិច្ចទូទៅ",
+    "home": "ទំព័រដើម",
+    "invest": "វិនិយោគ",
     "referral": "ណែនាំ"
-  }, 
-  "password": "លេខសង្ងាត់", 
+  },
+  "password": "លេខសង្ងាត់",
   "profile": {
-    "followers": "អ្នកតាមដាន", 
-    "friends": "មិត្តភក្តី", 
-    "sales": "លក់", 
-    "signOut": "ចាកចេញ", 
+    "followers": "អ្នកតាមដាន",
+    "friends": "មិត្តភក្តី",
+    "sales": "លក់",
+    "signOut": "ចាកចេញ",
     "title": "ចំណងជើង"
-  }, 
+  },
   "string": {
     "login": "ចូលប្រព័ន្ធ"
-  }, 
+  },
+  "strings": {
+    "register": "ទម្រង់ចុះឈ្មោះប្រើប្រាស់"
+  },
   "table": {
-    "action": "Action", 
-    "actions": "ប្រតិបត្តិការ", 
-    "amount": "Amount", 
-    "createdAt": "Created At", 
-    "dateOfBirth": "Date of birth", 
-    "name": "ឈ្មោះ", 
-    "nationalIdNumber": "National id number", 
-    "phone": "ទូរស័ព្ធ", 
-    "refereeName": "Referee Name", 
-    "refereePhone": "Referee Phone", 
-    "referredName": "Referred Name", 
-    "referredPhone": "Referred Phone", 
-    "type": "Type"
-  }, 
+    "action": "ប្រតិបត្តិការ",
+    "actions": "ប្រតិបត្តិការ",
+    "amount": "បរិមាណ",
+    "createdAt": "កាលបរិច្ឆេទ",
+    "dateOfBirth": "ថ្ងៃកំណើត",
+    "name": "ឈ្មោះ",
+    "nationalIdNumber": "លេខសម្គាល់ជាតិ",
+    "phone": "ទូរស័ព្ធ",
+    "refereeName": "Referee Name",
+    "refereePhone": "Referee Phone",
+    "referredName": "Referred Name",
+    "referredPhone": "Referred Phone",
+    "type": "ប្រភេទ"
+  },
   "version": "ជំនាន់"
 }

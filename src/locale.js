@@ -15,6 +15,6 @@ Vue.use(VueI18n)
 
 // Create VueI18n instance with options
 export const i18n = new VueI18n({
-  locale: 'en', // set locale
+  locale: localStorage.getItem('locale') === undefined ? 'en' : localStorage.getItem('locale'), // set locale
   messages // set locale messages
 })

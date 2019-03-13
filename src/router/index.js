@@ -14,9 +14,12 @@ import Register from './../pages/auth/Register'
 // errors
 import NotFoundPage from './../pages/errors/404'
 
+// import store
+import store from './../vuex/store'
+
 Vue.use(Router)
 
-export default new Router({
+const router = new Router({
   mode: 'history',
   routes: [
     {
@@ -73,3 +76,22 @@ export default new Router({
   ],
   linkActiveClass: 'active'
 })
+
+router.beforeEach((to, from, next) => {
+  var _token = store.state.user.main.token
+  if (_token === null) {
+    if (to.name === 'Login' || to.name === 'Register') {
+      next()
+    } else {
+      router.push({name: 'Login'})
+    }
+  } else {
+    if (to.name === 'Login') {
+      router.push({name: 'Dashboard'})
+    } else {
+      next()
+    }
+  }
+})
+
+export default router

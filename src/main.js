@@ -11,6 +11,7 @@ import EventBus from './lib/eventBus.js'
 import axios from 'axios'
 import {i18n} from './locale'
 import Meta from 'vue-meta'
+import store from './vuex/store'
 import loading from './plugins/loading/index'
 
 // vue moment js
@@ -19,6 +20,24 @@ require('moment/locale/en-au')
 
 Vue.use(require('vue-moment'), {
   moment
+})
+
+// Add a request interceptor
+axios.interceptors.request.use(function (config) {
+  // Do something before request is sent
+  return config
+}, function (error) {
+  // Do something with request error
+  return Promise.reject(error)
+})
+
+// Add a response interceptor
+axios.interceptors.response.use(function (response) {
+  // Do something with response data
+  return response
+}, function (error) {
+  // Do something with response error
+  return Promise.reject(error)
 })
 
 Vue.prototype.$bus = EventBus
@@ -31,6 +50,7 @@ Vue.use(loading)
 new Vue({
   el: '#app',
   router,
+  store,
   template: '<App/>',
   i18n,
   components: {

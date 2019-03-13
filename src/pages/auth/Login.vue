@@ -10,7 +10,7 @@
       <form action="javascript:void(0)" method="post">
         <div class="form-group has-feedback">
           <input type="email"
-                 v-model="credentials.username"
+                 v-model="credentials.email"
                  class="form-control"
                  :placeholder="$t('email')">
           <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
@@ -27,7 +27,7 @@
             <button class="btn btn-primary btn-block btn-flat"
                     @click="onClickLogin">{{ $t('button.signin') }}</button>
             <br/>
-            <router-link to="/register">Register</router-link>
+            <router-link to="/register">{{ $t('label.register') }}</router-link>
           </div>
           <!-- /.col -->
         </div>
@@ -38,32 +38,51 @@
 </template>
 
 <script>
+  import {mapState, mapActions} from 'vuex'
+
   export default {
     name: 'Login',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Login'
     },
+    computed: {
+      ...mapState({
+        user: state => state.user.main
+      })
+    },
     data () {
       return {
         appName: process.env.VUE_APP_NAME,
         credentials: {
           grant_type: 'password',
-          username: '',
+          email: '',
           password: '',
-          client_id: 2,
-          client_secret: 'YCBw34WE0Pm0KGEsV6R1I0xipBVWSFFj2PSh1sua'
+          client_id: process.env.VUE_APP_CLIENT_ID,
+          client_secret: process.env.VUE_APP_CLIENT_SECRET
         }
       }
     },
     methods: {
+      ...mapActions([
+        'setToken',
+        'setUserName'
+      ]),
       onClickLogin (e) {
         e.preventDefault()
         this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/oauth/token', this.credentials)
+        this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
           .then((response) => {
-            this.$isLoading(false)
-            console.log(response)
+            if (response.data.code === 1) {
+              this.$isLoading(false)
+              var result = response.data.data
+              var token = result.token_type + ' ' + result.access_token
+              this.setToken(token)
+              this.$axios.defaults.headers.common['Authorization'] = token
+              this.$axios.defaults.headers.common['Accept'] = 'application/json'
+              this.setUserName(result.user.name)
+              this.$router.push({name: 'Dashboard'})
+            }
           })
       }
     }
