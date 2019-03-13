@@ -13,7 +13,7 @@ import {i18n} from './locale'
 import Meta from 'vue-meta'
 
 Vue.prototype.$bus = EventBus
-Vue.prototype.$http = axios
+Vue.prototype.$axios = axios
 
 Vue.use(Meta)
 

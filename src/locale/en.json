@@ -41,11 +41,16 @@
     "login": "Sign in to start your session"
   }, 
   "table": {
+    "action": "Action", 
     "actions": "Actions", 
     "email": "Email", 
     "name": "Name", 
     "no": "No", 
     "phone": "Phone", 
+    "refereeName": "Referee Name",
+    "refereePhone": "Referee Phone",
+    "referredName": "Referred Name",
+    "referredPhone": "Referred Phone",
     "sex": "Sex"
   }, 
   "version": "Version"

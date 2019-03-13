@@ -1,52 +1,57 @@
 {
   "button": {
     "signin": "ចូលប្រព័ន្ធ"
-  },
-  "dashboard": "កិច្ចការទូទៅ",
-  "email": "អ៊ីម៉ែល",
+  }, 
+  "dashboard": "កិច្ចការទូទៅ", 
+  "email": "អ៊ីម៉ែល", 
   "label": {
-    "mainFeatures": "មុខងារសំខាន់ៗ",
-    "mainNavigation": "កិច្ចទូទៅ",
-    "rememberMe": "ចងចំាខ្ញុំ",
-    "report": "របាយការណ័",
-    "reportManually": "ប្រចាំឆ្នាំ",
-    "reportMonthly": "ប្រចាំខែ",
+    "mainFeatures": "មុខងារសំខាន់ៗ", 
+    "mainNavigation": "កិច្ចទូទៅ", 
+    "rememberMe": "ចងចំាខ្ញុំ", 
+    "report": "របាយការណ័", 
+    "reportManually": "ប្រចាំឆ្នាំ", 
+    "reportMonthly": "ប្រចាំខែ", 
     "search": "ស្វែងរក"
-  },
+  }, 
   "list": {
-    "Investors": "អ្នកវិនិយោគ",
-    "borrowers": "អ្នកកម្ចី",
+    "Investors": "អ្នកវិនិយោគ", 
+    "borrowers": "អ្នកកម្ចី", 
     "referral": "អ្នកណែនាំ"
-  },
+  }, 
   "locale": {
-    "english": "អង់គ្លេស",
+    "english": "អង់គ្លេស", 
     "khmer": "ខ្មែរ"
-  },
+  }, 
   "menu": {
-    "borrow": "ខ្ចី",
-    "dashboard": "កិច្ចទូទៅ",
-    "home": "ទំព័រដើម",
-    "invest": "វិនិយោគ",
+    "borrow": "ខ្ចី", 
+    "dashboard": "កិច្ចទូទៅ", 
+    "home": "ទំព័រដើម", 
+    "invest": "វិនិយោគ", 
     "referral": "ណែនាំ"
-  },
-  "password": "លេខសង្ងាត់",
+  }, 
+  "password": "លេខសង្ងាត់", 
   "profile": {
-    "followers": "អ្នកតាមដាន",
-    "friends": "មិត្តភក្តី",
-    "sales": "លក់",
-    "signOut": "ចាកចេញ",
+    "followers": "អ្នកតាមដាន", 
+    "friends": "មិត្តភក្តី", 
+    "sales": "លក់", 
+    "signOut": "ចាកចេញ", 
     "title": "ចំណងជើង"
-  },
+  }, 
   "string": {
     "login": "ចូលប្រព័ន្ធ"
-  },
+  }, 
   "table": {
-    "actions": "ប្រតិបត្តិការ",
-    "email": "អ៊ីម៉ែល",
-    "name": "ឈ្មោះ",
-    "no": "លេខរៀង",
+    "action": "Action", 
+    "actions": "ប្រតិបត្តិការ", 
+    "email": "អ៊ីម៉ែល", 
+    "name": "ឈ្មោះ", 
+    "no": "លេខរៀង", 
     "phone": "ទូរស័ព្ធ",
+    "refereeName": "Referee Name",
+    "refereePhone": "Referee Phone",
+    "referredName": "Referred Name",
+    "referredPhone": "Referred Phone",
     "sex": "ភេទ"
-  },
+  }, 
   "version": "ជំនាន់"
 }
