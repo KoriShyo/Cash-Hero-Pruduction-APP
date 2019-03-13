@@ -43,15 +43,17 @@
   "table": {
     "action": "Action", 
     "actions": "ប្រតិបត្តិការ", 
-    "email": "អ៊ីម៉ែល", 
+    "amount": "Amount", 
+    "createdAt": "Created At", 
+    "dateOfBirth": "Date of birth", 
     "name": "ឈ្មោះ", 
-    "no": "លេខរៀង", 
-    "phone": "ទូរស័ព្ធ",
-    "refereeName": "Referee Name",
-    "refereePhone": "Referee Phone",
-    "referredName": "Referred Name",
-    "referredPhone": "Referred Phone",
-    "sex": "ភេទ"
+    "nationalIdNumber": "National id number", 
+    "phone": "ទូរស័ព្ធ", 
+    "refereeName": "Referee Name", 
+    "refereePhone": "Referee Phone", 
+    "referredName": "Referred Name", 
+    "referredPhone": "Referred Phone", 
+    "type": "Type"
   }, 
   "version": "ជំនាន់"
 }

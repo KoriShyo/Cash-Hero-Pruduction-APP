@@ -9,33 +9,15 @@
           <table id="borrow-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
-              <th>{{ $t('table.no') }}</th>
               <th>{{ $t('table.name') }}</th>
-              <th>{{ $t('table.sex') }}</th>
-              <th>{{ $t('table.email') }}</th>
               <th>{{ $t('table.phone') }}</th>
+              <th>{{ $t('table.nationalIdNumber') }}</th>
+              <th>{{ $t('table.dateOfBirth') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.actions') }}</th>
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(item, key) in 1000">
-              <td>{{ key+1 }}</td>
-              <td>Alexder Alie</td>
-              <td>M</td>
-              <td>alexder.alie{{key+1}}.gmail.com</td>
-              <td>(+855) 96 24 49 031</td>
-              <th>
-                <button class="btn btn-primary btn-xs">
-                  <i class="fa fa-edit"></i>
-                </button>
-                <button class="btn btn-info btn-xs">
-                  <i class="fa fa-eye"></i>
-                </button>
-                <button class="btn btn-danger btn-xs">
-                  <i class="fa fa-trash"></i>
-                </button>
-              </th>
-            </tr>
             </tbody>
           </table>
         </div>
@@ -54,9 +36,46 @@
     mounted () {
       $(function () {
         $('#borrow-table').DataTable({
-          stateSave: true
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/borrows'
+          },
+          columns: [
+            {data: 'name', name: 'name'},
+            {data: 'phone', name: 'phone'},
+            {data: 'national_id_number', name: 'national_id_number'},
+            {data: 'date_of_birth', name: 'date_of_birth'},
+            {data: 'created_at', name: 'created_at', searchable: false},
+            {data: 'action', name: 'action', searchable: false, orderable: false}
+          ]
         })
       })
+
+      // 'id' => 'required',
+      //   'name' => 'required',
+      //   'phone' => 'required',
+      //   'national_id_number' => 'required',
+      //   'date_of_birth' => 'required',
+      //   'gender' => 'required',
+      //   'address' => 'required',
+      //   'how_long_have_been_living_there' => 'required',
+      //   'why_are_you_applying_for_this_load' => 'required',
+      //   'occupation' => 'required',
+      //   'company_name' => 'required',
+      //   'gross_monthly_income' => 'required',
+      //   'company_contact_name' => 'required',
+      //   'company_contact_phone' => 'required',
+      //   'relative_name' => 'required',
+      //   'relative_contact_phone' => 'required',
+      //   'relative_type' => 'required',
+      //   'borrower_photo' => 'required',
+      //   'bank_account_number' => 'required',
+      //   'bank_name' => 'required',
+      //   'facebook_name' => 'required',
+      //   'facebook_link' => 'required',
     }
   }
 </script>

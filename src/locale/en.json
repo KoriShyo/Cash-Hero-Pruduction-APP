@@ -43,15 +43,17 @@
   "table": {
     "action": "Action", 
     "actions": "Actions", 
-    "email": "Email", 
+    "amount": "Amount", 
+    "createdAt": "Created At", 
+    "dateOfBirth": "Date of birth", 
     "name": "Name", 
-    "no": "No", 
+    "nationalIdNumber": "National id number", 
     "phone": "Phone", 
-    "refereeName": "Referee Name",
-    "refereePhone": "Referee Phone",
-    "referredName": "Referred Name",
-    "referredPhone": "Referred Phone",
-    "sex": "Sex"
+    "refereeName": "Referee Name", 
+    "refereePhone": "Referee Phone", 
+    "referredName": "Referred Name", 
+    "referredPhone": "Referred Phone", 
+    "type": "Type"
   }, 
   "version": "Version"
 }

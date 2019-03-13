@@ -13,6 +13,7 @@
               <th>{{ $t('table.refereePhone') }}</th>
               <th>{{ $t('table.referredName') }}</th>
               <th>{{ $t('table.referredPhone') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
@@ -33,7 +34,6 @@
       titleTemplate: '%s | Referral'
     },
     mounted () {
-      console.log(process.env.VUE_APP_API + 'api/v1/refers')
       $(function () {
         $('#referral-table').DataTable({
           stateSave: true,
@@ -48,7 +48,8 @@
             {data: 'referee_phone', name: 'referee_phone'},
             {data: 'referred_name', name: 'referred_name'},
             {data: 'referred_phone', name: 'referred_phone'},
-            {data: 'action', name: 'action'}
+            {data: 'created_at', name: 'created_at', searchable: false},
+            {data: 'action', name: 'action', searchable: false, orderable: false}
           ]
         })
       })

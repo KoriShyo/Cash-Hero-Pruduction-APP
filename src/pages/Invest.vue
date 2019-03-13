@@ -9,33 +9,15 @@
           <table id="invest-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
-              <th>{{ $t('table.no') }}</th>
               <th>{{ $t('table.name') }}</th>
-              <th>{{ $t('table.sex') }}</th>
-              <th>{{ $t('table.email') }}</th>
+              <th>{{ $t('table.type') }}</th>
+              <th>{{ $t('table.amount') }}</th>
               <th>{{ $t('table.phone') }}</th>
-              <th>{{ $t('table.actions') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+              <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(item, key) in 1000">
-              <td>{{ key+1 }}</td>
-              <td>Alexder Alie</td>
-              <td>M</td>
-              <td>alexder.alie{{key+1}}.gmail.com</td>
-              <td>(+855) 96 24 49 031</td>
-              <th>
-                <button class="btn btn-primary btn-xs">
-                  <i class="fa fa-edit"></i>
-                </button>
-                <button class="btn btn-info btn-xs">
-                  <i class="fa fa-eye"></i>
-                </button>
-                <button class="btn btn-danger btn-xs">
-                  <i class="fa fa-trash"></i>
-                </button>
-              </th>
-            </tr>
             </tbody>
           </table>
         </div>
@@ -54,7 +36,21 @@
     mounted () {
       $(function () {
         $('#invest-table').DataTable({
-          stateSave: true
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/invests'
+          },
+          columns: [
+            {data: 'name', name: 'name'},
+            {data: 'invest_type.name', name: 'name'},
+            {data: 'amount', name: 'amount'},
+            {data: 'phone', name: 'phone'},
+            {data: 'created_at', name: 'created_at', searchable: false},
+            {data: 'action', name: 'action', searchable: false, orderable: false}
+          ]
         })
       })
     }
