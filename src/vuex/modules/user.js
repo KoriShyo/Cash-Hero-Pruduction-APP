@@ -1,13 +1,18 @@
 const state = {
   main: {
+    id: null,
     name: 'Cash Hero',
     position: 'Administration',
+    email: 'cashhero@gmail.com',
+    emailVerifiedAt: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
     token: null,
+    avatar: null,
     state: {
       color: 'green',
       name: 'Online'
-    },
-    createdAt: new Date()
+    }
   }
 }
 

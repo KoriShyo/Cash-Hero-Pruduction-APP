@@ -66,12 +66,12 @@
               <!-- Menu Footer-->
               <li class="user-footer">
                 <div class="pull-left">
-                  <a href="javascript:void(0)" class="btn btn-default btn-flat">{{ $t('profile.title') }}</a>
+                  <router-link :to="{name: 'Profile'}" class="btn btn-default btn-flat">{{ $t('user.profile') }}</router-link>
                 </div>
                 <div class="pull-right">
                   <a href="javascript:void(0)"
                      @click="signOut"
-                     class="btn btn-default btn-flat">{{ $t('profile.signOut') }}</a>
+                     class="btn btn-default btn-flat">{{ $t('user.signOut') }}</a>
                 </div>
               </li>
             </ul>

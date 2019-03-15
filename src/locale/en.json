@@ -1,6 +1,7 @@
 {
   "button": {
     "register": "Register", 
+    "resetPassword": "Reset password", 
     "signin": "Sign In"
   }, 
   "dashboard": "Dashboard", 
@@ -13,12 +14,18 @@
   }, 
   "label": {
     "back": "Back", 
+    "changeAvatar": "Change avatar", 
+    "confirmPassword": "Confirm password", 
+    "email": "Email", 
     "mainFeatures": "MAIN FEATURES", 
     "mainNavigation": "MAIN NAVIGATION", 
+    "password": "Password", 
+    "profile": "Profile", 
     "register": "Register", 
     "report": "Report", 
     "reportManually": "Report Manually", 
     "reportMonthly": "Report Monthly", 
+    "resetPassword": "Reset password", 
     "search": "Search"
   }, 
   "list": {
@@ -41,9 +48,7 @@
   "profile": {
     "followers": "Followers", 
     "friends": "Friends", 
-    "sales": "Sales", 
-    "signOut": "Sign out", 
-    "title": "Title"
+    "sales": "Sales"
   }, 
   "string": {
     "login": "Sign in to start your session"
@@ -65,6 +70,10 @@
     "referredName": "Referred Name", 
     "referredPhone": "Referred Phone", 
     "type": "Type"
+  }, 
+  "user": {
+    "profile": "Profile", 
+    "signOut": "Sign out"
   }, 
   "version": "Version"
 }

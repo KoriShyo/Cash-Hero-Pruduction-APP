@@ -11,6 +11,10 @@ import Referral from './../pages/Referral'
 import Login from './../pages/auth/Login'
 import Register from './../pages/auth/Register'
 
+// user
+import UserLayout from '../pages/users/Layout'
+import UserIndex from '../pages/users/Index'
+
 // errors
 import NotFoundPage from './../pages/errors/404'
 
@@ -47,6 +51,19 @@ const router = new Router({
           path: 'referral',
           name: 'Referral',
           component: Referral
+        },
+        {
+          path: 'user',
+          name: 'UserLayout',
+          component: UserLayout,
+          redirect: '/',
+          children: [
+            {
+              path: '',
+              name: 'Profile',
+              component: UserIndex
+            }
+          ]
         }
       ]
     },
