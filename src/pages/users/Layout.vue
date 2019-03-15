@@ -8,20 +8,14 @@
                :src="`${apiUrl}/${currentUser.avatar}`"
                alt="User profile picture">
           <h3 class="profile-username text-center">{{ currentUser.name }}</h3>
-          <p class="text-muted text-center">Software Engineer</p>
+          <p class="text-muted text-center">{{ currentUser.position }}</p>
           <ul class="list-group list-group-unbordered">
             <li class="list-group-item">
-              <strong><i class="fa fa-book margin-r-5"></i> Education</strong>
-              <p class="text-muted">
-                B.S. in Computer Science from the University of Tennessee at Knoxville
-              </p>
-            </li>
-            <li class="list-group-item">
-              <strong><i class="fa fa-map-marker margin-r-5"></i> Location</strong>
-              <p class="text-muted">Malibu, California</p>
+              <strong><i class="fa fa-map-marker margin-r-5"></i> {{ $t('label.location') }}</strong>
+              <p class="text-muted">{{ currentUser.location }}</p>
             </li>
           </ul>
-          <button @click="signOut" class="btn btn-primary btn-block"><b>Sign Out</b></button>
+          <button @click="signOut" class="btn btn-primary btn-block"><b>{{ $t('label.signOut') }}</b></button>
         </div>
         <!-- /.box-body -->
       </div>

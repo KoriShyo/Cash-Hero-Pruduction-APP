@@ -17,6 +17,7 @@
     "changeAvatar": "Change avatar", 
     "confirmPassword": "Confirm password", 
     "email": "Email", 
+    "location": "Location", 
     "mainFeatures": "មុខងារសំខាន់ៗ", 
     "mainNavigation": "កិច្ចទូទៅ", 
     "password": "Password", 
@@ -26,7 +27,8 @@
     "reportManually": "ប្រចាំឆ្នាំ", 
     "reportMonthly": "ប្រចាំខែ", 
     "resetPassword": "Reset password", 
-    "search": "ស្វែងរក"
+    "search": "ស្វែងរក", 
+    "signOut": "Sign out"
   }, 
   "list": {
     "Investors": "អ្នកវិនិយោគ", 
