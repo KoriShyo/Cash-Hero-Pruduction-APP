@@ -86,6 +86,9 @@
               this.setUser(result.user)
               this.$router.push({name: 'Dashboard'})
             }
+          }).catch((error) => {
+            console.log(error)
+            this.$isLoading(false)
           })
       }
     }

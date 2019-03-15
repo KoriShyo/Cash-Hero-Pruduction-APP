@@ -3,6 +3,7 @@
 import './lib/css'
 import './lib/script'
 import './lib/global'
+import '@deveodk/vue-toastr/dist/@deveodk/vue-toastr.css'
 
 import Vue from 'vue'
 import App from './App'
@@ -13,6 +14,7 @@ import {i18n} from './locale'
 import Meta from 'vue-meta'
 import store from './vuex/store'
 import loading from './plugins/loading/index'
+import VueToastr from '@deveodk/vue-toastr'
 
 // vue moment js
 const moment = require('moment')
@@ -20,6 +22,12 @@ require('moment/locale/en-au')
 
 Vue.use(require('vue-moment'), {
   moment
+})
+
+Vue.use(VueToastr, {
+  defaultPosition: 'toast-top-right',
+  defaultType: 'info',
+  defaultTimeout: 1000
 })
 
 // Add a request interceptor
