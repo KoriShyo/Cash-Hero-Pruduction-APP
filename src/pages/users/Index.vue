@@ -34,7 +34,11 @@
 
   export default {
     name: 'ProfileWrapper',
-    components: {Profile, ChangeAvatar, ResetPassword}
+    components: {Profile, ChangeAvatar, ResetPassword},
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: '%s | Profile'
+    }
   }
 </script>
 

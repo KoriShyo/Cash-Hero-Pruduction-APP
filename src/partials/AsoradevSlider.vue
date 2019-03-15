@@ -5,7 +5,7 @@
       <!-- Sidebar user panel -->
       <div class="user-panel">
         <div class="pull-left image">
-          <img src="~admin-lte/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+          <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
         </div>
         <div class="pull-left info">
           <p>{{ currentUser.name }}</p>
@@ -80,6 +80,11 @@ export default {
     slideMenuItems: {
       type: Array,
       default: []
+    }
+  },
+  data () {
+    return {
+      apiUrl: process.env.VUE_APP_API
     }
   },
   computed: {

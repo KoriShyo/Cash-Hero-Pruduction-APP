@@ -8,7 +8,7 @@ const state = {
     createdAt: new Date(),
     updatedAt: new Date(),
     token: null,
-    avatar: null,
+    avatar: 'img/avatar.png',
     state: {
       color: 'green',
       name: 'Online'
@@ -22,6 +22,21 @@ const mutations = {
   },
   setUserName (state, payload) {
     state.main.name = payload
+  },
+  setUserAvatar (state, payload) {
+    if (payload.avatar !== null) {
+      state.main.avatar = payload.avatar
+    }
+  },
+  setUser (state, payload) {
+    if (payload.avatar !== null) {
+      state.main.avatar = payload.avatar
+    }
+    state.main.name = payload.name
+    state.main.email = payload.email
+    state.main.emailVerifiedAt = payload.email_verified_at
+    state.main.createdAt = payload.created_at
+    state.main.updatedAt = payload.updated_at
   }
 }
 
@@ -31,6 +46,12 @@ const actions = {
   },
   setUserName (context, payload) {
     context.commit('setUserName', payload)
+  },
+  setUserAvatar (context, payload) {
+    context.commit('setUserAvatar', payload)
+  },
+  setUser (context, payload) {
+    context.commit('setUser', payload)
   }
 }
 

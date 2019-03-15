@@ -5,7 +5,7 @@
       <div class="box box-primary">
         <div class="box-body box-profile">
           <img class="profile-user-img img-responsive img-circle"
-               src="~admin-lte/dist/img/user4-128x128.jpg"
+               :src="`${apiUrl}/${currentUser.avatar}`"
                alt="User profile picture">
           <h3 class="profile-username text-center">{{ currentUser.name }}</h3>
           <p class="text-muted text-center">Software Engineer</p>
@@ -34,19 +34,29 @@
 </template>
 
 <script>
-  import {mapGetters} from 'vuex'
+  import {mapGetters, mapActions} from 'vuex'
 
   export default {
     name: 'Layout',
+    data () {
+      return {
+        apiUrl: process.env.VUE_APP_API
+      }
+    },
     computed: {
       ...mapGetters([
         'currentUser'
       ])
     },
     methods: {
+      ...mapActions([
+        'setToken'
+      ]),
       signOut () {
+        this.$isLoading(true)
         this.$axios.get(process.env.VUE_APP_API + '/api/auth/logout')
           .then(() => {
+            this.$isLoading(false)
             this.setToken(null)
             this.$router.push({name: 'Login'})
           })

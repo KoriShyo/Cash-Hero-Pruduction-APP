@@ -66,7 +66,9 @@
     methods: {
       ...mapActions([
         'setToken',
-        'setUserName'
+        'setUser',
+        'setUserName',
+        'setUserAvatar'
       ]),
       onClickLogin (e) {
         e.preventDefault()
@@ -81,6 +83,7 @@
               this.$axios.defaults.headers.common['Authorization'] = token
               this.$axios.defaults.headers.common['Accept'] = 'application/json'
               this.setUserName(result.user.name)
+              this.setUser(result.user)
               this.$router.push({name: 'Dashboard'})
             }
           })

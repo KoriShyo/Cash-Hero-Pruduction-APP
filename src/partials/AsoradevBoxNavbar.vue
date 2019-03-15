@@ -35,13 +35,13 @@
           <!-- User Account: style can be found in dropdown.less -->
           <li class="dropdown user user-menu">
             <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">
-              <img src="~admin-lte/dist/img/user2-160x160.jpg" class="user-image" alt="User Image">
+              <img :src="`${apiUrl}/${currentUser.avatar}`" class="user-image" alt="User Image">
               <span class="hidden-xs">{{ currentUser.name }}</span>
             </a>
             <ul class="dropdown-menu">
               <!-- User image -->
               <li class="user-header">
-                <img src="~admin-lte/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
 
                 <p>
                   {{ currentUser.name }} - {{ currentUser.position }}
@@ -97,7 +97,8 @@ export default {
   data () {
     return {
       appName: process.env.VUE_APP_NAME,
-      locale: this.$i18n.locale
+      locale: this.$i18n.locale,
+      apiUrl: process.env.VUE_APP_API
     }
   },
   computed: {
@@ -128,8 +129,10 @@ export default {
       localStorage.setItem('locale', this.$i18n.locale)
     },
     signOut () {
+      this.$isLoading(true)
       this.$axios.get(process.env.VUE_APP_API + '/api/auth/logout')
         .then(() => {
+          this.$isLoading(false)
           this.setToken(null)
           this.$router.push({name: 'Login'})
         })

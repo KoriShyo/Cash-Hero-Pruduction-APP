@@ -5,7 +5,7 @@
     </p>
     <a class="btn btn-primary"
        @click="toggleShow">Upload Your Avatar</a>
-    <my-upload field="img"
+    <my-upload field="avatar"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
                @crop-upload-fail="cropUploadFail"
@@ -23,6 +23,7 @@
 <script>
   import 'babel-polyfill'
   import myUpload from 'vue-image-crop-upload'
+  import {mapGetters, mapActions} from 'vuex'
 
   export default {
     name: 'ChangeAvatar',
@@ -37,14 +38,19 @@
           user_id: null,
           name: 'avatar'
         },
-        headers: {
-          'Authorization': this.currentUser.token,
-          'Accept': 'application/json'
-        },
-        imgDataUrl: '' // the datebase64 url of created image
+        headers: null,
+        imgDataUrl: '' // the base64 url of created image
       }
     },
+    computed: {
+      ...mapGetters([
+        'currentUser'
+      ])
+    },
     methods: {
+      ...mapActions([
+        'setUser'
+      ]),
       toggleShow () {
         this.show = !this.show
       },
@@ -55,8 +61,6 @@
        * [param] field
        */
       cropSuccess (imgDataUrl, field) {
-        console.log('-------- crop success --------')
-        this.imgDataUrl = imgDataUrl
       },
       /**
        * upload success
@@ -65,9 +69,8 @@
        * [param] field
        */
       cropUploadSuccess (jsonData, field) {
-        console.log('-------- upload success --------')
-        console.log(jsonData)
-        console.log('field: ' + field)
+        this.setUser(jsonData.data)
+        this.imgDataUrl = this.apiUrl + '/' + jsonData.data.avatar
       },
       /**
        * upload fail
@@ -76,10 +79,14 @@
        * [param] field
        */
       cropUploadFail (status, field) {
-        console.log('-------- upload fail --------')
-        console.log(status)
-        console.log('field: ' + field)
       }
+    },
+    mounted () {
+      this.headers = {
+        'Authorization': this.currentUser.token,
+        'Accept': 'application/json'
+      }
+      this.imgDataUrl = this.apiUrl + '/' + this.currentUser.avatar
     }
   }
 </script>
