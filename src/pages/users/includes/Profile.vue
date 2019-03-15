@@ -3,23 +3,23 @@
       <table class="table table-striped table-hover">
         <tbody>
         <tr>
-          <th>Name</th>
+          <th>{{ $t('fields.name') }}</th>
           <td>{{ currentUser.name }}</td>
         </tr>
         <tr>
-          <th>E-Mail Address</th>
+          <th>{{ $t('fields.email') }}</th>
           <td>{{ currentUser.email }}</td>
         </tr>
         <tr>
-          <th>Email Verified At</th>
+          <th>{{ $t('fields.emailVerifiedAt') }}</th>
           <td>{{ currentUser.emailVerifiedAt === null ? 'N/A' : currentUser.emailVerifiedAt }}</td>
         </tr>
         <tr>
-          <th>Created At</th>
+          <th>{{ $t('fields.createdAt') }}</th>
           <td>{{ currentUser.createdAt }}</td>
         </tr>
         <tr>
-          <th>Updated At</th>
+          <th>{{ $t('fields.updatedAt') }}</th>
           <td>{{ currentUser.updatedAt }}</td>
         </tr>
         </tbody>

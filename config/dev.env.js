@@ -7,5 +7,5 @@ module.exports = merge(prodEnv, {
   VUE_APP_LOCALE: '"en"',
   VUE_APP_API: '"http://127.0.0.1:8000"',
   VUE_APP_CLIENT_ID: '"1"',
-  VUE_APP_CLIENT_SECRET: '"FyU4Yn0cqKBvsclIJf5UEM6HECoiY1dBuDs5g7fu"'
+  VUE_APP_CLIENT_SECRET: '"1Z5OMDi3Khd96QDhH8mPxYTatVfgIjrPtn5eBhqD"'
 })

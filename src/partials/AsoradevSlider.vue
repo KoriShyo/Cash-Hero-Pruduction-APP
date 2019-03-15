@@ -50,19 +50,19 @@
             <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
           </router-link>
         </li>
-        <li class="header">{{ $t('label.report') }}</li>
-        <li class="treeview">
-          <a href="javascript:void(0)">
-            <i class="fa fa-bar-chart"></i> <span>{{ $t('label.report') }}</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportMonthly') }}</a></li>
-            <li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportManually') }}</a></li>
-          </ul>
-        </li>
+        <!--<li class="header">{{ $t('label.report') }}</li>-->
+        <!--<li class="treeview">-->
+          <!--<a href="javascript:void(0)">-->
+            <!--<i class="fa fa-bar-chart"></i> <span>{{ $t('label.report') }}</span>-->
+            <!--<span class="pull-right-container">-->
+              <!--<i class="fa fa-angle-left pull-right"></i>-->
+            <!--</span>-->
+          <!--</a>-->
+          <!--<ul class="treeview-menu">-->
+            <!--<li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportMonthly') }}</a></li>-->
+            <!--<li><a href="javascript:void(0)"><i class="fa fa-circle-o"></i> {{ $t('label.reportManually') }}</a></li>-->
+          <!--</ul>-->
+        <!--</li>-->
       </ul>
     </section>
     <!-- /.sidebar -->

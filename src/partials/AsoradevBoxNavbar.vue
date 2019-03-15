@@ -5,7 +5,7 @@
       <!-- mini logo for sidebar mini 50x50 pixels -->
       <span class="logo-mini"><b>C </b>Hero</span>
       <!-- logo for regular state and mobile devices -->
-      <span class="logo-lg"><b>{{  appName }} </b>Inc.</span>
+      <span class="logo-lg"><b>{{  appName }} </b></span>
     </router-link>
 
     <!-- Header Navbar: style can be found in header.less -->
@@ -49,20 +49,20 @@
                 </p>
               </li>
               <!-- Menu Body -->
-              <li class="user-body">
-                <row>
-                  <div class="col-xs-4 text-center">
-                    <a href="javascript:void(0)">{{ $t('profile.followers')}}</a>
-                  </div>
-                  <div class="col-xs-4 text-center">
-                    <a href="javascript:void(0)">{{ $t('profile.sales') }}</a>
-                  </div>
-                  <div class="col-xs-4 text-center">
-                    <a href="javascript:void(0)">{{ $t('profile.friends') }}</a>
-                  </div>
-                </row>
-                <!-- /.row -->
-              </li>
+              <!--<li class="user-body">-->
+                <!--<row>-->
+                  <!--<div class="col-xs-4 text-center">-->
+                    <!--<a href="javascript:void(0)">{{ $t('profile.followers')}}</a>-->
+                  <!--</div>-->
+                  <!--<div class="col-xs-4 text-center">-->
+                    <!--<a href="javascript:void(0)">{{ $t('profile.sales') }}</a>-->
+                  <!--</div>-->
+                  <!--<div class="col-xs-4 text-center">-->
+                    <!--<a href="javascript:void(0)">{{ $t('profile.friends') }}</a>-->
+                  <!--</div>-->
+                <!--</row>-->
+                <!--&lt;!&ndash; /.row &ndash;&gt;-->
+              <!--</li>-->
               <!-- Menu Footer-->
               <li class="user-footer">
                 <div class="pull-left">
@@ -77,12 +77,12 @@
             </ul>
           </li>
           <!-- Control Sidebar Toggle Button -->
-           <li>
-            <router-link :to="{name: 'Login'}"
-                         data-toggle="control-sidebar">
-                <i class="fa fa-gears"></i>
-            </router-link>
-          </li>
+           <!--<li>-->
+            <!--<router-link :to="{name: 'Login'}"-->
+                         <!--data-toggle="control-sidebar">-->
+                <!--<i class="fa fa-gears"></i>-->
+            <!--</router-link>-->
+          <!--</li>-->
         </ul>
       </div>
     </nav>

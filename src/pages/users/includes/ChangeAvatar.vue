@@ -4,7 +4,7 @@
       <img :src="imgDataUrl" width="300" height="300"/>
     </p>
     <a class="btn btn-primary"
-       @click="toggleShow">Upload Your Avatar</a>
+       @click="toggleShow">{{ $t('label.uploadYourAvatar') }}</a>
     <my-upload field="avatar"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
@@ -13,7 +13,7 @@
                :width="300"
                lang-type="en"
                :height="300"
-               :url="`http://127.0.0.1:8000/api/auth/change-avatar`"
+               :url="`${apiUrl}/api/auth/change-avatar`"
                :params="params"
                :headers="headers"
                img-format="png"/>
