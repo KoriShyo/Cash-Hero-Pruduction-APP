@@ -3,7 +3,10 @@ import Router from 'vue-router'
 import Primary from './../layouts/Primary'
 import Secondary from './../layouts/Secondary'
 import Dashboard from './../pages/Dashboard'
-import Borrow from './../pages/Borrow'
+import BorrowLayout from './../pages/borrows/Index'
+import Borrower from './../pages/borrows/Borrower'
+import Applicant from './../pages/borrows/Applicant'
+import Rejected from './../pages/borrows/Rejected'
 import Invest from './../pages/Invest'
 import Referral from './../pages/Referral'
 
@@ -39,8 +42,25 @@ const router = new Router({
         },
         {
           path: 'borrow',
-          name: 'Borrow',
-          component: Borrow
+          component: BorrowLayout,
+          redirect: '',
+          children: [
+            {
+              path: '',
+              name: 'Borrow',
+              component: Borrower
+            },
+            {
+              path: 'applicant',
+              name: 'Applicant',
+              component: Applicant
+            },
+            {
+              path: 'rejected',
+              name: 'Rejected',
+              component: Rejected
+            }
+          ]
         },
         {
           path: 'invest',
