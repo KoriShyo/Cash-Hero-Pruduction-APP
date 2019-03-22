@@ -53,6 +53,9 @@
             {data: 'date_of_birth', name: 'date_of_birth'},
             {data: 'created_at', name: 'created_at', searchable: false},
             {data: 'action', name: 'action', searchable: false, orderable: false}
+          ],
+          order: [
+            [4, 'desc']
           ]
         })
       })
