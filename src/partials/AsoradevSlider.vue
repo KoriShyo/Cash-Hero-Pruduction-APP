@@ -40,6 +40,16 @@
             <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrow') }}</span>
           </router-link>
         </li>
+        <li :class="$route.name === 'Applicant' ? 'active' : ''">
+          <router-link :to="{name: 'Applicant'}">
+            <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.name === 'Rejected' ? 'active' : ''">
+          <router-link :to="{name: 'Rejected'}">
+            <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.name === 'Invest' ? 'active' : ''">
           <router-link :to="{name: 'Invest'}">
             <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>

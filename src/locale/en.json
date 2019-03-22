@@ -36,19 +36,23 @@
   }, 
   "list": {
     "Investors": "Investors", 
+    "applicant": "Applicant", 
     "borrowers": "Borrowers", 
-    "referral": "Referral"
+    "referral": "Referral", 
+    "rejected": "Rejected"
   }, 
   "locale": {
     "english": "English", 
     "khmer": "Khmer"
   }, 
   "menu": {
+    "applicant": "Applicant", 
     "borrow": "Borrow", 
     "dashboard": "Dashboard", 
     "home": "Home", 
     "invest": "Invest", 
-    "referral": "Referral"
+    "referral": "Referral", 
+    "rejected": "Rejected"
   }, 
   "password": "Password", 
   "profile": {

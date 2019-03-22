@@ -28,10 +28,10 @@
 
 <script>
   export default {
-    name: 'Borrow',
+    name: 'Applicant',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Borrow'
+      titleTemplate: '%s | Applicant'
     },
     mounted () {
       $(function () {
@@ -41,7 +41,10 @@
           serverSide: true,
           ajax: {
             method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/borrows'
+            url: process.env.VUE_APP_API + '/api/v1/borrows',
+            data: (d) => {
+              d.status = 'Approved'
+            }
           },
           columns: [
             {data: 'name', name: 'name'},
