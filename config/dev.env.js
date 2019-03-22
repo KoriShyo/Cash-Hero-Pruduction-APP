@@ -6,6 +6,6 @@ module.exports = merge(prodEnv, {
   VUE_APP_NAME: '"Cash Hero"',
   VUE_APP_LOCALE: '"en"',
   VUE_APP_API: '"http://127.0.0.1:8000"',
-  VUE_APP_CLIENT_ID: '"1"',
-  VUE_APP_CLIENT_SECRET: '"1Z5OMDi3Khd96QDhH8mPxYTatVfgIjrPtn5eBhqD"'
+  VUE_APP_CLIENT_ID: '"3"',
+  VUE_APP_CLIENT_SECRET: '"Ud9vSiq8SQv4sAWlFP1wzGGpS5Jd89VGPDu5K1um"'
 })
