@@ -46,7 +46,7 @@
       }
     },
     mounted () {
-      var self = this
+      const self = this
       $(function () {
         oTable = $('#borrow-table').DataTable({
           stateSave: true,

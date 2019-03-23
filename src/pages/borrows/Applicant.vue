@@ -41,25 +41,59 @@
     },
     methods: {
       onClickApprovedOrRejected (borrowId, status) {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
-          id: borrowId,
-          status: status
+        var self = this
+        this.$swal.fire({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: `Yes, ${status}!`
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
+              id: borrowId,
+              status: status
+            })
+              .then((response) => {
+                if (response.data.code === 1) {
+                  oTable.draw(true)
+                }
+                self.$swal.fire(
+                  `${status} Applicant Request!`,
+                  response.data.message,
+                  response.data.code === 1 ? 'success' : 'error'
+                )
+              })
+          }
         })
-          .then((response) => {
-            if (response.data.code === 1) {
-              oTable.draw(true)
-            }
-            this.$toastr(response.data.code === 1 ? 'success' : 'error', response.data.message, 'Approved Applicant Request')
-          })
       },
       onClickDeleteRecord (recordId) {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
-          .then((response) => {
-            if (response.data.code === 1) {
-              oTable.draw(true)
-            }
-            this.$toastr(response.data.code === 1 ? 'success' : 'error', response.data.message, 'Deleted Applicant Request')
-          })
+        var self = this
+        this.$swal.fire({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
+              .then((response) => {
+                if (response.data.code === 1) {
+                  oTable.draw(true)
+                }
+                self.$swal.fire(
+                  'Delete Applicant Request!',
+                  response.data.message,
+                  response.data.code === 1 ? 'success' : 'error'
+                )
+              })
+          }
+        })
       }
     },
     mounted () {
