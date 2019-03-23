@@ -15,6 +15,13 @@ import Meta from 'vue-meta'
 import store from './vuex/store'
 import loading from './plugins/loading/index'
 import VueToastr from '@deveodk/vue-toastr'
+import VueSweetalert2 from 'vue-sweetalert2'
+
+const options = {
+  confirmButtonColor: '#1161ff',
+  cancelButtonColor: '#ff7674'
+}
+Vue.use(VueSweetalert2, options)
 
 // vue moment js
 const moment = require('moment')
