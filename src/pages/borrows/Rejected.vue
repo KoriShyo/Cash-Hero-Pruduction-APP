@@ -27,15 +27,28 @@
 </template>
 
 <script>
+  var oTable = null
   export default {
     name: 'Rejected',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Rejected'
     },
+    methods: {
+      onClickDeleteRecord (recordId) {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
+          .then((response) => {
+            if (response.data.code === 1) {
+              oTable.draw(true)
+            }
+            this.$toastr(response.data.code === 1 ? 'success' : 'error', response.data.message, 'Deleted Applicant Request')
+          })
+      }
+    },
     mounted () {
       $(function () {
-        $('#rejected-table').DataTable({
+        var self = this
+        oTable = $('#rejected-table').DataTable({
           stateSave: true,
           processing: true,
           serverSide: true,
@@ -57,6 +70,10 @@
           order: [
             [4, 'desc']
           ]
+        })
+
+        $(document).on('click', '.borrow-delete', function (e) {
+          self.onClickDeleteRecord($(this).attr('data-borrow'))
         })
       })
     }

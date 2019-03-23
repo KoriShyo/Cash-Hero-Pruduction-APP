@@ -27,15 +27,45 @@
 </template>
 
 <script>
+  var oTable = null
   export default {
     name: 'Applicant',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Applicant'
     },
+    data () {
+      return {
+        baseUrl: process.env.VUE_APP_API
+      }
+    },
+    methods: {
+      onClickApprovedOrRejected (borrowId, status) {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
+          id: borrowId,
+          status: status
+        })
+          .then((response) => {
+            if (response.data.code === 1) {
+              oTable.draw(true)
+            }
+            this.$toastr(response.data.code === 1 ? 'success' : 'error', response.data.message, 'Approved Applicant Request')
+          })
+      },
+      onClickDeleteRecord (recordId) {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
+          .then((response) => {
+            if (response.data.code === 1) {
+              oTable.draw(true)
+            }
+            this.$toastr(response.data.code === 1 ? 'success' : 'error', response.data.message, 'Deleted Applicant Request')
+          })
+      }
+    },
     mounted () {
+      var self = this
       $(function () {
-        $('#applicant-table').DataTable({
+        oTable = $('#applicant-table').DataTable({
           stateSave: true,
           processing: true,
           serverSide: true,
@@ -57,6 +87,15 @@
           order: [
             [4, 'desc']
           ]
+        })
+        $(document).on('click', '.borrow-approved', function (e) {
+          self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved')
+        })
+        $(document).on('click', '.borrow-rejected', function (e) {
+          self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Rejected')
+        })
+        $(document).on('click', '.borrow-delete', function (e) {
+          self.onClickDeleteRecord($(this).attr('data-borrow'))
         })
       })
     }
