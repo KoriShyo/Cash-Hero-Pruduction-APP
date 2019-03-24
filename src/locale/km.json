@@ -4,6 +4,10 @@
     "resetPassword": "កំណាត់អក្សរសង្ងាត់ជាថ្មី", 
     "signin": "ចូលប្រព័ន្ធ"
   }, 
+  "buttons": {
+    "cancel": "Cancel", 
+    "update": "Update"
+  }, 
   "dashboard": "កិច្ចការទូទៅ", 
   "email": "អ៊ីម៉ែល", 
   "fields": {
@@ -12,6 +16,10 @@
     "emailVerifiedAt": "កាលបរិច្ឆេទបញ្ចក់", 
     "name": "ឈ្មោះ", 
     "password": "អក្សរសង្ងាត់", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
     "retypePassword": "បញ្ចូលអក្សរសង្ងាត់សារជាថ្មី", 
     "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ"
   }, 
@@ -36,17 +44,19 @@
   }, 
   "list": {
     "Investors": "អ្នកវិនិយោគ", 
-    "applicant": "អ្នកស្នើរសុំខ្ចី",
+    "applicant": "អ្នកស្នើរសុំខ្ចី", 
     "borrowers": "អ្នកកម្ចី", 
+    "editReferral": "Edit referral", 
     "referral": "អ្នកណែនាំ", 
-    "rejected": "អ្នកដែលមិនអនុញ្ញាតអោយខ្ចី"
+    "rejected": "អ្នកដែលមិនអនុញ្ញាតអោយខ្ចី", 
+    "showReferral": "Show referral"
   }, 
   "locale": {
     "english": "អង់គ្លេស", 
     "khmer": "ខ្មែរ"
   }, 
   "menu": {
-    "applicant": "ការស្នើរសុំខ្ចី",
+    "applicant": "ការស្នើរសុំខ្ចី", 
     "borrow": "ខ្ចី", 
     "dashboard": "កិច្ចទូទៅ", 
     "home": "ទំព័រដើម", 

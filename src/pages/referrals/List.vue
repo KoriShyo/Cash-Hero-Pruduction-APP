@@ -27,15 +27,30 @@
 </template>
 
 <script>
+  var oTable = null
   export default {
-    name: 'Referral',
+    name: 'ReferralList',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Referral'
     },
+    methods: {
+      refreshDataTable () {
+        oTable.draw(true)
+      },
+      deleteReferral (id) {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/delete', {id: id})
+          .then((response) => {
+            if (response.data.code === 1) {
+              this.refreshDataTable()
+            }
+          })
+      }
+    },
     mounted () {
+      const self = this
       $(function () {
-        $('#referral-table').DataTable({
+        oTable = $('#referral-table').DataTable({
           stateSave: true,
           processing: true,
           serverSide: true,
@@ -51,6 +66,30 @@
             {data: 'created_at', name: 'created_at', searchable: false},
             {data: 'action', name: 'action', searchable: false, orderable: false}
           ]
+        })
+        $(document).on('click', '.referral-show', function (e) {
+          e.preventDefault()
+          var id = $(this).attr('data-referral')
+          self.$router.push({
+            name: 'ReferralShow',
+            params: {
+              id: id
+            }
+          })
+        })
+        $(document).on('click', '.referral-edit', function (e) {
+          e.preventDefault()
+          var id = $(this).attr('data-referral')
+          self.$router.push({
+            name: 'ReferralEdit',
+            params: {
+              id: id
+            }
+          })
+        })
+        $(document).on('click', '.referral-delete', function (e) {
+          e.preventDefault()
+          self.deleteReferral($(this).attr('data-referral'))
         })
       })
     }

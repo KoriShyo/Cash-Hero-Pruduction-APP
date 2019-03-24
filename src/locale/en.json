@@ -4,6 +4,10 @@
     "resetPassword": "Reset password", 
     "signin": "Sign In"
   }, 
+  "buttons": {
+    "cancel": "Cancel", 
+    "update": "Update"
+  }, 
   "dashboard": "Dashboard", 
   "email": "Email", 
   "fields": {
@@ -12,6 +16,10 @@
     "emailVerifiedAt": "Email verified at", 
     "name": "Name", 
     "password": "Password", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
     "retypePassword": "Retype password", 
     "updatedAt": "Updated at"
   }, 
@@ -38,8 +46,10 @@
     "Investors": "Investors", 
     "applicant": "Applicant", 
     "borrowers": "Borrowers", 
+    "editReferral": "Edit referral", 
     "referral": "Referral", 
-    "rejected": "Rejected"
+    "rejected": "Rejected", 
+    "showReferral": "Show referral"
   }, 
   "locale": {
     "english": "English", 

@@ -3,12 +3,19 @@ import Router from 'vue-router'
 import Primary from './../layouts/Primary'
 import Secondary from './../layouts/Secondary'
 import Dashboard from './../pages/Dashboard'
+
 import BorrowLayout from './../pages/borrows/Index'
 import Borrower from './../pages/borrows/Borrower'
 import Applicant from './../pages/borrows/Applicant'
 import Rejected from './../pages/borrows/Rejected'
+
 import Invest from './../pages/Invest'
-import Referral from './../pages/Referral'
+
+// referral
+import ReferralLayout from './../pages/referrals/Index'
+import ReferralList from './../pages/referrals/List'
+import ReferralShow from './../pages/referrals/Show'
+import ReferralEdit from './../pages/referrals/Edit'
 
 // auth
 import Login from './../pages/auth/Login'
@@ -69,8 +76,25 @@ const router = new Router({
         },
         {
           path: 'referral',
-          name: 'Referral',
-          component: Referral
+          component: ReferralLayout,
+          redirect: '',
+          children: [
+            {
+              path: '',
+              name: 'Referral',
+              component: ReferralList
+            },
+            {
+              path: ':id/edit',
+              name: 'ReferralEdit',
+              component: ReferralEdit
+            },
+            {
+              path: ':id/show',
+              name: 'ReferralShow',
+              component: ReferralShow
+            }
+          ]
         },
         {
           path: 'user',
