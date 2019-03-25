@@ -11,24 +11,39 @@
   "dashboard": "Dashboard", 
   "email": "Email", 
   "fields": {
+    "address": "Address", 
     "amount": "Amount", 
+    "bankAccountNumber": "Bank account number", 
+    "bankName": "Bank name", 
+    "companyContactName": "Company contact name", 
+    "companyContactPhone": "Company contact phone", 
+    "companyName": "Company name", 
     "createdAt": "Created at", 
     "dateOfBirth": "Date of birth", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
+    "facebookLink": "Facebook link", 
+    "facebookName": "Facebook name", 
     "gender": "Gender", 
+    "grossMonthlyIncome": "Gross monthly income", 
+    "howLongHaveBeenLivingThere": "How long have been living there", 
     "investType": "Invest type", 
     "name": "Name", 
     "nationalIdNumber": "National id number", 
     "note": "Note", 
+    "occupation": "Occupation", 
     "password": "Password", 
     "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
     "referredName": "Referred name", 
     "referredPhone": "Referred phone", 
+    "relativeContactPhone": "Relative contact phone", 
+    "relativeName": "Relative name", 
+    "relativeType": "Relative type", 
     "retypePassword": "Retype password", 
-    "updatedAt": "Updated at"
+    "updatedAt": "Updated at", 
+    "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
   }, 
   "label": {
     "back": "Back", 
@@ -50,7 +65,11 @@
     "uploadYourAvatar": "Upload your avatar"
   }, 
   "labels": {
-    "borrowerInformation": "Borrower information"
+    "bankInformation": "Bank information", 
+    "borrowerInformation": "Borrower information", 
+    "employeeInformation": "Employee information", 
+    "relativeInformation": "Relative information", 
+    "socialNetwork": "Social network"
   }, 
   "list": {
     "Investors": "Investors", 

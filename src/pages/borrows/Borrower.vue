@@ -77,7 +77,18 @@
         })
         $(document).on('click', '.borrow-show', function () {
           self.$router.push({
-            name: 'BorrowerShow'
+            name: 'BorrowerShow',
+            params: {
+              id: $(this).attr('data-borrow')
+            }
+          })
+        })
+        $(document).on('click', '.borrow-edit', function () {
+          self.$router.push({
+            name: 'BorrowerEdit',
+            params: {
+              id: $(this).attr('data-borrow')
+            }
           })
         })
       })

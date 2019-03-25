@@ -1,5 +1,5 @@
 <template>
-  <borrower-form/>
+  <borrower-form :editable="false"/>
 </template>
 
 <script>
