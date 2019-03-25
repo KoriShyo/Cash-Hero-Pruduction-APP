@@ -1,15 +1,22 @@
 import Vue from 'vue'
 import Router from 'vue-router'
+
+// layout
 import Primary from './../layouts/Primary'
 import Secondary from './../layouts/Secondary'
 import Dashboard from './../pages/Dashboard'
 
+// borrow
 import BorrowLayout from './../pages/borrows/Index'
 import Borrower from './../pages/borrows/Borrower'
 import Applicant from './../pages/borrows/Applicant'
 import Rejected from './../pages/borrows/Rejected'
 
-import Invest from './../pages/Invest'
+// invest
+import InvestLayout from './../pages/invests/Index'
+import InvestList from './../pages/invests/List'
+import InvestEdit from './../pages/invests/Edit'
+import InvestShow from './../pages/invests/Show'
 
 // referral
 import ReferralLayout from './../pages/referrals/Index'
@@ -43,7 +50,7 @@ const router = new Router({
       redirect: '/',
       children: [
         {
-          path: '',
+          path: '/',
           name: 'Dashboard',
           component: Dashboard
         },
@@ -71,8 +78,25 @@ const router = new Router({
         },
         {
           path: 'invest',
-          name: 'Invest',
-          component: Invest
+          component: InvestLayout,
+          redirect: '',
+          children: [
+            {
+              path: '',
+              name: 'Invest',
+              component: InvestList
+            },
+            {
+              path: 'edit/:id',
+              name: 'InvestEdit',
+              component: InvestEdit
+            },
+            {
+              path: 'show/:id',
+              name: 'InvestShow',
+              component: InvestShow
+            }
+          ]
         },
         {
           path: 'referral',

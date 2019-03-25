@@ -11,11 +11,15 @@
   "dashboard": "Dashboard", 
   "email": "Email", 
   "fields": {
+    "amount": "Amount", 
     "createdAt": "Created at", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
+    "investType": "Invest type", 
     "name": "Name", 
+    "note": "Note", 
     "password": "Password", 
+    "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
     "referredName": "Referred name", 
@@ -46,9 +50,11 @@
     "Investors": "Investors", 
     "applicant": "Applicant", 
     "borrowers": "Borrowers", 
+    "editInvest": "Edit invest", 
     "editReferral": "Edit referral", 
     "referral": "Referral", 
     "rejected": "Rejected", 
+    "showInvest": "Show invest", 
     "showReferral": "Show referral"
   }, 
   "locale": {
