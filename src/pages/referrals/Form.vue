@@ -94,6 +94,9 @@
       this.$nextTick(() => {
         this.id = this.$route.params.id
         this.getReferral()
+        if (!this.editable) {
+          $('input, textarea').attr('disabled', 'disabled')
+        }
       })
     }
   }

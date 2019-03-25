@@ -13,10 +13,13 @@
   "fields": {
     "amount": "Amount", 
     "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
+    "gender": "Gender", 
     "investType": "Invest type", 
     "name": "Name", 
+    "nationalIdNumber": "National id number", 
     "note": "Note", 
     "password": "Password", 
     "phone": "Phone", 
@@ -45,6 +48,9 @@
     "search": "Search", 
     "signOut": "Sign out", 
     "uploadYourAvatar": "Upload your avatar"
+  }, 
+  "labels": {
+    "borrowerInformation": "Borrower information"
   }, 
   "list": {
     "Investors": "Investors", 

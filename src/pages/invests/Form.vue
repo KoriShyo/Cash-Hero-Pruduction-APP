@@ -117,6 +117,10 @@
         this.id = this.$route.params.id
         this.getInvest()
         this.getInvestType()
+        if (!this.editable) {
+          $('input, textarea').attr('disabled', 'disabled')
+          $('select').attr('disabled', true)
+        }
       })
     }
   }

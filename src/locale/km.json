@@ -13,10 +13,13 @@
   "fields": {
     "amount": "Amount", 
     "createdAt": "កាលបរិច្ឆេទចូលក្នុងប្រព័ន្ធ", 
+    "dateOfBirth": "Date of birth", 
     "email": "អ៊ីម៉ែល", 
     "emailVerifiedAt": "កាលបរិច្ឆេទបញ្ចក់", 
+    "gender": "Gender", 
     "investType": "Invest type", 
     "name": "ឈ្មោះ", 
+    "nationalIdNumber": "National id number", 
     "note": "Note", 
     "password": "អក្សរសង្ងាត់", 
     "phone": "Phone", 
@@ -45,6 +48,9 @@
     "search": "ស្វែងរក", 
     "signOut": "ចាកចេញ", 
     "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី"
+  }, 
+  "labels": {
+    "borrowerInformation": "Borrower information"
   }, 
   "list": {
     "Investors": "អ្នកវិនិយោគ", 

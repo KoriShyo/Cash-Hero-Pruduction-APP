@@ -11,6 +11,7 @@ import BorrowLayout from './../pages/borrows/Index'
 import Borrower from './../pages/borrows/Borrower'
 import Applicant from './../pages/borrows/Applicant'
 import Rejected from './../pages/borrows/Rejected'
+import BorrowerShow from './../pages/borrows/Show'
 
 // invest
 import InvestLayout from './../pages/invests/Index'
@@ -73,6 +74,11 @@ const router = new Router({
               path: 'rejected',
               name: 'Rejected',
               component: Rejected
+            },
+            {
+              path: 'show',
+              name: 'BorrowerShow',
+              component: BorrowerShow
             }
           ]
         },

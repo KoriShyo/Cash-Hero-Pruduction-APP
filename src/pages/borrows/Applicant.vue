@@ -129,8 +129,7 @@
           self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Rejected')
         })
         $(document).on('click', '.borrow-delete', function (e) {
-          console.log($(this).attr('data-borrow'))
-          // self.onClickDeleteRecord($(this).attr('data-borrow'))
+          self.onClickDeleteRecord($(this).attr('data-borrow'))
         })
       })
     }
