@@ -36,8 +36,10 @@
 
     <div class="form-group row">
       <div class="col-md-12">
-        <button @click="onClickUpdate"
-                class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
+        <template v-if="editable">
+          <button @click="onClickUpdate"
+                  class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
+        </template>
         <button @click="onClickBack"
                 class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
       </div>
@@ -48,6 +50,12 @@
 <script>
   export default {
     name: 'FormReferral',
+    props: {
+      editable: {
+        type: Boolean,
+        default: true
+      }
+    },
     data () {
       return {
         referral: {
@@ -56,7 +64,7 @@
           referred_name: null,
           referred_phone: null
         },
-        id: this.$route.params.id
+        id: null
       }
     },
     methods: {
@@ -68,13 +76,12 @@
             }
           })
       },
-      onClickBack (e) {
-        e.preventDefault()
+      onClickBack () {
         this.$router.push({
           name: 'Referral'
         })
       },
-      onClickUpdate (e) {
+      onClickUpdate () {
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/store', this.referral)
           .then((response) => {
             if (response.data.code === 1) {
@@ -85,6 +92,7 @@
     },
     mounted () {
       this.$nextTick(() => {
+        this.id = this.$route.params.id
         this.getReferral()
       })
     }

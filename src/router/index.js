@@ -85,12 +85,12 @@ const router = new Router({
               component: ReferralList
             },
             {
-              path: ':id/edit',
+              path: 'edit/:id',
               name: 'ReferralEdit',
               component: ReferralEdit
             },
             {
-              path: ':id/show',
+              path: 'show/:id',
               name: 'ReferralShow',
               component: ReferralShow
             }

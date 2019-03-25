@@ -40,22 +40,22 @@
             <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrow') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Applicant' ? 'active' : ''">
+        <li :class="$route.path.includes('applicant') ? 'active' : ''">
           <router-link :to="{name: 'Applicant'}">
             <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Rejected' ? 'active' : ''">
+        <li :class="$route.path.includes('rejected') ? 'active' : ''">
           <router-link :to="{name: 'Rejected'}">
             <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Invest' ? 'active' : ''">
+        <li :class="$route.path.includes('invest') ? 'active' : ''">
           <router-link :to="{name: 'Invest'}">
             <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Referral' ? 'active' : ''">
+        <li :class="$route.path.includes('referral') ? 'active' : ''">
           <router-link :to="{name: 'Referral'}">
             <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
           </router-link>

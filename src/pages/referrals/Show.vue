@@ -5,7 +5,7 @@
         <h3 class="box-title">{{ $t('list.showReferral') }}</h3>
       </div>
       <div class="box-body">
-        <form-referral/>
+        <form-referral :editable="false"/>
       </div>
     </div>
   </div>

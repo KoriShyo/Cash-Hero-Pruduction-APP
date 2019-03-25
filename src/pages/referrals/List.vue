@@ -39,16 +39,34 @@
         oTable.draw(true)
       },
       deleteReferral (id) {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/delete', {id: id})
-          .then((response) => {
-            if (response.data.code === 1) {
-              this.refreshDataTable()
-            }
-          })
+        var self = this
+        this.$swal.fire({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/delete', {id: id})
+              .then((response) => {
+                if (response.data.code === 1) {
+                  this.refreshDataTable()
+                }
+                self.$swal.fire(
+                  'Delete Referral Request!',
+                  response.data.message,
+                  response.data.code === 1 ? 'success' : 'error'
+                )
+              })
+          }
+        })
       }
     },
     mounted () {
-      const self = this
+      var self = this
       $(function () {
         oTable = $('#referral-table').DataTable({
           stateSave: true,
@@ -67,8 +85,7 @@
             {data: 'action', name: 'action', searchable: false, orderable: false}
           ]
         })
-        $(document).on('click', '.referral-show', function (e) {
-          e.preventDefault()
+        $(document).on('click', '.referral-show', function () {
           var id = $(this).attr('data-referral')
           self.$router.push({
             name: 'ReferralShow',
@@ -77,8 +94,7 @@
             }
           })
         })
-        $(document).on('click', '.referral-edit', function (e) {
-          e.preventDefault()
+        $(document).on('click', '.referral-edit', function () {
           var id = $(this).attr('data-referral')
           self.$router.push({
             name: 'ReferralEdit',
@@ -87,8 +103,7 @@
             }
           })
         })
-        $(document).on('click', '.referral-delete', function (e) {
-          e.preventDefault()
+        $(document).on('click', '.referral-delete', function () {
           self.deleteReferral($(this).attr('data-referral'))
         })
       })
