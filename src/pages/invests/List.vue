@@ -3,6 +3,7 @@
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.Investors') }}</h3>
+        <router-link :to="{name: 'InvestShow', params: {id: 12}}">Go!!!</router-link>
       </div>
       <div class="box-body">
         <div class="table-responsive">

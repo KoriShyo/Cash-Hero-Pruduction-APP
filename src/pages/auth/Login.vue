@@ -79,6 +79,7 @@
               this.$isLoading(false)
               var result = response.data.data
               var token = result.token_type + ' ' + result.access_token
+              localStorage.setItem('token', token)
               this.setToken(token)
               this.$axios.defaults.headers.common['Authorization'] = token
               this.$axios.defaults.headers.common['Accept'] = 'application/json'

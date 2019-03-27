@@ -1,5 +1,5 @@
 <template>
-  <div class="form-referral">
+  <div class="referral">
     <div class="form-group row">
       <div class="col-md-6">
         <label>{{ $t('fields.investType') }}</label>

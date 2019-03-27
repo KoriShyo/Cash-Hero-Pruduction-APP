@@ -63,6 +63,9 @@
               })
           }
         })
+      },
+      onPushShow (id) {
+        this.$router.push({name: 'ReferralShow', params: {id: id}})
       }
     },
     mounted () {
@@ -87,12 +90,7 @@
         })
         $(document).on('click', '.referral-show', function () {
           var id = $(this).attr('data-referral')
-          self.$router.push({
-            name: 'ReferralShow',
-            params: {
-              id: id
-            }
-          })
+          self.onPushShow(id)
         })
         $(document).on('click', '.referral-edit', function () {
           var id = $(this).attr('data-referral')

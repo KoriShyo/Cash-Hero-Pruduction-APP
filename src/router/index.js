@@ -38,7 +38,7 @@ import UserIndex from '../pages/users/Index'
 import NotFoundPage from './../pages/errors/404'
 
 // import store
-import store from './../vuex/store'
+// import store from './../vuex/store'
 
 Vue.use(Router)
 
@@ -52,7 +52,7 @@ const router = new Router({
       redirect: '/',
       children: [
         {
-          path: '/',
+          path: '',
           name: 'Dashboard',
           component: Dashboard
         },
@@ -104,7 +104,7 @@ const router = new Router({
               component: InvestEdit
             },
             {
-              path: 'show/:id',
+              path: ':id/show',
               name: 'InvestShow',
               component: InvestShow
             }
@@ -175,8 +175,8 @@ const router = new Router({
 })
 
 router.beforeEach((to, from, next) => {
-  var _token = store.state.user.main.token
-  if (_token === null) {
+  var _token = localStorage.getItem('token')
+  if (_token === null || _token === undefined) {
     if (to.name === 'Login' || to.name === 'Register') {
       next()
     } else {
