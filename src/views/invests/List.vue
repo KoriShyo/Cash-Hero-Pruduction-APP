@@ -68,45 +68,43 @@
     },
     mounted () {
       var self = this
-      $(function () {
-        oTable = $('#invest-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/invests'
-          },
-          columns: [
-            {data: 'name', name: 'name'},
-            {data: 'invest_type.name', name: 'name'},
-            {data: 'amount', name: 'amount'},
-            {data: 'phone', name: 'phone'},
-            {data: 'created_at', name: 'created_at', searchable: false},
-            {data: 'action', name: 'action', searchable: false, orderable: false}
-          ]
+      oTable = $('#invest-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/invests'
+        },
+        columns: [
+          {data: 'name', name: 'name'},
+          {data: 'invest_type.name', name: 'name'},
+          {data: 'amount', name: 'amount'},
+          {data: 'phone', name: 'phone'},
+          {data: 'created_at', name: 'created_at', searchable: false},
+          {data: 'action', name: 'action', searchable: false, orderable: false}
+        ]
+      })
+      $(document).on('click', '.invest-show', function () {
+        var id = $(this).attr('data-invest')
+        self.$router.push({
+          name: 'InvestShow',
+          params: {
+            id: id
+          }
         })
-        $(document).on('click', '.invest-show', function () {
-          var id = $(this).attr('data-invest')
-          self.$router.push({
-            name: 'InvestShow',
-            params: {
-              id: id
-            }
-          })
+      })
+      $(document).on('click', '.invest-edit', function () {
+        var id = $(this).attr('data-invest')
+        self.$router.push({
+          name: 'InvestEdit',
+          params: {
+            id: id
+          }
         })
-        $(document).on('click', '.invest-edit', function () {
-          var id = $(this).attr('data-invest')
-          self.$router.push({
-            name: 'InvestEdit',
-            params: {
-              id: id
-            }
-          })
-        })
-        $(document).on('click', '.invest-delete', function () {
-          self.deleteInvest($(this).attr('data-invest'))
-        })
+      })
+      $(document).on('click', '.invest-delete', function () {
+        self.deleteInvest($(this).attr('data-invest'))
       })
     }
   }

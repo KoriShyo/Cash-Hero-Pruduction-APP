@@ -63,47 +63,45 @@
               })
           }
         })
-      },
-      onPushShow (id) {
-        this.$router.push({name: 'ReferralShow', params: {id: id}})
       }
     },
     mounted () {
       var self = this
-      $(function () {
-        oTable = $('#referral-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/refers'
-          },
-          columns: [
-            {data: 'referee_name', name: 'referee_name'},
-            {data: 'referee_phone', name: 'referee_phone'},
-            {data: 'referred_name', name: 'referred_name'},
-            {data: 'referred_phone', name: 'referred_phone'},
-            {data: 'created_at', name: 'created_at', searchable: false},
-            {data: 'action', name: 'action', searchable: false, orderable: false}
-          ]
+      oTable = $('#referral-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/refers'
+        },
+        columns: [
+          {data: 'referee_name', name: 'referee_name'},
+          {data: 'referee_phone', name: 'referee_phone'},
+          {data: 'referred_name', name: 'referred_name'},
+          {data: 'referred_phone', name: 'referred_phone'},
+          {data: 'created_at', name: 'created_at', searchable: false},
+          {data: 'action', name: 'action', searchable: false, orderable: false}
+        ]
+      })
+      $(document).on('click', '.referral-show', function () {
+        var id = $(this).attr('data-referral')
+        self.$router.push({
+          name: 'ReferralShow',
+          params: {id: id}
         })
-        $(document).on('click', '.referral-show', function () {
-          var id = $(this).attr('data-referral')
-          self.onPushShow(id)
+      })
+      $(document).on('click', '.referral-edit', function () {
+        var id = $(this).attr('data-referral')
+        self.$router.push({
+          name: 'ReferralEdit',
+          params: {
+            id: id
+          }
         })
-        $(document).on('click', '.referral-edit', function () {
-          var id = $(this).attr('data-referral')
-          self.$router.push({
-            name: 'ReferralEdit',
-            params: {
-              id: id
-            }
-          })
-        })
-        $(document).on('click', '.referral-delete', function () {
-          self.deleteReferral($(this).attr('data-referral'))
-        })
+      })
+      $(document).on('click', '.referral-delete', function () {
+        self.deleteReferral($(this).attr('data-referral'))
       })
     }
   }

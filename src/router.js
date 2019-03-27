@@ -4,17 +4,17 @@ import Router from 'vue-router'
 const files = require.context('./routers/', true, /\.js$/i)
 let importedRoutes = []
 files.keys().forEach(key => {
-    for (let file in files(key)) {
-        importedRoutes.push(files(key)[file])
-    }
+  for (let file in files(key)) {
+    importedRoutes.push(files(key)[file])
+  }
 })
 
 Vue.use(Router)
 
 export default new Router({
-    mode: 'history',
-    base: process.env.BASE_URL,
-    routes: [
-      ...importedRoutes
-    ]
+  mode: 'history',
+  base: process.env.BASE_URL,
+  routes: [
+    ...importedRoutes
+  ]
 })

@@ -3,10 +3,10 @@ import Login from '../views/auth/Login'
 import Register from '../views/auth/Register'
 
 export const secondaryPagesRouter = {
-  path: '',
+  path: '/',
   name: 'Secondary',
   component: Secondary,
-  redirect: '/',
+  redirect: 'Login',
   children: [
     {
       path: '',

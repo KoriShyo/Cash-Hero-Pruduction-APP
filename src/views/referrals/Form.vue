@@ -38,6 +38,7 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
+                  style="margin-right: 5px;"
                   class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
         </template>
         <button @click="onClickBack"
@@ -85,7 +86,8 @@
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/store', this.referral)
           .then((response) => {
             if (response.data.code === 1) {
-              console.log('updated')
+              this.$toastr('success', 'The record was updated', 'Referral')
+              // this.onClickBack()
             }
           })
       }

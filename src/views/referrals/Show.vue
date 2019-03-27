@@ -1,5 +1,5 @@
 <template>
-  <div class="referral-show">
+  <div class="referral">
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.showReferral') }}</h3>
