@@ -2,7 +2,7 @@
   <div class="referral">
     <div class="form-group row">
       <div class="col-md-6">
-        <label>{{ $t('fields.investType') }}</label>
+        <label class="required">{{ $t('fields.investType') }}</label>
         <select class="form-control"
                 v-model="invest.invest_type_id"
                 v-if="investTypes.length > 0">
@@ -12,7 +12,7 @@
         </select>
       </div>
       <div class="col-md-6">
-        <label>{{ $t('fields.name') }}</label>
+        <label class="required">{{ $t('fields.name') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.name"
@@ -22,14 +22,14 @@
 
     <div class="form-group row">
       <div class="col-md-6">
-        <label>{{ $t('fields.amount') }}</label>
+        <label class="required">{{ $t('fields.amount') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.amount"
                :placeholder="$t('fields.amount')"/>
       </div>
       <div class="col-md-6">
-        <label>{{ $t('fields.phone') }}</label>
+        <label class="required">{{ $t('fields.phone') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.phone"
@@ -39,7 +39,7 @@
 
     <div class="form-group row">
       <div class="col-md-12">
-        <label>{{ $t('fields.note') }}</label>
+        <label class="required">{{ $t('fields.note') }}</label>
         <textarea class="form-control" rows="4" v-model="invest.note"></textarea>
       </div>
     </div>
@@ -48,7 +48,7 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
-                  class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
+                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}</button>
         </template>
         <button @click="onClickBack"
                 class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
@@ -104,10 +104,13 @@
         })
       },
       onClickUpdate () {
+        this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/invests/store', this.invest)
           .then((response) => {
+            this.$isLoading(false)
             if (response.data.code === 1) {
-              console.log('updated')
+              this.$toastr('success', 'The record was updated', 'Invest')
+              this.onClickBack()
             }
           })
       }

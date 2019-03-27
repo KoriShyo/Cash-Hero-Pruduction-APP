@@ -85,7 +85,7 @@ export const pagesRouter = {
           component: InvestEdit
         },
         {
-          path: 'show',
+          path: 'show/:id',
           name: 'InvestShow',
           component: InvestShow
         }

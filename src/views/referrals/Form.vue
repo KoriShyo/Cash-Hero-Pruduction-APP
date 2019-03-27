@@ -2,14 +2,14 @@
   <div class="form-referral">
     <div class="form-group row">
       <div class="col-md-6">
-        <label>{{ $t('fields.refereeName') }}</label>
+        <label class="required">{{ $t('fields.refereeName') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referee_name"
                :placeholder="$t('fields.refereeName')"/>
       </div>
       <div class="col-md-6">
-        <label>{{ $t('fields.refereePhone') }}</label>
+        <label class="required">{{ $t('fields.refereePhone') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referee_phone"
@@ -19,14 +19,14 @@
 
     <div class="form-group row">
       <div class="col-md-6">
-        <label>{{ $t('fields.referredName') }}</label>
+        <label class="required">{{ $t('fields.referredName') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referred_name"
                :placeholder="$t('fields.referredName')"/>
       </div>
       <div class="col-md-6">
-        <label>{{ $t('fields.referredPhone') }}</label>
+        <label class="required">{{ $t('fields.referredPhone') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referred_phone"
@@ -38,8 +38,7 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
-                  style="margin-right: 5px;"
-                  class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
+                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}</button>
         </template>
         <button @click="onClickBack"
                 class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
@@ -87,7 +86,7 @@
           .then((response) => {
             if (response.data.code === 1) {
               this.$toastr('success', 'The record was updated', 'Referral')
-              // this.onClickBack()
+              this.onClickBack()
             }
           })
       }

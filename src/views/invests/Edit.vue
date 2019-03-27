@@ -1,5 +1,5 @@
 <template>
-  <div class="invest-edit">
+  <div class="invest">
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.editInvest') }}</h3>

@@ -131,6 +131,14 @@
         $(document).on('click', '.borrow-delete', function (e) {
           self.onClickDeleteRecord($(this).attr('data-borrow'))
         })
+        $(document).on('click', '.borrow-show', function () {
+          self.$router.push({
+            name: 'BorrowerShow',
+            params: {
+              id: $(this).attr('data-borrow')
+            }
+          })
+        })
       })
     }
   }

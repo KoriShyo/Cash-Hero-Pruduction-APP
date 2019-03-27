@@ -88,7 +88,9 @@
               this.$axios.defaults.headers.common['Accept'] = 'application/json'
               this.setUserName(result.user.name)
               this.setUser(result.user)
-              this.$router.push({name: 'Dashboard'})
+              this.$router.push({
+                path: localStorage.getItem('fromRoutePath')
+              })
             }
           }).catch((error) => {
             console.log(error)
