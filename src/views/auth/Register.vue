@@ -1,7 +1,7 @@
 <template>
   <div class="register-box">
     <div class="register-logo">
-      <a href="javascript:void(0)"><b>Asoradev </b>Box</a>
+      <a href="javascript:void(0)"><b>{{ appName }}</b></a>
     </div>
 
     <div class="register-box-body">
@@ -60,6 +60,7 @@
     },
     data () {
       return {
+        appName: process.env.VUE_APP_NAME,
         credentials: {
           name: '',
           email: '',
@@ -85,6 +86,16 @@
   }
 </script>
 
-<style scoped>
-
+<style>
+  .register-box {
+    box-shadow: 0px 10px 30px 5px #ddd;
+  }
+  .register-logo {
+    background: #378cbe;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .register-logo a {
+    color: #fff !important;
+  }
 </style>

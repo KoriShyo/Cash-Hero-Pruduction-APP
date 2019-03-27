@@ -1,7 +1,7 @@
 <template>
   <div class="login-box">
     <div class="login-logo">
-      <a href="javascript:void(0)"><b>{{ appName }} </b>Box</a>
+      <a href="javascript:void(0)"><b>{{ appName }}</b></a>
     </div>
     <!-- /.login-logo -->
     <div class="login-box-body">
@@ -96,6 +96,16 @@
   }
 </script>
 
-<style scoped>
-
+<style>
+  .login-box {
+    box-shadow: 0px 10px 30px 5px #ddd;
+  }
+  .login-logo {
+    background: #378cbe;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .login-logo a {
+    color: #fff !important;
+  }
 </style>
