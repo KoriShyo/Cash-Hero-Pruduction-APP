@@ -6,11 +6,11 @@
       <div class="content-wrapper">
         <section class="content-header">
           <h1>
-            Page Header
-            <small>Optional description</small>
+            {{ $route.name }}
+            <small>Online Application</small>
           </h1>
           <ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> Level</a></li>
+            <li><a href="#"><i class="fa fa-dashboard"></i> {{ $route.name }}</a></li>
             <li class="active">Here</li>
           </ol>
         </section>

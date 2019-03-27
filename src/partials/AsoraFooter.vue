@@ -1,9 +1,7 @@
 <template>
   <footer class="main-footer">
-    <div class="pull-right hidden-xs">
-      Anything you want
-    </div>
-    <strong>Copyright &copy; 2016 <a href="#">Company</a>.</strong> All rights reserved.
+    <div class="pull-right hidden-xs">Cash Hero</div>
+    <strong>Copyright &copy; 2019 <a :href="baseUrl" target="_blank">Cash Hero</a>.</strong> All rights reserved.
   </footer>
 </template>
 
@@ -12,7 +10,8 @@
     name: "AsoraFooter",
     data() {
       return {
-        appName: process.env.VUE_APP_NAME
+        appName: process.env.VUE_APP_NAME,
+        baseUrl: process.env.VUE_APP_BASE
       }
     }
   }

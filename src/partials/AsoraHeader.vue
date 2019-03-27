@@ -23,12 +23,11 @@
                class="dropdown-toggle"
                @click="onChangeLocale"
                data-toggle="dropdown">
-              <i class="fa fa-flag"></i>
               <template v-if="locale == 'en'">
-                {{ $t('locale.english')}}
+                <img src="../assets/flags/kh.png" style="height: 16px;"/>
               </template>
               <template v-else>
-                {{ $t('locale.khmer')}}
+                <img src="../assets/flags/en.png" style="height: 16px;"/>
               </template>
             </a>
           </li>
@@ -48,22 +47,6 @@
                   <small>{{ currentUser.createdAt }}</small>
                 </p>
               </li>
-              <!-- Menu Body -->
-              <!--<li class="user-body">-->
-              <!--<row>-->
-              <!--<div class="col-xs-4 text-center">-->
-              <!--<a href="javascript:void(0)">{{ $t('profile.followers')}}</a>-->
-              <!--</div>-->
-              <!--<div class="col-xs-4 text-center">-->
-              <!--<a href="javascript:void(0)">{{ $t('profile.sales') }}</a>-->
-              <!--</div>-->
-              <!--<div class="col-xs-4 text-center">-->
-              <!--<a href="javascript:void(0)">{{ $t('profile.friends') }}</a>-->
-              <!--</div>-->
-              <!--</row>-->
-              <!--&lt;!&ndash; /.row &ndash;&gt;-->
-              <!--</li>-->
-              <!-- Menu Footer-->
               <li class="user-footer">
                 <div class="pull-left">
                   <router-link :to="{name: 'Profile'}" class="btn btn-default btn-flat">{{ $t('user.profile') }}
@@ -77,13 +60,6 @@
               </li>
             </ul>
           </li>
-          <!-- Control Sidebar Toggle Button -->
-          <!--<li>-->
-          <!--<router-link :to="{name: 'Login'}"-->
-          <!--data-toggle="control-sidebar">-->
-          <!--<i class="fa fa-gears"></i>-->
-          <!--</router-link>-->
-          <!--</li>-->
         </ul>
       </div>
     </nav>

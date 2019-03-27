@@ -11,7 +11,7 @@
 </script>
 
 <style>
-  .content-wrapper {
+  .wrapper {
     height: 100vh !important;
   }
 </style>

@@ -1,7 +1,10 @@
 <template>
   <div class="register-box">
     <div class="register-logo">
-      <a href="javascript:void(0)"><b>{{ appName }}</b></a>
+      <p class="text-center">
+        <img src="/img/icon.png">
+      </p>
+      <!--<a href="javascript:void(0)"><b>{{ appName }}</b></a>-->
     </div>
 
     <div class="register-box-body">
@@ -91,11 +94,16 @@
     box-shadow: 0px 10px 30px 5px #ddd;
   }
   .register-logo {
-    background: #378cbe;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-content: center;
+    justify-content: center;
   }
   .register-logo a {
     color: #fff !important;
+  }
+  .register-logo img {
+    max-width: 70%;
   }
 </style>
