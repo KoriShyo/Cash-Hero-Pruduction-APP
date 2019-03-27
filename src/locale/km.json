@@ -1,58 +1,125 @@
 {
   "button": {
-    "service": "សេវាកម្ម"
+    "register": "Register", 
+    "resetPassword": "Reset password", 
+    "signin": "Signin"
   }, 
-  "copyrith": "រក្សាសិទ្ធិ", 
+  "buttons": {
+    "cancel": "Cancel", 
+    "update": "Update"
+  }, 
   "email": "contact@yourwebsite.com", 
-  "keepInTouch": "សូមទាក់ទងគ្នា!", 
-  "keepInTouchDesc": "ត្រៀមខ្លួនដើម្បីចាប់ផ្តើមគម្រោងបន្ទាប់របស់អ្នកជាមួយយើង? ផ្តល់ឱ្យយើងនូវការហៅឬផ្ញើអ៊ីមែលមកយើងហើយយើងនឹងត្រលប់មកអ្នកវិញឱ្យបានឆាប់តាមដែលអាចធ្វើទៅបាន!", 
+  "fields": {
+    "address": "Address", 
+    "amount": "Amount", 
+    "bankAccountNumber": "Bank account number", 
+    "bankName": "Bank name", 
+    "companyContactName": "Company contact name", 
+    "companyContactPhone": "Company contact phone", 
+    "companyName": "Company name", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
+    "email": "Email", 
+    "emailVerifiedAt": "Email verified at", 
+    "facebookLink": "Facebook link", 
+    "facebookName": "Facebook name", 
+    "gender": "Gender", 
+    "grossMonthlyIncome": "Gross monthly income", 
+    "howLongHaveBeenLivingThere": "How long have been living there", 
+    "investType": "Invest type", 
+    "name": "Name", 
+    "nationalIdNumber": "National id number", 
+    "note": "Note", 
+    "occupation": "Occupation", 
+    "password": "Password", 
+    "phone": "Phone", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "relativeContactPhone": "Relative contact phone", 
+    "relativeName": "Relative name", 
+    "relativeType": "Relative type", 
+    "retypePassword": "Retype password", 
+    "updatedAt": "Updated at", 
+    "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
+  }, 
   "label": {
-    "category": "ប្រភេទ", 
-    "freeDownload": "ទាញយកដោយឥតគិតថ្លៃនៅ Start Bootstrap!", 
-    "projectName": "ឈ្មោះគំរោង"
+    "back": "Back", 
+    "changeAvatar": "Change avatar", 
+    "confirmPassword": "Confirm password", 
+    "location": "Location", 
+    "mainFeatures": "Main features", 
+    "mainNavigation": "Main navigation", 
+    "oldPassword": "Old password", 
+    "password": "Password", 
+    "profile": "Profile", 
+    "register": "Register", 
+    "report": "Report", 
+    "resetPassword": "Reset password", 
+    "search": "Search", 
+    "signOut": "Sign out", 
+    "uploadYourAvatar": "Upload your avatar"
   }, 
-  "lable": {
-    "download": "ទាញ​យក​ឥឡូវ!"
+  "labels": {
+    "bankInformation": "Bank information", 
+    "borrowerInformation": "Borrower information", 
+    "employeeInformation": "Employee information", 
+    "relativeInformation": "Relative information", 
+    "socialNetwork": "Social network"
   }, 
-  "menubar": {
-    "about": "អំពី", 
-    "contact": "ទំនាក់ទំនង", 
-    "english": "អង់គ្លេស", 
-    "khmer": "ខ្មែរ", 
-    "portfolio": "ទូទៅនៃយើង", 
-    "service": "សេវាកម្ម"
+  "list": {
+    "Investors": " investors", 
+    "applicant": "Applicant", 
+    "borrowers": "Borrowers", 
+    "editInvest": "Edit invest", 
+    "editReferral": "Edit referral", 
+    "referral": "Referral", 
+    "rejected": "Rejected", 
+    "showInvest": "Show invest", 
+    "showReferral": "Show referral"
   }, 
-  "phone": "+1 (202) 555-0149", 
-  "service": {
-    "list": {
-      "makeWithLove": {
-        "description": "តើវាពិតជាប្រភពបើកចំហរប្រសិនបើវាមិនត្រូវបានធ្វើឡើងដោយក្ដីស្រឡាញ់?", 
-        "title": "ផលិតដោយស្នេហា"
-      }, 
-      "readyToPublish": {
-        "description": "អ្នកអាចប្រើការរចនានេះឬអ្នកអាចធ្វើការផ្លាស់ប្តូរបាន!", 
-        "title": "ត្រៀមខ្លួនរួចរាល់ដើម្បីបោះពុម្ព"
-      }, 
-      "studyTheme": {
-        "description": "ស្បែករបស់យើងត្រូវបានធ្វើបច្ចុប្បន្នភាពទៀងទាត់ដើម្បីរក្សាឱ្យពួកវាមានកំហុសដោយឥតគិតថ្លៃ!", 
-        "title": "សិក្សាលើប្រធានបទ"
-      }, 
-      "upToDate": {
-        "description": "ភាពពឹងផ្អែកទាំងអស់ត្រូវបានរក្សាទុកបច្ចុប្បន្នដើម្បីរក្សាអ្វីដែលថ្មី។", 
-        "title": "រហូតដល់កាលបរិច្ឆេទ"
-      }
-    }, 
-    "title": "នៅ​ក្នុង​ការ​បម្រើ​របស់​អ្នក"
+  "locale": {
+    "english": "English", 
+    "khmer": "Khmer"
+  }, 
+  "menu": {
+    "applicant": "Applicant", 
+    "borrow": "Borrow", 
+    "dashboard": "Dashboard", 
+    "invest": "Invest", 
+    "referral": "Referral", 
+    "rejected": "Rejected"
+  }, 
+  "password": "Password", 
+  "profile": {
+    "followers": "Followers", 
+    "friends": "Friends", 
+    "sales": "Sales"
   }, 
   "string": {
-    "decription": "ចាប់ផ្ដើម Bootstrap មានអ្វីគ្រប់យ៉ាងដែលអ្នកត្រូវការដើម្បីទទួលបានគេហទំព័រថ្មីរបស់អ្នកឡើងនិងរត់ក្នុងពេលណាមួយ! ជ្រើសរើសប្រភពបើកចំហរមួយរបស់យើងទាញយកដោយឥតគិតថ្លៃនិងងាយស្រួលប្រើធីម! គ្មានខ្សែភ្ជាប់ទេ!", 
-    "welcome": "យើងមានអ្វីដែលអ្នកត្រូវការ!"
+    "login": "Login"
   }, 
-  "tile": {
-    "button": {
-      "findOutMore": "ស្វែងយល់​បន្ថែម​ទៀត"
-    }, 
-    "description": "ចាប់ផ្ដើម Bootstrap អាចជួយអ្នកបង្កើតគេហទំព័រដែលប្រសើរជាងដោយប្រើក្របខ័ណ្ឌ Bootstrap! គ្រាន់តែទាញយកស្បែកមួយហើយចាប់ផ្តើមធ្វើតាមបំណងមិនមានខ្សែភ្ជាប់ទេ!", 
-    "title": "ប្រភពសំណព្វរបស់អ្នកនៃស្ទ្រីម Bootstrap ដោយឥតគិតថ្លៃ"
+  "strings": {
+    "register": "Register"
+  }, 
+  "table": {
+    "action": "Action", 
+    "actions": "Actions", 
+    "amount": "Amount", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
+    "name": "Name", 
+    "nationalIdNumber": "National id number", 
+    "phone": "Phone", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "type": "Type"
+  }, 
+  "user": {
+    "profile": "Profile", 
+    "signOut": "Sign out"
   }
 }

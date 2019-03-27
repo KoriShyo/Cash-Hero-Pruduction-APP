@@ -1,68 +1,85 @@
 <template>
-  <aside class="main-sidebar">
+  <aside id="slider" class="main-sidebar">
+    <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
+      <!-- Sidebar user panel -->
       <div class="user-panel">
         <div class="pull-left image">
-          <img src="img/avatar.png" class="img-circle" alt="User Image">
+          <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
         </div>
         <div class="pull-left info">
-          <p>Alexander Pierce</p>
-          <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+          <p>{{ currentUser.name }}</p>
+          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{ currentUser.state.name }}</a>
         </div>
       </div>
-
-      <form action="#" method="get" class="sidebar-form">
+      <!-- search form -->
+      <form action="javascript:void(0)" method="get" class="sidebar-form">
         <div class="input-group">
-          <input type="text" name="q" class="form-control" placeholder="Search...">
+          <input type="text"
+                 name="q"
+                 class="form-control"
+                 :placeholder="$t('label.search')">
           <span class="input-group-btn">
-              <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
-              </button>
-            </span>
+                <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
+                </button>
+              </span>
         </div>
       </form>
-      <ul class="sidebar-menu" data-widget="tree">
-        <li class="header">HEADER</li>
-        <li class="active"><a href="#"><i class="fa fa-link"></i> <span>Link</span></a></li>
-        <li><a href="#"><i class="fa fa-link"></i> <span>Another Link</span></a></li>
-        <li class="treeview">
-          <a href="#"><i class="fa fa-link"></i> <span>Multilevel</span>
-            <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-          </a>
-          <ul class="treeview-menu">
-            <li><a href="#">Link in level 2</a></li>
-            <li><a href="#">Link in level 2</a></li>
-          </ul>
+      <!-- /.search form -->
+      <!-- sidebar menu: : style can be found in sidebar.less -->
+      <ul class="sidebar-menu tree" data-widget="tree">
+        <li class="header">{{ $t('label.mainNavigation') }}</li>
+        <li :class="$route.name === 'Dashboard' ? 'active' : ''">
+          <router-link :to="{name: 'Dashboard'}">
+            <i class="fa fa-dashboard"></i> <span>{{ $t('menu.dashboard') }}</span>
+          </router-link>
+        </li>
+        <li class="header">{{ $t('label.mainFeatures') }}</li>
+        <li :class="$route.name === 'Borrow' ? 'active' : ''">
+          <router-link :to="{name: 'Borrow'}">
+            <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrow') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('applicant') ? 'active' : ''">
+          <router-link :to="{name: 'Applicant'}">
+            <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('rejected') ? 'active' : ''">
+          <router-link :to="{name: 'Rejected'}">
+            <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('invest') ? 'active' : ''">
+          <router-link :to="{name: 'Invest'}">
+            <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('referral') ? 'active' : ''">
+          <router-link :to="{name: 'Referral'}">
+            <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
+          </router-link>
         </li>
       </ul>
     </section>
+    <!-- /.sidebar -->
   </aside>
 </template>
 
 <script>
+  import { mapGetters } from 'vuex'
+
   export default {
-    name: "AsoraNavbar",
-    data() {
+    name: 'AsoradevSlider',
+    data () {
       return {
-        locale: this.$i18n.locale,
-        appName: process.env.VUE_APP_NAME,
+        apiUrl: process.env.VUE_APP_API
       }
     },
-    methods: {
-      onChangeLocale(locale) {
-        if (locale === 'km') {
-          this.$i18n.locale = 'km'
-          this.locale = 'km'
-        } else {
-          this.$i18n.locale = 'en'
-          this.locale = 'en'
-        }
-      }
+    computed: {
+      ...mapGetters([
+        'currentUser'
+      ])
     }
   }
 </script>
-
-<style scoped>
-
-</style>

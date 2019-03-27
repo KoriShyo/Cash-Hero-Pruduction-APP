@@ -15,10 +15,6 @@ export default new Router({
     mode: 'history',
     base: process.env.BASE_URL,
     routes: [
-      ...importedRoutes,
-        /**
-         * No need to add routes here,
-         * create one in /src/routers/.../[routeFileName].js
-         */
+      ...importedRoutes
     ]
 })

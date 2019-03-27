@@ -1,9 +1,6 @@
 <template>
   <div>
-    <cash-hero-navbar/>
-    <cash-hero-header/>
     <router-view/>
-    <cash-hero-footer/>
   </div>
 </template>
 

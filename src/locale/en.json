@@ -1,58 +1,125 @@
 {
   "button": {
-    "service": "Service"
+    "register": "Register", 
+    "resetPassword": "Reset password", 
+    "signin": "Signin"
   }, 
-  "copyrith": "Copyrith", 
+  "buttons": {
+    "cancel": "Cancel", 
+    "update": "Update"
+  }, 
   "email": "contact@yourwebsite.com", 
-  "keepInTouch": "Let's Get In Touch!", 
-  "keepInTouchDesc": "Ready to start your next project with us? Give us a call or send us an email and we will get back to you as soon as possible!", 
+  "fields": {
+    "address": "Address", 
+    "amount": "Amount", 
+    "bankAccountNumber": "Bank account number", 
+    "bankName": "Bank name", 
+    "companyContactName": "Company contact name", 
+    "companyContactPhone": "Company contact phone", 
+    "companyName": "Company name", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
+    "email": "Email", 
+    "emailVerifiedAt": "Email verified at", 
+    "facebookLink": "Facebook link", 
+    "facebookName": "Facebook name", 
+    "gender": "Gender", 
+    "grossMonthlyIncome": "Gross monthly income", 
+    "howLongHaveBeenLivingThere": "How long have been living there", 
+    "investType": "Invest type", 
+    "name": "Name", 
+    "nationalIdNumber": "National id number", 
+    "note": "Note", 
+    "occupation": "Occupation", 
+    "password": "Password", 
+    "phone": "Phone", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "relativeContactPhone": "Relative contact phone", 
+    "relativeName": "Relative name", 
+    "relativeType": "Relative type", 
+    "retypePassword": "Retype password", 
+    "updatedAt": "Updated at", 
+    "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
+  }, 
   "label": {
-    "category": "Category", 
-    "freeDownload": "Free Download at Start Bootstrap!", 
-    "projectName": "Project Name"
+    "back": "Back", 
+    "changeAvatar": "Change avatar", 
+    "confirmPassword": "Confirm password", 
+    "location": "Location", 
+    "mainFeatures": "Main features", 
+    "mainNavigation": "Main navigation", 
+    "oldPassword": "Old password", 
+    "password": "Password", 
+    "profile": "Profile", 
+    "register": "Register", 
+    "report": "Report", 
+    "resetPassword": "Reset password", 
+    "search": "Search", 
+    "signOut": "Sign out", 
+    "uploadYourAvatar": "Upload your avatar"
   }, 
-  "lable": {
-    "download": "Download Now!"
+  "labels": {
+    "bankInformation": "Bank information", 
+    "borrowerInformation": "Borrower information", 
+    "employeeInformation": "Employee information", 
+    "relativeInformation": "Relative information", 
+    "socialNetwork": "Social network"
   }, 
-  "menubar": {
-    "about": "About", 
-    "contact": "Contact", 
+  "list": {
+    "Investors": " investors", 
+    "applicant": "Applicant", 
+    "borrowers": "Borrowers", 
+    "editInvest": "Edit invest", 
+    "editReferral": "Edit referral", 
+    "referral": "Referral", 
+    "rejected": "Rejected", 
+    "showInvest": "Show invest", 
+    "showReferral": "Show referral"
+  }, 
+  "locale": {
     "english": "English", 
-    "khmer": "Khmer", 
-    "portfolio": "Portfolio", 
-    "service": "Service"
+    "khmer": "Khmer"
   }, 
-  "phone": "+1 (202) 555-0149", 
-  "service": {
-    "list": {
-      "makeWithLove": {
-        "description": "Is it really open source if it's not made with love?", 
-        "title": "Made with Love"
-      }, 
-      "readyToPublish": {
-        "description": "You can use this design as is, or you can make changes!", 
-        "title": "Ready to Publish"
-      }, 
-      "studyTheme": {
-        "description": "Our themes are updated regularly to keep them bug free!", 
-        "title": "Study Themes"
-      }, 
-      "upToDate": {
-        "description": "All dependencies are kept current to keep things fresh.", 
-        "title": "Up to Date"
-      }
-    }, 
-    "title": "At Your Service"
+  "menu": {
+    "applicant": "Applicant", 
+    "borrow": "Borrow", 
+    "dashboard": "Dashboard", 
+    "invest": "Invest", 
+    "referral": "Referral", 
+    "rejected": "Rejected"
+  }, 
+  "password": "Password", 
+  "profile": {
+    "followers": "Followers", 
+    "friends": "Friends", 
+    "sales": "Sales"
   }, 
   "string": {
-    "decription": "Start Bootstrap has everything you need to get your new website up and running in no time! Choose one of our open source, free to download, and easy to use themes! No strings attached!", 
-    "welcome": "We've got what you need!"
+    "login": "Login"
   }, 
-  "tile": {
-    "button": {
-      "findOutMore": "Find Out More"
-    }, 
-    "description": "Start Bootstrap can help you build better websites using the Bootstrap framework! Just download a theme and start customizing, no strings attached!", 
-    "title": "Your Favorite Source of Free Bootstrap Themes"
+  "strings": {
+    "register": "Register"
+  }, 
+  "table": {
+    "action": "Action", 
+    "actions": "Actions", 
+    "amount": "Amount", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
+    "name": "Name", 
+    "nationalIdNumber": "National id number", 
+    "phone": "Phone", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "type": "Type"
+  }, 
+  "user": {
+    "profile": "Profile", 
+    "signOut": "Sign out"
   }
 }
