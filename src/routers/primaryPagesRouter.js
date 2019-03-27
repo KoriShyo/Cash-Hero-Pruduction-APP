@@ -22,20 +22,18 @@ import ReferralList from './../views/referrals/List'
 import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
 
-
 // user
 import UserLayout from '../views/users/Layout'
 import UserIndex from '../views/users/Index'
 
-
 export const pagesRouter = {
-  path: 'admin',
+  path: '/admin',
   name: 'primary',
   component: Primary,
-  redirect: '/',
+  redirect: 'dashboard',
   children: [
     {
-      path: '',
+      path: 'dashboard',
       name: 'Dashboard',
       component: Dashboard
     },

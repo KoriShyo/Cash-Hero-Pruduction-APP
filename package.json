@@ -9,6 +9,7 @@
     "build": "vue-cli-service build"
   },
   "dependencies": {
+    "@deveodk/vue-toastr": "^1.0.4",
     "@fortawesome/fontawesome-free": "5.7.2",
     "admin-lte": "^2.4.10",
     "axios": "^0.18.0",
@@ -22,6 +23,7 @@
     "bootstrap-vue": "^2.0.0-rc.13",
     "chart.js": "1.0.*",
     "ckeditor": "^4.11.2",
+    "datatables-bootstrap3-plugin": "^0.6.0",
     "datatables.net": "^1.10.19",
     "datatables.net-bs": "^1.10.19",
     "expose-loader": "^0.7.5",
@@ -50,6 +52,7 @@
     "vue-meta": "^1.5.8",
     "vue-moment": "^4.0.0",
     "vue-router": "^3.0.1",
+    "vue-sweetalert2": "^1.6.4",
     "vuejs-datepicker": "^1.5.4",
     "vuex": "^3.1.0"
   },
