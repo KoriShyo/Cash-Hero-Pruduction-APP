@@ -19,6 +19,7 @@
         var user = JSON.parse(localStorage.getItem('user'))
         this.setUserName(user.name)
         this.setUser(user)
+        console.log('Welcome to ' + process.env.VUE_APP_NAME)
       }
     }
   }
