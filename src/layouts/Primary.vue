@@ -6,11 +6,11 @@
       <div class="content-wrapper">
         <section class="content-header">
           <h1>
-            {{ $route.name }}
+            {{ ($route.name).match(/[A-Z][a-z]+/g).join(' ') }}
             <small>Online Application</small>
           </h1>
           <ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> {{ $route.name }}</a></li>
+            <li><a href="#"><i class="fa fa-dashboard"></i> {{ ($route.name).match(/[A-Z][a-z]+/g).join(' ') }}</a></li>
             <li class="active">Here</li>
           </ol>
         </section>

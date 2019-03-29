@@ -1,36 +1,52 @@
 <template>
   <div class="form-referral">
     <div class="form-group row">
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.refereeName') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referee_name"
                :placeholder="$t('fields.refereeName')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('referee_name')">
+          {{  validations['referee_name'][0] }}
+        </span>
       </div>
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.refereePhone') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referee_phone"
                :placeholder="$t('fields.refereePhone')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('referee_phone')">
+          {{  validations['referee_phone'][0] }}
+        </span>
       </div>
     </div>
 
     <div class="form-group row">
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.referredName') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referred_name"
                :placeholder="$t('fields.referredName')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('referred_name')">
+          {{  validations['referred_name'][0] }}
+        </span>
       </div>
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.referredPhone') }}</label>
         <input type="text"
                class="form-control"
                v-model="referral.referred_phone"
                :placeholder="$t('fields.referredPhone')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('referred_phone')">
+          {{  validations['referred_phone'][0] }}
+        </span>
       </div>
     </div>
 
@@ -64,7 +80,8 @@
           referred_name: null,
           referred_phone: null
         },
-        id: null
+        id: null,
+        validations: null
       }
     },
     methods: {
@@ -87,6 +104,9 @@
             if (response.data.code === 1) {
               this.$toastr('success', 'The record was updated', 'Referral')
               this.onClickBack()
+            }
+            if (response.data.code === 0) {
+              this.validations = response.data.message
             }
           })
       }
