@@ -5,8 +5,22 @@
 </template>
 
 <script>
+  import {mapActions} from 'vuex'
   export default {
-    name: 'App'
+    name: 'App',
+    methods: {
+      ...mapActions([
+        'setUser',
+        'setUserName'
+      ])
+    },
+    mounted () {
+      if (localStorage.hasOwnProperty('user')) {
+        var user = JSON.parse(localStorage.getItem('user'))
+        this.setUserName(user.name)
+        this.setUser(user)
+      }
+    }
   }
 </script>
 

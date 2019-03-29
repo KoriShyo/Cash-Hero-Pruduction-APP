@@ -2,7 +2,14 @@
   <div class="borrow" v-if="borrow != null">
     <div class="row">
       <div class="col-md-3">
-        <div class="photo"></div>
+        <div class="photo">
+          <template v-if="borrow.borrower_photo !== null">
+            <img :src="`${baseApi}/${borrow.borrower_photo}`" class="img-responsive"/>
+          </template>
+          <template v-else>
+            <img :src="`${baseApi}/img/default.png`" class="img-responsive"/>
+          </template>
+        </div>
       </div>
       <div class="col-md-9">
         <div class="box box-primary">
@@ -328,7 +335,8 @@
     data () {
       return {
         borrow: null,
-        validations: null
+        validations: null,
+        baseApi: process.env.VUE_APP_API
       }
     },
     methods: {
@@ -374,7 +382,7 @@
 <style scoped>
   .photo {
     width: 210px;
-    height: 250px;
+    height: auto;
     border: 1px solid #ddd;
     padding: 5px;
   }

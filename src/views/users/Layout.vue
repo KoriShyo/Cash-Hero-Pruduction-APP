@@ -48,11 +48,19 @@
       ]),
       signOut () {
         this.$isLoading(true)
-        this.$axios.get(process.env.VUE_APP_API + '/api/auth/logout')
-          .then(() => {
+        this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
+          .then((response) => {
             this.$isLoading(false)
-            this.setToken(null)
-            this.$router.push({name: 'Login'})
+            if (response.data.code === 1) {
+              this.setToken(null)
+              localStorage.removeItem('user')
+              localStorage.removeItem('token')
+              this.$router.push({name: 'Login'})
+            }
+          })
+          .catch((error) => {
+            console.log(error)
+            this.$isLoading(false)
           })
       }
     }
