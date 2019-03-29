@@ -1,29 +1,61 @@
-// The Vue build version to load with the `import` command
-// (runtime-only or standalone) has been set in webpack.base.conf with an alias.
-import './lib/css'
-import './lib/script'
-import './lib/global'
+import './libraries/stylesheets'
+import './libraries/scripts'
 
 import Vue from 'vue'
-import App from './App'
-import router from './router'
-import EventBus from './lib/eventBus.js'
 import axios from 'axios'
-import {i18n} from './locale'
+import App from './App.vue'
+import router from './router'
+import store from './store/store'
+// import './registerServiceWorker'
 import Meta from 'vue-meta'
+import {i18n} from './locale'
+import loading from './plugins/loading/index'
+import VueToastr from '@deveodk/vue-toastr'
+import VueSweetalert2 from 'vue-sweetalert2'
 
-Vue.prototype.$bus = EventBus
-Vue.prototype.$http = axios
-
+Vue.config.productionTip = false
+Vue.prototype.$axios = axios
 Vue.use(Meta)
+Vue.use(loading)
+Vue.use(VueSweetalert2)
 
-/* eslint-disable no-new */
-new Vue({
-  el: '#app',
-  router,
-  template: '<App/>',
-  i18n,
-  components: {
-    App
-  }
+// vue moment js
+const moment = require('moment')
+require('moment/locale/en-au')
+Vue.use(require('vue-moment'), {
+  moment
 })
+Vue.use(VueToastr, {
+  defaultPosition: 'toast-top-right',
+  defaultType: 'info',
+  defaultTimeout: 1000
+})
+
+// Add a request interceptor
+axios.interceptors.request.use(function (config) {
+  // Do something before request is sent
+  return config
+}, function (error) {
+  // Do something with request error
+  return Promise.reject(error)
+})
+
+// Add a response interceptor
+axios.interceptors.response.use(function (response) {
+  // Do something with response data
+  return response
+}, function (error) {
+  // Do something with response error
+  if (error.response.status === 401) {
+    localStorage.removeItem('token')
+    router.push({name: 'Login'})
+  }
+  return Promise.reject(error)
+})
+
+new Vue({
+  router,
+  store,
+  i18n,
+  render: function (h) { return h(App) }
+}).$mount('#app')

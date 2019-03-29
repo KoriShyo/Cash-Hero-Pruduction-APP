@@ -1,52 +1,125 @@
 {
   "button": {
-    "signin": "Sign In"
+    "register": "Register", 
+    "resetPassword": "Reset password", 
+    "signin": "Signin"
   }, 
-  "dashboard": "Dashboard", 
-  "email": "Email", 
+  "buttons": {
+    "cancel": "Cancel", 
+    "update": "Update"
+  }, 
+  "email": "contact@yourwebsite.com", 
+  "fields": {
+    "address": "Address", 
+    "amount": "Amount", 
+    "bankAccountNumber": "Bank account number", 
+    "bankName": "Bank name", 
+    "companyContactName": "Company contact name", 
+    "companyContactPhone": "Company contact phone", 
+    "companyName": "Company name", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
+    "email": "Email", 
+    "emailVerifiedAt": "Email verified at", 
+    "facebookLink": "Facebook link", 
+    "facebookName": "Facebook name", 
+    "gender": "Gender", 
+    "grossMonthlyIncome": "Gross monthly income", 
+    "howLongHaveBeenLivingThere": "How long have been living there", 
+    "investType": "Invest type", 
+    "name": "Name", 
+    "nationalIdNumber": "National id number", 
+    "note": "Note", 
+    "occupation": "Occupation", 
+    "password": "Password", 
+    "phone": "Phone", 
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "relativeContactPhone": "Relative contact phone", 
+    "relativeName": "Relative name", 
+    "relativeType": "Relative type", 
+    "retypePassword": "Retype password", 
+    "updatedAt": "Updated at", 
+    "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
+  }, 
   "label": {
-    "mainFeatures": "MAIN FEATURES", 
-    "mainNavigation": "MAIN NAVIGATION", 
-    "rememberMe": "Remember Me", 
+    "back": "Back", 
+    "changeAvatar": "Change avatar", 
+    "confirmPassword": "Confirm password", 
+    "location": "Location", 
+    "mainFeatures": "Main features", 
+    "mainNavigation": "Main navigation", 
+    "oldPassword": "Old password", 
+    "password": "Password", 
+    "profile": "Profile", 
+    "register": "Register", 
     "report": "Report", 
-    "reportManually": "Report Manually", 
-    "reportMonthly": "Report Monthly", 
-    "search": "Search"
+    "resetPassword": "Reset password", 
+    "search": "Search", 
+    "signOut": "Sign out", 
+    "uploadYourAvatar": "Upload your avatar"
+  }, 
+  "labels": {
+    "bankInformation": "Bank information", 
+    "borrowerInformation": "Borrower information", 
+    "employeeInformation": "Employee information", 
+    "relativeInformation": "Relative information", 
+    "socialNetwork": "Social network"
   }, 
   "list": {
-    "Investors": "Investors", 
+    "Investors": " investors", 
+    "applicant": "Applicant", 
     "borrowers": "Borrowers", 
-    "referral": "Referral"
+    "editInvest": "Edit invest", 
+    "editReferral": "Edit referral", 
+    "referral": "Referral", 
+    "rejected": "Rejected", 
+    "showInvest": "Show invest", 
+    "showReferral": "Show referral"
   }, 
   "locale": {
     "english": "English", 
     "khmer": "Khmer"
   }, 
   "menu": {
+    "applicant": "Applicant", 
     "borrow": "Borrow", 
     "dashboard": "Dashboard", 
-    "home": "Home", 
     "invest": "Invest", 
-    "referral": "Referral"
+    "referral": "Referral", 
+    "rejected": "Rejected"
   }, 
   "password": "Password", 
   "profile": {
     "followers": "Followers", 
     "friends": "Friends", 
-    "sales": "Sales", 
-    "signOut": "Sign out", 
-    "title": "Title"
+    "sales": "Sales"
   }, 
   "string": {
-    "login": "Sign in to start your session"
+    "login": "Login"
+  }, 
+  "strings": {
+    "register": "Register"
   }, 
   "table": {
+    "action": "Action", 
     "actions": "Actions", 
-    "email": "Email", 
+    "amount": "Amount", 
+    "createdAt": "Created at", 
+    "dateOfBirth": "Date of birth", 
     "name": "Name", 
-    "no": "No", 
+    "nationalIdNumber": "National id number", 
     "phone": "Phone", 
-    "sex": "Sex"
+    "refereeName": "Referee name", 
+    "refereePhone": "Referee phone", 
+    "referredName": "Referred name", 
+    "referredPhone": "Referred phone", 
+    "type": "Type"
   }, 
-  "version": "Version"
+  "user": {
+    "profile": "Profile", 
+    "signOut": "Sign out"
+  }
 }

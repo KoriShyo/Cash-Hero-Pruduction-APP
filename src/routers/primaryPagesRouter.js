@@ -1,0 +1,130 @@
+import Primary from '../layouts/Primary'
+
+import Dashboard from './../views/Dashboard'
+
+// borrow
+import BorrowLayout from './../views/borrows/Index'
+import Borrower from './../views/borrows/Borrower'
+import Applicant from './../views/borrows/Applicant'
+import Rejected from './../views/borrows/Rejected'
+import BorrowerShow from './../views/borrows/Show'
+import BorrowerEdit from './../views/borrows/Edit'
+
+// invest
+import InvestLayout from './../views/invests/Index'
+import InvestList from './../views/invests/List'
+import InvestEdit from './../views/invests/Edit'
+import InvestShow from './../views/invests/Show'
+
+// referral
+import ReferralLayout from './../views/referrals/Index'
+import ReferralList from './../views/referrals/List'
+import ReferralShow from './../views/referrals/Show'
+import ReferralEdit from './../views/referrals/Edit'
+
+// user
+import UserLayout from '../views/users/Layout'
+import UserIndex from '../views/users/Index'
+
+export const pagesRouter = {
+  path: '/admin',
+  name: 'primary',
+  component: Primary,
+  redirect: 'dashboard',
+  children: [
+    {
+      path: 'dashboard',
+      name: 'Dashboard',
+      component: Dashboard
+    },
+    {
+      path: 'borrow',
+      component: BorrowLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Borrow',
+          component: Borrower
+        },
+        {
+          path: 'applicant',
+          name: 'Applicant',
+          component: Applicant
+        },
+        {
+          path: 'rejected',
+          name: 'Rejected',
+          component: Rejected
+        },
+        {
+          path: 'show/:id',
+          name: 'BorrowerShow',
+          component: BorrowerShow
+        },
+        {
+          path: 'edit/:id',
+          name: 'BorrowerEdit',
+          component: BorrowerEdit
+        }
+      ]
+    },
+    {
+      path: 'invest',
+      component: InvestLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Invest',
+          component: InvestList
+        },
+        {
+          path: 'edit/:id',
+          name: 'InvestEdit',
+          component: InvestEdit
+        },
+        {
+          path: 'show/:id',
+          name: 'InvestShow',
+          component: InvestShow
+        }
+      ]
+    },
+    {
+      path: 'referral',
+      component: ReferralLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Referral',
+          component: ReferralList
+        },
+        {
+          path: 'edit/:id',
+          name: 'ReferralEdit',
+          component: ReferralEdit
+        },
+        {
+          path: 'show/:id',
+          name: 'ReferralShow',
+          component: ReferralShow
+        }
+      ]
+    },
+    {
+      path: 'user',
+      name: 'UserLayout',
+      component: UserLayout,
+      redirect: '/',
+      children: [
+        {
+          path: '',
+          name: 'Profile',
+          component: UserIndex
+        }
+      ]
+    }
+  ]
+}

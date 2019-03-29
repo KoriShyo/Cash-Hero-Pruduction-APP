@@ -1,52 +1,130 @@
 {
   "button": {
+    "register": "ចុះឈ្មោះ",
+    "resetPassword": "កំណាត់អក្សរសង្ងាត់ជាថ្មី",
     "signin": "ចូលប្រព័ន្ធ"
+  },
+  "buttons": {
+    "cancel": "ត្រលប់ក្រោយ",
+    "update": "កែប្រែ"
   },
   "dashboard": "កិច្ចការទូទៅ",
   "email": "អ៊ីម៉ែល",
+  "fields": {
+    "address": "អាសយដ្ឋាន",
+    "amount": "ចំនួន",
+    "bankAccountNumber": "លេខគណនេយ្យ",
+    "bankName": "ឈ្មោះធានាគារ",
+    "companyContactName": "ឈ្មោះបុគ្គលិកក្រុមហ៊ុន",
+    "companyContactPhone": "លេខទូរសព្ឌបុគ្គលិកក្រុមហ៊ុន",
+    "companyName": "ឈ្មោះក្រុមហ៊ុន",
+    "createdAt": "កាលបរិច្ឆេទចូលក្នុងប្រព័ន្ធ",
+    "dateOfBirth": "ថ្ងៃខែឆ្នាំកំណើត",
+    "email": "អ៊ីម៉ែល",
+    "emailVerifiedAt": "កាលបរិច្ឆេទបញ្ចក់",
+    "facebookLink": "តណរភ្ជាប់ Facebook",
+    "facebookName": "ឈ្មោះ Facebook",
+    "gender": "ភេទ",
+    "grossMonthlyIncome": "ប្រាក់ចំណូលប្រចាំខែ",
+    "howLongHaveBeenLivingThere": "តើមានរយបេលប៉ុន្មានដែលអ្នករស់នៅទីនោះ",
+    "investType": "ប្រភេទនៃអ្នកវិនិយោគ",
+    "name": "ឈ្មោះ",
+    "nationalIdNumber": "អត្តលេខជាតិ",
+    "note": "កត់ចាំ",
+    "occupation": "តួនាទី",
+    "password": "អក្សរសង្ងាត់",
+    "phone": "លេខទូរស៍ព្ឌ",
+    "refereeName": "Referee name",
+    "refereePhone": "Referee phone",
+    "referredName": "Referred name",
+    "referredPhone": "Referred phone",
+    "relativeContactPhone": "លេខទូរស៍ព្ឌសាច់ញ្ញាត",
+    "relativeName": "ឈ្មោះសាច់ញ្ញិត",
+    "relativeType": "ប្រភេទសាច់ញ្ញិត",
+    "retypePassword": "បញ្ចូលអក្សរសង្ងាត់សារជាថ្មី",
+    "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ",
+    "whyAreYouApplyingForThisLoad": "ហេតិអ្វីអ្នកចង់ខ្ចី"
+  },
   "label": {
+    "back": "ត្រលប់",
+    "changeAvatar": "ប្តូររូបតំណាង",
+    "confirmPassword": "បញ្ជាក់អក្សរសង្ងាត់",
+    "location": "ទីតាំង",
     "mainFeatures": "មុខងារសំខាន់ៗ",
     "mainNavigation": "កិច្ចទូទៅ",
-    "rememberMe": "ចងចំាខ្ញុំ",
+    "oldPassword": "អក្សរសង្ងាត់ចាស់",
+    "password": "អក្សរសង្ងាត់",
+    "profile": "គណនី",
+    "register": "ទៅកាន់ទម្រង់ចុះឈ្មោះ",
     "report": "របាយការណ័",
     "reportManually": "ប្រចាំឆ្នាំ",
     "reportMonthly": "ប្រចាំខែ",
-    "search": "ស្វែងរក"
+    "resetPassword": "កំណាត់អក្សរសង្ងាត់ជាថ្មី",
+    "search": "ស្វែងរក",
+    "signOut": "ចាកចេញ",
+    "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី"
+  },
+  "labels": {
+    "bankInformation": "ព៍ត៏មានអំពីធានាគារ",
+    "borrowerInformation": "ព៍ត៏មានអំពីនៃអ្នកខ្ចី",
+    "employeeInformation": "ព៍ត៏មានអំពីបុគ្គលិក",
+    "relativeInformation": "ព៍ត៏មានអំពីសាច់ញ្ញិត",
+    "socialNetwork": "ព៍ត៏មានអំពីបណ្តាញ"
   },
   "list": {
     "Investors": "អ្នកវិនិយោគ",
+    "applicant": "អ្នកស្នើរសុំខ្ចី",
     "borrowers": "អ្នកកម្ចី",
-    "referral": "អ្នកណែនាំ"
+    "editInvest": "កែប្រែអ្នកវិនិយោគ",
+    "editReferral": "កែប្រែអ្នកណែនាំ",
+    "referral": "អ្នកណែនាំ",
+    "rejected": "អ្នកដែលមិនអនុញ្ញាតអោយខ្ចី",
+    "showInvest": "បង្ហាញអ្នកវិនិយោគ",
+    "showReferral": "បង្ហាញអ្នកណែនាំ"
   },
   "locale": {
     "english": "អង់គ្លេស",
     "khmer": "ខ្មែរ"
   },
   "menu": {
+    "applicant": "ការស្នើរសុំខ្ចី",
     "borrow": "ខ្ចី",
     "dashboard": "កិច្ចទូទៅ",
     "home": "ទំព័រដើម",
     "invest": "វិនិយោគ",
-    "referral": "ណែនាំ"
+    "referral": "ណែនាំ",
+    "rejected": "ការមិនអនុញ្ញាតអោយខ្ចី"
   },
   "password": "លេខសង្ងាត់",
   "profile": {
     "followers": "អ្នកតាមដាន",
     "friends": "មិត្តភក្តី",
-    "sales": "លក់",
-    "signOut": "ចាកចេញ",
-    "title": "ចំណងជើង"
+    "sales": "លក់"
   },
   "string": {
     "login": "ចូលប្រព័ន្ធ"
   },
+  "strings": {
+    "register": "ទម្រង់ចុះឈ្មោះប្រើប្រាស់"
+  },
   "table": {
+    "action": "ប្រតិបត្តិការ",
     "actions": "ប្រតិបត្តិការ",
-    "email": "អ៊ីម៉ែល",
+    "amount": "បរិមាណ",
+    "createdAt": "កាលបរិច្ឆេទ",
+    "dateOfBirth": "ថ្ងៃកំណើត",
     "name": "ឈ្មោះ",
-    "no": "លេខរៀង",
+    "nationalIdNumber": "លេខសម្គាល់ជាតិ",
     "phone": "ទូរស័ព្ធ",
-    "sex": "ភេទ"
+    "refereeName": "Referee Name",
+    "refereePhone": "Referee Phone",
+    "referredName": "Referred Name",
+    "referredPhone": "Referred Phone",
+    "type": "ប្រភេទ"
+  },
+  "user": {
+    "profile": "គណនី",
+    "signOut": "ចាកចេញ"
   },
   "version": "ជំនាន់"
 }

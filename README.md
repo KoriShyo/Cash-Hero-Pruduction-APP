@@ -1,29 +1,39 @@
-# Asora - Box Backend
+# Asora Frontend Box
 
-## Documentation
-> [https://devjin0617.gitbooks.io/vue2-admin-lte-guide/](https://devjin0617.gitbooks.io/vue2-admin-lte-guide/)
-
-## Demo Build Setup
-
-``` bash
-# install dependencies
+## Install project resources
+````
+cd public
 npm install
+````
 
-# serve with hot reload at localhost:8080
-npm run dev
-
-# build for production with minification
-npm run build
-
-# build for production and view the bundle analyzer report
-npm run build --report
-
-# run unit tests: coming soon
-# npm run unit
-
-# run e2e tests: coming soon
-# npm run e2e
-
-# run all tests: coming soon
-# npm test
+## i18n Generate
 ```
+npm run i18n
+```
+
+And then
+```
+npm install
+```
+
+## Compiles and hot-reloads for development
+```
+npm run serve
+```
+
+## Compiles and minifies for production
+```
+npm run build
+```
+
+## Default Dependencies
+ - [@fortawesome/fontawesome-free](https://fontawesome.com/)
+ - [axios](https://github.com/axios/axios)
+ - [bootstrap@4](https://getbootstrap.com)
+ - [bootstrap-vue](https://bootstrap-vue.com)
+ - [vue@2](https://vuejs.org)
+ - [vue-i18n](https://kazupon.github.io/vue-i18n/)
+ - [vue-meta](https://github.com/nuxt/vue-meta)
+ - [vue-router](https://router.vuejs.org/)
+ - [vuex](https://vuex.vuejs.org/)
+
