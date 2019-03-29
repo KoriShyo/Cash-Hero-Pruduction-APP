@@ -1,7 +1,7 @@
 <template>
   <div class="referral">
     <div class="form-group row">
-      <div :class="'col-md-6 ' + (validations !== null && validations.hasOwnProperty('invest_type_id')) ? 'has-error' : null">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('invest_type_id') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.investType') }}</label>
         <select class="form-control"
                 v-model="invest.invest_type_id"
@@ -10,37 +10,57 @@
             <option :value="investType.id">{{ investType.name }}</option>
           </template>
         </select>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('invest_type_id')">
+          {{  validations['invest_type_id'][0] }}
+        </span>
       </div>
-      <div :class="'col-md-6 ' + (validations !== null && validations.hasOwnProperty('name')) ? 'has-error' : null">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.name') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.name"
                :placeholder="$t('fields.name')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('name')">
+          {{  validations['name'][0] }}
+        </span>
       </div>
     </div>
 
     <div class="form-group row">
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.amount') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.amount"
                :placeholder="$t('fields.amount')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('amount')">
+          {{  validations['amount'][0] }}
+        </span>
       </div>
-      <div class="col-md-6">
+      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.phone') }}</label>
         <input type="text"
                class="form-control"
                v-model="invest.phone"
                :placeholder="$t('fields.phone')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('phone')">
+          {{  validations['phone'][0] }}
+        </span>
       </div>
     </div>
 
     <div class="form-group row">
-      <div class="col-md-12">
+      <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('note') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.note') }}</label>
         <textarea class="form-control" rows="4" v-model="invest.note"></textarea>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('note')">
+          {{  validations['note'][0] }}
+        </span>
       </div>
     </div>
 
