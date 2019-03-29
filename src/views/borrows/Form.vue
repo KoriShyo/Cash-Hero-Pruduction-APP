@@ -218,8 +218,13 @@
         <!--action panels-->
         <div class="row">
           <div class="col-md-12">
-            <button v-if="editable" class="btn btn-primary btn-sm btn-update">{{ $t('buttons.update') }}</button>
-            <button class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
+            <button v-if="editable"
+                    @click="onClickUpdate"
+                    class="btn btn-primary btn-sm btn-update margin-right-5">{{ $t('buttons.update') }}
+            </button>
+            <button @click="onClickBack"
+                    class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+            </button>
           </div>
         </div>
       </div>
@@ -250,6 +255,16 @@
             this.borrow = response.data.data
           }
         })
+      },
+      onClickBack () {
+        this.$router.back()
+      },
+      onClickUpdate () {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', this.borrow)
+          .then((response) => {
+            this.$isLoading(false)
+          })
       }
     },
     mounted () {

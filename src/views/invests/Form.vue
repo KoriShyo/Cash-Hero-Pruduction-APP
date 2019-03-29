@@ -1,7 +1,7 @@
 <template>
   <div class="referral">
     <div class="form-group row">
-      <div class="col-md-6">
+      <div :class="'col-md-6 ' + (validations !== null && validations.hasOwnProperty('invest_type_id')) ? 'has-error' : null">
         <label class="required">{{ $t('fields.investType') }}</label>
         <select class="form-control"
                 v-model="invest.invest_type_id"
@@ -11,7 +11,7 @@
           </template>
         </select>
       </div>
-      <div class="col-md-6">
+      <div :class="'col-md-6 ' + (validations !== null && validations.hasOwnProperty('name')) ? 'has-error' : null">
         <label class="required">{{ $t('fields.name') }}</label>
         <input type="text"
                class="form-control"
@@ -76,7 +76,8 @@
           note: null
         },
         id: null,
-        investTypes: []
+        investTypes: [],
+        validations: null
       }
     },
     methods: {
@@ -111,6 +112,9 @@
             if (response.data.code === 1) {
               this.$toastr('success', 'The record was updated', 'Invest')
               this.onClickBack()
+            }
+            if (response.data.code === 0) {
+              this.validations = response.data.message
             }
           })
       }
