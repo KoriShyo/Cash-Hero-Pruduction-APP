@@ -4,31 +4,41 @@
       <p class="text-center">
         <img src="/img/icon.png">
       </p>
-      <!--<a href="javascript:void(0)"><b>{{ appName }}</b></a>-->
     </div>
-    <!-- /.login-logo -->
     <div class="login-box-body">
       <p class="login-box-msg">{{ $t('string.login') }}</p>
-
+      <div v-if="isLoginFail" class="alert alert-danger alert-dismissible" role="alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+          aria-hidden="true">&times;</span></button>
+        {{ $t('stings.usernameOrPasswordIsIncorrect!') }}
+      </div>
       <form action="javascript:void(0)" method="post">
-        <div class="form-group has-feedback">
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
           <input type="email"
                  v-model="credentials.email"
                  class="form-control"
                  :placeholder="$t('email')">
-          <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('email')">
+            {{  validations['email'][0] }}
+          </span>
         </div>
-        <div class="form-group has-feedback">
+        <div
+          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
           <input type="password"
                  class="form-control"
                  v-model="credentials.password"
                  :placeholder="$t('password')">
-          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('password')">
+            {{  validations['password'][0] }}
+          </span>
         </div>
         <div class="row">
           <div class="col-xs-12">
             <button class="btn btn-primary btn-block btn-flat"
-                    @click="onClickLogin">{{ $t('button.signin') }}</button>
+                    @click="onClickLogin">{{ $t('button.signin') }}
+            </button>
             <br/>
             <router-link to="/register">{{ $t('label.register') }}</router-link>
           </div>
@@ -54,7 +64,7 @@
         user: state => state.user.main
       })
     },
-    data () {
+    data() {
       return {
         appName: process.env.VUE_APP_NAME,
         credentials: {
@@ -63,7 +73,9 @@
           password: '',
           client_id: process.env.VUE_APP_CLIENT_ID,
           client_secret: process.env.VUE_APP_CLIENT_SECRET
-        }
+        },
+        validations: null,
+        isLoginFail: false
       }
     },
     methods: {
@@ -73,13 +85,15 @@
         'setUserName',
         'setUserAvatar'
       ]),
-      onClickLogin (e) {
+      onClickLogin(e) {
         e.preventDefault()
         this.$isLoading(true)
+        this.validations = null
+        this.isLoginFail = false
         this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
           .then((response) => {
+            this.$isLoading(false)
             if (response.data.code === 1) {
-              this.$isLoading(false)
               var result = response.data.data
               var token = result.token_type + ' ' + result.access_token
               localStorage.setItem('token', token)
@@ -93,10 +107,16 @@
                 path: localStorage.getItem('fromRoutePath')
               })
             }
+            if (response.data.code === 402) {
+              this.validations = response.data.messages
+            }
           }).catch((error) => {
-            console.log(error)
-            this.$isLoading(false)
-          })
+          if (error.response.status === 401) {
+            this.isLoginFail = true
+          }
+          console.log(error.response.status)
+          this.$isLoading(false)
+        })
       }
     }
   }
@@ -106,6 +126,7 @@
   .login-box {
     box-shadow: 0px 10px 30px 5px #ddd;
   }
+
   .login-logo {
     padding: 20px;
     border-bottom: 1px solid #ddd;
@@ -113,9 +134,11 @@
     align-content: center;
     justify-content: center;
   }
+
   .login-logo a {
     color: #fff !important;
   }
+
   .login-logo img {
     max-width: 70%;
   }
