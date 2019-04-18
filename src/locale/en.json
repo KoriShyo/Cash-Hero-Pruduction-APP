@@ -79,10 +79,6 @@
     "showInvest": "Show invest", 
     "showReferral": "Show referral"
   }, 
-  "locale": {
-    "english": "English", 
-    "khmer": "Khmer"
-  }, 
   "menu": {
     "applicant": "Applicant", 
     "borrow": "Borrow", 
@@ -92,10 +88,8 @@
     "rejected": "Rejected"
   }, 
   "password": "Password", 
-  "profile": {
-    "followers": "Followers", 
-    "friends": "Friends", 
-    "sales": "Sales"
+  "stings": {
+    "usernameOrPasswordIsIncorrect!": "Username or password is incorrect!"
   }, 
   "string": {
     "login": "Login"
