@@ -60,6 +60,11 @@
             <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('interest-rate') ? 'active' : ''">
+          <router-link :to="{name: 'InterestRate'}">
+            <i class="fa fa-money"></i> <span>{{ $t('menu.interestRate') }}</span>
+          </router-link>
+        </li>
       </ul>
     </section>
     <!-- /.sidebar -->

@@ -22,6 +22,13 @@ import ReferralList from './../views/referrals/List'
 import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
 
+// interest rate
+import InterestRateLayout from './../views/interest-rate/Index'
+import InterestRateList from './../views/interest-rate/List'
+import InterestRateShow from './../views/interest-rate/Show'
+import InterestRateEdit from './../views/interest-rate/Edit'
+import InterestRateCreate from './../views/interest-rate/Create'
+
 // user
 import UserLayout from '../views/users/Layout'
 import UserIndex from '../views/users/Index'
@@ -110,6 +117,33 @@ export const pagesRouter = {
           path: 'show/:id',
           name: 'ReferralShow',
           component: ReferralShow
+        }
+      ]
+    },
+    {
+      path: 'interest-rate',
+      component: InterestRateLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'InterestRate',
+          component: InterestRateList
+        },
+        {
+          path: 'edit/:id',
+          name: 'InterestRateEdit',
+          component: InterestRateEdit
+        },
+        {
+          path: 'create',
+          name: 'InterestRateCreate',
+          component: InterestRateCreate
+        },
+        {
+          path: 'show/:id',
+          name: 'InterestRateShow',
+          component: InterestRateShow
         }
       ]
     },

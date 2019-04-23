@@ -32,6 +32,7 @@
     "note": "Note", 
     "occupation": "Occupation", 
     "password": "Password", 
+    "percentage": "Percentage", 
     "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
@@ -43,6 +44,9 @@
     "retypePassword": "Retype password", 
     "updatedAt": "Updated at", 
     "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
+  }, 
+  "interestRate": {
+    "newInterestRate": "New interest rate"
   }, 
   "label": {
     "back": "Back", 
@@ -72,10 +76,13 @@
     "Investors": " investors", 
     "applicant": "Applicant", 
     "borrowers": "Borrowers", 
+    "createInterestRate": "Create interest rate", 
     "editInvest": "Edit invest", 
     "editReferral": "Edit referral", 
+    "interestRate": "Interest rate", 
     "referral": "Referral", 
     "rejected": "Rejected", 
+    "showInterestRate": "Show interest rate", 
     "showInvest": "Show invest", 
     "showReferral": "Show referral"
   }, 
@@ -83,6 +90,7 @@
     "applicant": "Applicant", 
     "borrow": "Borrow", 
     "dashboard": "Dashboard", 
+    "interestRate": "Interest rate", 
     "invest": "Invest", 
     "referral": "Referral", 
     "rejected": "Rejected"
@@ -100,11 +108,13 @@
   "table": {
     "action": "Action", 
     "actions": "Actions", 
+    "active": "Active", 
     "amount": "Amount", 
     "createdAt": "Created at", 
     "dateOfBirth": "Date of birth", 
     "name": "Name", 
     "nationalIdNumber": "National id number", 
+    "percentage": "Percentage", 
     "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
