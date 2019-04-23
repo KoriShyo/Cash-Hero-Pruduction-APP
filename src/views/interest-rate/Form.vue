@@ -4,7 +4,7 @@
       <div
         :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.percentage') }}</label>
-        <input type="text"
+        <input type="number"
                class="form-control"
                v-model="interestRate.percentage"
                :placeholder="$t('fields.percentage')"/>

@@ -2,7 +2,7 @@
   <div class="invest">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.createInvest') }}</h3>
+        <h3 class="box-title">{{ $t('list.createInterestRate') }}</h3>
       </div>
       <div class="box-body">
         <invest-form/>

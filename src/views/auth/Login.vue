@@ -114,10 +114,12 @@
           if (error.response.status === 401) {
             this.isLoginFail = true
           }
-          console.log(error.response.status)
           this.$isLoading(false)
         })
       }
+    },
+    mounted () {
+      this.$isLoading(false)
     }
   }
 </script>
