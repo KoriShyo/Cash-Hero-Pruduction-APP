@@ -17,8 +17,9 @@
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.start') }}</th>
+              <th>{{ $t('table.end') }}</th>
               <th>{{ $t('table.percentage') }}</th>
-              <!--<th>{{ $t('table.active') }}</th>-->
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
             </tr>
@@ -111,8 +112,9 @@
           url: process.env.VUE_APP_API + '/api/v1/interest-rate'
         },
         columns: [
+          {data: 'start', name: 'start'},
+          {data: 'end', name: 'end'},
           {data: 'percentage', name: 'percentage'},
-          // {data: 'active', name: 'active'},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
         ]
@@ -126,6 +128,16 @@
       })
       $(document).on('click', '.interest-rate-mark-as-active', function () {
         self.markAsActiveInterestRate($(this).attr('data-interest-rate'), true)
+      })
+
+      $(document).on('click', '.interest-rate-edit', function () {
+        var id = $(this).attr('data-interest-rate')
+        self.$router.push({
+          name: 'InterestRateEdit',
+          params: {
+            id: id
+          }
+        })
       })
     }
   }
