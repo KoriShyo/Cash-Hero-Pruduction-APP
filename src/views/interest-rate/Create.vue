@@ -5,21 +5,20 @@
         <h3 class="box-title">{{ $t('list.createInterestRate') }}</h3>
       </div>
       <div class="box-body">
-        <invest-form/>
+        <interest-rate-form/>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-  import InvestForm from './Form'
-
+  import InterestRateForm from "./Form";
   export default {
-    name: 'EditInvest',
-    components: {InvestForm},
+    name: 'NewInterestRate',
+    components: {InterestRateForm},
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Invest'
+      titleTemplate: '%s | New interest rate'
     }
   }
 </script>

@@ -15,11 +15,11 @@
   import InvestForm from './Form'
 
   export default {
-    name: 'EditInvest',
+    name: 'EditInterestRate',
     components: {InvestForm},
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Invest'
+      titleTemplate: '%s | Edit interest rate'
     }
   }
 </script>
