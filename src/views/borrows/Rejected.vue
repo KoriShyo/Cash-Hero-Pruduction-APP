@@ -85,7 +85,10 @@
         ],
         order: [
           [4, 'desc']
-        ]
+        ],
+        language: {
+          url: `/locale/${localStorage.getItem('locale')}.json`
+        }
       })
 
       $(document).on('click', '.borrow-delete', function (e) {

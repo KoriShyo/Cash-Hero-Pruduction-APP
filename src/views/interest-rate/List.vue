@@ -117,7 +117,11 @@
           {data: 'percentage', name: 'percentage'},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
-        ]
+        ],
+        order: [[2, 'desc']],
+        language: {
+          url: `/locale/${localStorage.getItem('locale')}.json`
+        }
       })
 
       $(document).on('click', '.interest-rate-delete', function () {

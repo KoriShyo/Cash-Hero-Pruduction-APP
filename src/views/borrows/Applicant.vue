@@ -120,7 +120,10 @@
           ],
           order: [
             [4, 'desc']
-          ]
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          }
         })
         $(document).on('click', '.borrow-approved', function (e) {
           self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved')
