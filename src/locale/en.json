@@ -6,6 +6,7 @@
   }, 
   "buttons": {
     "cancel": "Cancel", 
+    "save": "Save", 
     "update": "Update"
   }, 
   "email": "contact@yourwebsite.com", 
@@ -21,6 +22,7 @@
     "dateOfBirth": "Date of birth", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
+    "end": "End", 
     "facebookLink": "Facebook link", 
     "facebookName": "Facebook name", 
     "gender": "Gender", 
@@ -42,6 +44,7 @@
     "relativeName": "Relative name", 
     "relativeType": "Relative type", 
     "retypePassword": "Retype password", 
+    "start": "Start", 
     "updatedAt": "Updated at", 
     "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
   }, 
@@ -108,10 +111,10 @@
   "table": {
     "action": "Action", 
     "actions": "Actions", 
-    "active": "Active", 
     "amount": "Amount", 
     "createdAt": "Created at", 
     "dateOfBirth": "Date of birth", 
+    "end": "End", 
     "name": "Name", 
     "nationalIdNumber": "National id number", 
     "percentage": "Percentage", 
@@ -120,6 +123,7 @@
     "refereePhone": "Referee phone", 
     "referredName": "Referred name", 
     "referredPhone": "Referred phone", 
+    "start": "Start", 
     "type": "Type"
   }, 
   "user": {

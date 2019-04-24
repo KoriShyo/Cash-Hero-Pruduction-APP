@@ -2,7 +2,33 @@
   <div class="interest-rate">
     <div class="form-group row">
       <div
-        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
+        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')">
+        <label class="required">{{ $t('fields.start') }}</label>
+        <input type="number"
+               class="form-control"
+               v-model="interestRate.start"
+               :placeholder="$t('fields.start')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('start')">
+          {{  validations['start'][0] }}
+        </span>
+      </div>
+
+      <div
+        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')">
+        <label class="required">{{ $t('fields.end') }}</label>
+        <input type="number"
+               class="form-control"
+               v-model="interestRate.end"
+               :placeholder="$t('fields.end')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('end')">
+          {{  validations['end'][0] }}
+        </span>
+      </div>
+
+      <div
+        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('percentage') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.percentage') }}</label>
         <input type="number"
                class="form-control"
@@ -19,7 +45,7 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
-                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}
+                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.save') }}
           </button>
         </template>
         <button @click="onClickBack"
@@ -42,7 +68,9 @@
     data() {
       return {
         interestRate: {
-          percentage: null
+          percentage: null,
+          start: null,
+          end: null
         },
         id: null,
         validations: null
@@ -67,13 +95,28 @@
               this.validations = response.data.message
             }
           })
+      },
+      getInterestRate() {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/get-interest-rate', {
+          id: this.$route.params.id
+        })
+          .then((response) => {
+            this.$isLoading(false)
+            if (response.data.code === 1 && response.data.data !== null) {
+              this.interestRate = response.data.data
+            }
+          })
       }
     },
     mounted() {
       this.$nextTick(() => {
-        this.id = this.$route.params.id
         if (!this.editable) {
           $('input').attr('disabled', 'disabled')
+        }
+
+        if (this.$route.params.hasOwnProperty('id')) {
+          this.getInterestRate()
         }
       })
     }

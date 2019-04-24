@@ -6,6 +6,7 @@
   },
   "buttons": {
     "cancel": "ត្រលប់ក្រោយ",
+    "save": "រក្សាទុក",
     "update": "កែប្រែ"
   },
   "email": "អ៊ីម៉ែល",
@@ -21,6 +22,7 @@
     "dateOfBirth": "ថ្ងៃខែឆ្នាំកំណើត",
     "email": "អ៊ីម៉ែល",
     "emailVerifiedAt": "កាលបរិច្ឆេទបញ្ចក់",
+    "end": "ចំនួនបញ្ចប់",
     "facebookLink": "តណរភ្ជាប់ Facebook",
     "facebookName": "ឈ្មោះ Facebook",
     "gender": "ភេទ",
@@ -42,6 +44,7 @@
     "relativeName": "ឈ្មោះសាច់ញ្ញិត",
     "relativeType": "ប្រភេទសាច់ញ្ញិត",
     "retypePassword": "បញ្ចូលអក្សរសង្ងាត់សារជាថ្មី",
+    "start": "ចំនួនចាប់ផ្តើម",
     "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ",
     "whyAreYouApplyingForThisLoad": "ហេតិអ្វីអ្នកចង់ខ្ចី"
   },
@@ -108,10 +111,10 @@
   "table": {
     "action": "ប្រតិបត្តិការ",
     "actions": "ប្រតិបត្តិការ",
-    "active": "សកម្ម",
     "amount": "បរិមាណ",
     "createdAt": "កាលបរិច្ឆេទ",
     "dateOfBirth": "ថ្ងៃកំណើត",
+    "end": "ចំនួនបញ្ចប់",
     "name": "ឈ្មោះ",
     "nationalIdNumber": "លេខសម្គាល់ជាតិ",
     "percentage": "ភាគរយ",
@@ -120,6 +123,7 @@
     "refereePhone": "Referee Phone",
     "referredName": "Referred Name",
     "referredPhone": "Referred Phone",
+    "start": "ចំនួនចាប់ផ្តើម",
     "type": "ប្រភេទ"
   },
   "user": {
