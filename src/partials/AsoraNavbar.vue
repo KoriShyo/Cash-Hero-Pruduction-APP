@@ -35,33 +35,38 @@
           </router-link>
         </li>
         <li class="header">{{ $t('label.mainFeatures') }}</li>
-        <li :class="$route.name === 'Borrow' ? 'active' : ''">
-          <router-link :to="{name: 'Borrow'}">
-            <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrow') }}</span>
-          </router-link>
-        </li>
         <li :class="$route.path.includes('applicant') ? 'active' : ''">
-          <router-link :to="{name: 'Applicant'}">
+          <router-link to="/admin/borrow/applicant">
             <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
+        <li :class="$route.name === 'Borrower' ? 'active' : ''">
+          <router-link to="/admin/borrow/borrower">
+            <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrower') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('rejected') ? 'active' : ''">
-          <router-link :to="{name: 'Rejected'}">
+          <router-link to="/admin/borrow/rejected">
             <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('loan') ? 'active' : ''">
+          <router-link to="/admin/loan">
+            <i class="fa fa-leaf"></i> <span>{{ $t('menu.loan') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('invest') ? 'active' : ''">
-          <router-link :to="{name: 'Invest'}">
+          <router-link to="/admin/invest">
             <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('referral') ? 'active' : ''">
-          <router-link :to="{name: 'Referral'}">
+          <router-link to="/admin/referral">
             <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('interest-rate') ? 'active' : ''">
-          <router-link :to="{name: 'InterestRate'}">
+          <router-link to="/admin/interest-rate">
             <i class="fa fa-money"></i> <span>{{ $t('menu.interestRate') }}</span>
           </router-link>
         </li>
