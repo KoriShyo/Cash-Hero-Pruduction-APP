@@ -29,10 +29,10 @@
 <script>
   var oTable = null
   export default {
-    name: 'Applicant',
+    name: 'Borrower',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Applicant'
+      titleTemplate: '%s | Borrower'
     },
     methods: {
       onClickDeleteRecord (recordId) {
@@ -107,6 +107,14 @@
           name: 'BorrowerEdit',
           params: {
             id: $(this).attr('data-borrow')
+          }
+        })
+      })
+      $(document).on('click', '.borrow-new-loan', function () {
+        self.$router.push({
+          name: 'NewLoan',
+          params: {
+            borrowerId: $(this).attr('data-borrow')
           }
         })
       })

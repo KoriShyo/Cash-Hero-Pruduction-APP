@@ -83,6 +83,7 @@
     "editInvest": "Edit invest", 
     "editReferral": "Edit referral", 
     "interestRate": "Interest rate", 
+    "loan": "Loan", 
     "referral": "Referral", 
     "rejected": "Rejected", 
     "showInterestRate": "Show interest rate", 
@@ -91,10 +92,11 @@
   }, 
   "menu": {
     "applicant": "Applicant", 
-    "borrow": "Borrow", 
+    "borrower": "Borrower", 
     "dashboard": "Dashboard", 
     "interestRate": "Interest rate", 
     "invest": "Invest", 
+    "loan": "Loan", 
     "referral": "Referral", 
     "rejected": "Rejected"
   }, 
@@ -112,6 +114,7 @@
     "action": "Action", 
     "actions": "Actions", 
     "amount": "Amount", 
+    "borrower": "Borrower", 
     "createdAt": "Created at", 
     "dateOfBirth": "Date of birth", 
     "end": "End", 

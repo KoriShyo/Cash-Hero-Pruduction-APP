@@ -9,6 +9,7 @@ import Applicant from './../views/borrows/Applicant'
 import Rejected from './../views/borrows/Rejected'
 import BorrowerShow from './../views/borrows/Show'
 import BorrowerEdit from './../views/borrows/Edit'
+import NewLoan from './../views/borrows/NewLoan'
 
 // invest
 import InvestLayout from './../views/invests/Index'
@@ -28,6 +29,10 @@ import InterestRateList from './../views/interest-rate/List'
 import InterestRateShow from './../views/interest-rate/Show'
 import InterestRateEdit from './../views/interest-rate/Edit'
 import InterestRateCreate from './../views/interest-rate/Create'
+
+// loan
+import LoanLayout from './../views/loan/Index'
+import LoanList from './../views/loan/List'
 
 // user
 import UserLayout from '../views/users/Layout'
@@ -50,8 +55,8 @@ export const pagesRouter = {
       redirect: '',
       children: [
         {
-          path: '',
-          name: 'Borrow',
+          path: 'borrower',
+          name: 'Borrower',
           component: Borrower
         },
         {
@@ -73,6 +78,23 @@ export const pagesRouter = {
           path: 'edit/:id',
           name: 'BorrowerEdit',
           component: BorrowerEdit
+        },
+        {
+          path: 'new-loan/:borrowerId',
+          name: 'NewLoan',
+          component: NewLoan
+        }
+      ]
+    },
+    {
+      path: 'loan',
+      component: LoanLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Loan',
+          component: LoanList
         }
       ]
     },
