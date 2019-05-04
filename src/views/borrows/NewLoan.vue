@@ -1,27 +1,28 @@
 <template>
   <div class="loan">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="form-referral">
-          <div class="form-group row">
-            <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
-              <label class="required">{{ $t('fields.amount') }}</label>
-              <input type="text"
-                     class="form-control"
-                     v-model="loan.amount"
-                     :placeholder="$t('fields.amount')"/>
-              <span class="label-error"
-                    v-if="validations !== null && validations.hasOwnProperty('amount')">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('label.newLoan') }}</h3>
+      </div>
+      <div class="box-body">
+        <div class="form-group row">
+          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
+            <label class="required">{{ $t('fields.amount') }}</label>
+            <input type="text"
+                   class="form-control"
+                   v-model="loan.amount"
+                   :placeholder="$t('fields.amount')"/>
+            <span class="label-error"
+                  v-if="validations !== null && validations.hasOwnProperty('amount')">
                     {{  validations['amount'][0] }}
               </span>
-            </div>
           </div>
+        </div>
 
-          <div class="form-group row">
-            <div class="col-md-12">
-              <button class="btn btn-primary btn-sm"
-                      @click="newLoan">{{ $t('buttons.save') }}</button>
-            </div>
+        <div class="form-group row">
+          <div class="col-md-12">
+            <button class="btn btn-primary btn-sm"
+                    @click="newLoan">{{ $t('buttons.save') }}</button>
           </div>
         </div>
       </div>
