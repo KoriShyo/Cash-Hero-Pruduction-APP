@@ -63,7 +63,7 @@
         },
         columns: [
           {data: 'borrower.id', name: 'borrower.id'},
-          {data: 'borrower.loan_id', name: 'borrower.loan_id'},
+          {data: 'loan_id', name: 'loan_id'},
           {data: 'borrower.name', name: 'borrower.name'},
           {data: 'amount', name: 'amount'},
           {data: 'start', name: 'start', searchable: false, orderable: false},
