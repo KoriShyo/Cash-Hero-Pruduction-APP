@@ -65,9 +65,15 @@
             <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('interest-rate') ? 'active' : ''">
-          <router-link to="/admin/interest-rate">
-            <i class="fa fa-money"></i> <span>{{ $t('menu.interestRate') }}</span>
+        <li class="header">{{ $t('label.interestRate') }}</li>
+        <li :class="$route.path.includes('pay-day-interest-rate') ? 'active' : ''">
+          <router-link to="/admin/pay-day-interest-rate">
+            <i class="fa fa-money"></i> <span>{{ $t('menu.payDayLoan') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('personal-interest-rate') ? 'active' : ''">
+          <router-link to="/admin/personal-interest-rate">
+            <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoan') }}</span>
           </router-link>
         </li>
       </ul>

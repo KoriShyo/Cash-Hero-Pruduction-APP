@@ -58,7 +58,7 @@
 
 <script>
   export default {
-    name: 'InterestRateForm',
+    name: 'PayDayLoanInterestRateForm',
     props: {
       editable: {
         type: Boolean,

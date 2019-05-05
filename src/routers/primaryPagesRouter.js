@@ -24,11 +24,18 @@ import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
 
 // interest rate
-import InterestRateLayout from './../views/interest-rate/Index'
-import InterestRateList from './../views/interest-rate/List'
-import InterestRateShow from './../views/interest-rate/Show'
-import InterestRateEdit from './../views/interest-rate/Edit'
-import InterestRateCreate from './../views/interest-rate/Create'
+import InterestRateLayout from './../views/payDayLoanInterestRate/Index'
+import InterestRateList from './../views/payDayLoanInterestRate/List'
+import InterestRateShow from './../views/payDayLoanInterestRate/Show'
+import InterestRateEdit from './../views/payDayLoanInterestRate/Edit'
+import InterestRateCreate from './../views/payDayLoanInterestRate/Create'
+
+// interest rate personal
+import PersonalLoanInterestRateLayout from './../views/personalLoanInterestRate/Index'
+import PersonalLoanInterestRateList from './../views/personalLoanInterestRate/List'
+import PersonalLoanInterestRateShow from './../views/personalLoanInterestRate/Show'
+import PersonalLoanInterestRateEdit from './../views/personalLoanInterestRate/Edit'
+import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/Create'
 
 // loan
 import LoanLayout from './../views/loan/Index'
@@ -143,7 +150,7 @@ export const pagesRouter = {
       ]
     },
     {
-      path: 'interest-rate',
+      path: 'pay-day-interest-rate',
       component: InterestRateLayout,
       redirect: '',
       children: [
@@ -166,6 +173,33 @@ export const pagesRouter = {
           path: 'show/:id',
           name: 'InterestRateShow',
           component: InterestRateShow
+        }
+      ]
+    },
+    {
+      path: 'personal-interest-rate',
+      component: PersonalLoanInterestRateLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'PersonalLoanInterestRateList',
+          component: PersonalLoanInterestRateList
+        },
+        {
+          path: 'edit/:id',
+          name: 'PersonalLoanInterestRateEdit',
+          component: PersonalLoanInterestRateEdit
+        },
+        {
+          path: 'create',
+          name: 'PersonalLoanInterestRateCreate',
+          component: PersonalLoanInterestRateCreate
+        },
+        {
+          path: 'show/:id',
+          name: 'PersonalLoanInterestRateShow',
+          component: PersonalLoanInterestRateShow
         }
       ]
     },

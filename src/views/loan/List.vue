@@ -8,13 +8,12 @@
         <table id="loan-table" class="table table-hover table-striped table-bordered">
           <thead>
           <tr>
-            <th>{{ $t('table.id') }}</th>
             <th>{{ $t('table.loanId') }}</th>
+            <th>{{ $t('table.borrowerId') }}</th>
             <th>{{ $t('table.borrower') }}</th>
             <th>{{ $t('table.amount') }}</th>
             <th>{{ $t('table.lendingDate') }}</th>
             <th>{{ $t('table.refundDate') }}</th>
-            <!--<th>{{ $t('table.createdAt') }}</th>-->
             <th>{{ $t('table.action') }}</th>
           </tr>
           </thead>
@@ -62,13 +61,12 @@
           url: process.env.VUE_APP_API + '/api/v1/loan'
         },
         columns: [
-          {data: 'borrower.id', name: 'borrower.id'},
           {data: 'loan_id', name: 'loan_id'},
+          {data: 'borrower.borrower_id', name: 'borrower.borrower_id'},
           {data: 'borrower.name', name: 'borrower.name'},
           {data: 'amount', name: 'amount'},
           {data: 'start', name: 'start', searchable: false, orderable: false},
           {data: 'end', name: 'end', searchable: false, orderable: false},
-          // {data: 'created_at', name: 'created_at', searchable: false, orderable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
         ],
         language: {
