@@ -9,6 +9,7 @@
           <table id="borrow-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.borrowerId') }}</th>
               <th>{{ $t('table.name') }}</th>
               <th>{{ $t('table.phone') }}</th>
               <th>{{ $t('table.nationalIdNumber') }}</th>
@@ -76,6 +77,7 @@
           }
         },
         columns: [
+          {data: 'borrower_id', name: 'borrower_id'},
           {data: 'name', name: 'name'},
           {data: 'phone', name: 'phone'},
           {data: 'national_id_number', name: 'national_id_number'},

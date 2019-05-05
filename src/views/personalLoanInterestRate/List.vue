@@ -2,18 +2,18 @@
   <div class="invest">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.interestRate') }}</h3>
+        <h3 class="box-title">{{ $t('list.personalLoanInterestRate') }}</h3>
         <div class="box-tools pull-right">
-          <router-link :to="{name: 'InterestRateCreate'}"
+          <router-link :to="{name: 'PersonalLoanInterestRateCreate'}"
                   class="btn btn-primary btn-sm"
                   data-widget="remove">
-            <i class="fa fa-plus-circle"></i> {{ $t('interestRate.newInterestRate') }}
+            <i class="fa fa-plus-circle"></i> {{ $t('personalLoanInterestRate.newInterestRate') }}
           </router-link>
         </div>
       </div>
       <div class="box-body">
         <div class="table-responsive">
-          <table id="interest-rate-table"
+          <table id="personal-loan-interest-rate-table"
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
@@ -36,10 +36,10 @@
 <script>
   var oTable = null
   export default {
-    name: 'InterestRate',
+    name: 'PersonalLoanInterestRate',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Interest rate'
+      titleTemplate: 'Personal Loan Interest rate | %s'
     },
     methods: {
       refreshDataTable () {
@@ -57,7 +57,7 @@
           confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
           if (result.value) {
-            self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/delete', {id: id})
+            self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/delete', {id: id})
               .then((response) => {
                 if (response.data.code === 1) {
                   self.refreshDataTable()
@@ -103,13 +103,13 @@
     },
     mounted () {
       var self = this
-      oTable = $('#interest-rate-table').DataTable({
+      oTable = $('#personal-loan-interest-rate-table').DataTable({
         stateSave: true,
         processing: true,
         serverSide: true,
         ajax: {
           method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/interest-rate'
+          url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
         },
         columns: [
           {data: 'start', name: 'start'},
@@ -137,7 +137,7 @@
       $(document).on('click', '.interest-rate-edit', function () {
         var id = $(this).attr('data-interest-rate')
         self.$router.push({
-          name: 'InterestRateEdit',
+          name: 'PersonalLoanInterestRateEdit',
           params: {
             id: id
           }

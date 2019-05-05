@@ -4,7 +4,7 @@
 
 <script>
   export default {
-    name: 'InterestRateLayout'
+    name: 'PersonalInterestRateLayout'
   }
 </script>
 
