@@ -3,7 +3,7 @@
       <div class="col-md-12">
         <div class="row" v-if="items !== null">
           <cash-hero-info-box :title="$t('menu.applicant')"
-                              info-box-type="bg-red"
+                              info-box-type="bg-teal"
                               icon="fa fa-users"
                               symbol=""
                               :number="items['borrowers']['applicant']"/>
