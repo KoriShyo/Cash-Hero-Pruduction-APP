@@ -55,6 +55,7 @@
     "back": "ត្រលប់",
     "changeAvatar": "ប្តូររូបតំណាង",
     "confirmPassword": "បញ្ជាក់អក្សរសង្ងាត់",
+    "exportAsExcel": "Export as excel",
     "interestRate": "Interest rate",
     "location": "ទីតាំង",
     "mainFeatures": "មុខងារសំខាន់ៗ",
@@ -67,7 +68,10 @@
     "report": "របាយការណ័",
     "resetPassword": "កំណាត់អក្សរសង្ងាត់ជាថ្មី",
     "search": "ស្វែងរក",
+    "showCustomRows": "Show custom rows",
     "signOut": "ចាកចេញ",
+    "totalRecords": "ចំនួនសរុប",
+    "types": "ប្រភេទ",
     "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី"
   },
   "labels": {
@@ -129,6 +133,7 @@
     "borrowerId": "លេខសម្គាល់អ្នកកម្ចី",
     "createdAt": "កាលបរិច្ឆេទ",
     "dateOfBirth": "ថ្ងៃកំណើត",
+    "duration": "រយៈពេលនៃកម្ចី",
     "end": "ចំនួនបញ្ចប់",
     "lendingDate": "កាលបរិច្ឆេទផ្តល់ប្រាក់កម្ចី",
     "loanId": "លេខសម្គាល់កម្ចីប្រាក់",
@@ -138,8 +143,8 @@
     "phone": "ទូរស័ព្ធ",
     "refereeName": "ឈ្មោះអ្នកដែលត្រូវណែនាំ",
     "refereePhone": "លេខទូរសព្ឌអ្នកដែលត្រូវបានណែនាំ",
-    "referredName": "ឈ្មោះអ្នកណែនាំ",
-    "referredPhone": "លេខទូរសព្ឌអ្នកណែនាំ",
+    "referrerName": "ឈ្មោះអ្នកណែនាំ",
+    "referrerPhone": "ទូរស័ព្ទរបស់អ្នកណែនាំ",
     "refundDate": "កាលបរិច្ឆេទសងវិញ",
     "start": "ចំនួនចាប់ផ្តើម",
     "type": "ប្រភេទ"

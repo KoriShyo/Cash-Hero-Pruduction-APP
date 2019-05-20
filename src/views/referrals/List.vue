@@ -11,8 +11,8 @@
             <tr>
               <th>{{ $t('table.refereeName') }}</th>
               <th>{{ $t('table.refereePhone') }}</th>
-              <th>{{ $t('table.referredName') }}</th>
-              <th>{{ $t('table.referredPhone') }}</th>
+              <th>{{ $t('table.referrerName') }}</th>
+              <th>{{ $t('table.referrerPhone') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
             </tr>
