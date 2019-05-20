@@ -68,6 +68,8 @@
     "resetPassword": "Reset password", 
     "search": "Search", 
     "signOut": "Sign out", 
+    "totalRecords": "Total records", 
+    "types": "Types", 
     "uploadYourAvatar": "Upload your avatar"
   }, 
   "labels": {

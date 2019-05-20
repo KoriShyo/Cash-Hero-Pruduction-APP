@@ -3,6 +3,11 @@
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.applicant') }}</h3>
+        <div class="pull-right box-tools">
+          <a :href="`${baseUrl}/export`" class="btn btn-info btn-sm">
+            <i class="fa fa-file-excel-o"></i> Export as Excel
+          </a>
+        </div>
       </div>
       <div class="box-body">
         <div class="table-responsive">

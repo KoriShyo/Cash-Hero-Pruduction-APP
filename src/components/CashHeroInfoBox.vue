@@ -1,7 +1,7 @@
 <template>
   <div class="col-md-3 col-sm-6 col-xs-12">
     <div class="info-box">
-      <span :class="'info-box-icon ' + infoBoxType"><i class="fa fa-area-chart"></i></span>
+      <span :class="'info-box-icon ' + infoBoxType"><i :class="icon"></i></span>
 
       <div class="info-box-content">
         <span class="info-box-text">{{ title }}</span>
@@ -40,6 +40,10 @@
       symbol: {
         type: String,
         default: '%'
+      },
+      icon: {
+        type: String,
+        default: 'fa fa-area-chart'
       }
     }
   }
