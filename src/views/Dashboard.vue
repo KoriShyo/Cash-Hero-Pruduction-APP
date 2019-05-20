@@ -1,23 +1,27 @@
 <template>
     <div class="row">
       <div class="col-md-12">
-        <div class="row">
-          <template v-for="(item, key) in items">
-            <template v-if="Object.keys(item).length > 0">
-              <template v-for="(subItem, subKey) in item">
-                <cash-hero-info-box :title="key"
-                                    info-box-type="bg-red"
-                                    :sub-title="subKey"
-                                    symbol=""
-                                    :number="subItem"/>
-              </template>
-            </template>
-            <template v-else>
-              <cash-hero-info-box :title="key"
-                                  symbol=""
-                                  :number="item"/>
-            </template>
-          </template>
+        <div class="row" v-if="items !== null">
+          <cash-hero-info-box :title="$t('menu.applicant')"
+                              info-box-type="bg-red"
+                              icon="fa fa-users"
+                              symbol=""
+                              :number="items['borrowers']['applicant']"/>
+          <cash-hero-info-box :title="$t('menu.borrower')"
+                              info-box-type="bg-blue"
+                              icon="fa fa-address-book"
+                              symbol=""
+                              :number="items['borrowers']['client']"/>
+          <cash-hero-info-box :title="$t('menu.invest')"
+                              icon="fa fa-vcard-o"
+                              info-box-type="bg-green"
+                              symbol=""
+                              :number="items['invests']"/>
+          <cash-hero-info-box :title="$t('menu.referral')"
+                              icon="fa fa-paper-plane"
+                              info-box-type="bg-yellow"
+                              symbol=""
+                              :number="items['referrals']"/>
         </div>
 
         <div class="row">
@@ -55,33 +59,33 @@
                       <table class="table table-bordered table-striped table-hover">
                         <thead>
                         <tr>
-                          <th>Types</th>
-                          <th>Total Records</th>
+                          <th>{{ $t('label.types') }}</th>
+                          <th>{{ $t('label.totalRecords') }}</th>
                         </tr>
                         </thead>
                         <tbody>
                         <template v-if="filterItems !== null">
                           <tr>
-                            <td>Borrow Pending</td>
+                            <td>{{ $t('menu.applicant') }}</td>
                             <td>{{ filterItems.borrows_pending }}</td>
                           </tr>
                           <tr>
-                            <td>Borrow Approved</td>
+                            <td>{{ $t('menu.borrower') }}</td>
                             <td>{{ filterItems.borrows_approved }}</td>
                           </tr>
 
                           <tr>
-                            <td>Borrow Rejected</td>
+                            <td>{{ $t('menu.rejected') }}</td>
                             <td>{{ filterItems.borrows_rejected }}</td>
                           </tr>
 
                           <tr>
-                            <td>Invest</td>
+                            <td>{{ $t('menu.invest') }}</td>
                             <td>{{ filterItems.invests }}</td>
                           </tr>
 
                           <tr>
-                            <td>Referral</td>
+                            <td>{{ $t('menu.referral') }}</td>
                             <td>{{ filterItems.referrals }}</td>
                           </tr>
                         </template>
