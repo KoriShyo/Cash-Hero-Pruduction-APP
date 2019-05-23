@@ -3,6 +3,11 @@
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.rejected') }}</h3>
+        <div class="pull-right box-tools">
+          <a :href="`${baseUrl}/export/rejected`" class="btn btn-info btn-sm">
+            <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+          </a>
+        </div>
       </div>
       <div class="box-body">
         <div class="table-responsive">
@@ -10,9 +15,12 @@
             <thead>
             <tr>
               <th>{{ $t('table.name') }}</th>
+              <th>{{ $t('table.amount') }}</th>
+              <th>{{ $t('table.duration') }}</th>
+              <th>{{ $t('table.type') }}</th>
               <th>{{ $t('table.phone') }}</th>
-              <th>{{ $t('table.nationalIdNumber') }}</th>
-              <th>{{ $t('table.dateOfBirth') }}</th>
+              <!--<th>{{ $t('table.nationalIdNumber') }}</th>-->
+              <!--<th>{{ $t('table.dateOfBirth') }}</th>-->
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.actions') }}</th>
             </tr>
@@ -33,6 +41,11 @@
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Rejected'
+    },
+    data () {
+      return {
+        baseUrl: process.env.VUE_APP_API,
+      }
     },
     methods: {
       onClickDeleteRecord (recordId) {
@@ -77,9 +90,12 @@
         },
         columns: [
           {data: 'name', name: 'name'},
+          {data: 'amount', name: 'amount', active: true},
+          {data: 'duration', name: 'duration', active: true},
+          {data: 'type', name: 'type', active: true},
           {data: 'phone', name: 'phone'},
-          {data: 'national_id_number', name: 'national_id_number'},
-          {data: 'date_of_birth', name: 'date_of_birth'},
+          // {data: 'national_id_number', name: 'national_id_number'},
+          // {data: 'date_of_birth', name: 'date_of_birth'},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
         ],
