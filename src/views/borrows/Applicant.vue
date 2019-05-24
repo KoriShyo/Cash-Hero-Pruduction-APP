@@ -11,25 +11,28 @@
       </div>
       <div class="box-body">
         <div class="row">
-          <!--<div class="col-md-12 margin-bottom">-->
-            <!--<div class="btn-group">-->
-              <!--<button type="button" class="btn btn-default">{{ $t('label.showCustomRows') }}</button>-->
-              <!--<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">-->
-                <!--<span class="caret"></span>-->
-                <!--<span class="sr-only">Toggle Dropdown</span>-->
-              <!--</button>-->
-              <!--<ul class="dropdown-menu"-->
-                  <!--aria-labelledby="showColumnRow">-->
-                <!--<template v-for="(column, columnIndex) in columns">-->
-                  <!--<li :class="`${column.active ? 'active' : null}`"-->
-                      <!--@click="toggleColumn(column)"-->
-                      <!--:key="columnIndex">-->
-                    <!--<a href="javascript:void(0)">{{ column.name }}</a>-->
-                  <!--</li>-->
-                <!--</template>-->
-              <!--</ul>-->
-            <!--</div>-->
-          <!--</div>-->
+          <div class="col-md-12 margin-bottom">
+            <div class="btn-group">
+              <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
+              <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="caret"></span>
+                <span class="sr-only">Toggle Dropdown</span>
+              </button>
+              <ul class="dropdown-menu"
+                  aria-labelledby="showColumnRow">
+                <template v-for="(column, columnIndex) in columns">
+                  <li @click="toggleColumn(column)"
+                      :key="columnIndex">
+                    <a href="javascript:void(0)"
+                       :class="`${column.active ? 'text-blue' : 'text-red'}`">
+                      <i :class="`fa fa-${column.active ? 'eye' : 'eye-slash'}`"></i>
+                      {{ toTitle(column.name) }}
+                    </a>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </div>
           <div class="col-md-12">
             <div class="table-responsive">
               <table id="applicant-table"
@@ -81,6 +84,12 @@
       }
     },
     methods: {
+      toTitle (str) {
+        return str.replace(/\w\S*/g, (txt) => {
+            return (txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()).replace(new RegExp('_', 'g'), ' ');
+          }
+        )
+      },
       toggleColumn (column) {
         column.active = !column.active
         var localColumn = oTable.column(this.columns.indexOf(column))

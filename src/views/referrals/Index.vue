@@ -1,7 +1,10 @@
 <template>
-    <div>
+  <div class="content-wrapper">
+    <sub-header :title="$t('menu.referral')"/>
+    <section class="content container-fluid">
       <router-view/>
-    </div>
+    </section>
+  </div>
 </template>
 
 <script>

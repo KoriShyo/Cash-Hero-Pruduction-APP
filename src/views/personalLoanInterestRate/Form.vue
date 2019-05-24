@@ -3,11 +3,11 @@
     <div class="form-group row">
       <div
         :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')">
-        <label class="required">{{ $t('fields.start') }}</label>
+        <label class="required">{{ $t('fields.startMonth') }}</label>
         <input type="number"
                class="form-control"
                v-model="interestRate.start"
-               :placeholder="$t('fields.start')"/>
+               :placeholder="$t('fields.startMonth')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('start')">
           {{  validations['start'][0] }}
@@ -16,11 +16,11 @@
 
       <div
         :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')">
-        <label class="required">{{ $t('fields.end') }}</label>
+        <label class="required">{{ $t('fields.endMonth') }}</label>
         <input type="number"
                class="form-control"
                v-model="interestRate.end"
-               :placeholder="$t('fields.end')"/>
+               :placeholder="$t('fields.endMonth')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('end')">
           {{  validations['end'][0] }}

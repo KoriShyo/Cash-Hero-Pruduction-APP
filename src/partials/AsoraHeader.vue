@@ -3,7 +3,7 @@
     <!-- Logo -->
     <router-link :to="{name: 'Dashboard'}" class="logo">
       <!-- mini logo for sidebar mini 50x50 pixels -->
-      <span class="logo-mini"><b>C </b>Hero</span>
+      <span class="logo-mini"><b>CH </b>Hero</span>
       <!-- logo for regular state and mobile devices -->
       <span class="logo-lg"><b>{{  appName }} </b></span>
     </router-link>

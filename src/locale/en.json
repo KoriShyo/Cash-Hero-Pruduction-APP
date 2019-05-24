@@ -9,6 +9,10 @@
     "save": "Save", 
     "update": "Update"
   }, 
+  "cashhero": {
+    "desc": "CashHero is a financial technology loan service provider.",
+    "title": "Title"
+  }, 
   "email": "contact@yourwebsite.com", 
   "fields": {
     "address": "Address", 
@@ -22,7 +26,8 @@
     "dateOfBirth": "Date of birth", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
-    "end": "End", 
+    "endDay": "End day", 
+    "endMonth": "End month", 
     "facebookLink": "Facebook link", 
     "facebookName": "Facebook name", 
     "gender": "Gender", 
@@ -44,7 +49,8 @@
     "relativeName": "Relative name", 
     "relativeType": "Relative type", 
     "retypePassword": "Retype password", 
-    "start": "Start", 
+    "startDay": "Start day", 
+    "startMonth": "Start month", 
     "updatedAt": "Updated at", 
     "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
   }, 
@@ -68,7 +74,7 @@
     "report": "Report", 
     "resetPassword": "Reset password", 
     "search": "Search", 
-    "showCustomRows": "Show custom rows", 
+    "showOrHideColumns": "Show or hide columns", 
     "signOut": "Sign out", 
     "totalRecords": "Total records", 
     "types": "Types", 
@@ -132,7 +138,6 @@
     "borrower": "Borrower", 
     "borrowerId": "Borrower id", 
     "createdAt": "Created at", 
-    "dateOfBirth": "Date of birth", 
     "duration": "Duration", 
     "end": "End", 
     "lendingDate": "Lending date", 

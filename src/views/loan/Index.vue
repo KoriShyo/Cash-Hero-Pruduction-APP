@@ -1,12 +1,17 @@
 <template>
-    <div>
+  <div class="content-wrapper">
+    <sub-header :title="$t('menu.rejected')"/>
+    <section class="content container-fluid">
       <router-view/>
-    </div>
+    </section>
+  </div>
 </template>
 
 <script>
+  import SubHeader from "../../components/SubHeader";
   export default {
-    name: 'LoanLayout'
+    name: 'LoanLayout',
+    components: {SubHeader}
   }
 </script>
 
