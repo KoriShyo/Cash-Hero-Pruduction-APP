@@ -5,8 +5,12 @@
       <small>{{ $t('cashhero.desc') }}</small>
     </h1>
     <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> {{ ($route.name).match(/[A-Z][a-z]+/g).join(' ') }}</a></li>
-      <li class="active">Here</li>
+      <li>
+        <router-link :to="{path: $route.path}">
+          <i class="fa fa-dashboard"></i> {{ title }}
+        </router-link>
+      </li>
+      <li class="active">{{ $t('label.here') }}</li>
     </ol>
   </section>
 </template>

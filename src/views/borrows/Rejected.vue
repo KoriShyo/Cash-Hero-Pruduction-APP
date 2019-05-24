@@ -2,7 +2,7 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.rejected') }}</h3>
+        <h3 class="box-title">{{ $t('menu.rejected') }}</h3>
         <div class="pull-right box-tools">
           <a :href="`${baseUrl}/export/rejected`" class="btn btn-info btn-sm">
             <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
@@ -26,7 +26,7 @@
                     <a href="javascript:void(0)"
                        :class="`${column.active ? 'text-blue' : 'text-red'}`">
                       <i :class="`fa fa-${column.active ? 'eye' : 'eye-slash'}`"></i>
-                      {{ toTitle(column.name) }}
+                      {{ toTitle(column.title) }}
                     </a>
                   </li>
                 </template>
@@ -71,14 +71,14 @@
       return {
         baseUrl: process.env.VUE_APP_API,
         columns: [
-          {data: 'national_id_number', name: 'national_id_number', active: true},
-          {data: 'name', name: 'name', active: true},
-          {data: 'amount', name: 'amount', active: true},
-          {data: 'duration', name: 'duration', active: true},
-          {data: 'type', name: 'type', active: true},
-          {data: 'phone', name: 'phone', active: true},
-          {data: 'created_at', name: 'created_at', searchable: false, active: true},
-          {data: 'action', name: 'action', searchable: false, orderable: false, active: true}
+          {data: 'national_id_number', name: 'national_id_number', active: true, title: this.$t('table.nationalIdNumber')},
+          {data: 'name', name: 'name', active: true, title: this.$t('table.name')},
+          {data: 'amount', name: 'amount', active: true, title: this.$t('table.amount')},
+          {data: 'duration', name: 'duration', active: true, title: this.$t('table.duration')},
+          {data: 'type', name: 'type', active: true, title: this.$t('table.type')},
+          {data: 'phone', name: 'phone', active: true, title: this.$t('table.phone')},
+          {data: 'created_at', name: 'created_at', searchable: false, active: true, title: this.$t('table.createdAt')},
+          {data: 'action', name: 'action', searchable: false, orderable: false, active: true, title: this.$t('table.action')}
         ]
       }
     },

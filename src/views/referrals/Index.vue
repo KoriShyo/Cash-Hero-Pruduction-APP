@@ -8,8 +8,10 @@
 </template>
 
 <script>
+  import SubHeader from "../../components/SubHeader";
   export default {
-    name: 'ReferralLayout'
+    name: 'ReferralLayout',
+    components: {SubHeader}
   }
 </script>
 

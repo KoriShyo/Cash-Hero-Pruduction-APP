@@ -40,7 +40,7 @@
                     @click="onClickLogin">{{ $t('button.signin') }}
             </button>
             <br/>
-            <router-link to="/register">{{ $t('label.register') }}</router-link>
+            <!--<router-link to="/register">{{ $t('label.register') }}</router-link>-->
           </div>
           <!-- /.col -->
         </div>

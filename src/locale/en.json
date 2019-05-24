@@ -10,8 +10,7 @@
     "update": "Update"
   }, 
   "cashhero": {
-    "desc": "CashHero is a financial technology loan service provider.",
-    "title": "Title"
+    "desc": "CashHero is a financial technology loan service provider."
   }, 
   "email": "contact@yourwebsite.com", 
   "fields": {
@@ -62,6 +61,7 @@
     "changeAvatar": "Change avatar", 
     "confirmPassword": "Confirm password", 
     "exportAsExcel": "Export as excel", 
+    "here": "Here", 
     "interestRate": "Interest rate", 
     "location": "Location", 
     "mainFeatures": "Main features", 
@@ -89,8 +89,6 @@
   }, 
   "list": {
     "Investors": " investors", 
-    "applicant": "Applicant", 
-    "borrowers": "Borrowers", 
     "createPayDayLoanInterestRate": "Create pay day loan interest rate", 
     "createPersonalLoanInterestRate": "Create personal loan interest rate", 
     "editInvest": "Edit invest", 
@@ -101,7 +99,6 @@
     "payDayLoanInterestRate": "Pay day loan interest rate", 
     "personalLoanInterestRate": "Personal loan interest rate", 
     "referral": "Referral", 
-    "rejected": "Rejected", 
     "showInvest": "Show invest", 
     "showPayDayLoanInterestRate": "Show pay day loan interest rate", 
     "showPersonalLoanInterestRate": "Show personal loan interest rate", 
