@@ -11,9 +11,12 @@
     <!-- Header Navbar: style can be found in header.less -->
     <nav class="navbar navbar-static-top">
       <!-- Sidebar toggle button-->
-      <router-link :to="{name: 'Dashboard'}" class="sidebar-toggle" data-toggle="push-menu" role="button">
+      <a href="javascript:void(0)"
+         class="sidebar-toggle" 
+         data-toggle="push-menu"
+         role="button">
         <span class="sr-only">Toggle navigation</span>
-      </router-link>
+      </a>
       <!-- Navbar Right Menu -->
       <div class="navbar-custom-menu">
         <ul class="nav navbar-nav">
