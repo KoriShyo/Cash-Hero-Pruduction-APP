@@ -6,7 +6,11 @@
   }, 
   "buttons": {
     "cancel": "Cancel", 
+    "save": "Save", 
     "update": "Update"
+  }, 
+  "cashhero": {
+    "desc": "CashHero is a financial technology loan service provider."
   }, 
   "email": "contact@yourwebsite.com", 
   "fields": {
@@ -21,6 +25,8 @@
     "dateOfBirth": "Date of birth", 
     "email": "Email", 
     "emailVerifiedAt": "Email verified at", 
+    "endDay": "End day", 
+    "endMonth": "End month", 
     "facebookLink": "Facebook link", 
     "facebookName": "Facebook name", 
     "gender": "Gender", 
@@ -32,6 +38,7 @@
     "note": "Note", 
     "occupation": "Occupation", 
     "password": "Password", 
+    "percentage": "Percentage", 
     "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
@@ -41,16 +48,25 @@
     "relativeName": "Relative name", 
     "relativeType": "Relative type", 
     "retypePassword": "Retype password", 
+    "startDay": "Start day", 
+    "startMonth": "Start month", 
     "updatedAt": "Updated at", 
     "whyAreYouApplyingForThisLoad": "Why are you applying for this load"
+  }, 
+  "interestRate": {
+    "newInterestRate": "New interest rate"
   }, 
   "label": {
     "back": "Back", 
     "changeAvatar": "Change avatar", 
     "confirmPassword": "Confirm password", 
+    "exportAsExcel": "Export as excel", 
+    "here": "Here", 
+    "interestRate": "Interest rate", 
     "location": "Location", 
     "mainFeatures": "Main features", 
     "mainNavigation": "Main navigation", 
+    "newLoan": "New loan", 
     "oldPassword": "Old password", 
     "password": "Password", 
     "profile": "Profile", 
@@ -58,7 +74,10 @@
     "report": "Report", 
     "resetPassword": "Reset password", 
     "search": "Search", 
+    "showOrHideColumns": "Show or hide columns", 
     "signOut": "Sign out", 
+    "totalRecords": "Total records", 
+    "types": "Types", 
     "uploadYourAvatar": "Upload your avatar"
   }, 
   "labels": {
@@ -70,32 +89,38 @@
   }, 
   "list": {
     "Investors": " investors", 
-    "applicant": "Applicant", 
-    "borrowers": "Borrowers", 
+    "createPayDayLoanInterestRate": "Create pay day loan interest rate", 
+    "createPersonalLoanInterestRate": "Create personal loan interest rate", 
     "editInvest": "Edit invest", 
+    "editPayDayLoanInterestRate": "Edit pay day loan interest rate", 
+    "editPersonalLoanInterestRate": "Edit personal loan interest rate", 
     "editReferral": "Edit referral", 
+    "loan": "Loan", 
+    "payDayLoanInterestRate": "Pay day loan interest rate", 
+    "personalLoanInterestRate": "Personal loan interest rate", 
     "referral": "Referral", 
-    "rejected": "Rejected", 
     "showInvest": "Show invest", 
+    "showPayDayLoanInterestRate": "Show pay day loan interest rate", 
+    "showPersonalLoanInterestRate": "Show personal loan interest rate", 
     "showReferral": "Show referral"
-  }, 
-  "locale": {
-    "english": "English", 
-    "khmer": "Khmer"
   }, 
   "menu": {
     "applicant": "Applicant", 
-    "borrow": "Borrow", 
+    "borrower": "Client", 
     "dashboard": "Dashboard", 
     "invest": "Invest", 
+    "loan": "Loan", 
+    "payDayLoan": "Pay day loan", 
+    "personalLoan": "Personal loan", 
     "referral": "Referral", 
     "rejected": "Rejected"
   }, 
   "password": "Password", 
-  "profile": {
-    "followers": "Followers", 
-    "friends": "Friends", 
-    "sales": "Sales"
+  "personalLoanInterestRate": {
+    "newInterestRate": "New interest rate"
+  }, 
+  "stings": {
+    "usernameOrPasswordIsIncorrect!": "Username or password is incorrect!"
   }, 
   "string": {
     "login": "Login"
@@ -107,15 +132,23 @@
     "action": "Action", 
     "actions": "Actions", 
     "amount": "Amount", 
+    "borrower": "Borrower", 
+    "borrowerId": "Borrower id", 
     "createdAt": "Created at", 
-    "dateOfBirth": "Date of birth", 
+    "duration": "Duration", 
+    "end": "End", 
+    "lendingDate": "Lending date", 
+    "loanId": "Loan id", 
     "name": "Name", 
     "nationalIdNumber": "National id number", 
+    "percentage": "Percentage", 
     "phone": "Phone", 
     "refereeName": "Referee name", 
     "refereePhone": "Referee phone", 
-    "referredName": "Referred name", 
-    "referredPhone": "Referred phone", 
+    "referrerName": "Referrer name", 
+    "referrerPhone": "Referrer phone", 
+    "refundDate": "Refund date", 
+    "start": "Start", 
     "type": "Type"
   }, 
   "user": {

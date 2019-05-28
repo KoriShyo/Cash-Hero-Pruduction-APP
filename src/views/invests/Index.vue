@@ -1,10 +1,17 @@
 <template>
-  <router-view/>
+  <div class="content-wrapper">
+    <sub-header :title="$t('menu.borrower')"/>
+    <section class="content container-fluid">
+      <router-view/>
+    </section>
+  </div>
 </template>
 
 <script>
+  import SubHeader from "../../components/SubHeader";
   export default {
-    name: 'InvestLayout'
+    name: 'InvestLayout',
+    components: {SubHeader}
   }
 </script>
 

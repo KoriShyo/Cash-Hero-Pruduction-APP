@@ -82,7 +82,10 @@
           {data: 'phone', name: 'phone'},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
-        ]
+        ],
+        language: {
+          url: `/locale/${localStorage.getItem('locale')}.json`
+        }
       })
       $(document).on('click', '.invest-show', function () {
         var id = $(this).attr('data-invest')

@@ -2,24 +2,57 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.rejected') }}</h3>
+        <h3 class="box-title">{{ $t('menu.rejected') }}</h3>
+        <div class="pull-right box-tools">
+          <a :href="`${baseUrl}/export/rejected`" class="btn btn-info btn-sm">
+            <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+          </a>
+        </div>
       </div>
       <div class="box-body">
-        <div class="table-responsive">
-          <table id="rejected-table" class="table table-hover table-striped table-bordered">
-            <thead>
-            <tr>
-              <th>{{ $t('table.name') }}</th>
-              <th>{{ $t('table.phone') }}</th>
-              <th>{{ $t('table.nationalIdNumber') }}</th>
-              <th>{{ $t('table.dateOfBirth') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.actions') }}</th>
-            </tr>
-            </thead>
-            <tbody>
-            </tbody>
-          </table>
+        <div class="row">
+          <div class="col-md-12 margin-bottom">
+            <div class="btn-group">
+              <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
+              <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="caret"></span>
+                <span class="sr-only">Toggle Dropdown</span>
+              </button>
+              <ul class="dropdown-menu"
+                  aria-labelledby="showColumnRow">
+                <template v-for="(column, columnIndex) in columns">
+                  <li @click="toggleColumn(column)"
+                      :key="columnIndex">
+                    <a href="javascript:void(0)"
+                       :class="`${column.active ? 'text-blue' : 'text-red'}`">
+                      <i :class="`fa fa-${column.active ? 'eye' : 'eye-slash'}`"></i>
+                      {{ toTitle(column.title) }}
+                    </a>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="table-responsive">
+              <table id="rejected-table" class="table table-hover table-striped table-bordered">
+                <thead>
+                <tr>
+                  <th>{{ $t('table.borrowerId') }}</th>
+                  <th>{{ $t('table.name') }}</th>
+                  <th>{{ $t('table.amount') }}</th>
+                  <th>{{ $t('table.duration') }}</th>
+                  <th>{{ $t('table.type') }}</th>
+                  <th>{{ $t('table.phone') }}</th>
+                  <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.actions') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -34,7 +67,33 @@
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Rejected'
     },
+    data () {
+      return {
+        baseUrl: process.env.VUE_APP_API,
+        columns: [
+          {data: 'national_id_number', name: 'national_id_number', active: true, title: this.$t('table.nationalIdNumber')},
+          {data: 'name', name: 'name', active: true, title: this.$t('table.name')},
+          {data: 'amount', name: 'amount', active: true, title: this.$t('table.amount')},
+          {data: 'duration', name: 'duration', active: true, title: this.$t('table.duration')},
+          {data: 'type', name: 'type', active: true, title: this.$t('table.type')},
+          {data: 'phone', name: 'phone', active: true, title: this.$t('table.phone')},
+          {data: 'created_at', name: 'created_at', searchable: false, active: true, title: this.$t('table.createdAt')},
+          {data: 'action', name: 'action', searchable: false, orderable: false, active: true, title: this.$t('table.action')}
+        ]
+      }
+    },
     methods: {
+      toTitle (str) {
+        return str.replace(/\w\S*/g, (txt) => {
+            return (txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()).replace(new RegExp('_', 'g'), ' ');
+          }
+        )
+      },
+      toggleColumn (column) {
+        column.active = !column.active
+        var localColumn = oTable.column(this.columns.indexOf(column))
+        localColumn.visible(!localColumn.visible())
+      },
       onClickDeleteRecord (recordId) {
         var self = this
         this.$swal.fire({
@@ -75,17 +134,13 @@
             d.status = 'Rejected'
           }
         },
-        columns: [
-          {data: 'name', name: 'name'},
-          {data: 'phone', name: 'phone'},
-          {data: 'national_id_number', name: 'national_id_number'},
-          {data: 'date_of_birth', name: 'date_of_birth'},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'action', name: 'action', searchable: false, orderable: false}
-        ],
+        columns: self.columns,
         order: [
           [4, 'desc']
-        ]
+        ],
+        language: {
+          url: `/locale/${localStorage.getItem('locale')}.json`
+        }
       })
 
       $(document).on('click', '.borrow-delete', function (e) {

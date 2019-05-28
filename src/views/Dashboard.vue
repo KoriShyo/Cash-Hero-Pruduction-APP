@@ -1,118 +1,128 @@
 <template>
-    <div class="row">
-      <div class="col-md-12">
-        <div class="row">
-          <template v-for="(item, key) in items">
-            <template v-if="Object.keys(item).length > 0">
-              <template v-for="(subItem, subKey) in item">
-                <cash-hero-info-box :title="key"
-                                    info-box-type="bg-red"
-                                    :sub-title="subKey"
-                                    symbol=""
-                                    :number="subItem"/>
-              </template>
-            </template>
-            <template v-else>
-              <cash-hero-info-box :title="key"
-                                  symbol=""
-                                  :number="item"/>
-            </template>
-          </template>
-        </div>
+  <div class="content-wrapper">
+    <sub-header :title="$t('menu.dashboard')"/>
+    <section class="content container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row" v-if="items !== null">
+            <cash-hero-info-box :title="$t('menu.applicant')"
+                                info-box-type="bg-teal"
+                                icon="fa fa-users"
+                                symbol=""
+                                :number="items['borrowers']['applicant']"/>
+            <cash-hero-info-box :title="$t('menu.borrower')"
+                                info-box-type="bg-blue"
+                                icon="fa fa-address-book"
+                                symbol=""
+                                :number="items['borrowers']['client']"/>
+            <cash-hero-info-box :title="$t('menu.invest')"
+                                icon="fa fa-vcard-o"
+                                info-box-type="bg-green"
+                                symbol=""
+                                :number="items['invests']"/>
+            <cash-hero-info-box :title="$t('menu.referral')"
+                                icon="fa fa-paper-plane"
+                                info-box-type="bg-yellow"
+                                symbol=""
+                                :number="items['referrals']"/>
+          </div>
 
-        <div class="row">
-          <div class="col-md-12">
-            <!-- MAP & BOX PANE -->
-            <div class="box box-success">
-              <div class="box-header with-border">
-                <h3 class="box-title">{{ $t('label.report') }}</h3>
+          <div class="row">
+            <div class="col-md-12">
+              <!-- MAP & BOX PANE -->
+              <div class="box box-success">
+                <div class="box-header with-border">
+                  <h3 class="box-title">{{ $t('label.report') }}</h3>
 
-                <div class="box-tools pull-right">
-                  <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                  </button>
-                  <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                  <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
+                  </div>
                 </div>
-              </div>
-              <!-- /.box-header -->
-              <div class="box-body">
-                <div class="row">
-                  <div class="col-md-12 margin-bottom">
-                    <div class="form-inline">
-                      <div class="input-group">
-                        <datepicker input-class="form-control"
-                                    @input="fetchFilterRecords"
-                                    v-model="filter.start"/>
+                <!-- /.box-header -->
+                <div class="box-body">
+                  <div class="row">
+                    <div class="col-md-12 margin-bottom">
+                      <div class="form-inline">
+                        <div class="input-group">
+                          <datepicker input-class="form-control"
+                                      @input="fetchFilterRecords"
+                                      v-model="filter.start"/>
+                        </div>
+                        <div class="input-group">
+                          <datepicker input-class="form-control"
+                                      @input="fetchFilterRecords"
+                                      v-model="filter.end"/>
+                        </div>
                       </div>
-                      <div class="input-group">
-                        <datepicker input-class="form-control"
-                                    @input="fetchFilterRecords"
-                                    v-model="filter.end"/>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                          <thead>
+                          <tr>
+                            <th>{{ $t('label.types') }}</th>
+                            <th>{{ $t('label.totalRecords') }}</th>
+                          </tr>
+                          </thead>
+                          <tbody>
+                          <template v-if="filterItems !== null">
+                            <tr>
+                              <td>{{ $t('menu.applicant') }}</td>
+                              <td>{{ filterItems.borrows_pending }}</td>
+                            </tr>
+                            <tr>
+                              <td>{{ $t('menu.borrower') }}</td>
+                              <td>{{ filterItems.borrows_approved }}</td>
+                            </tr>
+
+                            <tr>
+                              <td>{{ $t('menu.rejected') }}</td>
+                              <td>{{ filterItems.borrows_rejected }}</td>
+                            </tr>
+
+                            <tr>
+                              <td>{{ $t('menu.invest') }}</td>
+                              <td>{{ filterItems.invests }}</td>
+                            </tr>
+
+                            <tr>
+                              <td>{{ $t('menu.referral') }}</td>
+                              <td>{{ filterItems.referrals }}</td>
+                            </tr>
+                          </template>
+                          <template v-else>
+                            <tr>
+                              <td colspan="2" class="text-center">No records</td>
+                            </tr>
+                          </template>
+                          </tbody>
+                        </table>
                       </div>
                     </div>
                   </div>
-                  <div class="col-md-12">
-                    <div class="table-responsive">
-                      <table class="table table-bordered table-striped table-hover">
-                        <thead>
-                        <tr>
-                          <th>Types</th>
-                          <th>Total Records</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <template v-if="filterItems !== null">
-                          <tr>
-                            <td>Borrow Pending</td>
-                            <td>{{ filterItems.borrows_pending }}</td>
-                          </tr>
-                          <tr>
-                            <td>Borrow Approved</td>
-                            <td>{{ filterItems.borrows_approved }}</td>
-                          </tr>
-
-                          <tr>
-                            <td>Borrow Rejected</td>
-                            <td>{{ filterItems.borrows_rejected }}</td>
-                          </tr>
-
-                          <tr>
-                            <td>Invest</td>
-                            <td>{{ filterItems.invests }}</td>
-                          </tr>
-
-                          <tr>
-                            <td>Referral</td>
-                            <td>{{ filterItems.referrals }}</td>
-                          </tr>
-                        </template>
-                        <template v-else>
-                          <tr>
-                            <td colspan="2" class="text-center">No records</td>
-                          </tr>
-                        </template>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
+                  <!-- /.row -->
                 </div>
-                <!-- /.row -->
+                <!-- /.box-body -->
               </div>
-              <!-- /.box-body -->
+              <!-- /.box -->
             </div>
-            <!-- /.box -->
           </div>
         </div>
       </div>
-    </div>
+    </section>
+  </div>
 </template>
 
 <script>
   import Datepicker from 'vuejs-datepicker'
   import CashHeroInfoBox from '../components/CashHeroInfoBox'
+  import SubHeader from "../components/SubHeader";
 
   export default {
     name: 'Dashboard',
-    components: {CashHeroInfoBox, Datepicker},
+    components: {SubHeader, CashHeroInfoBox, Datepicker},
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Dashboard'

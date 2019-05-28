@@ -4,40 +4,50 @@
       <p class="text-center">
         <img src="/img/icon.png">
       </p>
-      <!--<a href="javascript:void(0)"><b>{{ appName }}</b></a>-->
     </div>
 
     <div class="register-box-body">
       <p class="login-box-msg">{{ $t('strings.register') }}</p>
-
       <form action="javascript:void(0)" method="post">
-        <div class="form-group has-feedback">
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
           <input type="text"
                  v-model="credentials.name"
                  class="form-control"
                  :placeholder="$t('fields.name')">
-          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('name')">
+            {{  validations['name'][0] }}
+          </span>
         </div>
-        <div class="form-group has-feedback">
-          <input type="email"
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
+          <input type="text"
                  v-model="credentials.email"
                  class="form-control"
                  :placeholder="$t('fields.email')">
-          <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('email')">
+            {{  validations['email'][0] }}
+          </span>
         </div>
-        <div class="form-group has-feedback">
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
           <input type="password"
                  v-model="credentials.password"
                  class="form-control"
                  :placeholder="$t('fields.password')">
-          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('password')">
+            {{  validations['password'][0] }}
+          </span>
         </div>
-        <div class="form-group has-feedback">
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password_confirmation') ? 'has-error' : '')">
           <input type="password"
                  class="form-control"
                  v-model="credentials.password_confirmation"
                  :placeholder="$t('fields.retypePassword')">
-          <span class="glyphicon glyphicon-log-in form-control-feedback"></span>
+          <span class="label-error"
+                v-if="validations !== null && validations.hasOwnProperty('password_confirmation')">
+            {{  validations['password_confirmation'][0] }}
+          </span>
         </div>
         <div class="row">
           <div class="col-xs-12">
@@ -46,11 +56,9 @@
                     class="btn btn-primary btn-block btn-flat margin-bottom">{{ $t('button.register') }}</button>
             <router-link :to="{name: 'Login'}">{{ $t('label.back') }}</router-link>
           </div>
-          <!-- /.col -->
         </div>
       </form>
     </div>
-    <!-- /.form-box -->
   </div>
 </template>
 
@@ -69,16 +77,22 @@
           email: '',
           password: '',
           password_confirmation: ''
-        }
+        },
+        validations: null
       }
     },
     methods: {
       onClickRegister () {
         this.$isLoading(true)
+        this.isLoginFail = false
+        this.validations = null
         this.$axios.post(process.env.VUE_APP_API + '/api/auth/register', this.credentials)
           .then((response) => {
             if (response.data.code === 1) {
               this.$router.push({name: 'Login'})
+            }
+            if (response.data.code === 402) {
+              this.validations = response.data.messages
             }
             this.$isLoading(false)
           }).catch(() => {

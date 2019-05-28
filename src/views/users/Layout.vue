@@ -1,29 +1,33 @@
 <template>
-  <div class="row">
-    <div class="col-md-3">
-      <!-- Profile Image -->
-      <div class="box box-primary">
-        <div class="box-body box-profile">
-          <img class="profile-user-img img-responsive img-circle"
-               :src="`${apiUrl}/${currentUser.avatar}`"
-               alt="User profile picture">
-          <h3 class="profile-username text-center">{{ currentUser.name }}</h3>
-          <p class="text-muted text-center">{{ currentUser.position }}</p>
-          <ul class="list-group list-group-unbordered">
-            <li class="list-group-item">
-              <strong><i class="fa fa-map-marker margin-r-5"></i> {{ $t('label.location') }}</strong>
-              <p class="text-muted">{{ currentUser.location }}</p>
-            </li>
-          </ul>
-          <button @click="signOut" class="btn btn-primary btn-block"><b>{{ $t('label.signOut') }}</b></button>
+  <div class="content-wrapper">
+    <section class="content container-fluid">
+      <div class="row">
+        <div class="col-md-3">
+          <!-- Profile Image -->
+          <div class="box box-primary">
+            <div class="box-body box-profile">
+              <img class="profile-user-img img-responsive img-circle"
+                   :src="`${apiUrl}/${currentUser.avatar}`"
+                   alt="User profile picture">
+              <h3 class="profile-username text-center">{{ currentUser.name }}</h3>
+              <p class="text-muted text-center">{{ currentUser.position }}</p>
+              <ul class="list-group list-group-unbordered">
+                <li class="list-group-item">
+                  <strong><i class="fa fa-map-marker margin-r-5"></i> {{ $t('label.location') }}</strong>
+                  <p class="text-muted">{{ currentUser.location }}</p>
+                </li>
+              </ul>
+              <button @click="signOut" class="btn btn-primary btn-block"><b>{{ $t('label.signOut') }}</b></button>
+            </div>
+            <!-- /.box-body -->
+          </div>
+          <!-- /.box -->
         </div>
-        <!-- /.box-body -->
+        <div class="col-md-9">
+          <router-view/>
+        </div>
       </div>
-      <!-- /.box -->
-    </div>
-    <div class="col-md-9">
-      <router-view/>
-    </div>
+    </section>
   </div>
 </template>
 
