@@ -1,11 +1,18 @@
 <template>
-	<router-view/>
+  <div class="content-wrapper">
+    <sub-header :title="$t('menu.applicant')"/>
+    <section class="content container-fluid">
+      <router-view/>
+    </section>
+  </div>
 </template>
 
 <script>
-	export default {
-	  name: 'BorrowLayout'
-	}
+	import SubHeader from "../../components/SubHeader";
+  export default {
+	  name: 'BorrowLayout',
+    components: {SubHeader}
+  }
 </script>
 
 <style scoped>

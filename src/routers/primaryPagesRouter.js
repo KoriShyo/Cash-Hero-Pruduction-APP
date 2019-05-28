@@ -9,6 +9,7 @@ import Applicant from './../views/borrows/Applicant'
 import Rejected from './../views/borrows/Rejected'
 import BorrowerShow from './../views/borrows/Show'
 import BorrowerEdit from './../views/borrows/Edit'
+import NewLoan from './../views/borrows/NewLoan'
 
 // invest
 import InvestLayout from './../views/invests/Index'
@@ -21,6 +22,24 @@ import ReferralLayout from './../views/referrals/Index'
 import ReferralList from './../views/referrals/List'
 import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
+
+// interest rate
+import InterestRateLayout from './../views/payDayLoanInterestRate/Index'
+import InterestRateList from './../views/payDayLoanInterestRate/List'
+import InterestRateShow from './../views/payDayLoanInterestRate/Show'
+import InterestRateEdit from './../views/payDayLoanInterestRate/Edit'
+import InterestRateCreate from './../views/payDayLoanInterestRate/Create'
+
+// interest rate personal
+import PersonalLoanInterestRateLayout from './../views/personalLoanInterestRate/Index'
+import PersonalLoanInterestRateList from './../views/personalLoanInterestRate/List'
+import PersonalLoanInterestRateShow from './../views/personalLoanInterestRate/Show'
+import PersonalLoanInterestRateEdit from './../views/personalLoanInterestRate/Edit'
+import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/Create'
+
+// loan
+import LoanLayout from './../views/loan/Index'
+import LoanList from './../views/loan/List'
 
 // user
 import UserLayout from '../views/users/Layout'
@@ -43,8 +62,8 @@ export const pagesRouter = {
       redirect: '',
       children: [
         {
-          path: '',
-          name: 'Borrow',
+          path: 'borrower',
+          name: 'Borrower',
           component: Borrower
         },
         {
@@ -66,6 +85,23 @@ export const pagesRouter = {
           path: 'edit/:id',
           name: 'BorrowerEdit',
           component: BorrowerEdit
+        },
+        {
+          path: 'new-loan/:borrowerId',
+          name: 'NewLoan',
+          component: NewLoan
+        }
+      ]
+    },
+    {
+      path: 'loan',
+      component: LoanLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Loan',
+          component: LoanList
         }
       ]
     },
@@ -110,6 +146,60 @@ export const pagesRouter = {
           path: 'show/:id',
           name: 'ReferralShow',
           component: ReferralShow
+        }
+      ]
+    },
+    {
+      path: 'pay-day-interest-rate',
+      component: InterestRateLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'InterestRate',
+          component: InterestRateList
+        },
+        {
+          path: 'edit/:id',
+          name: 'InterestRateEdit',
+          component: InterestRateEdit
+        },
+        {
+          path: 'create',
+          name: 'InterestRateCreate',
+          component: InterestRateCreate
+        },
+        {
+          path: 'show/:id',
+          name: 'InterestRateShow',
+          component: InterestRateShow
+        }
+      ]
+    },
+    {
+      path: 'personal-interest-rate',
+      component: PersonalLoanInterestRateLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'PersonalLoanInterestRateList',
+          component: PersonalLoanInterestRateList
+        },
+        {
+          path: 'edit/:id',
+          name: 'PersonalLoanInterestRateEdit',
+          component: PersonalLoanInterestRateEdit
+        },
+        {
+          path: 'create',
+          name: 'PersonalLoanInterestRateCreate',
+          component: PersonalLoanInterestRateCreate
+        },
+        {
+          path: 'show/:id',
+          name: 'PersonalLoanInterestRateShow',
+          component: PersonalLoanInterestRateShow
         }
       ]
     },

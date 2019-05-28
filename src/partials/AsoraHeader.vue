@@ -3,7 +3,7 @@
     <!-- Logo -->
     <router-link :to="{name: 'Dashboard'}" class="logo">
       <!-- mini logo for sidebar mini 50x50 pixels -->
-      <span class="logo-mini"><b>C </b>Hero</span>
+      <span class="logo-mini"><b>CH </b>Hero</span>
       <!-- logo for regular state and mobile devices -->
       <span class="logo-lg"><b>{{  appName }} </b></span>
     </router-link>
@@ -11,9 +11,12 @@
     <!-- Header Navbar: style can be found in header.less -->
     <nav class="navbar navbar-static-top">
       <!-- Sidebar toggle button-->
-      <router-link :to="{name: 'Dashboard'}" class="sidebar-toggle" data-toggle="push-menu" role="button">
+      <a href="javascript:void(0)"
+         class="sidebar-toggle" 
+         data-toggle="push-menu"
+         role="button">
         <span class="sr-only">Toggle navigation</span>
-      </router-link>
+      </a>
       <!-- Navbar Right Menu -->
       <div class="navbar-custom-menu">
         <ul class="nav navbar-nav">

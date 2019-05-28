@@ -11,8 +11,8 @@
             <tr>
               <th>{{ $t('table.refereeName') }}</th>
               <th>{{ $t('table.refereePhone') }}</th>
-              <th>{{ $t('table.referredName') }}</th>
-              <th>{{ $t('table.referredPhone') }}</th>
+              <th>{{ $t('table.referrerName') }}</th>
+              <th>{{ $t('table.referrerPhone') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
             </tr>
@@ -82,7 +82,10 @@
           {data: 'referred_phone', name: 'referred_phone'},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'action', name: 'action', searchable: false, orderable: false}
-        ]
+        ],
+        language: {
+          url: `/locale/${localStorage.getItem('locale')}.json`
+        }
       })
       $(document).on('click', '.referral-show', function () {
         var id = $(this).attr('data-referral')
