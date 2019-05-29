@@ -42,17 +42,6 @@
               </div>
             </div>
             <div class="form-group row">
-              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('national_id_number') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.nationalIdNumber') }}</label>
-                <input type="text"
-                       v-model="borrow.national_id_number"
-                       :placeholder="$t('fields.nationalIdNumber')"
-                       class="form-control"/>
-                <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('national_id_number')">
-                  {{  validations['national_id_number'][0] }}
-                </span>
-              </div>
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.email') }}</label>
                 <input type="text"
@@ -64,8 +53,54 @@
                   {{  validations['email'][0] }}
                 </span>
               </div>
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.amount') }}</label>
+                <input type="text"
+                       v-model="borrow.amount"
+                       :placeholder="$t('fields.amount')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('amount')">
+                  {{  validations['amount'][0] }}
+                </span>
+              </div>
             </div>
             <div class="form-group row">
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('duration') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.duration') }}</label>
+                <input type="text"
+                       v-model="borrow.duration"
+                       :placeholder="$t('fields.duration')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('duration')">
+                  {{  validations['duration'][0] }}
+                </span>
+              </div>
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('national_id_number') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.nationalIdNumber') }}</label>
+                <input type="text"
+                       v-model="borrow.national_id_number"
+                       :placeholder="$t('fields.nationalIdNumber')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('national_id_number')">
+                  {{  validations['national_id_number'][0] }}
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('original_id') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.originalId') }}</label>
+                <input type="text"
+                       v-model="borrow.original_id"
+                       :placeholder="$t('fields.originalId')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('original_id')">
+                  {{  validations['original_id'][0] }}
+                </span>
+              </div>
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('date_of_birth') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.dateOfBirth') }}</label>
                 <input type="text"
@@ -77,6 +112,8 @@
                   {{  validations['date_of_birth'][0] }}
                 </span>
               </div>
+            </div>
+            <div class="form-group row">
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gender') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.gender') }}</label>
                 <input type="text"
@@ -86,6 +123,17 @@
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('gender')">
                   {{  validations['gender'][0] }}
+                </span>
+              </div>
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('material_status') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.materialStatus') }}</label>
+                <input type="text"
+                       v-model="borrow.material_status"
+                       :placeholder="$t('fields.materialStatus')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('material_status')">
+                  {{  validations['material_status'][0] }}
                 </span>
               </div>
             </div>

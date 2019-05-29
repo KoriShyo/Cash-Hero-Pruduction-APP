@@ -61,10 +61,8 @@
         }).then((result) => {
           if (result.value) {
             this.$axios.post(this.baseApi + '/api/v1/loan/store', this.loan).then((response) => {
-              if (response.data.code === 1) {
-                oTable.draw(true)
-              }
               this.$toastr('info', 'New loan was created successfully', 'New Loan')
+              this.$router.push({name: 'Borrower'})
             })
           }
         })
