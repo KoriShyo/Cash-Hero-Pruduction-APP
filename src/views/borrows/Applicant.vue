@@ -119,8 +119,8 @@
           {data: 'province', name: 'province', active: true, title: this.$t('table.province')},
           {data: 'how_long_have_been_living_there', name: 'how_long_have_been_living_there', active: true, title: this.$t('table.howLongYouHaveBeenLivingThere')},
           // {data: 'original_id', name: 'original_id', active: true, title: this.$t('table.originalId')},
-          {data: 'loan_type_id', name: 'loan_type_id', active: true, title: this.$t('table.loanTypeId')},
-          {data: 'borrow_education_id', name: 'borrow_education_id', active: true, title: this.$t('table.borrowEducationId')},
+          {data: 'loanTypeName', name: 'loanTypeName', active: true, title: this.$t('table.loanTypeId')},
+          {data: 'borrowEducationName', name: 'borrowEducationName', active: true, title: this.$t('table.borrowEducationId')},
           {data: 'school_name', name: 'school_name', active: true, title: this.$t('table.schoolName')},
           {data: 'occupation', name: 'occupation', active: true, title: this.$t('table.occupation')},
           {data: 'company_name', name: 'company_name', active: true, title: this.$t('table.companyName')},
@@ -225,7 +225,18 @@
             columns: self.columns,
             language: {
               url: `/locale/${localStorage.getItem('locale')}.json`
-            }
+            },
+            "columnDefs": [
+              {
+                "targets": [ 2 ],
+                "visible": false,
+                "searchable": false
+              },
+              {
+                "targets": [ 3 ],
+                "visible": false
+              }
+            ]
           })
           $(document).on('click', '.borrow-approved', function (e) {
             self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved')
