@@ -40,7 +40,7 @@
                 <thead>
                 <tr>
                   <!--<th>{{ $t('table.nationalIdNumber') }}</th>-->
-                  <th>{{ $t('table.photo') }}</th>
+                  <!--<th>{{ $t('table.photo') }}</th>-->
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.graduateYear') }}</th>
                   <th>{{ $t('table.studyMajor') }}</th>
@@ -101,7 +101,7 @@
         baseUrl: process.env.VUE_APP_API,
         columns: [
           // {data: 'borrower_id', name: 'borrower_id', active: true, title: this.$t('table.borrowerId')},
-          {data: 'borrower_photo', name: 'borrower_photo', active: true, title: this.$t('table.photo')},
+          // {data: 'borrower_photo', name: 'borrower_photo', active: true, title: this.$t('table.photo')},
           {data: 'name', name: 'name', active: true, title: this.$t('table.name')},
           {data: 'graduate_year', name: 'graduate_year', active: true, title: this.$t('table.graduateYear')},
           {data: 'study_major', name: 'study_major', active: true, title: this.$t('table.studyMajor')},
