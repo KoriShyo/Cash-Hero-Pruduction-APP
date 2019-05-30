@@ -5,6 +5,8 @@ import Dashboard from './../views/Dashboard'
 // borrow
 import BorrowLayout from './../views/borrows/Index'
 import Borrower from './../views/borrows/Borrower'
+import Draft from './../views/borrows/Draft'
+import Trash from './../views/borrows/Trash'
 import Applicant from './../views/borrows/Applicant'
 import Rejected from './../views/borrows/Rejected'
 import BorrowerShow from './../views/borrows/Show'
@@ -65,6 +67,16 @@ export const pagesRouter = {
           path: 'borrower',
           name: 'Borrower',
           component: Borrower
+        },
+        {
+          path: 'draft',
+          name: 'Draft',
+          component: Draft
+        },
+        {
+          path: 'trash',
+          name: 'Trash',
+          component: Trash
         },
         {
           path: 'applicant',
