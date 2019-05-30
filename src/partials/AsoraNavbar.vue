@@ -40,6 +40,11 @@
             <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('draft') ? 'active' : ''">
+          <router-link to="/admin/borrow/draft">
+            <i class="fa fa-bullseye"></i> <span>{{ $t('menu.draft') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.name === 'Borrower' ? 'active' : ''">
           <router-link to="/admin/borrow/borrower">
             <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrower') }}</span>
@@ -53,6 +58,11 @@
         <li :class="$route.path.includes('loan') ? 'active' : ''">
           <router-link to="/admin/loan">
             <i class="fa fa-leaf"></i> <span>{{ $t('menu.loan') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('trash') ? 'active' : ''">
+          <router-link to="/admin/borrow/trash">
+            <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('invest') ? 'active' : ''">
