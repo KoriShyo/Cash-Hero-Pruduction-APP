@@ -26,7 +26,6 @@
 </template>
 
 <script>
-  var oTable = null
   export default {
     name: 'LoanList',
     metaInfo: {
@@ -48,40 +47,48 @@
             this.$isLoading(false)
           }
         })
+      },
+      dataTable () {
+        let self = this
+        $('#loan-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/loan'
+          },
+          columns: [
+            {data: 'loan_id', name: 'loan_id'},
+            {data: 'borrower.borrower_id', name: 'borrower.borrower_id'},
+            {data: 'borrower.name', name: 'borrower.name'},
+            {data: 'amount', name: 'amount'},
+            {data: 'start', name: 'start', searchable: false, orderable: false},
+            {data: 'end', name: 'end', searchable: false, orderable: false},
+            {data: 'action', name: 'action', searchable: false, orderable: false}
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          }
+        })
+
+      },
+      setButtonAction () {
+        let self = this
+        $(document).on('click', '.refund', function () {
+          let id = $(this).attr('data-loan')
+          self.refundOrRevert(id, 'refund')
+        })
+        $(document).on('click', '.revert', function () {
+          let id = $(this).attr('data-loan')
+          self.refundOrRevert(id, 'revert')
+        })
       }
     },
     mounted() {
       let self = this
-      oTable = $('#loan-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/loan'
-        },
-        columns: [
-          {data: 'loan_id', name: 'loan_id'},
-          {data: 'borrower.borrower_id', name: 'borrower.borrower_id'},
-          {data: 'borrower.name', name: 'borrower.name'},
-          {data: 'amount', name: 'amount'},
-          {data: 'start', name: 'start', searchable: false, orderable: false},
-          {data: 'end', name: 'end', searchable: false, orderable: false},
-          {data: 'action', name: 'action', searchable: false, orderable: false}
-        ],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        }
-      })
+      self.oTable = self.dataTable()
 
-      $(document).on('click', '.refund', function () {
-        var id = $(this).attr('data-loan')
-        self.refundOrRevert(id, 'refund')
-      })
-      $(document).on('click', '.revert', function () {
-        var id = $(this).attr('data-loan')
-        self.refundOrRevert(id, 'revert')
-      })
     }
   }
 </script>

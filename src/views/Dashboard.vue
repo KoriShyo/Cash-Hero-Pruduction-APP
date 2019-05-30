@@ -9,17 +9,20 @@
                                 info-box-type="bg-teal"
                                 icon="fa fa-users"
                                 symbol=""
-                                :number="items['borrowers']['applicant']"/>
+                                :sub-title="`$ ${items['borrowers']['applicant']['amount']}`"
+                                :number="items['borrowers']['applicant']['total']"/>
             <cash-hero-info-box :title="$t('menu.borrower')"
                                 info-box-type="bg-blue"
                                 icon="fa fa-address-book"
                                 symbol=""
-                                :number="items['borrowers']['client']"/>
+                                :sub-title="`$ ${items['borrowers']['client']['amount']}`"
+                                :number="items['borrowers']['client']['total']"/>
             <cash-hero-info-box :title="$t('menu.invest')"
                                 icon="fa fa-vcard-o"
                                 info-box-type="bg-green"
                                 symbol=""
-                                :number="items['invests']"/>
+                                :sub-title="`$ ${items['invests']['amount']}`"
+                                :number="items['invests']['total']"/>
             <cash-hero-info-box :title="$t('menu.referral')"
                                 icon="fa fa-paper-plane"
                                 info-box-type="bg-yellow"
@@ -64,32 +67,37 @@
                           <tr>
                             <th>{{ $t('label.types') }}</th>
                             <th>{{ $t('label.totalRecords') }}</th>
+                            <th>{{ $t('label.amount') }}</th>
                           </tr>
                           </thead>
                           <tbody>
                           <template v-if="filterItems !== null">
                             <tr>
                               <td>{{ $t('menu.applicant') }}</td>
-                              <td>{{ filterItems.borrows_pending }}</td>
+                              <td>{{ filterItems.borrows_pending.total }}</td>
+                              <td>$ {{ filterItems.borrows_pending.amount }}</td>
                             </tr>
                             <tr>
                               <td>{{ $t('menu.borrower') }}</td>
-                              <td>{{ filterItems.borrows_approved }}</td>
+                              <td>{{ filterItems.borrows_approved.total }}</td>
+                              <td>$ {{ filterItems.borrows_approved.amount }}</td>
                             </tr>
 
                             <tr>
                               <td>{{ $t('menu.rejected') }}</td>
-                              <td>{{ filterItems.borrows_rejected }}</td>
+                              <td>{{ filterItems.borrows_rejected.total }}</td>
+                              <td>$ {{ filterItems.borrows_rejected.amount }}</td>
                             </tr>
 
                             <tr>
                               <td>{{ $t('menu.invest') }}</td>
-                              <td>{{ filterItems.invests }}</td>
+                              <td>{{ filterItems.invests.total }}</td>
+                              <td>$ {{ filterItems.invests.amount }}</td>
                             </tr>
 
                             <tr>
                               <td>{{ $t('menu.referral') }}</td>
-                              <td>{{ filterItems.referrals }}</td>
+                              <td colspan="2">{{ filterItems.referrals }}</td>
                             </tr>
                           </template>
                           <template v-else>
