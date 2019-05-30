@@ -24,9 +24,9 @@
                   <li @click="toggleColumn(column)"
                       :key="columnIndex">
                     <a href="javascript:void(0)"
-                       :class="`${column.active ? 'text-blue' : 'text-red'}`">
-                      <i :class="`fa fa-${column.active ? 'eye' : 'eye-slash'}`"></i>
-                      {{ toTitle(column.title) }}
+                       :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
+                      <i :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                      {{ $t(column.titleKey) }}
                     </a>
                   </li>
                 </template>
@@ -34,15 +34,15 @@
             </div>
           </div>
           <div class="col-md-12">
-            <div class="table-responsive">
+            <div>
               <table id="borrow-table" class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
-                  <th>{{ $t('table.borrowerId') }}</th>
+                  <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
-                  <th>{{ $t('table.type') }}</th>
+                  <th>{{ $t('table.loanTypeId') }}</th>
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
                   <th>{{ $t('table.actions') }}</th>
@@ -67,32 +67,40 @@
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Borrower'
     },
-    data () {
-      return {
-        baseUrl: process.env.VUE_APP_API,
-        columns: [
-          {data: 'national_id_number', name: 'national_id_number', active: true, title: this.$t('table.nationalIdNumber')},
-          {data: 'name', name: 'name', active: true, title: this.$t('table.name')},
-          {data: 'amount', name: 'amount', active: true, title: this.$t('table.amount')},
-          {data: 'duration', name: 'duration', active: true, title: this.$t('table.duration')},
-          {data: 'type', name: 'type', active: true, title: this.$t('table.type')},
-          {data: 'phone', name: 'phone', active: true, title: this.$t('table.phone')},
-          {data: 'created_at', name: 'created_at', searchable: false, active: true, title: this.$t('table.createdAt')},
-          {data: 'action', name: 'action', searchable: false, orderable: false, active: true, title: this.$t('table.action')}
+    computed: {
+      columns () {
+        return [
+          {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
+          {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
+          {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},
+          {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
+          {data: 'type', name: 'type', title: this.$t('table.loanTypeId'), titleKey: 'table.loanTypeId'},
+          {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
+          {data: 'created_at', name: 'created_at', searchable: false, title: this.$t('table.createdAt'), titleKey: 'table.createdAt'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
         ]
       }
     },
-    methods: {
-      toTitle (str) {
-        return str.replace(/\w\S*/g, (txt) => {
-            return (txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()).replace(new RegExp('_', 'g'), ' ');
-          }
-        )
+    watch: {
+      "$i18n.locale": function() {
+        this.oTable.destroy()
+        this.oTable = this.dataTable()
+        this.oTable.draw(true)
       },
+      'oTable': function () {
+        this.setButtonAction()
+      }
+    },
+    data () {
+      return {
+        baseUrl: process.env.VUE_APP_API,
+        oTable: null,
+      }
+    },
+    methods: {
       toggleColumn (column) {
-        column.active = !column.active
-        var localColumn = oTable.column(this.columns.indexOf(column))
-        localColumn.visible(!localColumn.visible())
+        column = this.oTable.column(column);
+        column.visible( ! column.visible() );
       },
       onClickDeleteRecord (recordId) {
         var self = this
@@ -109,7 +117,7 @@
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
               .then((response) => {
                 if (response.data.code === 1) {
-                  oTable.draw(true)
+                  self.oTable.draw(true)
                 }
                 self.$swal.fire(
                   `${status} Applicant Request!`,
@@ -119,55 +127,71 @@
               })
           }
         })
+      },
+      dataTable () {
+        let self = this
+        return $('#borrow-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/borrows',
+            data: (d) => {
+              d.status = 'Approved'
+            }
+          },
+          columns: self.columns,
+          order: [
+            [4, 'desc']
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          },
+          columnDefs: [
+            { width: 250, targets: self.columns.map((n, i) => i)},
+          ],
+          fixedColumns: true
+        })
+      },
+      setButtonAction () {
+        let self = this
+        $(document).on('click', '.borrow-delete', function () {
+          self.onClickDeleteRecord($(this).attr('data-borrow'))
+        })
+        $(document).on('click', '.borrow-show', function () {
+          self.$router.push({
+            name: 'BorrowerShow',
+            params: {
+              id: $(this).attr('data-borrow')
+            }
+          })
+        })
+        $(document).on('click', '.borrow-edit', function () {
+          self.$router.push({
+            name: 'BorrowerEdit',
+            params: {
+              id: $(this).attr('data-borrow')
+            }
+          })
+        })
+        $(document).on('click', '.borrow-new-loan', function () {
+          self.$router.push({
+            name: 'NewLoan',
+            params: {
+              borrowerId: $(this).attr('data-borrow')
+            }
+          })
+        })
       }
     },
     mounted () {
       const self = this
-      oTable = $('#borrow-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/borrows',
-          data: (d) => {
-            d.status = 'Approved'
-          }
-        },
-        columns: self.columns,
-        order: [
-          [4, 'desc']
-        ],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        }
-      })
-
-      $(document).on('click', '.borrow-delete', function () {
-        self.onClickDeleteRecord($(this).attr('data-borrow'))
-      })
-      $(document).on('click', '.borrow-show', function () {
-        self.$router.push({
-          name: 'BorrowerShow',
-          params: {
-            id: $(this).attr('data-borrow')
-          }
-        })
-      })
-      $(document).on('click', '.borrow-edit', function () {
-        self.$router.push({
-          name: 'BorrowerEdit',
-          params: {
-            id: $(this).attr('data-borrow')
-          }
-        })
-      })
-      $(document).on('click', '.borrow-new-loan', function () {
-        self.$router.push({
-          name: 'NewLoan',
-          params: {
-            borrowerId: $(this).attr('data-borrow')
-          }
+      this.$nextTick(() => {
+        $(function () {
+          self.oTable = self.dataTable()
         })
       })
     }
