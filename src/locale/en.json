@@ -68,6 +68,7 @@
     "newInterestRate": "New interest rate"
   }, 
   "label": {
+    "amount": "Amount", 
     "back": "Back", 
     "changeAvatar": "Change avatar", 
     "confirmPassword": "Confirm password", 

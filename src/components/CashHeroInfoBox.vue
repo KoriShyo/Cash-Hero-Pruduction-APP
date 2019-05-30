@@ -6,7 +6,7 @@
       <div class="info-box-content">
         <span class="info-box-text">{{ title }}</span>
         <span class="info-box-number">
-          {{ number }}
+          {{ number }} <br/>
           <template v-if="subTitle != ''">
             <small>{{ subTitle }}</small>
           </template>
