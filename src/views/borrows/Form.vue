@@ -107,6 +107,7 @@
                 <select class="form-control"
                         v-model="borrow.borrow_education">
                   <option v-if="educations !== null"
+                          :value="education"
                           v-for="(education, eIndex) in educations">
                     {{ education.name }}
                   </option>
@@ -307,12 +308,13 @@
               </div>
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.loanType') }}</label>
-                <select class="form-control">
+                <select class="form-control"
+                        v-model="borrow.loan_type">
                   <optgroup v-if="loanTypes !== null"
                             :label="loanType.name"
                           v-for="(loanType, loanTypeIndex) in loanTypes">
                     <template v-for="(cLoanType, cIndex) in loanType.children">
-                      <option>{{ cLoanType.name }}</option>
+                      <option :value="cLoanType">{{ cLoanType.name }}</option>
                     </template>
                   </optgroup>
                 </select>
