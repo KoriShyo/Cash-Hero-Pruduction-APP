@@ -128,6 +128,32 @@
           }
         })
       },
+      revertToApplicant (recordId) {
+        var self = this
+        this.$swal.fire({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: `Yes, I revert it!`
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
+              .then((response) => {
+                if (response.data.code === 1) {
+                  self.oTable.draw(true)
+                }
+                self.$swal.fire(
+                  `The applicant was moved`,
+                  response.data.message,
+                  response.data.code === 1 ? 'success' : 'error'
+                )
+              })
+          }
+        })
+      },
       dataTable () {
         let self = this
         return $('#borrow-table').DataTable({
@@ -168,6 +194,9 @@
               id: $(this).attr('data-borrow')
             }
           })
+        })
+        $(document).on('click', '.borrow-to-be-applicant', function () {
+          self.revertToApplicant($(this).attr('data-borrow'))
         })
         $(document).on('click', '.borrow-edit', function () {
           self.$router.push({
