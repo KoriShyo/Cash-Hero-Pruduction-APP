@@ -41,7 +41,8 @@ import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/
 
 // loan
 import LoanLayout from './../views/loan/Index'
-import LoanList from './../views/loan/List'
+import PayDayLoanList from './../views/loan/PayDayLoanList'
+import PersonalLoanList from './../views/loan/PersonalLoanList'
 
 // user
 import UserLayout from '../views/users/Layout'
@@ -111,9 +112,14 @@ export const pagesRouter = {
       redirect: '',
       children: [
         {
-          path: '',
-          name: 'Loan',
-          component: LoanList
+          path: 'pay-day-loan',
+          name: 'PayDayLoanList',
+          component: PayDayLoanList
+        },
+        {
+          path: 'personal-loan',
+          name: 'PersonalLoanList',
+          component: PersonalLoanList
         }
       ]
     },

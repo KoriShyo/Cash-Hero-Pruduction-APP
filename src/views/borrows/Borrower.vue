@@ -38,6 +38,7 @@
               <table id="borrow-table" class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
+                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.amount') }}</th>
@@ -70,6 +71,7 @@
     computed: {
       columns () {
         return [
+          {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId'},
           {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
           {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
           {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},

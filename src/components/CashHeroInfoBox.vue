@@ -1,5 +1,5 @@
 <template>
-  <div class="col-md-3 col-sm-6 col-xs-12">
+  <div :class="column">
     <div class="info-box">
       <span :class="'info-box-icon ' + infoBoxType"><i :class="icon"></i></span>
 
@@ -23,6 +23,10 @@
   export default {
     name: 'CashHeroInfoBox',
     props: {
+      column: {
+        type: String,
+        default: 'col-md-3 col-sm-6 col-xs-12'
+      },
       infoBoxType: {
         type: String,
         default: 'bg-aqua'
@@ -50,5 +54,8 @@
 </script>
 
 <style scoped>
-
+  .bg-dark-blue {
+    background-color: #002e71;
+    color: #ffffff;
+  }
 </style>

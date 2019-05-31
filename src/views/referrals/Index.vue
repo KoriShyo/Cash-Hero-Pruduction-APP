@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.referral')"/>
+    <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
       <router-view/>
     </section>

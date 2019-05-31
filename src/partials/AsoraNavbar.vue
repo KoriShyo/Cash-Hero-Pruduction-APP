@@ -55,9 +55,14 @@
             <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('loan') ? 'active' : ''">
-          <router-link to="/admin/loan">
-            <i class="fa fa-leaf"></i> <span>{{ $t('menu.loan') }}</span>
+        <li :class="$route.path.includes('pay-day-loan') ? 'active' : ''">
+          <router-link to="/admin/loan/pay-day-loan">
+            <i class="fa fa-leaf"></i> <span>{{ $t('menu.payDayLoan') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
+          <router-link to="/admin/loan/personal-loan">
+            <i class="fa fa-leaf"></i> <span>{{ $t('menu.personalLoan') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('trash') ? 'active' : ''">
@@ -78,12 +83,12 @@
         <li class="header">{{ $t('label.interestRate') }}</li>
         <li :class="$route.path.includes('pay-day-interest-rate') ? 'active' : ''">
           <router-link to="/admin/pay-day-interest-rate">
-            <i class="fa fa-money"></i> <span>{{ $t('menu.payDayLoan') }}</span>
+            <i class="fa fa-money"></i> <span>{{ $t('menu.payDayLoanRate') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('personal-interest-rate') ? 'active' : ''">
           <router-link to="/admin/personal-interest-rate">
-            <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoan') }}</span>
+            <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
           </router-link>
         </li>
       </ul>
