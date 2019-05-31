@@ -71,6 +71,7 @@
     "amount": "Amount", 
     "back": "ត្រលប់", 
     "changeAvatar": "ប្តូររូបតំណាង", 
+    "compare": "Compare", 
     "confirmPassword": "បញ្ជាក់ពាក្យសម្ងាត់", 
     "exportAsExcel": "ទាញយកទិន្នន័យជា Excel", 
     "here": "ទីនេះ", 
@@ -83,7 +84,6 @@
     "password": "ពាក្យសម្ងាត់", 
     "profile": "គណនី", 
     "register": "បែបបទចុះឈ្មោះ", 
-    "report": "របាយការណ៍", 
     "resetPassword": "កំណាត់ពាក្យសម្ងាត់ជាថ្មី", 
     "search": "ស្វែងរក", 
     "showOrHideColumns": "បង្ហាញ រឺ  មិនបង្ហាញជួរឈរ", 
@@ -118,6 +118,7 @@
   }, 
   "menu": {
     "applicant": "បញ្ជីឈ្មោះអ្នកស្នើរសុំខ្ចី", 
+    "approvedRate": "Approved rate", 
     "borrower": "បញ្ជីឈ្មោះអ្នកបានខ្ចី", 
     "cashhero": "Cashhero", 
     "dashboard": "កិច្ចការទូទៅ", 
