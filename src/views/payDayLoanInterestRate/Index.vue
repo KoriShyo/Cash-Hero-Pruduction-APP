@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.payDayLoan')"/>
+    <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
       <router-view/>
     </section>

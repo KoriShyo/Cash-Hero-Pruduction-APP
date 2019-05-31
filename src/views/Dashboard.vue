@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.dashboard')"/>
+    <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
       <div class="row">
         <div class="col-md-12">
