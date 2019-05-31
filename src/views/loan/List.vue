@@ -2,7 +2,7 @@
   <div class="referral">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.loan') }}</h3>
+        <h3 class="box-title">{{ title }}</h3>
       </div>
       <div class="box-body">
         <table id="loan-table" class="table table-hover table-striped table-bordered">
@@ -26,8 +26,17 @@
 </template>
 
 <script>
+  let oTable = null
   export default {
     name: 'LoanList',
+    props: {
+      filter: {
+        type: String
+      },
+      title: {
+        type: String
+      }
+    },
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Loan'
@@ -50,13 +59,16 @@
       },
       dataTable () {
         let self = this
-        $('#loan-table').DataTable({
+        oTable = $('#loan-table').DataTable({
           stateSave: true,
           processing: true,
           serverSide: true,
           ajax: {
             method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/loan'
+            url: process.env.VUE_APP_API + '/api/v1/loan',
+            data: (d) => {
+              d.filter = self.filter
+            }
           },
           columns: [
             {data: 'loan_id', name: 'loan_id'},
@@ -86,9 +98,8 @@
       }
     },
     mounted() {
-      let self = this
-      self.oTable = self.dataTable()
-
+      this.dataTable()
+      this.setButtonAction()
     }
   }
 </script>
