@@ -79,11 +79,11 @@
                         titleKey: 'table.action'
                     },
                     {
-                        data: 'created_at',
-                        name: 'created_at',
+                        data: 'updated_at',
+                        name: 'updated_at',
                         searchable: false,
-                        title: this.$t('table.createdAt'),
-                        titleKey: 'table.createdAt'
+                        title: this.$t('table.rejecteddAt'),
+                        titleKey: 'table.rejecteddAt'
                     },
                     {
                         data: 'national_id_number',

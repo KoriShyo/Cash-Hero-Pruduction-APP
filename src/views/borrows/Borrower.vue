@@ -72,7 +72,7 @@
       columns () {
         return [
           {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
-          {data: 'created_at', name: 'created_at', searchable: false, title: this.$t('table.createdAt'), titleKey: 'table.createdAt'},
+          {data: 'updated_at', name: 'updated_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt'},
           {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId'},
           {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
           {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
