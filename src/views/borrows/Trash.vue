@@ -38,7 +38,7 @@
               <table id="borrow-table" class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
-                  <th>{{ $t('table.name') }}</th>
+                  <!-- <th>{{ $t('table.name') }}</th> -->
                   <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.email') }}</th>
@@ -98,7 +98,7 @@
       columns () {
         return [
           // {data: 'action', name: 'action', searchable: false, orderable: false, titleKey: 'table.action', title: this.$t('table.actions')},
-          {data: 'created_at', name: 'created_at', searchable: false, titleKey: 'table.createdAt', title: this.$t('table.createdAt')},
+          {data: 'deleted_at', name: 'deleted_at', searchable: false, titleKey: 'table.deletedAt', title: this.$t('table.deletedAt')},
           {data: 'name', name: 'name' , titleKey: 'table.name', title: this.$t('table.name')},
           {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone')},
           {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type')},
