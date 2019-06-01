@@ -17,11 +17,11 @@
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
-              <th>{{ $t('table.start') }}</th>
-              <th>{{ $t('table.end') }}</th>
-              <th>{{ $t('table.percentage') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+              <th>{{ $t('table.startDay') }}</th>
+              <th>{{ $t('table.endDay') }}</th>
+              <th>{{ $t('table.percentage') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -112,11 +112,11 @@
           url: process.env.VUE_APP_API + '/api/v1/interest-rate'
         },
         columns: [
+          {data: 'action', name: 'action', searchable: false, orderable: false},
+          {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'start', name: 'start'},
           {data: 'end', name: 'end'},
           {data: 'percentage', name: 'percentage'},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'action', name: 'action', searchable: false, orderable: false}
         ],
         order: [[2, 'desc']],
         language: {

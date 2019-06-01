@@ -8,13 +8,13 @@
         <table id="loan-table" class="table table-hover table-striped table-bordered">
           <thead>
           <tr>
+            <th>{{ $t('table.action') }}</th>
+            <th>{{ $t('table.lendingDate') }}</th>
+            <th>{{ $t('table.refundDate') }}</th>
             <th>{{ $t('table.loanId') }}</th>
             <th>{{ $t('table.borrowerId') }}</th>
             <th>{{ $t('table.borrower') }}</th>
             <th>{{ $t('table.amount') }}</th>
-            <th>{{ $t('table.lendingDate') }}</th>
-            <th>{{ $t('table.refundDate') }}</th>
-            <th>{{ $t('table.action') }}</th>
           </tr>
           </thead>
           <tbody>
@@ -71,13 +71,13 @@
             }
           },
           columns: [
+            {data: 'action', name: 'action', searchable: false, orderable: false},
+            {data: 'start', name: 'start', searchable: false, orderable: false},
+            {data: 'end', name: 'end', searchable: false, orderable: false},
             {data: 'loan_id', name: 'loan_id'},
             {data: 'borrower.borrower_id', name: 'borrower.borrower_id'},
             {data: 'borrower.name', name: 'borrower.name'},
             {data: 'amount', name: 'amount'},
-            {data: 'start', name: 'start', searchable: false, orderable: false},
-            {data: 'end', name: 'end', searchable: false, orderable: false},
-            {data: 'action', name: 'action', searchable: false, orderable: false}
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
