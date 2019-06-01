@@ -531,7 +531,7 @@
     mounted () {
       $(function () {
         if (!this.editable) {
-          $('input, select, textarea').attr('disabled', 'disabled')
+          $('input, select, textarea').attr('disablreaed', 'disabled')
         }
       })
       this.$nextTick(() => {

@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.trash') }}</h3>
         <div class="pull-right box-tools">
-          <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
+          <a :href="`${baseUrl}/export/trash`" class="btn btn-info btn-sm">
             <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
           </a>
         </div>
@@ -38,14 +38,41 @@
               <table id="borrow-table" class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
-                  <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.name') }}</th>
+                  <th>{{ $t('table.nationalIdNumber') }}</th>
+                  <th>{{ $t('table.phone') }}</th>
+                  <th>{{ $t('table.email') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
+                  <th>{{ $t('table.type') }}</th>
+                  <th>{{ $t('table.gender') }}</th>
+                  <th>{{ $t('table.dateOfBirth') }}</th>
+                  <th>{{ $t('table.age') }}</th>
+                  <th>{{ $t('table.maritalStatus') }}</th>
+                  <th>{{ $t('table.address') }}</th>
+                  <th>{{ $t('table.commune')}}</th>
+                  <th>{{ $t('table.district') }}</th>
+                  <th>{{ $t('table.province') }}</th>
+                  <th>{{ $t('table.howLongHaveBeenLivingThere') }}</th>
+                  <th>{{ $t('table.borrowEducationId') }}</th>
+                  <th>{{ $t('table.schoolName') }}</th>
+                  <th>{{ $t('table.graduateYear') }}</th>
+                  <th>{{ $t('table.studyMajor') }}</th>
                   <th>{{ $t('table.loanTypeId') }}</th>
-                  <th>{{ $t('table.phone') }}</th>
+                  <th>{{ $t('table.companyName') }}</th>
+                  <th>{{ $t('table.companyType') }}</th>
+                  <th>{{ $t('table.occupation') }}</th>
+                  <th>{{ $t('table.grossMonthlyIncome') }}</th>
+                  <th>{{ $t('table.companyContactName') }}</th>
+                  <th>{{ $t('table.companyContactPhone') }}</th>
+                  <th>{{ $t('table.relativeName') }}</th>
+                  <th>{{ $t('table.relativeContactPhone') }}</th>
+                  <th>{{ $t('table.relativeType') }}</th>
+                  <th>{{ $t('table.bankName') }}</th>
+                  <th>{{ $t('table.bankAccountNumber') }}</th>
+                  <th>{{ $t('table.facebookName') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
-                  <!--<th>{{ $t('table.actions') }}</th>-->
+                  <th>{{ $t('table.actions') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -70,14 +97,47 @@
     computed: {
       columns () {
         return [
-          {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
-          {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
-          {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},
-          {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
-          {data: 'type', name: 'type', title: this.$t('table.loanTypeId'), titleKey: 'table.loanTypeId'},
-          {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
-          {data: 'created_at', name: 'created_at', searchable: false, title: this.$t('table.createdAt'), titleKey: 'table.createdAt'},
-          // {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, titleKey: 'table.action', title: this.$t('table.actions')},
+          {data: 'created_at', name: 'created_at', searchable: false, titleKey: 'table.createdAt', title: this.$t('table.createdAt')},
+          {data: 'name', name: 'name' , titleKey: 'table.name', title: this.$t('table.name')},
+          {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone')},
+          {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type')},
+          {data: 'amount', name: 'amount', titleKey: 'table.amount', title: this.$t('table.amount')},
+          {data: 'duration', name: 'duration', titleKey: 'table.duration', title: this.$t('table.duration')},
+          {data: 'gross_monthly_income', name: 'gross_monthly_income', titleKey: 'table.grossMonthlyIncome',
+            title: this.$t('table.grossMonthlyIncome')},
+          {data: 'gender', name: 'gender', titleKey: 'table.gender', title: this.$t('table.gender')},
+          {data: 'date_of_birth', name: 'date_of_birth', titleKey: 'table.dateOfBirth', title: this.$t('table.dateOfBirth')},
+          {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age')},
+          {data: 'marital_status', name: 'marital_status', titleKey: 'table.maritalStatus', title: this.$t('table.maritalStatus')},
+          {data: 'loanTypeName', name: 'loanTypeName', titleKey: 'table.loanTypeId', title: this.$t('table.loanTypeId')},
+          {data: 'occupation', name: 'occupation', titleKey: 'table.occupation', title: this.$t('table.occupation')},
+          {data: 'company_type', name: 'company_type', titleKey: 'table.companyType', title: this.$t('table.companyType')},
+          {data: 'company_name', name: 'company_name', titleKey: 'table.companyName', title: this.$t('table.companyName')},
+          {data: 'company_contact_name', name: 'company_contact_name', titleKey: 'table.companyContactName',
+            title: this.$t('table.companyContactName')},
+          {data: 'company_contact_phone', name: 'company_contact_phone', titleKey: 'table.companyContactPhone',
+            title: this.$t('table.companyContactPhone')},
+          {data: 'relative_type', name: 'relative_type', titleKey: 'table.relativeType', title: this.$t('table.relativeType')},
+          {data: 'relative_name', name: 'relative_name', titleKey: 'table.relativeName', title: this.$t('table.relativeName')},
+          {data: 'relative_contact_phone', name: 'relative_contact_phone', titleKey: 'table.relativeContactPhone',
+            title: this.$t('table.relativeContactPhone')},
+          {data: 'province', name: 'province', titleKey: 'table.province', title: this.$t('table.province')},
+          {data: 'district', name: 'district', titleKey: 'table.district', title: this.$t('table.district')},
+          {data: 'commune', name: 'commune', titleKey: 'table.commune', title: this.$t('table.commune')},
+          {data: 'borrowEducationName', name: 'borrowEducationName', titleKey: 'table.borrowEducationId', title: this.$t('table.borrowEducationId')},
+          {data: 'school_name', name: 'school_name', titleKey: 'table.schoolName', title: this.$t('table.schoolName')},
+          {data: 'study_major', name: 'study_major', titleKey: 'table.studyMajor', title: this.$t('table.studyMajor')},
+          {data: 'graduate_year', name: 'graduate_year', titleKey: 'table.graduateYear', title: this.$t('table.graduateYear')},
+          // hidden
+          {data: 'email', name: 'email', titleKey: 'table.email', title: this.$t('table.email')},
+          {data: 'address', name: 'address', titleKey: 'table.address', title: this.$t('table.address')},
+          {data: 'national_id_number', name: 'national_id_number', titleKey: 'table.nationalIdNumber', title: this.$t('table.nationalIdNumber')},
+          {data: 'how_long_have_been_living_there', name: 'how_long_have_been_living_there', titleKey: 'table.howLongHaveBeenLivingThere',
+            title: this.$t('table.howLongHaveBeenLivingThere')},
+          {data: 'bank_name', name: 'bank_name', titleKey: 'table.bankName', title: this.$t('table.bankName')},
+          {data: 'bank_account_number', name: 'bank_account_number', titleKey: 'table.bankAccountNumber', title: this.$t('table.bankAccountNumber')},
+          {data: 'facebook_name', name: 'facebook_name', titleKey: 'table.facebookName', title: this.$t('table.facebookName'), visible: false},
         ]
       }
     },

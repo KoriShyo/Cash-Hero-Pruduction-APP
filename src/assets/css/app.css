@@ -16,3 +16,7 @@ body {
 .sidebar-toggle {
   font-family: "fontAwesome" !important;
 }
+
+.table{
+  padding-bottom: 15px !important;
+}
