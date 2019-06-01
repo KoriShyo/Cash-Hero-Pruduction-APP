@@ -38,14 +38,15 @@
               <table id="borrow-table" class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
+                  <th>{{ $t('table.actions') }}</th>
+                  <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
                   <th>{{ $t('table.loanTypeId') }}</th>
                   <th>{{ $t('table.phone') }}</th>
-                  <th>{{ $t('table.createdAt') }}</th>
-                  <th>{{ $t('table.actions') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -70,14 +71,15 @@
     computed: {
       columns () {
         return [
+          {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
+          {data: 'updated_at', name: 'updated_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt'},
+          {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId'},
           {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
           {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
           {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},
           {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
           {data: 'type', name: 'type', title: this.$t('table.loanTypeId'), titleKey: 'table.loanTypeId'},
           {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
-          {data: 'created_at', name: 'created_at', searchable: false, title: this.$t('table.createdAt'), titleKey: 'table.createdAt'},
-          {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
         ]
       }
     },
@@ -145,7 +147,7 @@
           },
           columns: self.columns,
           order: [
-            [4, 'desc']
+            [2, 'asc']
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`

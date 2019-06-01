@@ -39,14 +39,14 @@
                             <table id="rejected-table" class="table table-hover table-striped table-bordered">
                                 <thead>
                                 <tr>
+                                    <th>{{ $t('table.actions') }}</th>
+                                    <th>{{ $t('table.createdAt') }}</th>
                                     <th>{{ $t('table.borrowerId') }}</th>
                                     <th>{{ $t('table.name') }}</th>
                                     <th>{{ $t('table.amount') }}</th>
                                     <th>{{ $t('table.duration') }}</th>
                                     <th>{{ $t('table.type') }}</th>
                                     <th>{{ $t('table.phone') }}</th>
-                                    <th>{{ $t('table.createdAt') }}</th>
-                                    <th>{{ $t('table.actions') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -71,6 +71,21 @@
             columns() {
                 return [
                     {
+                        data: 'action',
+                        name: 'action',
+                        searchable: false,
+                        orderable: false,
+                        title: this.$t('table.action'),
+                        titleKey: 'table.action'
+                    },
+                    {
+                        data: 'updated_at',
+                        name: 'updated_at',
+                        searchable: false,
+                        title: this.$t('table.rejecteddAt'),
+                        titleKey: 'table.rejecteddAt'
+                    },
+                    {
                         data: 'national_id_number',
                         name: 'national_id_number',
                         title: this.$t('table.nationalIdNumber'),
@@ -81,21 +96,6 @@
                     {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
                     {data: 'type', name: 'type', title: this.$t('table.type'), titleKey: 'table.type'},
                     {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
-                    {
-                        data: 'created_at',
-                        name: 'created_at',
-                        searchable: false,
-                        title: this.$t('table.createdAt'),
-                        titleKey: 'table.createdAt'
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        searchable: false,
-                        orderable: false,
-                        title: this.$t('table.action'),
-                        titleKey: 'table.action'
-                    }
                 ]
             }
         },
@@ -161,7 +161,7 @@
                     },
                     columns: self.columns,
                     order: [
-                        [4, 'desc']
+                        [1, 'desc']
                     ],
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`

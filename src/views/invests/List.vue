@@ -9,12 +9,12 @@
           <table id="invest-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.name') }}</th>
               <th>{{ $t('table.type') }}</th>
               <th>{{ $t('table.amount') }}</th>
               <th>{{ $t('table.phone') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -76,12 +76,12 @@
           url: process.env.VUE_APP_API + '/api/v1/invests'
         },
         columns: [
+          {data: 'action', name: 'action', searchable: false, orderable: false},
+          {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'name', name: 'name'},
           {data: 'invest_type.name', name: 'name'},
           {data: 'amount', name: 'amount'},
           {data: 'phone', name: 'phone'},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'action', name: 'action', searchable: false, orderable: false}
         ],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`

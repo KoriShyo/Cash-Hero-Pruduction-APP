@@ -5,6 +5,8 @@ import Dashboard from './../views/Dashboard'
 // borrow
 import BorrowLayout from './../views/borrows/Index'
 import Borrower from './../views/borrows/Borrower'
+import Draft from './../views/borrows/Draft'
+import Trash from './../views/borrows/Trash'
 import Applicant from './../views/borrows/Applicant'
 import Rejected from './../views/borrows/Rejected'
 import BorrowerShow from './../views/borrows/Show'
@@ -39,7 +41,8 @@ import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/
 
 // loan
 import LoanLayout from './../views/loan/Index'
-import LoanList from './../views/loan/List'
+import PayDayLoanList from './../views/loan/PayDayLoanList'
+import PersonalLoanList from './../views/loan/PersonalLoanList'
 
 // user
 import UserLayout from '../views/users/Layout'
@@ -65,6 +68,16 @@ export const pagesRouter = {
           path: 'borrower',
           name: 'Borrower',
           component: Borrower
+        },
+        {
+          path: 'draft',
+          name: 'Draft',
+          component: Draft
+        },
+        {
+          path: 'trash',
+          name: 'Trash',
+          component: Trash
         },
         {
           path: 'applicant',
@@ -99,9 +112,14 @@ export const pagesRouter = {
       redirect: '',
       children: [
         {
-          path: '',
-          name: 'Loan',
-          component: LoanList
+          path: 'pay-day-loan',
+          name: 'PayDayLoanList',
+          component: PayDayLoanList
+        },
+        {
+          path: 'personal-loan',
+          name: 'PersonalLoanList',
+          component: PersonalLoanList
         }
       ]
     },

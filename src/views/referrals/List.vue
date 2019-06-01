@@ -9,12 +9,12 @@
           <table id="referral-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.refereeName') }}</th>
               <th>{{ $t('table.refereePhone') }}</th>
               <th>{{ $t('table.referrerName') }}</th>
               <th>{{ $t('table.referrerPhone') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -76,12 +76,12 @@
           url: process.env.VUE_APP_API + '/api/v1/refers'
         },
         columns: [
+          {data: 'action', name: 'action', searchable: false, orderable: false},
+          {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'referee_name', name: 'referee_name'},
           {data: 'referee_phone', name: 'referee_phone'},
           {data: 'referred_name', name: 'referred_name'},
           {data: 'referred_phone', name: 'referred_phone'},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'action', name: 'action', searchable: false, orderable: false}
         ],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
