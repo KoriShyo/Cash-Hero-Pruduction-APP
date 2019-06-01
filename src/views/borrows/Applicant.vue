@@ -235,7 +235,9 @@
             }
           },
           columns: self.columns,
-
+          order: [
+            [1, 'desc']
+          ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },

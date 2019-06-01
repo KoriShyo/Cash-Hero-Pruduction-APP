@@ -147,7 +147,7 @@
           },
           columns: self.columns,
           order: [
-            [4, 'desc']
+            [2, 'asc']
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
