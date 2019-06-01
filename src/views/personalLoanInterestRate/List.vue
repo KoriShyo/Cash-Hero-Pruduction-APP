@@ -17,8 +17,10 @@
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
-              <th>{{ $t('table.start') }}</th>
-              <th>{{ $t('table.end') }}</th>
+              <th>{{ $t('table.startAmount') }}</th>
+              <th>{{ $t('table.endAmount') }}</th>
+              <th>{{ $t('table.startMonth') }}</th>
+              <th>{{ $t('table.endMonth') }}</th>
               <th>{{ $t('table.percentage') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
@@ -112,6 +114,8 @@
           url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
         },
         columns: [
+          {data: 'start_amount', name: 'start_amount'},
+          {data: 'end_amount', name: 'end_amount'},
           {data: 'start', name: 'start'},
           {data: 'end', name: 'end'},
           {data: 'percentage', name: 'percentage'},

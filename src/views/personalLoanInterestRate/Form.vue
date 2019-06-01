@@ -2,7 +2,31 @@
   <div class="personal-loan-interest-rate">
     <div class="form-group row">
       <div
-        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start_amount') ? 'has-error' : '')">
+        <label class="required">{{ $t('fields.startAmount') }}</label>
+        <input type="number"
+               class="form-control"
+               v-model="interestRate.start_amount"
+               :placeholder="$t('fields.startAmount')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('start_amount')">
+          {{  validations['start_amount'][0] }}
+        </span>
+      </div>
+      <div
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end_amount') ? 'has-error' : '')">
+        <label class="required">{{ $t('fields.endAmount') }}</label>
+        <input type="number"
+               class="form-control"
+               v-model="interestRate.end_amount"
+               :placeholder="$t('fields.endAmount')"/>
+        <span class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('end_amount')">
+          {{  validations['end_amount'][0] }}
+        </span>
+      </div>
+      <div
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.startMonth') }}</label>
         <input type="number"
                class="form-control"
@@ -15,7 +39,7 @@
       </div>
 
       <div
-        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.endMonth') }}</label>
         <input type="number"
                class="form-control"
@@ -69,8 +93,10 @@
       return {
         interestRate: {
           percentage: null,
-          start: null,
-          end: null
+          start: 0,
+          end: 0,
+          start_amount: null,
+          end_amount: null
         },
         id: null,
         validations: null

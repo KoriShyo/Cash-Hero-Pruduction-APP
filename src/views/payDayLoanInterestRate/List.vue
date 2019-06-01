@@ -17,8 +17,8 @@
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
-              <th>{{ $t('table.start') }}</th>
-              <th>{{ $t('table.end') }}</th>
+              <th>{{ $t('table.startDay') }}</th>
+              <th>{{ $t('table.endDay') }}</th>
               <th>{{ $t('table.percentage') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
               <th>{{ $t('table.action') }}</th>
