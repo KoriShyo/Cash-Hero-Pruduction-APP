@@ -122,7 +122,7 @@
           {data: 'end', name: 'end'},
           {data: 'percentage', name: 'percentage'},
         ],
-        order: [[2, 'desc']],
+        order: [[2, 'asc']],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
         }
