@@ -14,7 +14,8 @@
           <div class="col-md-12 margin-bottom">
             <div class="btn-group">
               <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
-              <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+                      aria-expanded="false">
                 <span class="caret"></span>
                 <span class="sr-only">Toggle Dropdown</span>
               </button>
@@ -25,7 +26,8 @@
                       :key="columnIndex">
                     <a href="javascript:void(0)"
                        :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
-                      <i :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                      <i
+                        :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
                       {{ $t(column.titleKey) }}
                     </a>
                   </li>
@@ -98,59 +100,145 @@
       columns() {
         return [
           // show
-          {data: 'action', name: 'action', searchable: false, orderable: false, titleKey: 'table.action', title: this.$t('table.actions')},
-          {data: 'created_at', name: 'created_at', searchable: false, titleKey: 'table.createdAt', title: this.$t('table.createdAt')},
-          {data: 'name', name: 'name' , titleKey: 'table.name', title: this.$t('table.name')},
+          {
+            data: 'action',
+            name: 'action',
+            searchable: false,
+            orderable: false,
+            titleKey: 'table.action',
+            title: this.$t('table.actions')
+          },
+          {
+            data: 'created_at',
+            name: 'created_at',
+            searchable: false,
+            titleKey: 'table.createdAt',
+            title: this.$t('table.createdAt')
+          },
+          {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name')},
           {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone')},
           {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type')},
           {data: 'amount', name: 'amount', titleKey: 'table.amount', title: this.$t('table.amount')},
           {data: 'duration', name: 'duration', titleKey: 'table.duration', title: this.$t('table.duration')},
-          {data: 'gross_monthly_income', name: 'gross_monthly_income', titleKey: 'table.grossMonthlyIncome',
-            title: this.$t('table.grossMonthlyIncome')},
+          {
+            data: 'gross_monthly_income', name: 'gross_monthly_income', titleKey: 'table.grossMonthlyIncome',
+            title: this.$t('table.grossMonthlyIncome')
+          },
           {data: 'gender', name: 'gender', titleKey: 'table.gender', title: this.$t('table.gender')},
-          {data: 'date_of_birth', name: 'date_of_birth', titleKey: 'table.dateOfBirth', title: this.$t('table.dateOfBirth')},
+          {
+            data: 'date_of_birth',
+            name: 'date_of_birth',
+            titleKey: 'table.dateOfBirth',
+            title: this.$t('table.dateOfBirth')
+          },
           {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age')},
-          {data: 'marital_status', name: 'marital_status', titleKey: 'table.maritalStatus', title: this.$t('table.maritalStatus')},
-          {data: 'loanTypeName', name: 'loanTypeName', titleKey: 'table.loanTypeId', title: this.$t('table.loanTypeId')},
+          {
+            data: 'marital_status',
+            name: 'marital_status',
+            titleKey: 'table.maritalStatus',
+            title: this.$t('table.maritalStatus')
+          },
+          {
+            data: 'loanTypeName',
+            name: 'loanTypeName',
+            titleKey: 'table.loanTypeId',
+            title: this.$t('table.loanTypeId')
+          },
           {data: 'occupation', name: 'occupation', titleKey: 'table.occupation', title: this.$t('table.occupation')},
-          {data: 'company_type', name: 'company_type', titleKey: 'table.companyType', title: this.$t('table.companyType')},
-          {data: 'company_name', name: 'company_name', titleKey: 'table.companyName', title: this.$t('table.companyName')},
-          {data: 'company_contact_name', name: 'company_contact_name', titleKey: 'table.companyContactName',
-            title: this.$t('table.companyContactName')},
-          {data: 'company_contact_phone', name: 'company_contact_phone', titleKey: 'table.companyContactPhone',
-            title: this.$t('table.companyContactPhone')},
-          {data: 'relative_type', name: 'relative_type', titleKey: 'table.relativeType', title: this.$t('table.relativeType')},
-          {data: 'relative_name', name: 'relative_name', titleKey: 'table.relativeName', title: this.$t('table.relativeName')},
-          {data: 'relative_contact_phone', name: 'relative_contact_phone', titleKey: 'table.relativeContactPhone',
-            title: this.$t('table.relativeContactPhone')},
+          {
+            data: 'company_type',
+            name: 'company_type',
+            titleKey: 'table.companyType',
+            title: this.$t('table.companyType')
+          },
+          {
+            data: 'company_name',
+            name: 'company_name',
+            titleKey: 'table.companyName',
+            title: this.$t('table.companyName')
+          },
+          {
+            data: 'company_contact_name', name: 'company_contact_name', titleKey: 'table.companyContactName',
+            title: this.$t('table.companyContactName')
+          },
+          {
+            data: 'company_contact_phone', name: 'company_contact_phone', titleKey: 'table.companyContactPhone',
+            title: this.$t('table.companyContactPhone')
+          },
+          {
+            data: 'relative_type',
+            name: 'relative_type',
+            titleKey: 'table.relativeType',
+            title: this.$t('table.relativeType')
+          },
+          {
+            data: 'relative_name',
+            name: 'relative_name',
+            titleKey: 'table.relativeName',
+            title: this.$t('table.relativeName')
+          },
+          {
+            data: 'relative_contact_phone', name: 'relative_contact_phone', titleKey: 'table.relativeContactPhone',
+            title: this.$t('table.relativeContactPhone')
+          },
           {data: 'province', name: 'province', titleKey: 'table.province', title: this.$t('table.province')},
           {data: 'district', name: 'district', titleKey: 'table.district', title: this.$t('table.district')},
           {data: 'commune', name: 'commune', titleKey: 'table.commune', title: this.$t('table.commune')},
-          {data: 'borrowEducationName', name: 'borrowEducationName', titleKey: 'table.borrowEducationId', title: this.$t('table.borrowEducationId')},
+          {
+            data: 'borrowEducationName',
+            name: 'borrowEducationName',
+            titleKey: 'table.borrowEducationId',
+            title: this.$t('table.borrowEducationId')
+          },
           {data: 'school_name', name: 'school_name', titleKey: 'table.schoolName', title: this.$t('table.schoolName')},
           {data: 'study_major', name: 'study_major', titleKey: 'table.studyMajor', title: this.$t('table.studyMajor')},
-          {data: 'graduate_year', name: 'graduate_year', titleKey: 'table.graduateYear', title: this.$t('table.graduateYear')},
+          {
+            data: 'graduate_year',
+            name: 'graduate_year',
+            titleKey: 'table.graduateYear',
+            title: this.$t('table.graduateYear')
+          },
           // hidden
           {data: 'email', name: 'email', titleKey: 'table.email', title: this.$t('table.email')},
           {data: 'address', name: 'address', titleKey: 'table.address', title: this.$t('table.address')},
-          {data: 'national_id_number', name: 'national_id_number', titleKey: 'table.nationalIdNumber', title: this.$t('table.nationalIdNumber')},
-          {data: 'how_long_have_been_living_there', name: 'how_long_have_been_living_there', titleKey: 'table.howLongHaveBeenLivingThere',
-            title: this.$t('table.howLongHaveBeenLivingThere')},
+          {
+            data: 'national_id_number',
+            name: 'national_id_number',
+            titleKey: 'table.nationalIdNumber',
+            title: this.$t('table.nationalIdNumber')
+          },
+          {
+            data: 'how_long_have_been_living_there',
+            name: 'how_long_have_been_living_there',
+            titleKey: 'table.howLongHaveBeenLivingThere',
+            title: this.$t('table.howLongHaveBeenLivingThere')
+          },
           {data: 'bank_name', name: 'bank_name', titleKey: 'table.bankName', title: this.$t('table.bankName')},
-          {data: 'bank_account_number', name: 'bank_account_number', titleKey: 'table.bankAccountNumber', title: this.$t('table.bankAccountNumber')},
-          {data: 'facebook_name', name: 'facebook_name', titleKey: 'table.facebookName', title: this.$t('table.facebookName'), visible: false},
+          {
+            data: 'bank_account_number',
+            name: 'bank_account_number',
+            titleKey: 'table.bankAccountNumber',
+            title: this.$t('table.bankAccountNumber')
+          },
+          {
+            data: 'facebook_name',
+            name: 'facebook_name',
+            titleKey: 'table.facebookName',
+            title: this.$t('table.facebookName'),
+            visible: false
+          },
 
         ]
       }
     },
-    data () {
+    data() {
       return {
         baseUrl: process.env.VUE_APP_API,
         oTable: null,
       }
     },
     watch: {
-      "$i18n.locale": function() {
+      "$i18n.locale": function () {
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -160,11 +248,11 @@
       }
     },
     methods: {
-      toggleColumn (column) {
+      toggleColumn(column) {
         column = this.oTable.column(column);
-        column.visible( ! column.visible() );
+        column.visible(!column.visible());
       },
-      onClickApprovedOrRejected (borrowId, status) {
+      onClickApprovedOrRejected(borrowId, status, isNewLoan = null) {
         var self = this
         this.$swal.fire({
           title: 'Are you sure?',
@@ -179,21 +267,29 @@
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
               id: borrowId,
               status: status
+            }).then((response) => {
+              if (response.data.code === 1) {
+                self.oTable.draw(true)
+              }
+              self.$swal.fire(
+                `${status} Applicant Request!`,
+                response.data.message,
+                response.data.code === 1 ? 'success' : 'error'
+              )
+              if (isNewLoan) {
+                self.$router.push({
+                  name: 'NewLoan',
+                  params: {
+                    borrowerId: response.data.borrower_id,
+                    loanId: response.data.loan_id
+                  }
+                })
+              }
             })
-              .then((response) => {
-                if (response.data.code === 1) {
-                  self.oTable.draw(true)
-                }
-                self.$swal.fire(
-                  `${status} Applicant Request!`,
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
-              })
           }
         })
       },
-      onClickDeleteRecord (recordId) {
+      onClickDeleteRecord(recordId) {
         var self = this
         this.$swal.fire({
           title: 'Are you sure?',
@@ -246,15 +342,15 @@
               "targets": [28, 29, 30, 31, 32, 33, 34],
               "visible": false,
             },
-            { width: 250, targets: self.columns.map((n, i) => i)},
+            {width: 250, targets: self.columns.map((n, i) => i)},
           ],
           fixedColumns: true,
         })
       },
-      setButtonAction () {
+      setButtonAction() {
         let self = this
         $(document).on('click', '.borrow-approved', function (e) {
-          self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved')
+          self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved', true)
         })
         $(document).on('click', '.borrow-rejected', function (e) {
           self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Rejected')
@@ -280,7 +376,7 @@
         })
       }
     },
-    mounted () {
+    mounted() {
       var self = this
       this.$nextTick(() => {
         $(function () {

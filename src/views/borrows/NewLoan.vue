@@ -6,7 +6,8 @@
       </div>
       <div class="box-body">
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
             <label class="required">{{ $t('fields.amount') }}</label>
             <input type="text"
                    class="form-control"
@@ -18,12 +19,14 @@
               </span>
           </div>
 
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
             <label class="">{{ $t('fields.loanType') }}</label>
-            <input type="text"
-                   class="form-control"
-                   v-model="loan.loan_type"
-                   :placeholder="$t('fields.loanType')"/>
+            <select class="form-control"
+                    v-model="loan.loan_type">
+              <option value="Payday">{{ $t('fields.payday') }}</option>
+              <option value="Personal">{{ $t('fields.personal') }}</option>
+            </select>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('loan_type')">
                     {{  validations['loan_type'][0] }}
@@ -32,7 +35,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('est_payback_date') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('est_payback_date') ? 'has-error' : '')">
             <label class="">{{ $t('fields.estPaybackDate') }}</label>
             <datepicker :placeholder="$t('fields.estPaybackDate')"
                         input-class="form-control"
@@ -44,7 +48,8 @@
               </span>
           </div>
 
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('act_payback_date') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('act_payback_date') ? 'has-error' : '')">
             <label class="">{{ $t('fields.actPaybackDate') }}</label>
             <datepicker :placeholder="$t('fields.actPaybackDate')"
                         input-class="form-control"
@@ -58,7 +63,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('day_difference') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('day_difference') ? 'has-error' : '')">
             <label class="">{{ $t('fields.dayDifference') }}</label>
             <input type="number"
                    class="form-control"
@@ -69,7 +75,8 @@
                     {{  validations['day_difference'][0] }}
               </span>
           </div>
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type_of_collacteral') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type_of_collacteral') ? 'has-error' : '')">
             <label class="">{{ $t('fields.typeOfCollacteral') }}</label>
             <input type="text"
                    class="form-control"
@@ -83,7 +90,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('days_overdue') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('days_overdue') ? 'has-error' : '')">
             <label class="">{{ $t('fields.daysOverdue') }}</label>
             <input type="number"
                    class="form-control"
@@ -94,7 +102,8 @@
                     {{  validations['days_overdue'][0] }}
               </span>
           </div>
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('monthly_interest') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('monthly_interest') ? 'has-error' : '')">
             <label class="">{{ $t('fields.monthlyInterest') }}</label>
             <input type="number"
                    class="form-control"
@@ -108,7 +117,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('est_payback_amount') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('est_payback_amount') ? 'has-error' : '')">
             <label class="">{{ $t('fields.estPaybackAmount') }}</label>
             <input type="number"
                    class="form-control"
@@ -119,7 +129,8 @@
                     {{  validations['est_payback_amount'][0] }}
               </span>
           </div>
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('act_payback_amount') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('act_payback_amount') ? 'has-error' : '')">
             <label class="">{{ $t('fields.actPaybackAmount') }}</label>
             <input type="number"
                    class="form-control"
@@ -133,7 +144,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('month_year_payback') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('month_year_payback') ? 'has-error' : '')">
             <label class="">{{ $t('fields.monthYearPayback') }}</label>
             <input type="text"
                    class="form-control"
@@ -144,7 +156,8 @@
                     {{  validations['month_year_payback'][0] }}
               </span>
           </div>
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('principal') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('principal') ? 'has-error' : '')">
             <label class="">{{ $t('fields.principal') }}</label>
             <input type="text"
                    class="form-control"
@@ -158,7 +171,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('interest_income') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('interest_income') ? 'has-error' : '')">
             <label class="">{{ $t('fields.interestIncome') }}</label>
             <input type="number"
                    class="form-control"
@@ -169,7 +183,8 @@
                     {{  validations['interest_income'][0] }}
               </span>
           </div>
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('late_fee') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('late_fee') ? 'has-error' : '')">
             <label class="">{{ $t('fields.lateFee') }}</label>
             <input type="number"
                    class="form-control"
@@ -183,7 +198,8 @@
         </div>
 
         <div class="form-group row">
-          <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('collacteral_number') ? 'has-error' : '')">
+          <div
+            :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('collacteral_number') ? 'has-error' : '')">
             <label class="">{{ $t('fields.collacteralNumber') }}</label>
             <input type="text"
                    class="form-control"
@@ -197,7 +213,8 @@
 
           <div class="col-md-12">
             <div class="row">
-              <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('is_repeat_borrower') ? 'has-error' : '')">
+              <div
+                :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('is_repeat_borrower') ? 'has-error' : '')">
                 <label class="">
                   <input type="checkbox"
                          value="true"
@@ -209,7 +226,8 @@
                     {{  validations['is_repeat_borrower'][0] }}
               </span>
               </div>
-              <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('provide_collateral') ? 'has-error' : '')">
+              <div
+                :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('provide_collateral') ? 'has-error' : '')">
                 <label class="">
                   <input type="checkbox"
                          value="true"
@@ -221,7 +239,8 @@
                     {{  validations['provide_collateral'][0] }}
               </span>
               </div>
-              <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('money_sent') ? 'has-error' : '')">
+              <div
+                :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('money_sent') ? 'has-error' : '')">
                 <label class="">
                   <input type="checkbox" value="true" v-model="loan.money_sent"/>
                   {{ $t('fields.moneySent') }}
@@ -231,7 +250,8 @@
                     {{  validations['money_sent'][0] }}
               </span>
               </div>
-              <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('payback') ? 'has-error' : '')">
+              <div
+                :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('payback') ? 'has-error' : '')">
                 <label class="">
                   <input type="checkbox"
                          value="true"
@@ -243,7 +263,8 @@
                     {{  validations['payback'][0] }}
               </span>
               </div>
-              <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('need_to_collect') ? 'has-error' : '')">
+              <div
+                :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('need_to_collect') ? 'has-error' : '')">
                 <label class="">
                   <input type="checkbox"
                          name="need_to_collect"
@@ -274,6 +295,7 @@
 
 <script>
   import Datepicker from 'vuejs-datepicker'
+
   export default {
     name: 'NewLoan',
     metaInfo: {
@@ -286,13 +308,14 @@
     data() {
       return {
         loan: {
+          id: null,
           borrower_id: this.$route.params.borrowerId,
           amount: 0,
           start: null,
           end: null,
-          lender_id: 0,
-          receiver_id: 0,
-          loan_type: null,
+          lender_id: null,
+          receiver_id: null,
+          loan_type: "Payday",
           is_repeat_borrower: false,
           est_payback_date: null,
           act_payback_date: null,
@@ -317,6 +340,19 @@
       }
     },
     methods: {
+      getLoan(id) {
+        let self = this
+        this.$isLoading(true)
+        this.$axios.post(this.baseApi + '/api/v1/loan/get-loan', {id: id})
+          .then((response) => {
+            this.$isLoading(false)
+            if (response.data.code === 1) {
+              console.log(response.data.data)
+              self.loan = response.data.data
+              console.log(self.loan)
+            }
+          })
+      },
       newLoan() {
         var self = this
         this.$swal.fire({
@@ -336,6 +372,16 @@
           }
         })
       }
+    },
+    mounted() {
+      this.$nextTick(() => {
+        if (
+          this.$route.params.hasOwnProperty('loanId') ||
+          this.$route.params.hasOwnProperty('loanId') !== undefined
+          ) {
+          this.getLoan(this.$route.params.loanId)
+        }
+      })
     }
   }
 </script>
