@@ -520,7 +520,8 @@
           .then((response) => {
             this.$isLoading(false)
             if (response.data.code === 1) {
-
+              this.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
+              this.$router.back()
             }
             if (response.data.code === 0) {
               this.validations = response.data.message
