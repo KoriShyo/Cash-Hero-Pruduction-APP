@@ -21,6 +21,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.name') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.name"
                        :placeholder="$t('fields.name')"
                        class="form-control"/>
@@ -32,6 +33,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('phone') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.phone') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.phone"
                        :placeholder="$t('fields.phone')"
                        class="form-control"/>
@@ -45,6 +47,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.email') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.email"
                        :placeholder="$t('fields.email')"
                        class="form-control"/>
@@ -56,6 +59,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.amount') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.amount"
                        :placeholder="$t('fields.amount')"
                        class="form-control"/>
@@ -69,6 +73,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('duration') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.duration') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.duration"
                        :placeholder="$t('fields.duration')"
                        class="form-control"/>
@@ -80,6 +85,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.loanType') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.type"
                        readonly
                        :placeholder="$t('fields.type')"
@@ -94,6 +100,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('national_id_number') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.nationalIdNumber') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.national_id_number"
                        :placeholder="$t('fields.nationalIdNumber')"
                        class="form-control"/>
@@ -105,6 +112,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('date_of_birth') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.dateOfBirth') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.date_of_birth"
                        :placeholder="$t('fields.dateOfBirth')"
                        class="form-control"/>
@@ -118,6 +126,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gender') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.gender') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.gender"
                        :placeholder="$t('fields.gender')"
                        class="form-control"/>
@@ -129,6 +138,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('marital_status') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.maritalStatus') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.marital_status"
                        :placeholder="$t('fields.maritalStatus')"
                        class="form-control"/>
@@ -142,6 +152,7 @@
               <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('address') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.address') }}</label>
                 <textarea class="form-control"
+                          :disabled="disabled"
                           rows="5"
                           v-model="borrow.address"
                           :placeholder="$t('fields.address')"></textarea>
@@ -155,6 +166,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('commune') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.commune') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.commune"
                        :placeholder="$t('fields.commune')"
                        class="form-control"/>
@@ -166,6 +178,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('district') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.district') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.district"
                        :placeholder="$t('fields.district')"
                        class="form-control"/>
@@ -179,6 +192,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('province') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.province') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.province"
                        :placeholder="$t('fields.province')"
                        class="form-control"/>
@@ -190,6 +204,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('how_long_have_been_living_there') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.howLongHaveBeenLivingThere') }}?</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.how_long_have_been_living_there"
                        :placeholder="$t('fields.howLongHaveBeenLivingThere')"
                        class="form-control"/>
@@ -203,6 +218,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('borrowEducation') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.borrowEducation') }}</label>
                 <select class="form-control"
+                        :disabled="disabled"
                         v-model="borrow.borrow_education">
                   <option v-if="educations !== null"
                           :value="education"
@@ -218,6 +234,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('school_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.schoolName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.school_name"
                        :placeholder="$t('fields.schoolName')"
                        class="form-control"/>
@@ -231,6 +248,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('graduate_year') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.graduateYear') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.graduate_year"
                        :placeholder="$t('fields.graduateYear')"
                        class="form-control"/>
@@ -242,6 +260,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('study_major') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.studyMajor') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.study_major"
                        :placeholder="$t('fields.studyMajor')"
                        class="form-control"/>
@@ -264,6 +283,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('occupation') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.occupation') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.occupation"
                        :placeholder="$t('fields.occupation')"
                        class="form-control"/>
@@ -275,6 +295,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.companyName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.company_name"
                        :placeholder="$t('fields.companyName')"
                        class="form-control"/>
@@ -288,6 +309,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gross_monthly_income') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.grossMonthlyIncome') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.gross_monthly_income"
                        :placeholder="$t('fields.grossMonthlyIncome')"
                        class="form-control"/>
@@ -299,6 +321,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_contact_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.companyContactName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.company_contact_name"
                        :placeholder="$t('fields.companyContactName')"
                        class="form-control"/>
@@ -312,6 +335,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_contact_phone') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.companyContactPhone') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.company_contact_phone"
                        :placeholder="$t('fields.companyContactPhone')"
                        class="form-control"/>
@@ -323,6 +347,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.loanPurpose') }}</label>
                 <select class="form-control"
+                        :disabled="disabled"
                         v-model="borrow.loan_type">
                   <optgroup v-if="loanTypes !== null"
                             :label="loanType.name"
@@ -350,6 +375,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('relative_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.relativeName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.relative_name"
                        :placeholder="$t('fields.relativeName')"
                        class="form-control"/>
@@ -361,6 +387,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('relative_contact_phone') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.relativeContactPhone') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.relative_contact_phone"
                        :placeholder="$t('fields.relativeContactPhone')"
                        class="form-control"/>
@@ -374,6 +401,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('relative_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.relativeType') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.relative_type"
                        :placeholder="$t('fields.relativeType')"
                        class="form-control"/>
@@ -395,6 +423,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('bank_account_number') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.bankAccountNumber') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.bank_account_number"
                        :placeholder="$t('fields.bankAccountNumber')"
                        class="form-control"/>
@@ -406,6 +435,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('bank_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.bankName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.bank_name"
                        :placeholder="$t('fields.bankName')"
                        class="form-control"/>
@@ -427,6 +457,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('facebook_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.facebookName') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.facebook_name"
                        :placeholder="$t('fields.facebookName')"
                        class="form-control"/>
@@ -438,6 +469,7 @@
               <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('facebook_link') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.facebookLink') }}</label>
                 <input type="text"
+                       :disabled="disabled"
                        v-model="borrow.facebook_link"
                        :placeholder="$t('fields.facebookLink')"
                        class="form-control"/>
@@ -482,6 +514,7 @@
         baseApi: process.env.VUE_APP_API,
         loanTypes: null,
         educations: null,
+        disabled: false,
       }
     },
     methods: {
@@ -530,9 +563,10 @@
       }
     },
     mounted () {
+      let self = this
       $(function () {
-        if (!this.editable) {
-          $('input, select, textarea').attr('disablreaed', 'disabled')
+        if (self.$route.name === "BorrowerShow") {
+          self.disabled = true
         }
       })
       this.$nextTick(() => {

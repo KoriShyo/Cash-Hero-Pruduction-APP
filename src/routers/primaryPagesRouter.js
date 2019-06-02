@@ -100,7 +100,7 @@ export const pagesRouter = {
           component: BorrowerEdit
         },
         {
-          path: 'new-loan/:borrowerId',
+          path: 'new-loan/:borrowerId/:loanId?',
           name: 'NewLoan',
           component: NewLoan
         }
