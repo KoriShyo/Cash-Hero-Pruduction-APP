@@ -152,6 +152,7 @@
     },
     watch: {
       "$i18n.locale": function() {
+        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -201,12 +202,12 @@
         var self = this
         this.$swal.fire({
           title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          text: 'You want to move it to Applicant list?',
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: `Yes, I revert it!`
+          confirmButtonText: `Yes, I want to move it!`
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
@@ -245,9 +246,6 @@
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          columnDefs: [
-            { width: 250, targets: self.columns.map((n, i) => i)},
-          ],
           fixedColumns: true
         })
       },
@@ -289,6 +287,7 @@
       const self = this
       this.$nextTick(() => {
         $(function () {
+          $.fn.DataTable.ext.pager.numbers_length = 4
           self.oTable = self.dataTable()
         })
       })

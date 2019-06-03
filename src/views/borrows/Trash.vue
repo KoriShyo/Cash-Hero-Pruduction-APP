@@ -152,6 +152,7 @@
     },
     watch: {
       "$i18n.locale": function() {
+        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -219,9 +220,6 @@
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          columnDefs: [
-            { width: 250, targets: self.columns.map((n, i) => i)},
-          ],
           fixedColumns: true
         })
       },
@@ -260,6 +258,7 @@
       const self = this
       this.$nextTick(() => {
         $(function () {
+          $.fn.DataTable.ext.pager.numbers_length = 4
           self.oTable = self.dataTable()
         })
       })

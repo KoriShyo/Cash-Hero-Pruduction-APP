@@ -77,11 +77,11 @@
           </div>
           <div
             :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type_of_collacteral') ? 'has-error' : '')">
-            <label class="">{{ $t('fields.typeOfCollacteral') }}</label>
+            <label class="">{{ $t('fields.typeOfCollateral') }}</label>
             <input type="text"
                    class="form-control"
                    v-model="loan.type_of_collacteral"
-                   :placeholder="$t('fields.typeOfCollacteral')"/>
+                   :placeholder="$t('fields.typeOfCollateral')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('type_of_collacteral')">
                     {{  validations['type_of_collacteral'][0] }}
@@ -200,11 +200,11 @@
         <div class="form-group row">
           <div
             :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('collacteral_number') ? 'has-error' : '')">
-            <label class="">{{ $t('fields.collacteralNumber') }}</label>
+            <label class="">{{ $t('fields.collateralNumber') }}</label>
             <input type="text"
                    class="form-control"
                    v-model="loan.collacteral_number"
-                   :placeholder="$t('fields.collacteralNumber')"/>
+                   :placeholder="$t('fields.collateralNumber')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('collacteral_number')">
                     {{  validations['collacteral_number'][0] }}

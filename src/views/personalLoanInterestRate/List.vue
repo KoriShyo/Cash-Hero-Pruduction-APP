@@ -107,8 +107,7 @@
         stateSave: true,
         processing: true,
         serverSide: true,
-        scrollX: true,
-        scrollCollapse: true,
+        scrollX:true,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
@@ -127,7 +126,7 @@
           url: `/locale/${localStorage.getItem('locale')}.json`
         },
         columnDefs: [
-          { width: 250, targets: [0, 1, 2, 3, 4, 5, 6]},
+          { width: 179, targets: [0, 1, 2, 3, 4, 5, 6]},
         ],
         fixedColumns: true
       })

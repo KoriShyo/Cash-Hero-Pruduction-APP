@@ -257,6 +257,7 @@
     },
     watch: {
       "$i18n.locale": function () {
+        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -361,7 +362,7 @@
               "targets": [28, 29, 30, 31, 32, 33, 34],
               "visible": false,
             },
-            {width: 250, targets: self.columns.map((n, i) => i)},
+            // {width: 250, targets: self.columns.map((n, i) => i)},
           ],
           fixedColumns: true,
         })

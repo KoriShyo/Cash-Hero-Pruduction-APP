@@ -105,14 +105,13 @@
         stateSave: true,
         processing: true,
         serverSide: true,
-        scrollX: true,
-        scrollCollapse: true,
+        scrollX:true,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/interest-rate'
         },
         columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false},
+          {data: 'action', name: 'action', searchable: false, orderable: false, "width": "20%"},
           {data: 'created_at', name: 'created_at', searchable: false},
           {data: 'start', name: 'start'},
           {data: 'end', name: 'end'},
@@ -123,7 +122,7 @@
           url: `/locale/${localStorage.getItem('locale')}.json`
         },
         columnDefs: [
-          { width: 250, targets: [0, 1, 2, 3, 4]},
+          { width: 270, targets: [0, 1, 2, 3, 4]},
         ],
         fixedColumns: true
       })

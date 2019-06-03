@@ -26,8 +26,8 @@
             <th>{{ $t('table.principal') }}</th>
             <th>{{ $t('table.interestIncome') }}</th>
             <th>{{ $t('table.lateFee') }}</th>
-            <th>{{ $t('table.collacteralNumber') }}</th>
-            <th>{{ $t('table.typeOfCollacteral') }}</th>
+            <th>{{ $t('table.collateralNumber') }}</th>
+            <th>{{ $t('table.typeOfCollateral') }}</th>
             <th>{{ $t('table.isRepeatBorrower') }}</th>
             <th>{{ $t('table.needToCollect') }}</th>
             <th>{{ $t('table.moneySent') }}</th>
@@ -120,9 +120,6 @@
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          columnDefs: [
-            { width: 250, targets: [0, 1, 2, 3, 4, 5, 6]},
-          ],
           fixedColumns: true
         })
 

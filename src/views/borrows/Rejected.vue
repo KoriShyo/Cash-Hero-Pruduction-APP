@@ -91,8 +91,8 @@
                         data: 'updated_at',
                         name: 'updated_at',
                         searchable: false,
-                        title: this.$t('table.rejecteddAt'),
-                        titleKey: 'table.rejecteddAt'
+                        title: this.$t('table.rejectedAt'),
+                        titleKey: 'table.rejectedAt'
                     },
                     {
                         data: 'national_id_number',
@@ -110,6 +110,7 @@
         },
         watch: {
             "$i18n.locale": function() {
+                this.oTable.clear()
                 this.oTable.destroy()
                 this.oTable = this.dataTable()
                 this.oTable.draw(true)
@@ -178,7 +179,8 @@
                         url: `/locale/${localStorage.getItem('locale')}.json`
                     },
                     columnDefs: [
-                        { width: 250, targets: self.columns.map((n, i) => i)},
+                        { width: 270, targets: [2, 3, 4, 5, 7]},
+                        { width: 100, targets: [0, 1, 6]},
                     ],
                     fixedColumns: true
                 })
@@ -192,6 +194,7 @@
         },
         mounted() {
             var self = this
+            $.fn.DataTable.ext.pager.numbers_length = 4
             self.oTable = self.dataTable()
 
 
