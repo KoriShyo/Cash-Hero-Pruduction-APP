@@ -202,6 +202,7 @@
       const self = this
       this.$nextTick(() => {
         $(function () {
+          $.fn.DataTable.ext.pager.numbers_length = 4
           self.oTable = self.dataTable()
         })
       })

@@ -347,9 +347,8 @@
           .then((response) => {
             this.$isLoading(false)
             if (response.data.code === 1) {
-              console.log(response.data.data)
               self.loan = response.data.data
-              console.log(self.loan)
+              this.loan.loan_type = response.data.data.borrower.type
             }
           })
       },
@@ -367,7 +366,7 @@
           if (result.value) {
             this.$axios.post(this.baseApi + '/api/v1/loan/store', this.loan).then((response) => {
               this.$toastr('info', 'New loan was created successfully', 'New Loan')
-              this.$router.push({name: 'Borrower'})
+              this.$router.back();
             })
           }
         })
