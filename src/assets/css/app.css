@@ -17,6 +17,7 @@ body {
   font-family: "fontAwesome" !important;
 }
 
+/*Datatable custome style*/
 .table{
   padding-bottom: 15px !important;
 }
@@ -33,11 +34,45 @@ div.dataTables_paginate {
   padding-top: 15px;
 }
 
-#applicant-table tr td,
-#borrow-table tr td,
-#rejected-table tr td,
-#loan-table tr td {
+/*#applicant-table tr td,*/
+/*#borrow-table tr td,*/
+/*#rejected-table tr td,*/
+/*#loan-table tr td */
+.dataTable > tbody > tr > td{
   white-space: nowrap;
   height: 28px;
   vertical-align: middle;
 }
+
+.dataTables_row_up {
+  position: relative;
+  z-index: 1;
+}
+
+@media screen and (max-width: 991px) {
+  .dataTables_wrapper > .row:first-child
+  {
+    display: none !important;
+  }
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media (max-width: 767px) {
+  .d-sm-none {
+    display: none;
+  }
+  .d-sm-block {
+    display: block;
+  }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media (min-width: 768px) {
+  .d-md-none {
+    display: none;
+  }
+  .d-md-block {
+    display: block;
+  }
+}
+

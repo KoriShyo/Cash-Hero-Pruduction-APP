@@ -3,7 +3,7 @@
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.applicant') }}</h3>
-        <div class="pull-right box-tools">
+        <div class="pull-right box-tools d-sm-none d-md-block">
           <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
             <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
           </a>
@@ -11,28 +11,37 @@
       </div>
       <div class="box-body">
         <div class="row">
-          <div class="col-md-12 margin-bottom">
-            <div class="btn-group">
-              <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
-              <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
-                      aria-expanded="false">
-                <span class="caret"></span>
-                <span class="sr-only">Toggle Dropdown</span>
-              </button>
-              <ul class="dropdown-menu"
-                  aria-labelledby="showColumnRow">
-                <template v-for="(column, columnIndex) in columns">
-                  <li @click="toggleColumn(columnIndex)"
-                      :key="columnIndex">
-                    <a href="javascript:void(0)"
-                       :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
-                      <i
-                        :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
-                      {{ $t(column.titleKey) }}
-                    </a>
-                  </li>
-                </template>
-              </ul>
+          <div class="dataTables_row_up">
+            <div class="col-xs-8 col-sm-6 margin-bottom">
+              <div class="btn-group">
+                <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
+                <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+                        aria-expanded="false">
+                  <span class="caret"></span>
+                  <span class="sr-only">Toggle Dropdown</span>
+                </button>
+                <ul class="dropdown-menu"
+                    aria-labelledby="showColumnRow">
+                  <template v-for="(column, columnIndex) in columns">
+                    <li @click="toggleColumn(columnIndex)"
+                        :key="columnIndex">
+                      <a href="javascript:void(0)"
+                         :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
+                        <i
+                                :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                        {{ $t(column.titleKey) }}
+                      </a>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
+              <div class="pull-right box-tools">
+                <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
+                  <i class="fa fa-file-excel-o"></i> Excel
+                </a>
+              </div>
             </div>
           </div>
           <div class="col-md-12">
@@ -228,12 +237,22 @@
           },
 
         ]
+      },
+      trackWindowSize () {
+        console.log(this.windowSize)
+        this.windowSize <= 722 ?  this.showPaging = false : this.showPaging = true
+        if (this.oTable) {
+          this.oTable.draw(true)
+        }
+
       }
     },
     data() {
       return {
         baseUrl: process.env.VUE_APP_API,
         oTable: null,
+        windowSize: 0,
+        showPaging: true
       }
     },
     watch: {
@@ -244,7 +263,8 @@
       },
       'oTable': function () {
         this.setButtonAction()
-      }
+      },
+
     },
     methods: {
       toggleColumn(column) {
@@ -373,12 +393,13 @@
             }
           })
         })
-      }
+      },
     },
     mounted() {
-      var self = this
+      let self = this
       this.$nextTick(() => {
         $(function () {
+          $.fn.DataTable.ext.pager.numbers_length = 4
           self.oTable = self.dataTable()
         })
       })
@@ -387,5 +408,6 @@
 </script>
 
 <style scoped>
+
 
 </style>
