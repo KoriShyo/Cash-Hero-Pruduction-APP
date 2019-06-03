@@ -224,8 +224,7 @@
             data: 'facebook_name',
             name: 'facebook_name',
             titleKey: 'table.facebookName',
-            title: this.$t('table.facebookName'),
-            visible: false
+            title: this.$t('table.facebookName')
           },
 
         ]
@@ -318,7 +317,7 @@
       dataTable() {
         let self = this
         return $('#applicant-table').DataTable({
-          // stateSave: true,
+          stateSave: true,
           processing: true,
           serverSide: true,
           scrollX: true,

@@ -21,7 +21,7 @@
               <ul class="dropdown-menu"
                   aria-labelledby="showColumnRow">
                 <template v-for="(column, columnIndex) in columns">
-                  <li @click="toggleColumn(column)"
+                  <li @click="toggleColumn(columnIndex)"
                       :key="columnIndex">
                     <a href="javascript:void(0)"
                        :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
@@ -137,7 +137,7 @@
             title: this.$t('table.howLongHaveBeenLivingThere')},
           {data: 'bank_name', name: 'bank_name', titleKey: 'table.bankName', title: this.$t('table.bankName')},
           {data: 'bank_account_number', name: 'bank_account_number', titleKey: 'table.bankAccountNumber', title: this.$t('table.bankAccountNumber')},
-          {data: 'facebook_name', name: 'facebook_name', titleKey: 'table.facebookName', title: this.$t('table.facebookName'), visible: false},
+          {data: 'facebook_name', name: 'facebook_name', titleKey: 'table.facebookName', title: this.$t('table.facebookName')},
         ]
       }
     },

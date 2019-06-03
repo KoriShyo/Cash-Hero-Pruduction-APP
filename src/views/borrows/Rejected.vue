@@ -35,7 +35,7 @@
                         </div>
                     </div>
                     <div class="col-md-12">
-                        <div class="table-responsive">
+                        <div>
                             <table id="rejected-table" class="table table-hover table-striped table-bordered">
                                 <thead>
                                 <tr>
@@ -152,6 +152,8 @@
                     stateSave: true,
                     processing: true,
                     serverSide: true,
+                    scrollX: true,
+                    scrollCollapse: true,
                     ajax: {
                         method: 'POST',
                         url: process.env.VUE_APP_API + '/api/v1/borrows',
@@ -165,7 +167,11 @@
                     ],
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
-                    }
+                    },
+                    columnDefs: [
+                        { width: 250, targets: self.columns.map((n, i) => i)},
+                    ],
+                    fixedColumns: true
                 })
             },
             setButtonAction() {
@@ -185,5 +191,7 @@
 </script>
 
 <style scoped>
-
+    #rejected-table tr td {
+        height: 50px;
+    }
 </style>

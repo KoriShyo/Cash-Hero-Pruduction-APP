@@ -21,7 +21,7 @@
               <ul class="dropdown-menu"
                   aria-labelledby="showColumnRow">
                 <template v-for="(column, columnIndex) in columns">
-                  <li @click="toggleColumn(column)"
+                  <li @click="toggleColumn(columnIndex)"
                       :key="columnIndex">
                     <a href="javascript:void(0)"
                        :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
