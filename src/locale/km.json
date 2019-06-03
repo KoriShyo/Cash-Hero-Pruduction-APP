@@ -91,6 +91,7 @@
   },
   "label": {
     "amount": "ចំនួនទឹកប្រាក់សរុប",
+    "amountDifferences": "គំលាតទឹកប្រាក់",
     "back": "ត្រលប់",
     "changeAvatar": "ប្តូររូបតំណាង",
     "compare": "ប្រៀបធៀប",
@@ -109,10 +110,12 @@
     "profile": "គណនី",
     "register": "បែបបទចុះឈ្មោះ",
     "resetPassword": "កំណាត់ពាក្យសម្ងាត់ជាថ្មី",
+    "result": "លទ្ធផល",
     "search": "ស្វែងរក",
     "showOrHideColumns": "បង្ហាញ ឬលាក់ជួរឈរ",
     "signOut": "ចាកចេញ",
     "totalRecords": "ចំនួនសរុប",
+    "totalRecordsDifferences": "គំលាតសរុបនៃទិន្នន័យ",
     "types": "ប្រភេទ",
     "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី"
   },

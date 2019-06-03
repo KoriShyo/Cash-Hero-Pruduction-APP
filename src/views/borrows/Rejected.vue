@@ -85,26 +85,26 @@
                         searchable: false,
                         orderable: false,
                         title: this.$t('table.action'),
-                        titleKey: 'table.action'
+                        titleKey: 'table.action', width: "1%"
                     },
                     {
                         data: 'updated_at',
                         name: 'updated_at',
                         searchable: false,
                         title: this.$t('table.rejecteddAt'),
-                        titleKey: 'table.rejecteddAt'
+                        titleKey: 'table.rejecteddAt', width: "8%"
                     },
                     {
                         data: 'national_id_number',
                         name: 'national_id_number',
                         title: this.$t('table.nationalIdNumber'),
-                        titleKey: 'table.nationalIdNumber'
+                        titleKey: 'table.nationalIdNumber', width: "10%"
                     },
-                    {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
-                    {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},
-                    {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
-                    {data: 'type', name: 'type', title: this.$t('table.type'), titleKey: 'table.type'},
-                    {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
+                    {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
+                    {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount', width: "8%"},
+                    {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration', width: "8%"},
+                    {data: 'type', name: 'type', title: this.$t('table.type'), titleKey: 'table.type', width: "8%"},
+                    {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
                 ]
             }
         },
@@ -177,10 +177,10 @@
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
                     },
-                    columnDefs: [
-                        { width: 250, targets: self.columns.map((n, i) => i)},
-                    ],
-                    fixedColumns: true
+                    // columnDefs: [
+                    //     { width: 250, targets: self.columns.map((n, i) => i)},
+                    // ],
+                    // fixedColumns: true
                 })
             },
             setButtonAction() {
