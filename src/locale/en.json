@@ -21,7 +21,7 @@
     "bankAccountNumber": "Bank account number", 
     "bankName": "Bank name", 
     "borrowEducation": "Education level", 
-    "collacteralNumber": "Collacteral number", 
+    "collateralNumber": "លេខវត្ថុបញ្ចាំ", 
     "commune": "Commune", 
     "companyContactName": "Company Contact Name", 
     "companyContactPhone": "Company Contact Phone", 
@@ -83,7 +83,7 @@
     "startMonth": "Start month", 
     "studyMajor": "Major", 
     "type": "Type of Loan ", 
-    "typeOfCollacteral": "Type of collacteral", 
+    "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ", 
     "updatedAt": "Updated at"
   }, 
   "interestRate": {

@@ -18,9 +18,9 @@ body {
 }
 
 /*Datatable custome style*/
-.table{
-  padding-bottom: 15px !important;
-}
+/*.table{*/
+/*  padding-bottom: 15px !important;*/
+/*}*/
 
 .dataTables_scrollBody {
   padding-bottom: 30px !important;
@@ -34,11 +34,9 @@ div.dataTables_paginate {
   padding-top: 15px;
 }
 
-/*#applicant-table tr td,*/
-/*#borrow-table tr td,*/
-/*#rejected-table tr td,*/
-/*#loan-table tr td */
-.dataTable > tbody > tr > td{
+.dataTable > tbody > tr > td,
+.dataTable > thead > tr > th
+{
   white-space: nowrap;
   height: 28px;
   vertical-align: middle;
