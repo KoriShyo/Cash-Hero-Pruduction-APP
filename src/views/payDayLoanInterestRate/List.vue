@@ -12,22 +12,20 @@
         </div>
       </div>
       <div class="box-body">
-        <div class="table-responsive">
-          <table id="interest-rate-table"
-                 class="table table-hover table-striped table-bordered">
-            <thead>
-            <tr>
-              <th>{{ $t('table.action') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.startDay') }}</th>
-              <th>{{ $t('table.endDay') }}</th>
-              <th>{{ $t('table.percentage') }}</th>
-            </tr>
-            </thead>
-            <tbody>
-            </tbody>
-          </table>
-        </div>
+        <table id="interest-rate-table"
+               class="table table-hover table-striped table-bordered">
+          <thead>
+          <tr>
+            <th>{{ $t('table.action') }}</th>
+            <th>{{ $t('table.createdAt') }}</th>
+            <th>{{ $t('table.startDay') }}</th>
+            <th>{{ $t('table.endDay') }}</th>
+            <th>{{ $t('table.percentage') }}</th>
+          </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -107,6 +105,8 @@
         stateSave: true,
         processing: true,
         serverSide: true,
+        scrollX: true,
+        scrollCollapse: true,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/interest-rate'
@@ -121,7 +121,11 @@
         order: [[2, 'asc']],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
-        }
+        },
+        columnDefs: [
+          { width: 250, targets: [0, 1, 2, 3, 4]},
+        ],
+        fixedColumns: true
       })
 
       $(document).on('click', '.interest-rate-delete', function () {

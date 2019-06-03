@@ -5,7 +5,7 @@
         <h3 class="box-title">{{ $t('list.referral') }}</h3>
       </div>
       <div class="box-body">
-        <div class="table-responsive">
+        <div>
           <table id="referral-table" class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
@@ -71,6 +71,8 @@
         stateSave: true,
         processing: true,
         serverSide: true,
+        scrollX: true,
+        scrollCollapse: true,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/refers'
@@ -85,7 +87,11 @@
         ],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
-        }
+        },
+        columnDefs: [
+          { width: 250, targets: [0, 1, 2, 3, 4, 5]},
+        ],
+        fixedColumns: true
       })
       $(document).on('click', '.referral-show', function () {
         var id = $(this).attr('data-referral')
