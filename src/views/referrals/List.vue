@@ -78,19 +78,16 @@
           url: process.env.VUE_APP_API + '/api/v1/refers'
         },
         columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'referee_name', name: 'referee_name'},
-          {data: 'referee_phone', name: 'referee_phone'},
-          {data: 'referred_name', name: 'referred_name'},
-          {data: 'referred_phone', name: 'referred_phone'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
+          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+          {data: 'referee_name', name: 'referee_name', width: '8%'},
+          {data: 'referee_phone', name: 'referee_phone', width: '8%'},
+          {data: 'referred_name', name: 'referred_name', width: '8%'},
+          {data: 'referred_phone', name: 'referred_phone', width: '8%'},
         ],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
         },
-        columnDefs: [
-          { width: 250, targets: [0, 1, 2, 3, 4, 5]},
-        ],
         fixedColumns: true
       })
       $(document).on('click', '.referral-show', function () {

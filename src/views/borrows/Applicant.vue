@@ -115,97 +115,97 @@
             searchable: false,
             orderable: false,
             titleKey: 'table.action',
-            title: this.$t('table.actions')
+            title: this.$t('table.actions'), width: '8%'
           },
           {
             data: 'created_at',
             name: 'created_at',
             searchable: false,
             titleKey: 'table.createdAt',
-            title: this.$t('table.createdAt')
+            title: this.$t('table.createdAt'), width: '8%'
           },
-          {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name')},
-          {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone')},
-          {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type')},
-          {data: 'amount', name: 'amount', titleKey: 'table.amount', title: this.$t('table.amount')},
-          {data: 'duration', name: 'duration', titleKey: 'table.duration', title: this.$t('table.duration')},
+          {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
+          {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
+          {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
+          {data: 'amount', name: 'amount', titleKey: 'table.amount', title: this.$t('table.amount'), width: '8%'},
+          {data: 'duration', name: 'duration', titleKey: 'table.duration', title: this.$t('table.duration'), width: '8%'},
           {
             data: 'gross_monthly_income', name: 'gross_monthly_income', titleKey: 'table.grossMonthlyIncome',
-            title: this.$t('table.grossMonthlyIncome')
+            title: this.$t('table.grossMonthlyIncome'), width: '8%'
           },
-          {data: 'gender', name: 'gender', titleKey: 'table.gender', title: this.$t('table.gender')},
+          {data: 'gender', name: 'gender', titleKey: 'table.gender', title: this.$t('table.gender'), width: '8%'},
           {
             data: 'date_of_birth',
             name: 'date_of_birth',
             titleKey: 'table.dateOfBirth',
-            title: this.$t('table.dateOfBirth')
+            title: this.$t('table.dateOfBirth'), width: '8%'
           },
-          {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age')},
+          {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age'), width: '8%'},
           {
             data: 'marital_status',
             name: 'marital_status',
             titleKey: 'table.maritalStatus',
-            title: this.$t('table.maritalStatus')
+            title: this.$t('table.maritalStatus'), width: '8%'
           },
           {
             data: 'loanTypeName',
             name: 'loanTypeName',
             titleKey: 'table.loanTypeId',
-            title: this.$t('table.loanTypeId')
+            title: this.$t('table.loanTypeId'), width: '8%'
           },
-          {data: 'occupation', name: 'occupation', titleKey: 'table.occupation', title: this.$t('table.occupation')},
+          {data: 'occupation', name: 'occupation', titleKey: 'table.occupation', title: this.$t('table.occupation'), width: '8%'},
           {
             data: 'company_type',
             name: 'company_type',
             titleKey: 'table.companyType',
-            title: this.$t('table.companyType')
+            title: this.$t('table.companyType'), width: '8%'
           },
           {
             data: 'company_name',
             name: 'company_name',
             titleKey: 'table.companyName',
-            title: this.$t('table.companyName')
+            title: this.$t('table.companyName'), width: '8%'
           },
           {
             data: 'company_contact_name', name: 'company_contact_name', titleKey: 'table.companyContactName',
-            title: this.$t('table.companyContactName')
+            title: this.$t('table.companyContactName'), width: '8%'
           },
           {
             data: 'company_contact_phone', name: 'company_contact_phone', titleKey: 'table.companyContactPhone',
-            title: this.$t('table.companyContactPhone')
+            title: this.$t('table.companyContactPhone'), width: '8%'
           },
           {
             data: 'relative_type',
             name: 'relative_type',
             titleKey: 'table.relativeType',
-            title: this.$t('table.relativeType')
+            title: this.$t('table.relativeType'), width: '8%'
           },
           {
             data: 'relative_name',
             name: 'relative_name',
             titleKey: 'table.relativeName',
-            title: this.$t('table.relativeName')
+            title: this.$t('table.relativeName'), width: '8%'
           },
           {
             data: 'relative_contact_phone', name: 'relative_contact_phone', titleKey: 'table.relativeContactPhone',
-            title: this.$t('table.relativeContactPhone')
+            title: this.$t('table.relativeContactPhone'), width: '8%'
           },
-          {data: 'province', name: 'province', titleKey: 'table.province', title: this.$t('table.province')},
-          {data: 'district', name: 'district', titleKey: 'table.district', title: this.$t('table.district')},
-          {data: 'commune', name: 'commune', titleKey: 'table.commune', title: this.$t('table.commune')},
+          {data: 'province', name: 'province', titleKey: 'table.province', title: this.$t('table.province'), width: '8%'},
+          {data: 'district', name: 'district', titleKey: 'table.district', title: this.$t('table.district'), width: '8%'},
+          {data: 'commune', name: 'commune', titleKey: 'table.commune', title: this.$t('table.commune'), width: '8%'},
           {
             data: 'borrowEducationName',
             name: 'borrowEducationName',
             titleKey: 'table.borrowEducationId',
-            title: this.$t('table.borrowEducationId')
+            title: this.$t('table.borrowEducationId'), width: '8%'
           },
-          {data: 'school_name', name: 'school_name', titleKey: 'table.schoolName', title: this.$t('table.schoolName')},
-          {data: 'study_major', name: 'study_major', titleKey: 'table.studyMajor', title: this.$t('table.studyMajor')},
+          {data: 'school_name', name: 'school_name', titleKey: 'table.schoolName', title: this.$t('table.schoolName'), width: '8%'},
+          {data: 'study_major', name: 'study_major', titleKey: 'table.studyMajor', title: this.$t('table.studyMajor'), width: '8%'},
           {
             data: 'graduate_year',
             name: 'graduate_year',
             titleKey: 'table.graduateYear',
-            title: this.$t('table.graduateYear')
+            title: this.$t('table.graduateYear'), width: '8%'
           },
           // hidden
           {data: 'email', name: 'email', titleKey: 'table.email', title: this.$t('table.email')},
@@ -257,6 +257,7 @@
     },
     watch: {
       "$i18n.locale": function () {
+        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -264,7 +265,6 @@
       'oTable': function () {
         this.setButtonAction()
       },
-
     },
     methods: {
       toggleColumn(column) {
@@ -361,9 +361,17 @@
               "targets": [28, 29, 30, 31, 32, 33, 34],
               "visible": false,
             },
-            {width: 250, targets: self.columns.map((n, i) => i)},
+            // {width: 250, targets: self.columns.map((n, i) => i)},
           ],
           fixedColumns: true,
+          // columnDefs: [
+          //   {
+          //     "targets": [28, 29, 30, 31, 32, 33, 34],
+          //     "visible": false,
+          //   },
+          //   {width: 250, targets: self.columns.map((n, i) => i)},
+          // ],
+          // fixedColumns: true,
         })
       },
       setButtonAction() {

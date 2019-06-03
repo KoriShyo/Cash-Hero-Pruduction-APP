@@ -187,6 +187,61 @@
                         </div>
                       </div>
                     </div>
+                    <!--total records diff-->
+                    <div class="col-md-12" v-if="">
+                      <div class="col-md-12 margin-bottom">
+                        <hr/>
+                        <h3>{{ $t('label.result') }}</h3>
+                        <div class="table-responsive">
+                          <table class="table table-bordered table-striped table-hover">
+                            <thead>
+                            <tr>
+                              <th>{{ $t('label.types') }}</th>
+                              <th>{{ $t('label.totalRecordsDifferences') }}</th>
+                              <th>{{ $t('label.amountDifferences') }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <template v-if="secondFilter.filterItems !== null && filterItems !== null">
+                              <tr>
+                                <td>{{ $t('menu.applicant') }}</td>
+                                <td>{{ secondFilter.filterItems.borrows_pending.total - filterItems.borrows_pending.total }}</td>
+                                <td>$ {{ secondFilter.filterItems.borrows_pending.amount - filterItems.borrows_pending.amount }}</td>
+                              </tr>
+                              <tr>
+                                <td>{{ $t('menu.borrower') }}</td>
+                                <td>{{ secondFilter.filterItems.borrows_approved.total - filterItems.borrows_approved.total }}</td>
+                                <td>$ {{ secondFilter.filterItems.borrows_approved.amount - filterItems.borrows_approved.amount }}</td>
+                              </tr>
+
+                              <tr>
+                                <td>{{ $t('menu.rejected') }}</td>
+                                <td>{{ secondFilter.filterItems.borrows_rejected.total - filterItems.borrows_rejected.total }}</td>
+                                <td>$ {{ secondFilter.filterItems.borrows_rejected.amount - filterItems.borrows_rejected.amount }}</td>
+                              </tr>
+
+                              <tr>
+                                <td>{{ $t('menu.invest') }}</td>
+                                <td>{{ secondFilter.filterItems.invests.total - filterItems.invests.total }}</td>
+                                <td>$ {{ secondFilter.filterItems.invests.amount - filterItems.invests.amount }}</td>
+                              </tr>
+
+                              <tr>
+                                <td>{{ $t('menu.referral') }}</td>
+                                <td colspan="2">{{ secondFilter.filterItems.referrals }}</td>
+                              </tr>
+                            </template>
+                            <template v-else>
+                              <tr>
+                                <td colspan="2" class="text-center">No records</td>
+                              </tr>
+                            </template>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                    <!--end total records diff-->
                   </div>
                 </div>
               </div>
