@@ -32,14 +32,74 @@
 </template>
 
 <script>
-  var oTable = null
   export default {
     name: 'InterestRate',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Interest rate'
     },
+    data () {
+      return {
+        oTable: null
+      }
+    },
+    watch: {
+      "$i18n.locale": function () {
+        this.oTable.destroy()
+        this.oTable = this.dataTable()
+        this.oTable.draw(true)
+      },
+      'oTable': function () {
+        this.dataTableActions()
+      },
+    },
     methods: {
+      dataTable() {
+        return $('#interest-rate-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/interest-rate'
+          },
+          columns: [
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+            {data: 'start', name: 'start', width: '8%'},
+            {data: 'end', name: 'end', width: '8%'},
+            {data: 'percentage', name: 'percentage', width: '8%'},
+          ],
+          order: [[2, 'asc']],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          }
+        })
+      },
+      dataTableActions() {
+        var self = this
+        $(document).on('click', '.interest-rate-delete', function () {
+          self.deleteInterest($(this).attr('data-interest-rate'))
+        })
+        $(document).on('click', '.interest-rate-mark-as-inactive', function () {
+          self.markAsActiveInterestRate($(this).attr('data-interest-rate'), false)
+        })
+        $(document).on('click', '.interest-rate-mark-as-active', function () {
+          self.markAsActiveInterestRate($(this).attr('data-interest-rate'), true)
+        })
+
+        $(document).on('click', '.interest-rate-edit', function () {
+          var id = $(this).attr('data-interest-rate')
+          self.$router.push({
+            name: 'InterestRateEdit',
+            params: {
+              id: id
+            }
+          })
+        })
+      },
       refreshDataTable () {
         oTable.draw(true)
       },
@@ -100,51 +160,9 @@
       }
     },
     mounted () {
-      var self = this
-      oTable = $('#interest-rate-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        scrollX:true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/interest-rate'
-        },
-        columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false, "width": "20%"},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'start', name: 'start'},
-          {data: 'end', name: 'end'},
-          {data: 'percentage', name: 'percentage'},
-        ],
-        order: [[2, 'asc']],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        },
-        columnDefs: [
-          { width: 270, targets: [0, 1, 2, 3, 4]},
-        ],
-        fixedColumns: true
-      })
-
-      $(document).on('click', '.interest-rate-delete', function () {
-        self.deleteInterest($(this).attr('data-interest-rate'))
-      })
-      $(document).on('click', '.interest-rate-mark-as-inactive', function () {
-        self.markAsActiveInterestRate($(this).attr('data-interest-rate'), false)
-      })
-      $(document).on('click', '.interest-rate-mark-as-active', function () {
-        self.markAsActiveInterestRate($(this).attr('data-interest-rate'), true)
-      })
-
-      $(document).on('click', '.interest-rate-edit', function () {
-        var id = $(this).attr('data-interest-rate')
-        self.$router.push({
-          name: 'InterestRateEdit',
-          params: {
-            id: id
-          }
-        })
+      this.$nextTick(() => {
+        this.oTable = this.dataTable()
+        this.dataTableActions()
       })
     }
   }

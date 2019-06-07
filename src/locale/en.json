@@ -21,7 +21,7 @@
     "bankAccountNumber": "Bank account number", 
     "bankName": "Bank name", 
     "borrowEducation": "Education level", 
-    "collateralNumber": "Collateral number", 
+    "collateralNumber": "លេខវត្ថុបញ្ចាំ", 
     "commune": "Commune", 
     "companyContactName": "Company Contact Name", 
     "companyContactPhone": "Company Contact Phone", 
@@ -83,7 +83,7 @@
     "startMonth": "Start month", 
     "studyMajor": "Major", 
     "type": "Type of Loan ", 
-    "typeOfCollateral": "Type of collateral", 
+    "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ", 
     "updatedAt": "Updated at"
   }, 
   "interestRate": {
@@ -91,6 +91,7 @@
   }, 
   "label": {
     "amount": "Amount", 
+    "amountDifferences": "Amount differences", 
     "back": "Back", 
     "changeAvatar": "Change avatar", 
     "compare": "Compare", 
@@ -109,10 +110,12 @@
     "profile": "Profile", 
     "register": "Register", 
     "resetPassword": "Reset password", 
+    "result": "Result", 
     "search": "Search", 
     "showOrHideColumns": "Show/Hide columns", 
     "signOut": "Sign out", 
     "totalRecords": "Total records", 
+    "totalRecordsDifferences": "Total records differences", 
     "types": "Types", 
     "uploadYourAvatar": "Upload your avatar"
   }, 
@@ -182,7 +185,7 @@
     "borrowEducationId": "Education Level", 
     "borrower": "Borrower", 
     "borrowerId": "Client ID", 
-    "collateralNumber": "Collateral number", 
+    "collacteralNumber": "Collacteral number", 
     "commune": "Commune", 
     "companyContactName": "Company Contact Name", 
     "companyContactPhone": "Company Contact Phone", 
@@ -231,7 +234,7 @@
     "referrerName": "Referrer name", 
     "referrerPhone": "Referrer phone", 
     "refundDate": "Refund date", 
-    "rejectedAt": "Rejected at", 
+    "rejecteddAt": "Rejectedd at", 
     "relativeContactPhone": "Relative contact phone", 
     "relativeName": "Relative name", 
     "relativeType": "Relative type", 
@@ -241,7 +244,7 @@
     "startMonth": "Start month", 
     "studyMajor": "Major", 
     "type": "Type of Loan", 
-    "typeOfCollateral": "Type of collateral"
+    "typeOfCollacteral": "Type of collacteral"
   }, 
   "user": {
     "profile": "Profile", 

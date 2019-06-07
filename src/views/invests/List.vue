@@ -78,19 +78,16 @@
           url: process.env.VUE_APP_API + '/api/v1/invests'
         },
         columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'name', name: 'name'},
-          {data: 'invest_type.name', name: 'name'},
-          {data: 'amount', name: 'amount'},
-          {data: 'phone', name: 'phone'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
+          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+          {data: 'name', name: 'name', width: '8%'},
+          {data: 'invest_type.name', name: 'name', width: '8%'},
+          {data: 'amount', name: 'amount', width: '8%'},
+          {data: 'phone', name: 'phone', width: '8%'},
         ],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
         },
-        columnDefs: [
-          { width: 250, targets: [0, 1, 2, 3, 4, 5]},
-        ],
         fixedColumns: true
       })
       $(document).on('click', '.invest-show', function () {

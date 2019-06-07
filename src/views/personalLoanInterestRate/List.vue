@@ -107,27 +107,25 @@
         stateSave: true,
         processing: true,
         serverSide: true,
-        scrollX:true,
+        scrollX: true,
+        scrollCollapse: true,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
         },
         columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false},
-          {data: 'created_at', name: 'created_at', searchable: false},
-          {data: 'start_amount', name: 'start_amount'},
-          {data: 'end_amount', name: 'end_amount'},
-          {data: 'start', name: 'start'},
-          {data: 'end', name: 'end'},
-          {data: 'percentage', name: 'percentage'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
+          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+          {data: 'start_amount', name: 'start_amount', width: '8%'},
+          {data: 'end_amount', name: 'end_amount', width: '8%'},
+          {data: 'start', name: 'start', width: '8%'},
+          {data: 'end', name: 'end', width: '8%'},
+          {data: 'percentage', name: 'percentage', width: '8%'},
         ],
         order: [[2, 'asc']],
         language: {
           url: `/locale/${localStorage.getItem('locale')}.json`
         },
-        columnDefs: [
-          { width: 179, targets: [0, 1, 2, 3, 4, 5, 6]},
-        ],
         fixedColumns: true
       })
 

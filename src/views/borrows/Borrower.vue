@@ -80,21 +80,20 @@
     computed: {
       columns () {
         return [
-          {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions'},
-          {data: 'updated_at', name: 'updated_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt'},
-          {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId'},
-          {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber'},
-          {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name'},
-          {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount'},
-          {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration'},
-          {data: 'type', name: 'type', title: this.$t('table.loanTypeId'), titleKey: 'table.loanTypeId'},
-          {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone'},
+          {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions', width: "8%"},
+          {data: 'updated_at', name: 'updated_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt', width: "8%"},
+          {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId', width: "8%"},
+          {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber', width: "8%"},
+          {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
+          {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount', width: "8%"},
+          {data: 'duration', name: 'duration', title: this.$t('table.duration'), titleKey: 'table.duration', width: "8%"},
+          {data: 'type', name: 'type', title: this.$t('table.loanTypeId'), titleKey: 'table.loanTypeId', width: "8%"},
+          {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
         ]
       }
     },
     watch: {
       "$i18n.locale": function() {
-        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
@@ -162,7 +161,10 @@
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          fixedColumns: true
+          // columnDefs: [
+          //   { width: 250, targets: self.columns.map((n, i) => i)},
+          // ],
+          // fixedColumns: true
         })
       },
       setButtonAction () {

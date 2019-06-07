@@ -26,8 +26,8 @@
             <th>{{ $t('table.principal') }}</th>
             <th>{{ $t('table.interestIncome') }}</th>
             <th>{{ $t('table.lateFee') }}</th>
-            <th>{{ $t('table.collateralNumber') }}</th>
-            <th>{{ $t('table.typeOfCollateral') }}</th>
+            <th>{{ $t('table.collacteralNumber') }}</th>
+            <th>{{ $t('table.typeOfCollacteral') }}</th>
             <th>{{ $t('table.isRepeatBorrower') }}</th>
             <th>{{ $t('table.needToCollect') }}</th>
             <th>{{ $t('table.moneySent') }}</th>
@@ -64,14 +64,27 @@
         oTable.draw(true)
       },
       refundOrRevert(id, type) {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/refund', {
-          id: id,
-          type: type
-        }).then((response) => {
-          if (response.data.code === 1) {
-            this.refreshDataTable()
-            this.$isLoading(false)
+        var self = this
+        this.$swal.fire({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: `Yes, I delete it!`
+        }).then((result) => {
+          if (result.value) {
+            self.$isLoading(true)
+            self.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/refund', {
+              id: id,
+              type: type
+            }).then((response) => {
+              if (response.data.code === 1) {
+                self.refreshDataTable()
+                self.$isLoading(false)
+              }
+            })
           }
         })
       },
@@ -91,36 +104,37 @@
             }
           },
           columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false},
-            {data: 'start', name: 'start', searchable: false, orderable: false},
-            {data: 'end', name: 'end', searchable: false, orderable: false},
-            {data: 'loan_id', name: 'loan_id'},
-            {data: 'borrower.borrower_id', name: 'borrower.borrower_id'},
-            {data: 'borrower.name', name: 'borrower.name'},
-            {data: 'amount', name: 'amount'},
-            {data: 'est_payback_date', name: 'est_payback_date'},
-            {data: 'act_payback_date', name: 'act_payback_date'},
-            {data: 'day_difference', name: 'day_difference'},
-            {data: 'days_overdue', name: 'days_overdue'},
-            {data: 'monthly_interest', name: 'monthly_interest'},
-            {data: 'est_payback_amount', name: 'est_payback_amount'},
-            {data: 'act_payback_amount', name: 'act_payback_amount'},
-            {data: 'month_year_payback', name: 'month_year_payback'},
-            {data: 'principal', name: 'principal'},
-            {data: 'interest_income', name: 'interest_income'},
-            {data: 'late_fee', name: 'late_fee'},
-            {data: 'collacteral_number', name: 'collacteral_number'},
-            {data: 'type_of_collacteral', name: 'type_of_collacteral'},
-            {data: 'is_repeat_borrower', name: 'is_repeat_borrower'},
-            {data: 'need_to_collect', name: 'need_to_collect'},
-            {data: 'money_sent', name: 'money_sent'},
-            {data: 'payback', name: 'payback'},
-            {data: 'provide_collateral', name: 'provide_collateral'},
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: "8%"},
+            {data: 'start', name: 'start', searchable: false, orderable: false, width: "8%"},
+            {data: 'end', name: 'end', searchable: false, orderable: false, width: "8%"},
+            {data: 'loan_id', name: 'loan_id', width: "8%"},
+            {data: 'borrower.borrower_id', name: 'borrower.borrower_id', width: "8%"},
+            {data: 'borrower.name', name: 'borrower.name', width: "8%"},
+            {data: 'amount', name: 'amount', width: "8%"},
+            {data: 'est_payback_date', name: 'est_payback_date', width: "8%"},
+            {data: 'act_payback_date', name: 'act_payback_date', width: "8%"},
+            {data: 'day_difference', name: 'day_difference', width: "8%"},
+            {data: 'days_overdue', name: 'days_overdue', width: "8%"},
+            {data: 'monthly_interest', name: 'monthly_interest', width: "8%"},
+            {data: 'est_payback_amount', name: 'est_payback_amount', width: "8%"},
+            {data: 'act_payback_amount', name: 'act_payback_amount', width: "8%"},
+            {data: 'month_year_payback', name: 'month_year_payback', width: "8%"},
+            {data: 'principal', name: 'principal', width: "8%"},
+            {data: 'interest_income', name: 'interest_income', width: "8%"},
+            {data: 'late_fee', name: 'late_fee', width: "8%"},
+            {data: 'collacteral_number', name: 'collacteral_number', width: "8%"},
+            {data: 'type_of_collacteral', name: 'type_of_collacteral', width: "8%"},
+            {data: 'is_repeat_borrower', name: 'is_repeat_borrower', width: "8%"},
+            {data: 'need_to_collect', name: 'need_to_collect', width: "8%"},
+            {data: 'money_sent', name: 'money_sent', width: "8%"},
+            {data: 'payback', name: 'payback', width: "8%"},
+            {data: 'provide_collateral', name: 'provide_collateral', width: "8%"},
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          fixedColumns: true
+          // fixedColumns: true,
+          order: [[ 4, "desc" ]]
         })
 
       },
