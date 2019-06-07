@@ -55,6 +55,11 @@
             <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('trash') ? 'active' : ''">
+          <router-link to="/admin/borrow/trash">
+            <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('pay-day-loan') ? 'active' : ''">
           <router-link to="/admin/loan/pay-day-loan">
             <i class="fa fa-leaf"></i> <span>{{ $t('menu.payDayLoan') }}</span>
@@ -63,11 +68,6 @@
         <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
           <router-link to="/admin/loan/personal-loan">
             <i class="fa fa-leaf"></i> <span>{{ $t('menu.personalLoan') }}</span>
-          </router-link>
-        </li>
-        <li :class="$route.path.includes('trash') ? 'active' : ''">
-          <router-link to="/admin/borrow/trash">
-            <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('invest') ? 'active' : ''">
