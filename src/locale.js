@@ -16,6 +16,8 @@ Vue.use(VueI18n)
 let userSetting = null
 if (localStorage.hasOwnProperty('locale')) {
   userSetting = localStorage.getItem('locale')
+} else {
+  localStorage.setItem('locale', process.env.VUE_APP_LOCALE)
 }
 
 // Create VueI18n instance with options
