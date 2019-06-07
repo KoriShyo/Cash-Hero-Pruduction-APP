@@ -466,18 +466,6 @@
                   {{  validations['facebook_name'][0] }}
                 </span>
               </div>
-              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('facebook_link') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.facebookLink') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.facebook_link"
-                       :placeholder="$t('fields.facebookLink')"
-                       class="form-control"/>
-                <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('facebook_link')">
-                  {{  validations['facebook_link'][0] }}
-                </span>
-              </div>
             </div>
           </div>
         </div>

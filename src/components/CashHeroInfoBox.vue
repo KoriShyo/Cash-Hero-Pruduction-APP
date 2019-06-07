@@ -39,7 +39,7 @@
         default: ''
       },
       number: {
-        type: Number
+        type: Number|String,
       },
       symbol: {
         type: String,
