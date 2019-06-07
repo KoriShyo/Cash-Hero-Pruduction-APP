@@ -53,6 +53,12 @@ axios.interceptors.response.use(function (response) {
   return Promise.reject(error)
 })
 
+let token = localStorage.getItem('token')
+if (token != null) {
+  axios.defaults.headers.common['Authorization'] = token
+  axios.defaults.headers.common['Accept'] = 'application/json'
+}
+
 new Vue({
   router,
   store,
