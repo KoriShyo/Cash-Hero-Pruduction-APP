@@ -48,7 +48,7 @@
                             <table id="rejected-table" class="table table-hover table-striped table-bordered">
                                 <thead>
                                 <tr>
-                                    <th>{{ $t('table.actions') }}</th>
+                                    <!--<th>{{ $t('table.actions') }}</th>-->
                                     <th>{{ $t('table.createdAt') }}</th>
                                     <th>{{ $t('table.borrowerId') }}</th>
                                     <th>{{ $t('table.name') }}</th>
@@ -79,14 +79,14 @@
         computed: {
             columns() {
                 return [
-                    {
-                        data: 'action',
-                        name: 'action',
-                        searchable: false,
-                        orderable: false,
-                        title: this.$t('table.action'),
-                        titleKey: 'table.action', width: "1%"
-                    },
+                    // {
+                    //     data: 'action',
+                    //     name: 'action',
+                    //     searchable: false,
+                    //     orderable: false,
+                    //     title: this.$t('table.action'),
+                    //     titleKey: 'table.action', width: "1%"
+                    // },
                     {
                         data: 'updated_at',
                         name: 'updated_at',
@@ -176,11 +176,7 @@
                     ],
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
-                    },
-                    // columnDefs: [
-                    //     { width: 250, targets: self.columns.map((n, i) => i)},
-                    // ],
-                    // fixedColumns: true
+                    }
                 })
             },
             setButtonAction() {

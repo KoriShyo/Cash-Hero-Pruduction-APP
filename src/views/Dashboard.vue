@@ -38,7 +38,7 @@
                                 icon="fa fa-balance-scale"
                                 info-box-type="bg-light-blue"
                                 symbol=""
-                                :number="`${approval}%`"/>
+                                :number="`${approvalRate}`"/>
           </div>
 
           <div class="row">
@@ -268,7 +268,7 @@
     data () {
       return {
         items: null,
-        approval: 0,
+        approvalRate: 0,
         filter: {
           start: new Date(),
           end: new Date()
@@ -289,10 +289,7 @@
           .then((response) => {
             if (response.data.code === 1) {
               this.items = response.data.data
-              let client = parseFloat(this.items['borrowers']['client']['total'])
-              let rejected = parseFloat(this.items['borrowers']['rejected']['total'])
-              this.approval = Math.ceil(100 * (client / ( client + rejected )))
-
+              this.approvalRate = this.items['approvalRate']
             }
           })
       },
