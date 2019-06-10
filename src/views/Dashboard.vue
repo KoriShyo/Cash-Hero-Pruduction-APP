@@ -285,12 +285,14 @@
     },
     methods: {
       fetchTotalRecords () {
+        this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/report')
           .then((response) => {
             if (response.data.code === 1) {
               this.items = response.data.data
               this.approvalRate = this.items['approvalRate']
             }
+            this.$isLoading(false)
           })
       },
       fetchFilterRecords () {
