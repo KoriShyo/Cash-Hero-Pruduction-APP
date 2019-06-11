@@ -38,7 +38,7 @@
                                 icon="fa fa-balance-scale"
                                 info-box-type="bg-light-blue"
                                 symbol=""
-                                :number="`${approvalRate}`"/>
+                                :number="`${approvalRate}%`"/>
           </div>
 
           <div class="row">
