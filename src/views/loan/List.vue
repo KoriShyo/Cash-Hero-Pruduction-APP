@@ -144,6 +144,16 @@
           let id = $(this).attr('data-loan')
           self.refundOrRevert(id, 'refund')
         })
+        $(document).on('click', '.view-client', function (e) {
+          e.preventDefault()
+          let id = $(this).attr('data-id')
+          self.$router.push({
+            name: 'BorrowerShow',
+            params: {
+              id: id
+            }
+          })
+        })
         $(document).on('click', '.edit', function () {
           let loanId = $(this).attr('data-loan')
           let borrowerId = $(this).attr('data-borrow')
