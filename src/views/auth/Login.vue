@@ -42,11 +42,9 @@
             <br/>
             <!--<router-link to="/register">{{ $t('label.register') }}</router-link>-->
           </div>
-          <!-- /.col -->
         </div>
       </form>
     </div>
-    <!-- /.login-box-body -->
   </div>
 </template>
 
