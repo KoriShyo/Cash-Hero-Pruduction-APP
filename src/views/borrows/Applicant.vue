@@ -355,23 +355,7 @@
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
-          },
-          columnDefs: [
-            {
-              "targets": [28, 29, 30, 31, 32, 33, 34],
-              "visible": false,
-            },
-            // {width: 250, targets: self.columns.map((n, i) => i)},
-          ],
-          fixedColumns: true,
-          // columnDefs: [
-          //   {
-          //     "targets": [28, 29, 30, 31, 32, 33, 34],
-          //     "visible": false,
-          //   },
-          //   {width: 250, targets: self.columns.map((n, i) => i)},
-          // ],
-          // fixedColumns: true,
+          }
         })
       },
       setButtonAction() {
