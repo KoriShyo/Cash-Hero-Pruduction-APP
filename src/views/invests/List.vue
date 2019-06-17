@@ -88,12 +88,12 @@
             url: process.env.VUE_APP_API + '/api/v1/invests'
           },
           columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
-            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-            {data: 'name', name: 'name', width: '8%'},
-            {data: 'invest_type.name', name: 'name', width: '8%'},
-            {data: 'amount', name: 'amount', width: '8%'},
-            {data: 'phone', name: 'phone', width: '8%'},
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%', title: this.$t('table.action')},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%', title: this.$t('table.createdAt')},
+            {data: 'name', name: 'name', width: '8%', title: this.$t('table.name')},
+            {data: 'invest_type.name', name: 'name', width: '8%', title: this.$t('table.type')},
+            {data: 'amount', name: 'amount', width: '8%', title: this.$t('table.amount')},
+            {data: 'phone', name: 'phone', width: '8%', title: this.$t('table.phone')},
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
