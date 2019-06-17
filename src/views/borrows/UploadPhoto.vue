@@ -1,7 +1,7 @@
 <template>
   <div class="change-avatar">
     <p class="text-center">
-      <img :src="imgDataUrl" width="300" height="300"/>
+      <img :src="imgDataUrl" width="300" height="auto"/>
     </p>
     <a class="btn btn-primary"
        @click="toggleShow">{{ $t('button.upload') }}</a>
