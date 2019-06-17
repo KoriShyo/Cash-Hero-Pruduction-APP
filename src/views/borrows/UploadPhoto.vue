@@ -4,14 +4,15 @@
       <img :src="imgDataUrl" width="300" height="300"/>
     </p>
     <a class="btn btn-primary"
-       @click="toggleShow">{{ $t('label.uploadYourAvatar') }}</a>
+       @click="toggleShow">{{ $t('button.upload') }}</a>
     <my-upload field="borrower_photo"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
                @crop-upload-fail="cropUploadFail"
                v-model="show"
                :width="300"
-               lang-type="en"
+               :lang-type="langType"
+               :lang-ext="locale"
                :height="300"
                :url="`${apiUrl}/api/v1/borrows/upload-photo`"
                :params="params"
@@ -46,7 +47,58 @@
           id: null,
           name: 'borrower_photo'
         },
-        headers: null
+        headers: null,
+        locales: {
+          en: {
+            hint: 'Click or drag the file here to uploaded',
+            loading: 'Uploading…',
+            noSupported: 'Browser is not supported, please use IE10+ or other browsers',
+            success: 'Upload success',
+            fail: 'Upload failed',
+            preview: 'Preview',
+            btn: {
+              off: 'Cancel',
+              close: 'Close',
+              back: 'Back',
+              save: 'Save'
+            },
+            error: {
+              onlyImg: 'Image only',
+              outOfSize: 'Image exceeds size limit: ',
+              lowestPx: 'Image\'s size is too low. Expected at least: '
+            }
+          },
+          km: {
+            hint: 'ចុចឬអូសឯកសារនៅទីនេះដើម្បីផ្ទុកឡើង',
+            loading: 'កំពុងផ្ទុកឡើង ...',
+            noSupported: 'កម្មវិធីរុករកមិនត្រូវបានគាំទ្រសូមប្រើ IE10 + ឬកម្មវិធីរុករកផ្សេងទៀត',
+            success: 'អាប់ឡូតជោគជ័យ',
+            fail: 'ផ្ទុកឡើងបានបរាជ័យ',
+            preview: 'មើលជាមុន',
+            btn: {
+              off: 'បោះបង់',
+              close: 'បិទ',
+              back: 'ថយក្រោយ',
+              save: 'រក្សាទុក'
+            },
+            error: {
+              onlyImg: 'រូបភាពតែប៉ុណ្ណោះ',
+              outOfSize: 'រូបភាពលើសពីដែនកំណត់ទំហំ: ',
+              lowestPx: 'ទំហំរូបភាពគឺទាបពេក។ បានរំពឹងថាយ៉ាងហោចណាស់: '
+            }
+          }
+        }
+      }
+    },
+    computed: {
+      langType () {
+        return  this.$i18n.locale
+      },
+      locale () {
+        if (this.$i18n.locale === 'km') {
+          return this.locales.km
+        }
+        return this.locales.en
       }
     },
     methods: {
