@@ -2,14 +2,16 @@
   <div class="borrow" v-if="borrow != null">
     <div class="row">
       <div class="col-md-3">
-        <div class="photo">
-          <template v-if="borrow.borrower_photo !== null">
-            <img :src="`${baseApi}/${borrow.borrower_photo}`" class="img-responsive"/>
-          </template>
-          <template v-else>
-            <img :src="`${baseApi}/img/default.png`" class="img-responsive"/>
-          </template>
-        </div>
+        <template v-if="borrow.borrower_photo !== null">
+          <upload-photo :img-data-url="`${baseApi}/${borrow.borrower_photo}`"
+                        @reloadPhoto="reloadPhoto($event)"
+                        :borrow-id="borrow.id"/>
+        </template>
+        <template v-else>
+          <upload-photo :img-data-url="`${baseApi}/img/default.png`"
+                        @reloadPhoto="reloadPhoto($event)"
+                        :borrow-id="borrow.id"/>
+        </template>
       </div>
       <div class="col-md-9">
         <div class="box box-primary">
@@ -499,8 +501,10 @@
 </template>
 
 <script>
+  import UploadPhoto from "./UploadPhoto"
   export default {
     name: 'BorrowerForm',
+    components: {UploadPhoto},
     props: {
       editable: {
         type: Boolean,
@@ -560,6 +564,9 @@
               this.validations = response.data.message
             }
           })
+      },
+      reloadPhoto (data) {
+        this.borrow = data.data
       }
     },
     mounted () {
@@ -578,11 +585,4 @@
   }
 </script>
 
-<style scoped>
-  .photo {
-    width: 210px;
-    height: auto;
-    border: 1px solid #ddd;
-    padding: 5px;
-  }
-</style>
+<style scoped></style>
