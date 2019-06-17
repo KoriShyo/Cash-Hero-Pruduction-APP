@@ -67,11 +67,11 @@
             url: process.env.VUE_APP_API + '/api/v1/interest-rate'
           },
           columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
-            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-            {data: 'start', name: 'start', width: '8%'},
-            {data: 'end', name: 'end', width: '8%'},
-            {data: 'percentage', name: 'percentage', width: '8%'},
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%', title: this.$t('table.action')},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%', title: this.$t('table.createdAt')},
+            {data: 'start', name: 'start', width: '8%', title: this.$t('table.startDay')},
+            {data: 'end', name: 'end', width: '8%', title: this.$t('table.endDay')},
+            {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
           ],
           order: [[2, 'asc']],
           language: {

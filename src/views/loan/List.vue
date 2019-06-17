@@ -44,7 +44,6 @@
 </template>
 
 <script>
-  let oTable = null
   export default {
     name: 'LoanList',
     props: {
@@ -59,9 +58,53 @@
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Loan'
     },
+    data () {
+      return {
+        oTable: null
+      }
+    },
+    watch: {
+      '$i18n.locale': function () {
+        this.oTable.clear()
+        this.oTable.destroy()
+        this.oTable = this.dataTable()
+        this.oTable.draw(true)
+      }
+    },
+    computed: {
+      columns () {
+        return [
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: "8%", titleKey: 'table.action', title: this.$t('table.action')},
+          {data: 'start', name: 'start', searchable: false, orderable: false, width: "8%", title: this.$t('table.lendingDate')},
+          {data: 'end', name: 'end', searchable: false, orderable: false, width: "8%", title: this.$t('table.refundDate')},
+          {data: 'loan_id', name: 'loan_id', width: "8%", title: this.$t('table.loanId')},
+          {data: 'borrower.borrower_id', name: 'borrower.borrower_id', width: "8%", title: this.$t('table.borrowerId')},
+          {data: 'borrower.name', name: 'borrower.name', width: "8%", title: this.$t('table.borrower')},
+          {data: 'amount', name: 'amount', width: "8%", title: this.$t('table.amount')},
+          {data: 'est_payback_date', name: 'est_payback_date', width: "8%", title: this.$t('table.estPaybackDate')},
+          {data: 'act_payback_date', name: 'act_payback_date', width: "8%", title: this.$t('table.actPaybackDate')},
+          {data: 'day_difference', name: 'day_difference', width: "8%", title: this.$t('table.dayDifference')},
+          {data: 'days_overdue', name: 'days_overdue', width: "8%", title: this.$t('table.daysOverdue')},
+          {data: 'monthly_interest', name: 'monthly_interest', width: "8%", title: this.$t('table.monthlyInterest')},
+          {data: 'est_payback_amount', name: 'est_payback_amount', width: "8%", title: this.$t('table.estPaybackAmount')},
+          {data: 'act_payback_amount', name: 'act_payback_amount', width: "8%", title: this.$t('table.actPaybackAmount')},
+          {data: 'month_year_payback', name: 'month_year_payback', width: "8%", title: this.$t('table.monthYearPayback')},
+          {data: 'principal', name: 'principal', width: "8%", title: this.$t('table.principal')},
+          {data: 'interest_income', name: 'interest_income', width: "8%", title: this.$t('table.interestIncome')},
+          {data: 'late_fee', name: 'late_fee', width: "8%", title: this.$t('table.lateFee')},
+          {data: 'collacteral_number', name: 'collacteral_number', width: "8%", title: this.$t('table.collacteralNumber')},
+          {data: 'type_of_collacteral', name: 'type_of_collacteral', width: "8%", title: this.$t('table.typeOfCollacteral')},
+          {data: 'is_repeat_borrower', name: 'is_repeat_borrower', width: "8%", title: this.$t('table.isRepeatBorrower')},
+          {data: 'need_to_collect', name: 'need_to_collect', width: "8%", title: this.$t('table.needToCollect')},
+          {data: 'money_sent', name: 'money_sent', width: "8%", title: this.$t('table.moneySent')},
+          {data: 'payback', name: 'payback', width: "8%", title: this.$t('table.payback')},
+          {data: 'provide_collateral', name: 'provide_collateral', width: "8%", title: this.$t('table.provideCollateral')},
+        ]
+      }
+    },
     methods: {
       refreshDataTable() {
-        oTable.draw(true)
+        this.oTable.draw(true)
       },
       refundOrRevert(id, type) {
         var self = this
@@ -90,7 +133,7 @@
       },
       dataTable() {
         let self = this
-        oTable = $('#loan-table').DataTable({
+        return $('#loan-table').DataTable({
           stateSave: true,
           processing: true,
           serverSide: true,
@@ -103,37 +146,10 @@
               d.filter = self.filter
             }
           },
-          columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false, width: "8%"},
-            {data: 'start', name: 'start', searchable: false, orderable: false, width: "8%"},
-            {data: 'end', name: 'end', searchable: false, orderable: false, width: "8%"},
-            {data: 'loan_id', name: 'loan_id', width: "8%"},
-            {data: 'borrower.borrower_id', name: 'borrower.borrower_id', width: "8%"},
-            {data: 'borrower.name', name: 'borrower.name', width: "8%"},
-            {data: 'amount', name: 'amount', width: "8%"},
-            {data: 'est_payback_date', name: 'est_payback_date', width: "8%"},
-            {data: 'act_payback_date', name: 'act_payback_date', width: "8%"},
-            {data: 'day_difference', name: 'day_difference', width: "8%"},
-            {data: 'days_overdue', name: 'days_overdue', width: "8%"},
-            {data: 'monthly_interest', name: 'monthly_interest', width: "8%"},
-            {data: 'est_payback_amount', name: 'est_payback_amount', width: "8%"},
-            {data: 'act_payback_amount', name: 'act_payback_amount', width: "8%"},
-            {data: 'month_year_payback', name: 'month_year_payback', width: "8%"},
-            {data: 'principal', name: 'principal', width: "8%"},
-            {data: 'interest_income', name: 'interest_income', width: "8%"},
-            {data: 'late_fee', name: 'late_fee', width: "8%"},
-            {data: 'collacteral_number', name: 'collacteral_number', width: "8%"},
-            {data: 'type_of_collacteral', name: 'type_of_collacteral', width: "8%"},
-            {data: 'is_repeat_borrower', name: 'is_repeat_borrower', width: "8%"},
-            {data: 'need_to_collect', name: 'need_to_collect', width: "8%"},
-            {data: 'money_sent', name: 'money_sent', width: "8%"},
-            {data: 'payback', name: 'payback', width: "8%"},
-            {data: 'provide_collateral', name: 'provide_collateral', width: "8%"},
-          ],
+          columns: self.columns,
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
           },
-          // fixedColumns: true,
           order: [[ 4, "desc" ]]
         })
 
@@ -172,8 +188,13 @@
       }
     },
     mounted() {
-      this.dataTable()
-      this.setButtonAction()
+      let self = this
+      this.$nextTick(() => {
+        $(function () {
+          self.oTable = self.dataTable()
+          self.setButtonAction()
+        })
+      })
     }
   }
 </script>

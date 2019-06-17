@@ -88,12 +88,12 @@
             url: process.env.VUE_APP_API + '/api/v1/refers'
           },
           columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
-            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-            {data: 'referee_name', name: 'referee_name', width: '8%'},
-            {data: 'referee_phone', name: 'referee_phone', width: '8%'},
-            {data: 'referred_name', name: 'referred_name', width: '8%'},
-            {data: 'referred_phone', name: 'referred_phone', width: '8%'},
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%', title: this.$t('table.action') },
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%', title: this.$t('table.createdAt') },
+            {data: 'referee_name', name: 'referee_name', width: '8%', title: this.$t('table.refereeName') },
+            {data: 'referee_phone', name: 'referee_phone', width: '8%', title: this.$t('table.refereePhone') },
+            {data: 'referred_name', name: 'referred_name', width: '8%', title: this.$t('table.referrerName') },
+            {data: 'referred_phone', name: 'referred_phone', width: '8%', title: this.$t('table.referrerPhone') },
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`

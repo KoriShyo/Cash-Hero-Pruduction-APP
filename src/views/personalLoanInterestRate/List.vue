@@ -5,8 +5,8 @@
         <h3 class="box-title">{{ $t('list.personalLoanInterestRate') }}</h3>
         <div class="box-tools pull-right">
           <router-link :to="{name: 'PersonalLoanInterestRateCreate'}"
-                  class="btn btn-primary btn-sm"
-                  data-widget="remove">
+                       class="btn btn-primary btn-sm"
+                       data-widget="remove">
             <i class="fa fa-plus-circle"></i> {{ $t('personalLoanInterestRate.newInterestRate') }}
           </router-link>
         </div>
@@ -40,7 +40,7 @@
       title: process.env.VUE_APP_NAME,
       titleTemplate: 'Personal Loan Interest rate | %s'
     },
-    data () {
+    data() {
       return {
         oTable: null
       }
@@ -51,13 +51,26 @@
         this.oTable.destroy()
         this.oTable = this.refreshTable()
         this.oTable.draw(true)
+      },
+      'oTable': function () {
+        this.setButtonAction()
+      },
+    },
+    computed: {
+      columns() {
+        return [
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%', title: this.$t('table.action')},
+          {data: 'created_at', name: 'created_at', searchable: false, width: '8%', title: this.$t('table.createdAt')},
+          {data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount')},
+          {data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount')},
+          {data: 'start', name: 'start', width: '8%', title: this.$t('table.startMonth')},
+          {data: 'end', name: 'end', width: '8%', title: this.$t('table.endMonth')},
+          {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
+        ]
       }
     },
     methods: {
-      refreshDataTable () {
-        oTable.draw(true)
-      },
-      deleteInterest (id) {
+      deleteInterest(id) {
         var self = this
         this.$swal.fire({
           title: 'Are you sure?',
@@ -72,7 +85,7 @@
             self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/delete', {id: id})
               .then((response) => {
                 if (response.data.code === 1) {
-                  self.refreshDataTable()
+                  self.oTable.draw(true)
                 }
                 self.$swal.fire(
                   'Delete Interest Rate Request!',
@@ -83,7 +96,7 @@
           }
         })
       },
-      markAsActiveInterestRate (id, active) {
+      markAsActiveInterestRate(id, active) {
         var self = this
         this.$swal.fire({
           title: 'Are you sure?',
@@ -101,7 +114,7 @@
             })
               .then((response) => {
                 if (response.data.code === 1) {
-                  self.refreshDataTable()
+                  self.oTable.draw(true)
                 }
                 self.$swal.fire(
                   'Active Interest Rate Request!',
@@ -112,7 +125,8 @@
           }
         })
       },
-      refreshTable(){
+      refreshTable() {
+        let self = this
         return $('#personal-loan-interest-rate-table').DataTable({
           stateSave: true,
           processing: true,
@@ -123,43 +137,41 @@
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
           },
-          columns: [
-            {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
-            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-            {data: 'start_amount', name: 'start_amount', width: '8%'},
-            {data: 'end_amount', name: 'end_amount', width: '8%'},
-            {data: 'start', name: 'start', width: '8%'},
-            {data: 'end', name: 'end', width: '8%'},
-            {data: 'percentage', name: 'percentage', width: '8%'},
-          ],
+          columns: self.columns,
           order: [[2, 'asc']],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
-          },
-          fixedColumns: true
+          }
+        })
+      },
+      setButtonAction() {
+        var self = this
+        $(document).on('click', '.interest-rate-delete', function () {
+          self.deleteInterest($(this).attr('data-interest-rate'))
+        })
+        $(document).on('click', '.interest-rate-mark-as-inactive', function () {
+          self.markAsActiveInterestRate($(this).attr('data-interest-rate'), false)
+        })
+        $(document).on('click', '.interest-rate-mark-as-active', function () {
+          self.markAsActiveInterestRate($(this).attr('data-interest-rate'), true)
+        })
+
+        $(document).on('click', '.interest-rate-edit', function () {
+          var id = $(this).attr('data-interest-rate')
+          self.$router.push({
+            name: 'PersonalLoanInterestRateEdit',
+            params: {
+              id: id
+            }
+          })
         })
       }
     },
-    mounted () {
-      this.oTable = this.refreshTable()
-      var self = this
-      $(document).on('click', '.interest-rate-delete', function () {
-        self.deleteInterest($(this).attr('data-interest-rate'))
-      })
-      $(document).on('click', '.interest-rate-mark-as-inactive', function () {
-        self.markAsActiveInterestRate($(this).attr('data-interest-rate'), false)
-      })
-      $(document).on('click', '.interest-rate-mark-as-active', function () {
-        self.markAsActiveInterestRate($(this).attr('data-interest-rate'), true)
-      })
-
-      $(document).on('click', '.interest-rate-edit', function () {
-        var id = $(this).attr('data-interest-rate')
-        self.$router.push({
-          name: 'PersonalLoanInterestRateEdit',
-          params: {
-            id: id
-          }
+    mounted() {
+      let self = this
+      this.$nextTick(() => {
+        $(function () {
+          self.oTable = self.refreshTable()
         })
       })
     }

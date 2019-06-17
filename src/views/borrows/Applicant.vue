@@ -108,7 +108,6 @@
     computed: {
       columns() {
         return [
-          // show
           {
             data: 'action',
             name: 'action',
@@ -239,7 +238,6 @@
         ]
       },
       trackWindowSize () {
-        console.log(this.windowSize)
         this.windowSize <= 722 ?  this.showPaging = false : this.showPaging = true
         if (this.oTable) {
           this.oTable.draw(true)
