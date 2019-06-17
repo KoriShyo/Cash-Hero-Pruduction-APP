@@ -34,12 +34,24 @@
 </template>
 
 <script>
-  var oTable = null
   export default {
     name: 'PersonalLoanInterestRate',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: 'Personal Loan Interest rate | %s'
+    },
+    data () {
+      return {
+        oTable: null
+      }
+    },
+    watch: {
+      "$i18n.locale": function () {
+        this.oTable.clear()
+        this.oTable.destroy()
+        this.oTable = this.refreshTable()
+        this.oTable.draw(true)
+      }
     },
     methods: {
       refreshDataTable () {
@@ -99,36 +111,38 @@
               })
           }
         })
+      },
+      refreshTable(){
+        return $('#personal-loan-interest-rate-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
+          },
+          columns: [
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+            {data: 'start_amount', name: 'start_amount', width: '8%'},
+            {data: 'end_amount', name: 'end_amount', width: '8%'},
+            {data: 'start', name: 'start', width: '8%'},
+            {data: 'end', name: 'end', width: '8%'},
+            {data: 'percentage', name: 'percentage', width: '8%'},
+          ],
+          order: [[2, 'asc']],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          },
+          fixedColumns: true
+        })
       }
     },
     mounted () {
+      this.oTable = this.refreshTable()
       var self = this
-      oTable = $('#personal-loan-interest-rate-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        scrollX: true,
-        scrollCollapse: true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
-        },
-        columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%'},
-          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-          {data: 'start_amount', name: 'start_amount', width: '8%'},
-          {data: 'end_amount', name: 'end_amount', width: '8%'},
-          {data: 'start', name: 'start', width: '8%'},
-          {data: 'end', name: 'end', width: '8%'},
-          {data: 'percentage', name: 'percentage', width: '8%'},
-        ],
-        order: [[2, 'asc']],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        },
-        fixedColumns: true
-      })
-
       $(document).on('click', '.interest-rate-delete', function () {
         self.deleteInterest($(this).attr('data-interest-rate'))
       })

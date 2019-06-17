@@ -2,7 +2,7 @@
   <div class="invest">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.Investors') }}</h3>
+        <h3 class="box-title">{{ $t('list.investors') }}</h3>
       </div>
       <div class="box-body">
         <div>
@@ -27,16 +27,28 @@
 </template>
 
 <script>
-  var oTable = null
   export default {
     name: 'Invest',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Invest'
     },
+    data () {
+      return {
+        oTable: null
+      }
+    },
+    watch: {
+      '$i18n.locale': function () {
+        this.oTable.clear()
+        this.oTable.destroy()
+        this.oTable = this.refreshTable()
+        this.oTable.draw(true)
+      }
+    },
     methods: {
       refreshDataTable () {
-        oTable.draw(true)
+        this.oTable.draw(true)
       },
       deleteInvest (id) {
         var self = this
@@ -63,33 +75,36 @@
               })
           }
         })
+      },
+      refreshTable () {
+        return $('#invest-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/invests'
+          },
+          columns: [
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+            {data: 'name', name: 'name', width: '8%'},
+            {data: 'invest_type.name', name: 'name', width: '8%'},
+            {data: 'amount', name: 'amount', width: '8%'},
+            {data: 'phone', name: 'phone', width: '8%'},
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          },
+          fixedColumns: true
+        })
       }
     },
     mounted () {
       var self = this
-      oTable = $('#invest-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        scrollX: true,
-        scrollCollapse: true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/invests'
-        },
-        columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
-          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-          {data: 'name', name: 'name', width: '8%'},
-          {data: 'invest_type.name', name: 'name', width: '8%'},
-          {data: 'amount', name: 'amount', width: '8%'},
-          {data: 'phone', name: 'phone', width: '8%'},
-        ],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        },
-        fixedColumns: true
-      })
+      this.oTable = this.refreshTable()
       $(document).on('click', '.invest-show', function () {
         var id = $(this).attr('data-invest')
         self.$router.push({

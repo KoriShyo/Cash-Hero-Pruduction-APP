@@ -27,12 +27,24 @@
 </template>
 
 <script>
-  var oTable = null
   export default {
     name: 'ReferralList',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Referral'
+    },
+    data () {
+      return {
+        oTable: null,
+      }
+    },
+    watch: {
+      '$i18n.locale': function () {
+        this.oTable.clear()
+        this.oTable.destroy()
+        this.oTable = this.refreshTable()
+        this.oTable.draw(true)
+      }
     },
     methods: {
       refreshDataTable () {
@@ -63,33 +75,36 @@
               })
           }
         })
+      },
+      refreshTable () {
+        return $('#referral-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/refers'
+          },
+          columns: [
+            {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
+            {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
+            {data: 'referee_name', name: 'referee_name', width: '8%'},
+            {data: 'referee_phone', name: 'referee_phone', width: '8%'},
+            {data: 'referred_name', name: 'referred_name', width: '8%'},
+            {data: 'referred_phone', name: 'referred_phone', width: '8%'},
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          },
+          fixedColumns: true
+        })
       }
     },
     mounted () {
       var self = this
-      oTable = $('#referral-table').DataTable({
-        stateSave: true,
-        processing: true,
-        serverSide: true,
-        scrollX: true,
-        scrollCollapse: true,
-        ajax: {
-          method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/refers'
-        },
-        columns: [
-          {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%'},
-          {data: 'created_at', name: 'created_at', searchable: false, width: '8%'},
-          {data: 'referee_name', name: 'referee_name', width: '8%'},
-          {data: 'referee_phone', name: 'referee_phone', width: '8%'},
-          {data: 'referred_name', name: 'referred_name', width: '8%'},
-          {data: 'referred_phone', name: 'referred_phone', width: '8%'},
-        ],
-        language: {
-          url: `/locale/${localStorage.getItem('locale')}.json`
-        },
-        fixedColumns: true
-      })
+      this.oTable = this.refreshTable()
       $(document).on('click', '.referral-show', function () {
         var id = $(this).attr('data-referral')
         self.$router.push({

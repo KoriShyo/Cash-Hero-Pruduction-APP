@@ -128,13 +128,13 @@
     "socialNetwork": "Social network"
   }, 
   "list": {
-    "Investors": " investors", 
     "createPayDayLoanInterestRate": "Create pay day loan interest rate", 
     "createPersonalLoanInterestRate": "Create personal loan interest rate", 
     "editInvest": "Edit invest", 
     "editPayDayLoanInterestRate": "Edit pay day loan interest rate", 
     "editPersonalLoanInterestRate": "Edit personal loan interest rate", 
     "editReferral": "Edit referral", 
+    "investors": "Investors", 
     "payDayLoanInterestRate": "Pay day loan interest rate", 
     "personalLoanInterestRate": "Personal loan interest rate", 
     "referral": "Referral", 

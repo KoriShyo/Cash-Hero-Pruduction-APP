@@ -45,6 +45,7 @@
     },
     watch: {
       "$i18n.locale": function () {
+        this.oTable.clear()
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)

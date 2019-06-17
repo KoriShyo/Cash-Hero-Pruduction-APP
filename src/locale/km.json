@@ -128,13 +128,13 @@
     "socialNetwork": "ព័ត៌មានអំពីបណ្តាញសង្គម"
   },
   "list": {
-    "Investors": "អ្នកវិនិយោគ",
     "createPayDayLoanInterestRate": "បង្កើតអត្រាការប្រាក់កម្ចីប្រចាំថ្ងៃ",
     "createPersonalLoanInterestRate": "បង្កើតអត្រាការប្រាក់កម្ចីផ្ទាល់ខ្លួន",
     "editInvest": "កែប្រែព័ត៌មានអ្នកវិនិយោគ",
     "editPayDayLoanInterestRate": "កែប្រែព័ត៌មានអត្រាការប្រាក់កម្ចីប្រចាំថ្ងៃ",
     "editPersonalLoanInterestRate": "កែប្រែព័ត៌មានអត្រាការប្រាក់កម្ចីផ្ទាល់ខ្លួន",
     "editReferral": "កែប្រែអ្នកណែនាំ",
+    "investors": "បញ្ជីវិនិយោគ",
     "payDayLoanInterestRate": "អត្រាការប្រាក់កម្ចីប្រចាំថ្ងៃ",
     "personalLoanInterestRate": "អត្រាការប្រាក់កម្ចីផ្ទាល់ខ្លួន",
     "referral": "អ្នកណែនាំ",
