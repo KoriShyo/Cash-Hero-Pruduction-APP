@@ -26,7 +26,7 @@
                     <thead>
                     <tr>
                       <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.amount') }}</th>
+                      <th>{{ $t('label.total') }}</th>
                       <th>{{ $t('label.price') }}</th>
                     </tr>
                     </thead>
@@ -76,7 +76,7 @@
                     <thead>
                     <tr>
                       <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.amount') }}</th>
+                      <th>{{ $t('label.total') }}</th>
                       <th>{{ $t('label.price') }}</th>
                     </tr>
                     </thead>
@@ -126,7 +126,7 @@
                     <thead>
                     <tr>
                       <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.amount') }}</th>
+                      <th>{{ $t('label.total') }}</th>
                       <th>{{ $t('label.price') }}</th>
                     </tr>
                     </thead>
@@ -167,7 +167,7 @@
         <div class="col-md-12">
           <div class="box box-primary">
             <div class="box-header with-border">
-              <h3 class="box-title">{{ $t('label.invest') }}</h3>
+              <h3 class="box-title">{{ $t('label.approvedRate') }}</h3>
             </div>
             <div class="box-body">
               <div class="row">
@@ -176,25 +176,23 @@
                     <thead>
                     <tr>
                       <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.amount') }}</th>
-                      <th>{{ $t('label.price') }}</th>
+                      <th>{{ $t('label.approvedRate') }}</th>
                     </tr>
                     </thead>
                     <tbody>
-                    <template v-if="invest.rows.length > 0">
-                      <tr v-for="(item, index) in invest.rows">
+                    <template v-if="approvedRate.rows.length > 0">
+                      <tr v-for="(item, index) in approvedRate.rows">
                         <td>{{ item.date }}</td>
-                        <td>{{ item.amount }}</td>
-                        <td>{{ currencyFormat(parseFloat(item.price)) }}</td>
+                        <td>{{ item.approvedRate }}%</td>
                       </tr>
-                      <tr>
+                      <!--<tr>
                         <td colspan="2"></td>
                         <td class="text-bold" style="font-size: 24px;">{{ invest.total }}</td>
                       </tr>
                       <tr>
                         <td colspan="2"></td>
                         <td class="text-bold" style="font-size: 24px;">${{ invest.price }}</td>
-                      </tr>
+                      </tr>-->
                     </template>
                     <template v-else>
                       <tr>
@@ -207,8 +205,7 @@
                   </table>
                 </div>
                 <div class="col-md-6">
-                  <ve-line :data="invest"
-                           :mark-point="markPoint"/>
+                  <ve-line :data="approvedRate"/>
                 </div>
               </div>
             </div>
@@ -217,7 +214,7 @@
         <div class="col-md-12">
           <div class="box box-primary">
             <div class="box-header with-border">
-              <h3 class="box-title">{{ $t('label.approvedRate') }}</h3>
+              <h3 class="box-title">{{ $t('label.invest') }}</h3>
             </div>
             <div class="box-body">
               <div class="row">
@@ -226,7 +223,7 @@
                     <thead>
                     <tr>
                       <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.amount') }}</th>
+                      <th>{{ $t('label.total') }}</th>
                       <th>{{ $t('label.price') }}</th>
                     </tr>
                     </thead>
@@ -298,6 +295,12 @@
           total: 0,
           price: 0
         },
+        approvedRate: {
+          columns: ['date', 'approvedRate'],
+          rows: [],
+          total: 0,
+          price: 0
+        },
         markPoint: {
           data: [
             {
@@ -351,6 +354,8 @@
               self.invest.rows = result.invest.chartData
               self.invest.total = result.invest.total
               self.invest.price = result.invest.price
+
+              self.approvedRate.rows = result.approvedRate
             }
             self.$isLoading(false)
           })
