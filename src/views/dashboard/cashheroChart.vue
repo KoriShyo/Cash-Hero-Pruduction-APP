@@ -5,7 +5,7 @@
         <div class="col-md-12 margin-bottom">
           <div class="btn-group" role="group">
             <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
-                    @click="onFilterData(eachFilter)"
+                    @click="chartRecords(eachFilter)"
                     :key="key"
                     v-for="(eachFilter, key) in filters">
               {{ eachFilter.label }}
@@ -185,14 +185,6 @@
                         <td>{{ item.date }}</td>
                         <td>{{ item.approvedRate }}%</td>
                       </tr>
-                      <!--<tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">{{ invest.total }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">${{ invest.price }}</td>
-                      </tr>-->
                     </template>
                     <template v-else>
                       <tr>
@@ -271,6 +263,13 @@
     name: "CashHeroChart",
     data() {
       return {
+        filters: [
+          {label: this.$t('filter.day'), value: 'day', active: true},
+          {label: this.$t('filter.week'), value: 'week', active: false},
+          {label: this.$t('filter.month'), value: 'month', active: false},
+          {label: this.$t('filter.year'), value: 'year', active: false},
+          {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
+        ],
         applicant: {
           columns: ['date', 'amount', 'price'],
           rows: [],
@@ -311,9 +310,10 @@
         }
       }
     },
-    computed: {
-      filters() {
-        return [
+    watch: {
+      "$i18n.locale": function () {
+        this.filters = []
+        this.filters = [
           {label: this.$t('filter.day'), value: 'day', active: true},
           {label: this.$t('filter.week'), value: 'week', active: false},
           {label: this.$t('filter.month'), value: 'month', active: false},
@@ -332,33 +332,35 @@
           }
         })
       },
-      chartRecords() {
+      chartRecords(eachFilter) {
+        this.onFilterData(eachFilter)
         this.$isLoading(true)
         let self = this
-        self.$axios.post(process.env.VUE_APP_API + '/api/v1/report/chart-records')
-          .then((response) => {
-            if (response.data.code === 1) {
-              let result = response.data.data
-              self.applicant.rows = result.applicant.chartData
-              self.applicant.total = result.applicant.total
-              self.applicant.price = result.applicant.price
+        self.$axios.post(process.env.VUE_APP_API + '/api/v1/report/chart-records', {
+          type: eachFilter.value
+        }).then((response) => {
+          if (response.data.code === 1) {
+            let result = response.data.data
+            self.applicant.rows = result.applicant.chartData
+            self.applicant.total = result.applicant.total
+            self.applicant.price = result.applicant.price
 
-              self.client.rows = result.client.chartData
-              self.client.total = result.client.total
-              self.client.price = result.client.price
+            self.client.rows = result.client.chartData
+            self.client.total = result.client.total
+            self.client.price = result.client.price
 
-              self.rejected.rows = result.rejected.chartData
-              self.rejected.total = result.rejected.total
-              self.rejected.price = result.rejected.price
+            self.rejected.rows = result.rejected.chartData
+            self.rejected.total = result.rejected.total
+            self.rejected.price = result.rejected.price
 
-              self.invest.rows = result.invest.chartData
-              self.invest.total = result.invest.total
-              self.invest.price = result.invest.price
+            self.invest.rows = result.invest.chartData
+            self.invest.total = result.invest.total
+            self.invest.price = result.invest.price
 
-              self.approvedRate.rows = result.approvedRate
-            }
-            self.$isLoading(false)
-          })
+            self.approvedRate.rows = result.approvedRate
+          }
+          self.$isLoading(false)
+        })
       },
       currencyFormat(price) {
         return price.toLocaleString('en-US', {
@@ -368,7 +370,7 @@
       }
     },
     mounted() {
-      this.chartRecords()
+      this.chartRecords(this.filters[0])
     }
   }
 </script>

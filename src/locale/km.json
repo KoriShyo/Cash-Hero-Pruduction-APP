@@ -89,11 +89,11 @@
     "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ"
   },
   "filter": {
-    "day": "Day",
-    "lifetime": "Lifetime",
-    "month": "Month",
-    "week": "Week",
-    "year": "Year"
+    "day": "ថ្ងៃ",
+    "lifetime": "ពីដើមដល់ចប់",
+    "month": "ខែ",
+    "week": "សប្តាហ៍",
+    "year": "ឆ្នាំ"
   },
   "interestRate": {
     "newInterestRate": "បង្កើតអត្រា​ការ​ប្រាក់ថ្មី"
