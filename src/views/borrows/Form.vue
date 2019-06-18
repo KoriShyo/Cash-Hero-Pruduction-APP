@@ -272,7 +272,20 @@
                 </span>
               </div>
             </div>
-
+            <div class="form-group row">
+              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('source_of_information') ? 'has-error' : '')">
+                <label>{{ $t('fields.sourceOfInformation') }}</label>
+                <input type="text"
+                       :disabled="disabled"
+                       v-model="borrow.source_of_information"
+                       :placeholder="$t('fields.sourceOfInformation')"
+                       class="form-control"/>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('source_of_information')">
+                  {{  validations['source_of_information'][0] }}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
         <!--employee information-->

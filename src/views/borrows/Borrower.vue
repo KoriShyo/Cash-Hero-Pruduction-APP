@@ -81,7 +81,7 @@
       columns () {
         return [
           {data: 'action', name: 'action', searchable: false, orderable: false, title: this.$t('table.action'), titleKey: 'table.actions', width: "8%"},
-          {data: 'updated_at', name: 'updated_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt', width: "8%"},
+          {data: 'marked_at', name: 'marked_at', searchable: false, title: this.$t('table.approvedAt'), titleKey: 'table.approvedAt', width: "8%"},
           {data: 'borrower_id', name: 'borrower_id', title: this.$t('table.borrowerId'), titleKey: 'table.borrowerId', width: "8%"},
           {data: 'national_id_number', name: 'national_id_number', title: this.$t('table.nationalIdNumber'), titleKey: 'table.nationalIdNumber', width: "8%"},
           {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},

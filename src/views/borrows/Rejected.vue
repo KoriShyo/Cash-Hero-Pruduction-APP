@@ -88,8 +88,8 @@
                     //     titleKey: 'table.action', width: "1%"
                     // },
                     {
-                        data: 'updated_at',
-                        name: 'updated_at',
+                        data: 'marked_at',
+                        name: 'marked_at',
                         searchable: false,
                         title: this.$t('table.rejecteddAt'),
                         titleKey: 'table.rejecteddAt', width: "8%"
