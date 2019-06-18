@@ -2,7 +2,7 @@
   <div class="content-wrapper">
     <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
-      <cash-hero-box-count-records/>
+      <!--<cash-hero-box-count-records/>-->
       <cash-hero-chart/>
       <cash-hero-compare/>
     </section>
