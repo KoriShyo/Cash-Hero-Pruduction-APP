@@ -334,7 +334,7 @@
       },
       chartRecords(eachFilter) {
         this.onFilterData(eachFilter)
-        // this.$isLoading(true)
+        this.$isLoading(true)
         let self = this
         self.$axios.post(process.env.VUE_APP_API + '/api/v1/report/chart-records', {
           type: eachFilter.value
