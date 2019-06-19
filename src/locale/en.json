@@ -22,7 +22,7 @@
     "bankAccountNumber": "Bank account number", 
     "bankName": "Bank name", 
     "borrowEducation": "Education level", 
-    "collateralNumber": "លេខវត្ថុបញ្ចាំ", 
+    "collateralNumber": "Collateral number", 
     "commune": "Commune", 
     "companyContactName": "Company Contact Name", 
     "companyContactPhone": "Company Contact Phone", 
@@ -85,7 +85,7 @@
     "startMonth": "Start month", 
     "studyMajor": "Major", 
     "type": "Type of Loan ", 
-    "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ", 
+    "typeOfCollateral": "Type of Collateral", 
     "updatedAt": "Updated at"
   }, 
   "filter": {
@@ -129,6 +129,7 @@
     "resetPassword": "Reset password", 
     "result": "Result", 
     "search": "Search", 
+    "showLoan": "Show loan", 
     "showOrHideColumns": "Show/Hide columns", 
     "signOut": "Sign out", 
     "total": "Total", 
@@ -203,7 +204,7 @@
     "borrowEducationId": "Education Level", 
     "borrower": "Borrower", 
     "borrowerId": "Client ID", 
-    "collacteralNumber": "Collacteral number", 
+    "collacteralNumber": "Collateral number", 
     "commune": "Commune", 
     "companyContactName": "Company Contact Name", 
     "companyContactPhone": "Company Contact Phone", 
@@ -252,7 +253,7 @@
     "referrerName": "Referrer name", 
     "referrerPhone": "Referrer phone", 
     "refundDate": "Refund date", 
-    "rejecteddAt": "Rejectedd at", 
+    "rejecteddAt": "Rejected at", 
     "relativeContactPhone": "Relative contact phone", 
     "relativeName": "Relative name", 
     "relativeType": "Relative type", 
@@ -262,7 +263,7 @@
     "startMonth": "Start month", 
     "studyMajor": "Major", 
     "type": "Type of Loan", 
-    "typeOfCollacteral": "Type of collacteral"
+    "typeOfCollacteral": "Type of collateral"
   }, 
   "user": {
     "profile": "Profile", 

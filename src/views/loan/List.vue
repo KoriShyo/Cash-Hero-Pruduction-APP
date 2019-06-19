@@ -74,7 +74,7 @@
     computed: {
       columns () {
         return [
-          {data: 'action', name: 'action', searchable: false, orderable: false, width: "8%", titleKey: 'table.action', title: this.$t('table.action')},
+          {data: 'action', name: 'action', searchable: false, orderable: false, width: "20%", titleKey: 'table.action', title: this.$t('table.action')},
           {data: 'start', name: 'start', searchable: false, orderable: false, width: "8%", title: this.$t('table.lendingDate')},
           {data: 'end', name: 'end', searchable: false, orderable: false, width: "8%", title: this.$t('table.refundDate')},
           {data: 'loan_id', name: 'loan_id', width: "8%", title: this.$t('table.loanId')},
@@ -175,6 +175,17 @@
           let borrowerId = $(this).attr('data-borrow')
           self.$router.push({
             name: 'NewLoan',
+            params: {
+              borrowerId: borrowerId,
+              loanId: loanId,
+            }
+          })
+        })
+        $(document).on('click', '.show', function () {
+          let loanId = $(this).attr('data-loan')
+          let borrowerId = $(this).attr('data-borrow')
+          self.$router.push({
+            name: 'ShowLoan',
             params: {
               borrowerId: borrowerId,
               loanId: loanId,

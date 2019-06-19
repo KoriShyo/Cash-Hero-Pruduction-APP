@@ -2,16 +2,7 @@
   <div class="borrow" v-if="borrow != null">
     <div class="row">
       <div class="col-md-3">
-        <template v-if="borrow.borrower_photo !== null">
-          <upload-photo :img-data-url="`${baseApi}/${borrow.borrower_photo}`"
-                        @reloadPhoto="reloadPhoto($event)"
-                        :borrow-id="borrow.id"/>
-        </template>
-        <template v-else>
-          <upload-photo :img-data-url="`${baseApi}/img/default.png`"
-                        @reloadPhoto="reloadPhoto($event)"
-                        :borrow-id="borrow.id"/>
-        </template>
+        <upload-photo :borrow="borrow"/>
       </div>
       <div class="col-md-9">
         <div class="box box-primary">
@@ -565,21 +556,35 @@
         this.$router.back()
       },
       onClickUpdate () {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', this.borrow)
-          .then((response) => {
-            this.$isLoading(false)
-            if (response.data.code === 1) {
-              this.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
-              this.$router.back()
-            }
-            if (response.data.code === 0) {
-              this.validations = response.data.message
-            }
-          })
-      },
-      reloadPhoto (data) {
-        this.borrow = data.data
+        let self = this
+        this.$swal({
+          title: 'Are you sure?',
+          text: 'You need to add new loan for this client?',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: `Yes, I want it!`
+        }).then((result) => {
+          if (result.value) {
+            self.$isLoading(true)
+            self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+              .then((response) => {
+                self.$isLoading(false)
+                if (response.data.code === 1) {
+                  self.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
+                  self.$router.back()
+                }
+                if (response.data.code === 0) {
+                  self.validations = response.data.message
+                  self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                }
+              }).catch((error) => {
+                console.log(error)
+                self.$isLoading(false)
+              })
+          }
+        })
       }
     },
     mounted () {

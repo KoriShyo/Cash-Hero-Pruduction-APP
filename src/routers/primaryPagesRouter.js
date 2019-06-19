@@ -103,6 +103,11 @@ export const pagesRouter = {
           path: 'new-loan/:borrowerId/:loanId?',
           name: 'NewLoan',
           component: NewLoan
+        },
+        {
+          path: 'show-loan/:borrowerId/:loanId',
+          name: 'ShowLoan',
+          component: NewLoan
         }
       ]
     },
