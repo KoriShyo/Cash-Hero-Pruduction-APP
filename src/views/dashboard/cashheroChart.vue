@@ -21,44 +21,11 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-6">
-                  <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.total') }}</th>
-                      <th>{{ $t('label.price') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-if="applicant.rows.length > 0">
-                      <tr v-for="(item, index) in applicant.rows">
-                        <td>{{ item.date }}</td>
-                        <td>{{ item.amount }}</td>
-                        <td>{{ currencyFormat(parseFloat(item.price)) }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">{{ applicant.total }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">${{ applicant.price }}</td>
-                      </tr>
-                    </template>
-                    <template v-else>
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="text-muted text-center">{{ $t('label.noRecords') }}</h3>
-                        </td>
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                <div class="col-md-3">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-9">
                   <ve-line :data="applicant"
-                           :mark-point="markPoint"/>
+                           :settings="chartSettings"/>
                 </div>
               </div>
             </div>
@@ -71,44 +38,11 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-6">
-                  <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.total') }}</th>
-                      <th>{{ $t('label.price') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-if="client.rows.length > 0">
-                      <tr v-for="(item, index) in client.rows">
-                        <td>{{ item.date }}</td>
-                        <td>{{ item.amount }}</td>
-                        <td>{{ currencyFormat(parseFloat(item.price)) }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">{{ client.total }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">${{ client.price }}</td>
-                      </tr>
-                    </template>
-                    <template v-else>
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="text-muted text-center">{{ $t('label.noRecords') }}</h3>
-                        </td>
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                <div class="col-md-3">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-9">
                   <ve-line :data="client"
-                           :mark-point="markPoint"/>
+                           :settings="chartSettings"/>
                 </div>
               </div>
             </div>
@@ -121,44 +55,11 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-6">
-                  <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.total') }}</th>
-                      <th>{{ $t('label.price') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-if="rejected.rows.length > 0">
-                      <tr v-for="(item, index) in rejected.rows">
-                        <td>{{ item.date }}</td>
-                        <td>{{ item.amount }}</td>
-                        <td>{{ currencyFormat(parseFloat(item.price)) }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">{{ rejected.total }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">${{ rejected.price }}</td>
-                      </tr>
-                    </template>
-                    <template v-else>
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="text-muted text-center">{{ $t('label.noRecords') }}</h3>
-                        </td>
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                <div class="col-md-3">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-9">
                   <ve-line :data="rejected"
-                           :mark-point="markPoint"/>
+                           :settings="chartSettings"/>
                 </div>
               </div>
             </div>
@@ -171,32 +72,9 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-6">
-                  <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.approvedRate') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-if="approvedRate.rows.length > 0">
-                      <tr v-for="(item, index) in approvedRate.rows">
-                        <td>{{ item.date }}</td>
-                        <td>{{ item.approvedRate }}%</td>
-                      </tr>
-                    </template>
-                    <template v-else>
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="text-muted text-center">{{ $t('label.noRecords') }}</h3>
-                        </td>
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                <div class="col-md-3">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-9">
                   <ve-line :data="approvedRate"/>
                 </div>
               </div>
@@ -210,44 +88,11 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-6">
-                  <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('label.period') }}</th>
-                      <th>{{ $t('label.total') }}</th>
-                      <th>{{ $t('label.price') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-if="invest.rows.length > 0">
-                      <tr v-for="(item, index) in invest.rows">
-                        <td>{{ item.date }}</td>
-                        <td>{{ item.amount }}</td>
-                        <td>{{ currencyFormat(parseFloat(item.price)) }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">{{ invest.total }}</td>
-                      </tr>
-                      <tr>
-                        <td colspan="2"></td>
-                        <td class="text-bold" style="font-size: 24px;">${{ invest.price }}</td>
-                      </tr>
-                    </template>
-                    <template v-else>
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="text-muted text-center">{{ $t('label.noRecords') }}</h3>
-                        </td>
-                      </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                <div class="col-md-3">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-9">
                   <ve-line :data="invest"
-                           :mark-point="markPoint"/>
+                           :settings="chartSettings"/>
                 </div>
               </div>
             </div>
@@ -307,6 +152,11 @@
               type: 'max'
             }
           ]
+        },
+        chartSettings: {
+          axisSite: { right: ['price'] },
+          yAxisType: ['normal', 'normal'],
+          yAxisName: ['amount', 'price']
         }
       }
     },
