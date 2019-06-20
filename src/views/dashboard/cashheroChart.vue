@@ -22,6 +22,9 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-3">
+                  <cash-hero-block-rate :borrow="applicant"
+                                        label-second-side="PRICE"
+                                        label-first-side="APPLICANT"/>
                 </div>
                 <div class="col-md-9">
                   <ve-line :data="applicant"
@@ -39,6 +42,9 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-3">
+                  <cash-hero-block-rate :borrow="client"
+                                        label-second-side="PRICE"
+                                        label-first-side="CLIENT"/>
                 </div>
                 <div class="col-md-9">
                   <ve-line :data="client"
@@ -56,6 +62,9 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-3">
+                  <cash-hero-block-rate :borrow="rejected"
+                                        label-second-side="PRICE"
+                                        label-first-side="REJECTED"/>
                 </div>
                 <div class="col-md-9">
                   <ve-line :data="rejected"
@@ -73,6 +82,11 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-3">
+                  <div class="description-block border-right">
+                    <span class="description-percentage text-green"><i class="fa fa-caret-up"></i> 20%</span>
+                    <h5 class="description-header">$24,813.53</h5>
+                    <span class="description-text">TOTAL PROFIT</span>
+                  </div>
                 </div>
                 <div class="col-md-9">
                   <ve-line :data="approvedRate"/>
@@ -104,8 +118,10 @@
 </template>
 
 <script>
+  import CashHeroBlockRate from "./cashHeroBlockRate";
   export default {
     name: "CashHeroChart",
+    components: {CashHeroBlockRate},
     data() {
       return {
         filters: [
@@ -118,20 +134,32 @@
         applicant: {
           columns: ['date', 'amount', 'price'],
           rows: [],
-          total: 0,
-          price: 0
+          amount: 0,
+          amountRate: 0,
+          amountResult: 0,
+          price: 0,
+          priceRate: 0,
+          priceResult: 0,
         },
         client: {
           columns: ['date', 'amount', 'price'],
           rows: [],
-          total: 0,
-          price: 0
+          amount: 0,
+          amountRate: 0,
+          amountResult: 0,
+          price: 0,
+          priceRate: 0,
+          priceResult: 0,
         },
         rejected: {
           columns: ['date', 'amount', 'price'],
           rows: [],
-          total: 0,
-          price: 0
+          amount: 0,
+          amountRate: 0,
+          amountResult: 0,
+          price: 0,
+          priceRate: 0,
+          priceResult: 0,
         },
         invest: {
           columns: ['date', 'amount', 'price'],
@@ -154,7 +182,7 @@
           ]
         },
         chartSettings: {
-          axisSite: { right: ['price'] },
+          axisSite: {right: ['price']},
           yAxisType: ['normal', 'normal'],
           yAxisName: ['amount', 'price']
         }
@@ -192,16 +220,28 @@
           if (response.data.code === 1) {
             let result = response.data.data
             self.applicant.rows = result.applicant.chartData
-            self.applicant.total = result.applicant.total
+            self.applicant.amount = result.applicant.amount
+            self.applicant.amountRate = result.applicant.amountRate
+            self.applicant.amountResult = result.applicant.amountResult
             self.applicant.price = result.applicant.price
+            self.applicant.priceRate = result.applicant.amountRate
+            self.applicant.priceResult = result.applicant.priceResult
 
             self.client.rows = result.client.chartData
-            self.client.total = result.client.total
+            self.client.amount = result.client.amount
+            self.client.amountRate = result.client.amountRate
+            self.client.amountResult = result.client.amountResult
             self.client.price = result.client.price
+            self.client.priceRate = result.client.amountRate
+            self.client.priceResult = result.client.priceResult
 
             self.rejected.rows = result.rejected.chartData
-            self.rejected.total = result.rejected.total
+            self.rejected.amount = result.rejected.amount
+            self.rejected.amountRate = result.rejected.amountRate
+            self.rejected.amountResult = result.rejected.amountResult
             self.rejected.price = result.rejected.price
+            self.rejected.priceRate = result.rejected.amountRate
+            self.rejected.priceResult = result.rejected.priceResult
 
             self.invest.rows = result.invest.chartData
             self.invest.total = result.invest.total
