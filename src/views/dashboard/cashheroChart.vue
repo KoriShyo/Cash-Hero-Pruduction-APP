@@ -3,7 +3,7 @@
     <div class="col-md-12">
       <div class="row">
         <div class="col-md-12 margin-bottom">
-          <div class="btn-group" role="group">
+          <div class="btn-group pull-right" role="group">
             <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
                     @click="chartRecords(eachFilter)"
                     :key="key"
@@ -21,12 +21,12 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-3">
+                <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="applicant"
-                                        label-second-side="PRICE"
-                                        label-first-side="APPLICANT"/>
+                                        :label-second-side="$t('label.price')"
+                                        :label-first-side="$t('label.applicant')"/>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8 col-sm-6">
                   <ve-line :data="applicant"
                            :settings="chartSettings"/>
                 </div>
@@ -41,12 +41,12 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-3">
+                <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="client"
-                                        label-second-side="PRICE"
-                                        label-first-side="CLIENT"/>
+                                        :label-second-side="$t('label.price')"
+                                        :label-first-side="$t('label.applicant')"/>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8 col-sm-6">
                   <ve-line :data="client"
                            :settings="chartSettings"/>
                 </div>
@@ -61,12 +61,12 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-3">
+                <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="rejected"
-                                        label-second-side="PRICE"
-                                        label-first-side="REJECTED"/>
+                                        :label-second-side="$t('label.price')"
+                                        :label-first-side="$t('label.rejected')"/>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8 col-sm-6">
                   <ve-line :data="rejected"
                            :settings="chartSettings"/>
                 </div>
@@ -81,14 +81,24 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-3">
-                  <div class="description-block border-right">
-                    <span class="description-percentage text-green"><i class="fa fa-caret-up"></i> 20%</span>
-                    <h5 class="description-header">$24,813.53</h5>
-                    <span class="description-text">TOTAL PROFIT</span>
-                  </div>
+                <div class="col-md-4 col-sm-6">
+                  <template v-if="approvedRate.amountRate === 1">
+                    <span class="description-percentage text-green text-number">
+                      <i class="fa fa-caret-up"></i> {{ approvedRate.amountResult }}%
+                    </span>
+                  </template>
+                  <template v-else-if="approvedRate.amountRate === 0">
+                    <span class="description-percentage text-yellow text-number">
+                      <i class="fa fa-caret-left"></i> {{ approvedRate.amountResult }}%
+                    </span>
+                  </template>
+                  <template v-else>
+                    <span class="description-percentage text-red text-number">
+                      <i class="fa fa-caret-down"></i> {{ approvedRate.amountResult }}%
+                    </span>
+                  </template>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8 col-sm-6">
                   <ve-line :data="approvedRate"/>
                 </div>
               </div>
@@ -102,9 +112,12 @@
             </div>
             <div class="box-body">
               <div class="row">
-                <div class="col-md-3">
+                <div class="col-md-4 col-sm-6">
+                  <cash-hero-block-rate :borrow="invest"
+                                        :label-second-side="$t('label.price')"
+                                        :label-first-side="$t('label.invest')"/>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-8 col-sm-6">
                   <ve-line :data="invest"
                            :settings="chartSettings"/>
                 </div>
@@ -164,14 +177,18 @@
         invest: {
           columns: ['date', 'amount', 'price'],
           rows: [],
-          total: 0,
-          price: 0
+          amount: 0,
+          amountRate: 0,
+          amountResult: 0,
+          price: 0,
+          priceRate: 0,
+          priceResult: 0,
         },
         approvedRate: {
           columns: ['date', 'approvedRate'],
           rows: [],
-          total: 0,
-          price: 0
+          amountRate: 0,
+          amountResult: 0
         },
         markPoint: {
           data: [
@@ -184,7 +201,8 @@
         chartSettings: {
           axisSite: {right: ['price']},
           yAxisType: ['normal', 'normal'],
-          yAxisName: ['amount', 'price']
+          yAxisName: ['amount', 'price'],
+          yAxis: {gridIndex: 0}
         }
       }
     },
@@ -244,10 +262,16 @@
             self.rejected.priceResult = result.rejected.priceResult
 
             self.invest.rows = result.invest.chartData
-            self.invest.total = result.invest.total
+            self.invest.amount = result.invest.amount
+            self.invest.amountRate = result.invest.amountRate
+            self.invest.amountResult = result.invest.amountResult
             self.invest.price = result.invest.price
+            self.invest.priceRate = result.invest.amountRate
+            self.invest.priceResult = result.invest.priceResult
 
-            self.approvedRate.rows = result.approvedRate
+            self.approvedRate.rows = result.approvedRate.chartData
+            self.approvedRate.amountRate = result.approvedRate.amountRate
+            self.approvedRate.amountResult = result.approvedRate.amountResult
           }
           self.$isLoading(false)
         })
@@ -266,5 +290,7 @@
 </script>
 
 <style scoped>
-
+  .text-number {
+    font-size: 2.5em;
+  }
 </style>
