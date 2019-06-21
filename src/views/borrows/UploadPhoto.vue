@@ -4,7 +4,7 @@
       <img :src="imgDataUrl" width="300" height="auto"/>
     </p>
     <a class="btn btn-primary"
-       @click="toggleShow">{{ $t('button.upload') }}</a>
+       @click="toggleShow">{{ $t('label.chooseAPhoto') }}</a>
     <my-upload field="borrower_photo"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
