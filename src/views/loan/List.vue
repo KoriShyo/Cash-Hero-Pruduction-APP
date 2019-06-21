@@ -181,7 +181,7 @@
             }
           })
         })
-        $(document).on('click', '.show', function () {
+        $(document).on('click', '.showLoan', function () {
           let loanId = $(this).attr('data-loan')
           let borrowerId = $(this).attr('data-borrow')
           self.$router.push({
