@@ -5,7 +5,7 @@
         <div class="col-md-12">
           <div class="flex">
             <div>{{ labelFirstSide }}</div>
-            <div class="text-number">{{ borrow.amount }}</div>
+            <div class="text-number">{{ borrow.total }}</div>
             <div>
               <template v-if="borrow.amountRate === 1">
                 <span class="description-percentage text-green">
@@ -28,7 +28,7 @@
         <div class="col-md-12">
           <div class="flex">
             <div>{{ labelSecondSide }}</div>
-            <div class="text-number">$ {{ borrow.price }}</div>
+            <div class="text-number">$ {{ borrow.amount }}</div>
             <div>
               <template v-if="borrow.priceRate === 1">
             <span class="description-percentage text-green">

@@ -23,11 +23,12 @@
               <div class="row">
                 <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="applicant"
-                                        :label-second-side="$t('label.price')"
-                                        :label-first-side="$t('label.applicant')"/>
+                                        :label-second-side="$t('label.amount')"
+                                        :label-first-side="$t('label.numberOfApplicants')"/>
                 </div>
                 <div class="col-md-8 col-sm-6">
                   <ve-line :data="applicant"
+                           height="300px"
                            :settings="chartSettings"/>
                 </div>
               </div>
@@ -43,11 +44,12 @@
               <div class="row">
                 <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="client"
-                                        :label-second-side="$t('label.price')"
-                                        :label-first-side="$t('label.applicant')"/>
+                                        :label-second-side="$t('label.amount')"
+                                        :label-first-side="$t('label.numberOfClients')"/>
                 </div>
                 <div class="col-md-8 col-sm-6">
                   <ve-line :data="client"
+                           height="300px"
                            :settings="chartSettings"/>
                 </div>
               </div>
@@ -63,11 +65,12 @@
               <div class="row">
                 <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="rejected"
-                                        :label-second-side="$t('label.price')"
-                                        :label-first-side="$t('label.rejected')"/>
+                                        :label-second-side="$t('label.amount')"
+                                        :label-first-side="$t('label.numberOfRejected')"/>
                 </div>
                 <div class="col-md-8 col-sm-6">
                   <ve-line :data="rejected"
+                           height="300px"
                            :settings="chartSettings"/>
                 </div>
               </div>
@@ -99,7 +102,8 @@
                   </template>
                 </div>
                 <div class="col-md-8 col-sm-6">
-                  <ve-line :data="approvedRate"/>
+                  <ve-line :data="approvedRate"
+                           height="300px"/>
                 </div>
               </div>
             </div>
@@ -114,11 +118,12 @@
               <div class="row">
                 <div class="col-md-4 col-sm-6">
                   <cash-hero-block-rate :borrow="invest"
-                                        :label-second-side="$t('label.price')"
-                                        :label-first-side="$t('label.invest')"/>
+                                        :label-second-side="$t('label.amount')"
+                                        :label-first-side="$t('label.numberOfInvestors')"/>
                 </div>
                 <div class="col-md-8 col-sm-6">
                   <ve-line :data="invest"
+                           height="300px"
                            :settings="chartSettings"/>
                 </div>
               </div>
@@ -132,6 +137,7 @@
 
 <script>
   import CashHeroBlockRate from "./cashHeroBlockRate";
+
   export default {
     name: "CashHeroChart",
     components: {CashHeroBlockRate},
@@ -145,42 +151,42 @@
           {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
         ],
         applicant: {
-          columns: ['date', 'amount', 'price'],
+          columns: ['date', 'total', 'amount'],
           rows: [],
           amount: 0,
           amountRate: 0,
           amountResult: 0,
-          price: 0,
+          total: 0,
           priceRate: 0,
           priceResult: 0,
         },
         client: {
-          columns: ['date', 'amount', 'price'],
+          columns: ['date', 'total', 'amount'],
           rows: [],
           amount: 0,
           amountRate: 0,
           amountResult: 0,
-          price: 0,
+          total: 0,
           priceRate: 0,
           priceResult: 0,
         },
         rejected: {
-          columns: ['date', 'amount', 'price'],
+          columns: ['date', 'total', 'amount'],
           rows: [],
           amount: 0,
           amountRate: 0,
           amountResult: 0,
-          price: 0,
+          total: 0,
           priceRate: 0,
           priceResult: 0,
         },
         invest: {
-          columns: ['date', 'amount', 'price'],
+          columns: ['date', 'total', 'amount'],
           rows: [],
           amount: 0,
           amountRate: 0,
           amountResult: 0,
-          price: 0,
+          total: 0,
           priceRate: 0,
           priceResult: 0,
         },
@@ -199,9 +205,9 @@
           ]
         },
         chartSettings: {
-          axisSite: {right: ['price']},
+          axisSite: {right: ['amount']},
           yAxisType: ['normal', 'normal'],
-          yAxisName: ['amount', 'price'],
+          yAxisName: ['total', 'amount'],
           yAxis: {gridIndex: 0}
         }
       }
@@ -241,7 +247,7 @@
             self.applicant.amount = result.applicant.amount
             self.applicant.amountRate = result.applicant.amountRate
             self.applicant.amountResult = result.applicant.amountResult
-            self.applicant.price = result.applicant.price
+            self.applicant.total = result.applicant.total
             self.applicant.priceRate = result.applicant.amountRate
             self.applicant.priceResult = result.applicant.priceResult
 
@@ -249,7 +255,7 @@
             self.client.amount = result.client.amount
             self.client.amountRate = result.client.amountRate
             self.client.amountResult = result.client.amountResult
-            self.client.price = result.client.price
+            self.client.total = result.client.total
             self.client.priceRate = result.client.amountRate
             self.client.priceResult = result.client.priceResult
 
@@ -257,7 +263,7 @@
             self.rejected.amount = result.rejected.amount
             self.rejected.amountRate = result.rejected.amountRate
             self.rejected.amountResult = result.rejected.amountResult
-            self.rejected.price = result.rejected.price
+            self.rejected.total = result.rejected.total
             self.rejected.priceRate = result.rejected.amountRate
             self.rejected.priceResult = result.rejected.priceResult
 
@@ -265,7 +271,7 @@
             self.invest.amount = result.invest.amount
             self.invest.amountRate = result.invest.amountRate
             self.invest.amountResult = result.invest.amountResult
-            self.invest.price = result.invest.price
+            self.invest.total = result.invest.total
             self.invest.priceRate = result.invest.amountRate
             self.invest.priceResult = result.invest.priceResult
 
