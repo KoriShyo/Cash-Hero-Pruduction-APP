@@ -4,7 +4,7 @@
       <img :src="imgDataUrl" width="300" height="auto"/>
     </p>
     <a class="btn btn-primary"
-       @click="toggleShow">{{ $t('button.upload') }}</a>
+       @click="toggleShow">{{ $t('label.chooseAPhoto') }}</a>
     <my-upload field="borrower_photo"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
@@ -28,12 +28,8 @@
   export default {
     name: 'UploadPhoto',
     props: {
-      imgDataUrl: {
-        type: String,
-        default: ''
-      },
-      borrowId: {
-        type: Number
+      borrow: {
+        type: Object
       }
     },
     components: {
@@ -47,6 +43,7 @@
           id: null,
           name: 'borrower_photo'
         },
+        imgDataUrl: null,
         headers: null,
         locales: {
           en: {
@@ -108,7 +105,7 @@
       cropSuccess(imgDataUrl, field) {
       },
       cropUploadSuccess(jsonData, field) {
-        this.$emit('reloadPhoto', jsonData)
+        this.imgDataUrl = this.apiUrl + '/' + jsonData.data.borrower_photo
       },
       cropUploadFail(status, field) {}
     },
@@ -117,7 +114,14 @@
         'Authorization': localStorage.getItem('token'),
         'Accept': 'application/json'
       }
-      this.params.id = this.borrowId
+      this.$nextTick(() => {
+        this.params.id = this.borrow.id
+        if (this.borrow.borrower_photo === null) {
+          this.imgDataUrl = this.apiUrl + '/img/default.png';
+        } else {
+          this.imgDataUrl = this.apiUrl + '/' + this.borrow.borrower_photo
+        }
+      })
     }
   }
 </script>
