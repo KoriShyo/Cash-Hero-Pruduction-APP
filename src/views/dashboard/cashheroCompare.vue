@@ -151,6 +151,7 @@
       <div class="box box-primary">
         <div class="box-header with-border">
           <h3 class="box-title">{{ $t('label.result') }}</h3>
+          <cash-hero-box-tools-action/>
         </div>
         <div class="box-body">
           <table class="table table-bordered table-striped table-hover">
@@ -215,10 +216,12 @@
 
 <script>
   import Datepicker from 'vuejs-datepicker'
+  import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction";
 
   export default {
     name: "CashHeroCompare",
     components: {
+      CashHeroBoxToolsAction,
       Datepicker
     },
     data() {

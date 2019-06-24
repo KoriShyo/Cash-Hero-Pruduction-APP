@@ -1,20 +1,34 @@
 <template>
   <div class="row">
     <div class="col-md-12">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="flex">
-            <div>{{ labelFirstSide }}</div>
-            <div class="text-number">{{ borrow.total }}</div>
-            <div>
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+          <thead>
+          <tr>
+            <th></th>
+            <th>{{ $t('label.previous') }}</th>
+            <th>{{ $t('label.current') }}</th>
+            <th>{{ $t('label.percentage') }}</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>{{ labelFirstSide }}</td>
+            <td>
+              <p class="text-number">{{ borrow.previousTotal }}</p>
+            </td>
+            <td>
+              <p class="text-number">{{ borrow.currentTotal }}</p>
+            </td>
+            <td>
               <template v-if="borrow.amountRate === 1">
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i> {{ borrow.amountResult }}%
                 </span>
               </template>
               <template v-else-if="borrow.amountRate === 0">
-                <span class="description-percentage text-yellow">
-                  <i class="fa fa-caret-left"></i> {{ borrow.amountResult }}%
+                <span class="description-percentage text-black">
+                  0
                 </span>
               </template>
               <template v-else>
@@ -22,76 +36,38 @@
                   <i class="fa fa-caret-down"></i> {{ borrow.amountResult }}%
                 </span>
               </template>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="flex">
-            <div>{{ labelSecondSide }}</div>
-            <div class="text-number">$ {{ borrow.amount }}</div>
-            <div>
+            </td>
+          </tr>
+          <tr>
+            <td>{{ labelSecondSide }}</td>
+            <td>
+              <p class="text-number">{{ currencyFormat(parseFloat(borrow.previousAmount)) }}</p>
+            </td>
+            <td>
+              <p class="text-number">{{ currencyFormat(parseFloat(borrow.currentAmount)) }}</p>
+            </td>
+            <td>
               <template v-if="borrow.priceRate === 1">
-            <span class="description-percentage text-green">
-              <i class="fa fa-caret-up"></i> {{ borrow.priceResult }}%
-            </span>
+              <span class="description-percentage text-green">
+                <i class="fa fa-caret-up"></i> {{ borrow.priceResult }}%
+              </span>
               </template>
               <template v-else-if="borrow.priceRate === 0">
-            <span class="description-percentage text-yellow">
-              <i class="fa fa-caret-left"></i> {{ borrow.priceResult }}%
-            </span>
+              <span class="description-percentage text-black">
+                0
+              </span>
               </template>
               <template v-else>
-            <span class="description-percentage text-red">
-              <i class="fa fa-caret-down"></i> {{ borrow.priceResult }}%
-            </span>
+              <span class="description-percentage text-red">
+                <i class="fa fa-caret-down"></i> {{ borrow.priceResult }}%
+              </span>
               </template>
-            </div>
-          </div>
-        </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <!--<div class="col-md-12">-->
-      <!--<div class="description-block border-right">-->
-        <!--<template v-if="borrow.amountRate === 1">-->
-          <!--<span class="description-percentage text-green">-->
-          <!--<i class="fa fa-caret-up"></i> {{ borrow.amountResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<template v-else-if="borrow.amountRate === 0">-->
-          <!--<span class="description-percentage text-yellow">-->
-          <!--<i class="fa fa-caret-left"></i> {{ borrow.amountResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<template v-else>-->
-          <!--<span class="description-percentage text-red">-->
-          <!--<i class="fa fa-caret-down"></i> {{ borrow.amountResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<h5 class="description-header">{{ borrow.amount }}</h5>-->
-        <!--&lt;!&ndash;<span class="description-text">{{ labelFirstSide}}</span>&ndash;&gt;-->
-      <!--</div>-->
-    <!--</div>-->
-    <!--<div class="col-md-12">-->
-      <!--<div class="description-block border-right">-->
-        <!--<template v-if="borrow.priceRate === 1">-->
-          <!--<span class="description-percentage text-green">-->
-          <!--<i class="fa fa-caret-up"></i> {{ borrow.priceResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<template v-else-if="borrow.priceRate === 0">-->
-          <!--<span class="description-percentage text-yellow">-->
-          <!--<i class="fa fa-caret-left"></i> {{ borrow.priceResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<template v-else>-->
-          <!--<span class="description-percentage text-red">-->
-          <!--<i class="fa fa-caret-down"></i> {{ borrow.priceResult }}%-->
-        <!--</span>-->
-        <!--</template>-->
-        <!--<h5 class="description-header">$ {{ borrow.price }}</h5>-->
-        <!--&lt;!&ndash;<span class="description-text">{{ labelSecondSide }}</span>&ndash;&gt;-->
-      <!--</div>-->
-    <!--</div>-->
   </div>
 </template>
 
@@ -108,6 +84,14 @@
       labelSecondSide: {
         type: String
       }
+    },
+    methods: {
+      currencyFormat(price) {
+        return price.toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD',
+        })
+      }
     }
   }
 </script>
@@ -120,8 +104,17 @@
     background: #ddd;
     padding: 10px;
   }
+
   .text-number {
     font-size: 2em;
     font-weight: 800;
+  }
+
+  .line {
+    border-bottom: 1px solid #bdbdbd;
+  }
+
+  .description-percentage {
+    font-size: 2em;
   }
 </style>
