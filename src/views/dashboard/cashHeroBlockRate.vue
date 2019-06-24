@@ -28,7 +28,7 @@
               </template>
               <template v-else-if="borrow.amountRate === 0">
                 <span class="description-percentage text-black">
-                  0
+                  0%
                 </span>
               </template>
               <template v-else>
@@ -48,19 +48,19 @@
             </td>
             <td>
               <template v-if="borrow.priceRate === 1">
-              <span class="description-percentage text-green">
-                <i class="fa fa-caret-up"></i> {{ borrow.priceResult }}%
-              </span>
+                <span class="description-percentage text-green">
+                  <i class="fa fa-caret-up"></i> {{ borrow.priceResult }}%
+                </span>
               </template>
               <template v-else-if="borrow.priceRate === 0">
-              <span class="description-percentage text-black">
-                0
-              </span>
+                <span class="description-percentage text-black">
+                  0%
+                </span>
               </template>
               <template v-else>
-              <span class="description-percentage text-red">
-                <i class="fa fa-caret-down"></i> {{ borrow.priceResult }}%
-              </span>
+                <span class="description-percentage text-red">
+                  <i class="fa fa-caret-down"></i> {{ borrow.priceResult }}%
+                </span>
               </template>
             </td>
           </tr>
