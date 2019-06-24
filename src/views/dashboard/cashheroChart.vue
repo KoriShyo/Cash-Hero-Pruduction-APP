@@ -2,8 +2,8 @@
   <div class="row">
     <div class="col-md-12">
       <div class="row">
-        <div class="col-md-12 margin-bottom">
-          <div class="btn-group pull-right" role="group">
+        <div class="col-md-12">
+          <div class="btn-group pull-right margin-bottom" role="group">
             <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
                     @click="chartRecords(eachFilter)"
                     :key="key"
@@ -28,8 +28,8 @@
                 </div>
                 <div class="col-md-8 col-sm-6">
                   <ve-line :data="applicant"
-                           height="300px"
-                           :settings="chartSettings"/>
+                           :settings="chartSettings"
+                           height="300px"/>
                 </div>
               </div>
             </div>
@@ -91,8 +91,8 @@
                     </span>
                   </template>
                   <template v-else-if="approvedRate.amountRate === 0">
-                    <span class="description-percentage text-yellow text-number">
-                      <i class="fa fa-caret-left"></i> {{ approvedRate.amountResult }}%
+                    <span class="description-percentage text-black text-number">
+                      -
                     </span>
                   </template>
                   <template v-else>
@@ -208,7 +208,7 @@
           axisSite: {right: ['amount']},
           yAxisType: ['normal', 'normal'],
           yAxisName: ['total', 'amount'],
-          yAxis: {gridIndex: 0}
+          yAxis: {gridIndex: 100000}
         }
       }
     },
