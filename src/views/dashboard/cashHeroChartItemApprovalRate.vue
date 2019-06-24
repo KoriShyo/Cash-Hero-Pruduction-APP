@@ -49,5 +49,7 @@
 </script>
 
 <style scoped>
-
+  .description-percentage {
+    font-size: 2em;
+  }
 </style>
