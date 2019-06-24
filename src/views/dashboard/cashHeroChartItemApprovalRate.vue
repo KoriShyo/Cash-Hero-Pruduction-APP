@@ -15,7 +15,7 @@
             </template>
             <template v-else-if="approvedRate.amountRate === 0">
               <span class="description-percentage text-black text-number">
-                N/A
+                0
               </span>
             </template>
             <template v-else>
