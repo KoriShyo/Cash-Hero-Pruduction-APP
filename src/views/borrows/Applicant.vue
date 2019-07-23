@@ -345,6 +345,11 @@
             url: process.env.VUE_APP_API + '/api/v1/borrows',
             data: (d) => {
               d.status = 'Pending'
+              d.labelShow = self.labelShow
+              d.labelEdit = self.labelEdit
+              d.labelApproved = self.labelApproved
+              d.labelRejected = self.labelRejected
+              d.labelDelete = self.labelDelete
             }
           },
           columns: self.columns,

@@ -77,6 +77,7 @@
         })
       },
       refreshTable () {
+        let self = this
         return $('#invest-table').DataTable({
           stateSave: true,
           processing: true,
@@ -85,7 +86,12 @@
           scrollCollapse: true,
           ajax: {
             method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/invests'
+            url: process.env.VUE_APP_API + '/api/v1/invests',
+            data: (d) => {
+              d.labelShow = self.labelShow
+              d.labelEdit = self.labelEdit
+              d.labelDelete = self.labelDelete
+            }
           },
           columns: [
             {data: 'action', name: 'action', searchable: false, orderable: false, width: '8%', title: this.$t('table.action')},

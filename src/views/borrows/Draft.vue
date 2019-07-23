@@ -236,6 +236,8 @@
             url: process.env.VUE_APP_API + '/api/v1/borrows',
             data: (d) => {
               d.status = 'Draft'
+              d.labelShow = self.labelShow
+              d.labelToBeApplicant = self.labelToBeApplicant
             }
           },
           columns: self.columns,

@@ -6,8 +6,8 @@
           <thead>
           <tr>
             <th></th>
-            <th>{{ $t('label.previous') }}</th>
             <th>{{ $t('label.current') }}</th>
+            <th>{{ $t('label.previous') }}</th>
             <th>{{ $t('label.percentage') }}</th>
           </tr>
           </thead>
@@ -15,10 +15,10 @@
           <tr>
             <td>{{ labelFirstSide }}</td>
             <td>
-              <p class="text-number">{{ borrow.previousTotal }}</p>
+              <p class="text-number">{{ borrow.currentTotal }}</p>
             </td>
             <td>
-              <p class="text-number">{{ borrow.currentTotal }}</p>
+              <p class="text-number">{{ borrow.previousTotal }}</p>
             </td>
             <td>
               <template v-if="borrow.amountRate === 1">
@@ -41,10 +41,10 @@
           <tr>
             <td>{{ labelSecondSide }}</td>
             <td>
-              <p class="text-number">{{ currencyFormat(parseFloat(borrow.previousAmount)) }}</p>
+              <p class="text-number">{{ currencyFormat(parseFloat(borrow.currentAmount)) }}</p>
             </td>
             <td>
-              <p class="text-number">{{ currencyFormat(parseFloat(borrow.currentAmount)) }}</p>
+              <p class="text-number">{{ currencyFormat(parseFloat(borrow.previousAmount)) }}</p>
             </td>
             <td>
               <template v-if="borrow.priceRate === 1">

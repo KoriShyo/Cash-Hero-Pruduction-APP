@@ -135,7 +135,11 @@
           scrollCollapse: true,
           ajax: {
             method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan'
+            url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan',
+            data: (d) => {
+              d.labelEdit = self.labelEdit
+              d.labelDelete = self.labelDelete
+            }
           },
           columns: self.columns,
           order: [[2, 'asc']],

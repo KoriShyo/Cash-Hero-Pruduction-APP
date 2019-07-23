@@ -187,6 +187,10 @@
             url: process.env.VUE_APP_API + '/api/v1/borrows',
             data: (d) => {
               d.status = 'Approved'
+              d.labelShow = self.labelShow
+              d.labelEdit = self.labelEdit
+              d.labelAddLoan = self.labelAddLoan
+              d.labelDelete = self.labelDelete
             }
           },
           columns: self.columns,
