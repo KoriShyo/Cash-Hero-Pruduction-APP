@@ -56,7 +56,7 @@ all = []
 # Scan subdiretory recursively
 for root, subdirs, files in os.walk(walk_dir):
     # Limit on .vue
-    files = [fi for fi in files if fi.endswith(".vue")]
+    files = [fi for fi in files if (fi.endswith(".vue") or fi.endswith(".js"))]
     # Get into all vue files
     for file in files:
         file = os.path.join(root, file)

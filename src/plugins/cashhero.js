@@ -1,0 +1,35 @@
+export default {
+  install(Vue, options) {
+    Vue.mixin({
+      computed: {
+        labelEdit() {
+          return this.$t('label.edit')
+        },
+        labelDelete() {
+          return this.$t('label.delete')
+        },
+        labelShow() {
+          return this.$t('label.show')
+        },
+        labelAddLoan() {
+          return this.$t('label.addLoan')
+        },
+        labelToBeApplicant() {
+          return this.$t('label.toBeApplicant')
+        },
+        labelApproved() {
+          return this.$t('label.approved')
+        },
+        labelRejected() {
+          return this.$t('label.rejected')
+        },
+        labelRefund() {
+          return this.$t('label.refund')
+        },
+        labelNotPaid() {
+          return this.$t('label.notPaid')
+        }
+      }
+    })
+  }
+}

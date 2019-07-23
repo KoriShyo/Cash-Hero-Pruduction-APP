@@ -210,6 +210,10 @@
             url: process.env.VUE_APP_API + '/api/v1/borrows',
             data: (d) => {
               d.status = 'Trash'
+              d.labelShow = self.labelShow
+              d.labelApproved = self.labelApproved
+              d.labelRejected = self.labelRejected
+              d.labelDelete = self.labelDelete
             }
           },
           columns: self.columns,
@@ -218,11 +222,7 @@
           ],
           language: {
             url: `/locale/${localStorage.getItem('locale')}.json`
-          },
-          // columnDefs: [
-          //   { width: 250, targets: self.columns.map((n, i) => i)},
-          // ],
-          // fixedColumns: true
+          }
         })
       },
       setButtonAction () {

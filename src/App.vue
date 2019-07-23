@@ -16,6 +16,7 @@
       ])
     },
     mounted() {
+      $(document.body).tooltip({ selector: "[title]" })
       if (localStorage.hasOwnProperty('user')) {
         var user = JSON.parse(localStorage.getItem('user'))
         this.setUserName(user.name)

@@ -144,6 +144,10 @@
             url: process.env.VUE_APP_API + '/api/v1/loan',
             data: (d) => {
               d.filter = self.filter
+              d.labelShow = self.labelShow
+              d.labelEdit = self.labelEdit
+              d.labelRefund = self.labelRefund
+              d.labelNotPaid = self.labelNotPaid
             }
           },
           columns: self.columns,

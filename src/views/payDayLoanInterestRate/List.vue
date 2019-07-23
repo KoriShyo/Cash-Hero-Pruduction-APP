@@ -56,6 +56,7 @@
     },
     methods: {
       dataTable() {
+        let self = this
         return $('#interest-rate-table').DataTable({
           stateSave: true,
           processing: true,
@@ -64,7 +65,11 @@
           scrollCollapse: true,
           ajax: {
             method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/interest-rate'
+            url: process.env.VUE_APP_API + '/api/v1/interest-rate',
+            data: (d) => {
+              d.labelEdit = self.labelEdit
+              d.labelDelete = self.labelDelete
+            }
           },
           columns: [
             {data: 'action', name: 'action', searchable: false, orderable: false, width: '2%', title: this.$t('table.action')},
