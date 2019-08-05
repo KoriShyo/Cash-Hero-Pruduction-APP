@@ -199,7 +199,7 @@
             self.applicant.previousTotal = result.applicant.previousTotal
             self.applicant.amountRate = result.applicant.amountRate
             self.applicant.amountResult = result.applicant.amountResult
-            self.applicant.priceRate = result.applicant.amountRate
+            self.applicant.priceRate = result.applicant.priceRate
             self.applicant.priceResult = result.applicant.priceResult
 
             self.client.amountChart.rows = result.client.chartData
@@ -210,7 +210,7 @@
             self.client.previousTotal = result.client.previousTotal
             self.client.amountRate = result.client.amountRate
             self.client.amountResult = result.client.amountResult
-            self.client.priceRate = result.client.amountRate
+            self.client.priceRate = result.client.priceRate
             self.client.priceResult = result.client.priceResult
 
             self.rejected.amountChart.rows = result.rejected.chartData
@@ -221,7 +221,7 @@
             self.rejected.previousAmount = result.rejected.previousAmount
             self.rejected.amountRate = result.rejected.amountRate
             self.rejected.amountResult = result.rejected.amountResult
-            self.rejected.priceRate = result.rejected.amountRate
+            self.rejected.priceRate = result.rejected.priceRate
             self.rejected.priceResult = result.rejected.priceResult
 
             self.invest.amountChart.rows = result.invest.chartData
@@ -232,7 +232,7 @@
             self.invest.previousTotal = result.invest.previousTotal
             self.invest.amountRate = result.invest.amountRate
             self.invest.amountResult = result.invest.amountResult
-            self.invest.priceRate = result.invest.amountRate
+            self.invest.priceRate = result.invest.priceRate
             self.invest.priceResult = result.invest.priceResult
 
             self.approvedRate.rows = result.approvedRate.chartData
