@@ -142,7 +142,9 @@
           columns: ['date', 'approvedRate'],
           rows: [],
           amountRate: 0,
-          amountResult: 0
+          amountResult: 0,
+          approvedRateNow: 0,
+          approvedRatePrev: 0
         },
         markPoint: {
           data: [
@@ -238,6 +240,8 @@
             self.approvedRate.rows = result.approvedRate.chartData
             self.approvedRate.amountRate = result.approvedRate.amountRate
             self.approvedRate.amountResult = result.approvedRate.amountResult
+            self.approvedRate.approvedRateNow = result.approvedRate.approvedRateNow
+            self.approvedRate.approvedRatePrev = result.approvedRate.approvedRatePrev
           }
           self.$isLoading(false)
         })
