@@ -13,14 +13,14 @@
         {{ $t('stings.usernameOrPasswordIsIncorrect!') }}
       </div>
       <form action="javascript:void(0)" method="post">
-        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
-          <input type="email"
-                 v-model="credentials.email"
+        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
+          <input type="text"
+                 v-model="credentials.username"
                  class="form-control"
-                 :placeholder="$t('email')">
+                 :placeholder="$t('username')">
           <span class="label-error"
-                v-if="validations !== null && validations.hasOwnProperty('email')">
-            {{  validations['email'][0] }}
+                v-if="validations !== null && validations.hasOwnProperty('username')">
+            {{  validations['username'][0] }}
           </span>
         </div>
         <div
@@ -67,7 +67,7 @@
         appName: process.env.VUE_APP_NAME,
         credentials: {
           grant_type: 'password',
-          email: '',
+          username: '',
           password: '',
           client_id: process.env.VUE_APP_CLIENT_ID,
           client_secret: process.env.VUE_APP_CLIENT_SECRET
