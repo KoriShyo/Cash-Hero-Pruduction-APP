@@ -369,6 +369,12 @@
                 })
             },
             setButtonAction() {
+                this.clearEventHandlers([
+                    '.borrow-delete',
+                    '.borrow-show',
+                    '.borrow-edit',
+                    '.borrow-new-loan',
+                ])
                 let self = this
                 $(document).on('click', '.borrow-delete', function (e) {
                     e.preventDefault()

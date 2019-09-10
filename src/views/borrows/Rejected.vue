@@ -181,6 +181,9 @@
             },
             setButtonAction() {
                 let self = this
+                this.clearEventHandlers([
+                    '.borrow-delete',
+                ])
                 $(document).on('click', '.borrow-delete', function (e) {
                     self.onClickDeleteRecord($(this).attr('data-borrow'))
                 })
