@@ -12,20 +12,6 @@
           <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{ currentUser.state.name }}</a>
         </div>
       </div>
-      <!-- search form -->
-      <form action="javascript:void(0)" method="get" class="sidebar-form">
-        <div class="input-group">
-          <input type="text"
-                 name="q"
-                 class="form-control"
-                 :placeholder="$t('label.search')">
-          <span class="input-group-btn">
-                <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
-                </button>
-              </span>
-        </div>
-      </form>
-      <!-- /.search form -->
       <!-- sidebar menu: : style can be found in sidebar.less -->
       <ul class="sidebar-menu tree" data-widget="tree">
         <li class="header">{{ $t('label.mainNavigation') }}</li>
