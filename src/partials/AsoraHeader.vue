@@ -12,7 +12,7 @@
     <nav class="navbar navbar-static-top">
       <!-- Sidebar toggle button-->
       <a href="javascript:void(0)"
-         class="sidebar-toggle" 
+         class="sidebar-toggle"
          data-toggle="push-menu"
          role="button">
         <span class="sr-only">Toggle navigation</span>
@@ -70,61 +70,62 @@
 </template>
 
 <script>
-  import {mapGetters, mapActions} from 'vuex'
+    import {mapActions, mapGetters} from 'vuex'
 
-  export default {
-    name: 'AsoradevBoxNavbar',
-    data () {
-      return {
-        appName: process.env.VUE_APP_NAME,
-        locale: this.$i18n.locale,
-        apiUrl: process.env.VUE_APP_API
-      }
-    },
-    computed: {
-      ...mapGetters([
-        'unreadMessagesCount',
-        'unreadNotificationsCount',
-        'remainTasksCount',
-        'currentUser'
-      ])
-    },
-    methods: {
-      ...mapActions([
-        'setToken'
-      ]),
-      onChangeLocale () {
-        if (this.locale === 'en') {
-          this.locale = 'km'
-        } else {
-          this.locale = 'en'
-        }
-        if (this.locale === 'km') {
-          this.$i18n.locale = 'km'
-          this.locale = 'km'
-        } else {
-          this.$i18n.locale = 'en'
-          this.locale = 'en'
-        }
-        localStorage.setItem('locale', this.$i18n.locale)
-      },
-      signOut () {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
-          .then((response) => {
-            this.$isLoading(false)
-            if (response.data.code === 1) {
-              this.setToken(null)
-              localStorage.removeItem('user')
-              localStorage.removeItem('token')
-              this.$router.push({name: 'Login'})
+    export default {
+        name: 'AsoradevBoxNavbar',
+        data() {
+            return {
+                appName: process.env.VUE_APP_NAME,
+                locale: this.$i18n.locale,
+                apiUrl: process.env.VUE_APP_API
             }
-          })
-          .catch((error) => {
-            console.log(error)
-            this.$isLoading(false)
-          })
-      }
+        },
+        computed: {
+            ...mapGetters([
+                'unreadMessagesCount',
+                'unreadNotificationsCount',
+                'remainTasksCount',
+                'currentUser'
+            ])
+        },
+        methods: {
+            ...mapActions([
+                'setToken'
+            ]),
+            onChangeLocale() {
+                if (this.locale === 'en') {
+                    this.locale = 'km'
+                } else {
+                    this.locale = 'en'
+                }
+                if (this.locale === 'km') {
+                    this.$i18n.locale = 'km'
+                    this.locale = 'km'
+                } else {
+                    this.$i18n.locale = 'en'
+                    this.locale = 'en'
+                }
+                localStorage.setItem('locale', this.$i18n.locale)
+                this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+            },
+            signOut() {
+                this.$isLoading(true)
+                this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
+                    .then((response) => {
+                        this.$isLoading(false)
+                        if (response.data.code === 1) {
+                            this.setToken(null)
+                            localStorage.removeItem('user')
+                            localStorage.removeItem('token')
+                            this.$router.push({name: 'Login'})
+                        }
+                    })
+                    .catch((error) => {
+                        console.log(error)
+                        this.$isLoading(false)
+                    })
+            }
+        }
     }
-  }
 </script>

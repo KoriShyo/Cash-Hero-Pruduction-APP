@@ -14,13 +14,12 @@
       </div>
       <!-- sidebar menu: : style can be found in sidebar.less -->
       <ul class="sidebar-menu tree" data-widget="tree">
-        <li class="header">{{ $t('label.mainNavigation') }}</li>
+        <li class="header">{{ $t('label.mainFeatures') }}</li>
         <li :class="$route.name === 'Dashboard' ? 'active' : ''">
           <router-link :to="{name: 'Dashboard'}">
             <i class="fa fa-dashboard"></i> <span>{{ $t('menu.dashboard') }}</span>
           </router-link>
         </li>
-        <li class="header">{{ $t('label.mainFeatures') }}</li>
         <li :class="$route.path.includes('applicant') ? 'active' : ''">
           <router-link to="/admin/borrow/applicant">
             <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>

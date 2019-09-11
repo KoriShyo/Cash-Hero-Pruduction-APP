@@ -71,7 +71,7 @@
                   <th>{{ $t('table.grossMonthlyIncome') }}</th>
                   <th>{{ $t('table.maritalStatus') }}</th>
                   <th>{{ $t('table.borrowEducationId') }}</th>
-                  <th>{{ $t('table.loanType') }}</th>
+                  <th>{{ $t('table.purposeLoan') }}</th>
                   <th>{{ $t('table.companyType') }}</th>
                   <th>{{ $t('table.schoolName') }}</th>
                   <th>{{ $t('table.sourceOfInformation') }}</th>
@@ -242,11 +242,13 @@
                         width: "8%"
                     },
                     {
-                        data: 'loan_type.name',
-                        name: 'loanType.name',
-                        title: this.$t('table.loanType'),
-                        titleKey: 'table.loanType',
-                        width: "8%"
+                        data: 'purpose_loan',
+                        name: 'purpose_loan',
+                        title: this.$t('table.purposeLoan'),
+                        titleKey: 'table.purposeLoan',
+                        width: "8%",
+                        searchable: false,
+                        orderable: false
                     },
                     {
                         data: 'company_type',

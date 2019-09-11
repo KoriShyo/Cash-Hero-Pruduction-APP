@@ -69,7 +69,7 @@
                   <th>{{ $t('table.schoolName') }}</th>
                   <th>{{ $t('table.graduateYear') }}</th>
                   <th>{{ $t('table.studyMajor') }}</th>
-                  <th>{{ $t('table.loanTypeId') }}</th>
+                  <th>{{ $t('table.purposeLoan') }}</th>
                   <th>{{ $t('table.companyName') }}</th>
                   <th>{{ $t('table.companyType') }}</th>
                   <th>{{ $t('table.occupation') }}</th>
@@ -164,11 +164,13 @@
                         width: '8%'
                     },
                     {
-                        data: 'loanTypeName',
-                        name: 'loanTypeName',
-                        titleKey: 'table.loanTypeId',
-                        title: this.$t('table.loanTypeId'),
-                        width: '8%'
+                        data: 'purpose_loan',
+                        name: 'purpose_loan',
+                        title: this.$t('table.purposeLoan'),
+                        titleKey: 'table.purposeLoan',
+                        width: "8%",
+                        searchable: false,
+                        orderable: false
                     },
                     {
                         data: 'occupation',

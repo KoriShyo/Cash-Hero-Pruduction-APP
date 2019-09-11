@@ -17,7 +17,7 @@
           <input type="text"
                  v-model="credentials.username"
                  class="form-control"
-                 :placeholder="$t('username')">
+                 :placeholder="$t('label.username')">
           <span class="label-error"
                 v-if="validations !== null && validations.hasOwnProperty('username')">
             {{  validations['username'][0] }}
@@ -28,7 +28,7 @@
           <input type="password"
                  class="form-control"
                  v-model="credentials.password"
-                 :placeholder="$t('password')">
+                 :placeholder="$t('label.password')">
           <span class="label-error"
                 v-if="validations !== null && validations.hasOwnProperty('password')">
             {{  validations['password'][0] }}
@@ -99,14 +99,15 @@
               this.setToken(token)
               this.$axios.defaults.headers.common['Authorization'] = token
               this.$axios.defaults.headers.common['Accept'] = 'application/json'
+              this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
               this.setUserName(result.user.name)
               this.setUser(result.user)
               this.$router.push({
                 path: localStorage.getItem('fromRoutePath')
               })
             }
-            if (response.data.code === 402) {
-              this.validations = response.data.messages
+            if (response.data.code === 0) {
+              this.validations = response.data.message
             }
           }).catch((error) => {
           if (error.response.status === 401) {
