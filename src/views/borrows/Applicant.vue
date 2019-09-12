@@ -169,13 +169,10 @@
                         title: this.$t('table.maritalStatus'), width: '8%'
                     },
                     {
-                        data: 'purpose_loan',
-                        name: 'purpose_loan',
-                        title: this.$t('table.purposeLoan'),
+                        data: 'loanTypeName',
+                        name: 'loanTypeName',
                         titleKey: 'table.purposeLoan',
-                        width: "8%",
-                        searchable: false,
-                        orderable: false
+                        title: this.$t('table.purposeLoan'), width: '8%'
                     },
                     {
                         data: 'occupation',

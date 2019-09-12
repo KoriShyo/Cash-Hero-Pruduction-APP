@@ -32,7 +32,7 @@ Vue.use(require('vue-moment'), {
 Vue.use(VueToastr, {
   defaultPosition: 'toast-top-right',
   defaultType: 'info',
-  defaultTimeout: 5000
+  defaultTimeout: 1000
 })
 
 // Add a request interceptor

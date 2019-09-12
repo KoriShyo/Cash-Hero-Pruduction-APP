@@ -243,6 +243,7 @@
     "lateFee": "Late fee", 
     "lendingDate": "Lending date", 
     "loanId": "Loan ID", 
+    "loanType": "Loan type", 
     "loanTypeId": "Reason for Loan", 
     "maritalStatus": "Marital Status", 
     "moneySent": "Money sent", 
