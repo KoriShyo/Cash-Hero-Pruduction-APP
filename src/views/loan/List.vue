@@ -101,12 +101,12 @@
                     },
                     {data: 'loan_id', name: 'loan_id', width: "8%", title: this.$t('table.loanId')},
                     {
-                        data: 'borrower.borrower_id',
-                        name: 'borrower.borrower_id',
+                        data: 'borrow.borrower_id',
+                        name: 'borrow.borrower_id',
                         width: "8%",
                         title: this.$t('table.borrowerId')
                     },
-                    {data: 'borrower.name', name: 'borrower.name', width: "8%", title: this.$t('table.borrower')},
+                    {data: 'borrow.name', name: 'borrow.name', width: "8%", title: this.$t('table.borrower')},
                     {data: 'amount', name: 'amount', width: "8%", title: this.$t('table.amount')},
                     {
                         data: 'est_payback_date',

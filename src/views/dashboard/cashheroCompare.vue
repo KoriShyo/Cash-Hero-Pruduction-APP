@@ -168,26 +168,20 @@
                 <td>{{ $t('menu.applicant') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_pending.total - filterItems.borrows_pending.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_pending.amount - filterItems.borrows_pending.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_pending.amount) - parseFloat(filterItems.borrows_pending.amount) }}</td>
               </tr>
               <tr>
                 <td>{{ $t('menu.borrower') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_approved.total - filterItems.borrows_approved.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_approved.amount - filterItems.borrows_approved.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_approved.amount) - parseFloat(filterItems.borrows_approved.amount) }}</td>
               </tr>
 
               <tr>
                 <td>{{ $t('menu.rejected') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_rejected.total - filterItems.borrows_rejected.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_rejected.amount - filterItems.borrows_rejected.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_rejected.amount) - parseFloat(filterItems.borrows_rejected.amount) }}</td>
               </tr>
 
               <tr>

@@ -30,7 +30,7 @@
                   <td>
                     <template v-if="approvedRate.amountRate === 1">
                       <span class="description-percentage text-green">
-                        <i class="fa fa-caret-up"></i> {{ borrow.amountResult }}%
+                        <i class="fa fa-caret-up"></i> {{ borrow.amountResult | 0 }}%
                       </span>
                     </template>
                     <template v-else-if="approvedRate.amountRate === 0">
