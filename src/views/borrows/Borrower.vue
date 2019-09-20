@@ -60,6 +60,7 @@
                   <th>{{ $t('table.duration') }}</th>
                   <th>{{ $t('table.purposeLoan') }}</th>
                   <th>{{ $t('table.dateOfBirth') }}</th>
+                  <th>{{ $t('table.sourceData') }}</th>
                   <th>{{ $t('table.address') }}</th>
                   <th>{{ $t('table.province') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
@@ -162,6 +163,13 @@
                         name: 'date_of_birth',
                         title: this.$t('table.dateOfBirth'),
                         titleKey: 'table.dateOfBirth',
+                        width: "8%"
+                    },
+                    {
+                        data: 'source_data',
+                        name: 'source_data',
+                        title: this.$t('table.sourceData'),
+                        titleKey: 'table.sourceData',
                         width: "8%"
                     },
                     {
