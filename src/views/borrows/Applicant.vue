@@ -357,25 +357,24 @@
                             id: borrowId,
                             status: status
                         }).then((response) => {
-                            if (response.data.code === 1) {
-                                self.oTable.draw(true)
-                            }
                             let type = response.data.code === 1 ? 'success' : 'error'
                             let message = response.data.message
                             let title = `${status} Applicant Request!`
-                            self.$toastr(type, message, title)
-                            if (status === 'Approved') {
-                                let type = response.data.loan_disk_code === 200 ? 'success' : 'error'
-                                self.$toastr(type, response.data.loan_disk_message, 'Loandisk service')
-                            }
-                            if (isNewLoan) {
-                                self.$router.push({
-                                    name: 'NewLoan',
-                                    params: {
-                                        borrowerId: response.data.borrower_id,
-                                        loanId: response.data.loan_id
-                                    }
-                                })
+
+                            if (response.data.code === 1) {
+                                self.oTable.draw(true)
+                                self.$toastr(type, message, title)
+                                if (isNewLoan) {
+                                    self.$router.push({
+                                        name: 'NewLoan',
+                                        params: {
+                                            borrowerId: response.data.borrower_id,
+                                            loanId: response.data.loan_id
+                                        }
+                                    })
+                                }
+                            } else {
+                                self.$toastr(type, message, title)
                             }
                         })
                     }
