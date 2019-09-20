@@ -13,7 +13,8 @@
         {{ $t('stings.usernameOrPasswordIsIncorrect!') }}
       </div>
       <form action="javascript:void(0)" method="post">
-        <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
+        <div
+          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
           <input type="text"
                  v-model="credentials.username"
                  class="form-control"
@@ -49,78 +50,85 @@
 </template>
 
 <script>
-  import {mapState, mapActions} from 'vuex'
+    import {mapActions, mapState} from 'vuex'
 
-  export default {
-    name: 'Login',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Login'
-    },
-    computed: {
-      ...mapState({
-        user: state => state.user.main
-      })
-    },
-    data() {
-      return {
-        appName: process.env.VUE_APP_NAME,
-        credentials: {
-          grant_type: 'password',
-          username: '',
-          password: '',
-          client_id: process.env.VUE_APP_CLIENT_ID,
-          client_secret: process.env.VUE_APP_CLIENT_SECRET
+    export default {
+        name: 'Login',
+        metaInfo: {
+            title: process.env.VUE_APP_NAME,
+            titleTemplate: '%s | Login'
         },
-        validations: null,
-        isLoginFail: false
-      }
-    },
-    methods: {
-      ...mapActions([
-        'setToken',
-        'setUser',
-        'setUserName',
-        'setUserAvatar'
-      ]),
-      onClickLogin(e) {
-        e.preventDefault()
-        this.$isLoading(true)
-        this.validations = null
-        this.isLoginFail = false
-        this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
-          .then((response) => {
+        computed: {
+            ...mapState({
+                user: state => state.user.main
+            })
+        },
+        data() {
+            return {
+                appName: process.env.VUE_APP_NAME,
+                credentials: {
+                    grant_type: 'password',
+                    username: '',
+                    password: '',
+                    client_id: process.env.VUE_APP_CLIENT_ID,
+                    client_secret: process.env.VUE_APP_CLIENT_SECRET
+                },
+                validations: null,
+                isLoginFail: false
+            }
+        },
+        methods: {
+            ...mapActions([
+                'setToken',
+                'setUser',
+                'setUserName',
+                'setUserAvatar'
+            ]),
+            onClickLogin(e) {
+                e.preventDefault()
+                this.$isLoading(true)
+                this.validations = null
+                this.isLoginFail = false
+                this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
+                    .then((response) => {
+                        this.$isLoading(false)
+                        if (response.data.code === 1) {
+                            window.removeEventListener('keyup', this.onPressEnter)
+                            var result = response.data.data
+                            var token = result.token_type + ' ' + result.access_token
+                            localStorage.setItem('token', token)
+                            localStorage.setItem('user', JSON.stringify(result.user))
+                            this.setToken(token)
+                            this.$axios.defaults.headers.common['Authorization'] = token
+                            this.$axios.defaults.headers.common['Accept'] = 'application/json'
+                            this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+                            this.setUserName(result.user.name)
+                            this.setUser(result.user)
+                            this.$router.push({
+                                path: localStorage.getItem('fromRoutePath')
+                            })
+                        }
+                        if (response.data.code === 0) {
+                            this.validations = response.data.message
+                        }
+                    }).catch((error) => {
+                    if (error.response.status === 401) {
+                        this.isLoginFail = true
+                    }
+                    this.$isLoading(false)
+                })
+            },
+            onPressEnter(e) {
+                if (e.code === 'Enter') {
+                    this.onClickLogin(e)
+                }
+            }
+        },
+        mounted() {
             this.$isLoading(false)
-            if (response.data.code === 1) {
-              var result = response.data.data
-              var token = result.token_type + ' ' + result.access_token
-              localStorage.setItem('token', token)
-              localStorage.setItem('user', JSON.stringify(result.user))
-              this.setToken(token)
-              this.$axios.defaults.headers.common['Authorization'] = token
-              this.$axios.defaults.headers.common['Accept'] = 'application/json'
-              this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
-              this.setUserName(result.user.name)
-              this.setUser(result.user)
-              this.$router.push({
-                path: localStorage.getItem('fromRoutePath')
-              })
-            }
-            if (response.data.code === 0) {
-              this.validations = response.data.message
-            }
-          }).catch((error) => {
-          if (error.response.status === 401) {
-            this.isLoginFail = true
-          }
-          this.$isLoading(false)
-        })
-      }
-    },
-    mounted () {
-      this.$isLoading(false)
+            window.addEventListener("keyup", this.onPressEnter);
+        }
     }
-  }
 </script>
 
 <style>
