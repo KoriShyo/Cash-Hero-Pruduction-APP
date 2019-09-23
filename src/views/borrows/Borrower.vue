@@ -56,11 +56,11 @@
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.email') }}</th>
                   <th>{{ $t('table.borrowerId') }}</th>
+                  <th>{{ $t('table.sourceData') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
                   <th>{{ $t('table.purposeLoan') }}</th>
                   <th>{{ $t('table.dateOfBirth') }}</th>
-                  <th>{{ $t('table.sourceData') }}</th>
                   <th>{{ $t('table.address') }}</th>
                   <th>{{ $t('table.province') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
@@ -138,6 +138,13 @@
                         width: "8%"
                     },
                     {
+                        data: 'source_data',
+                        name: 'source_data',
+                        title: this.$t('table.sourceData'),
+                        titleKey: 'table.sourceData',
+                        width: "8%"
+                    },
+                    {
                         data: 'amount',
                         name: 'amount',
                         title: this.$t('table.amount'),
@@ -163,13 +170,6 @@
                         name: 'date_of_birth',
                         title: this.$t('table.dateOfBirth'),
                         titleKey: 'table.dateOfBirth',
-                        width: "8%"
-                    },
-                    {
-                        data: 'source_data',
-                        name: 'source_data',
-                        title: this.$t('table.sourceData'),
-                        titleKey: 'table.sourceData',
                         width: "8%"
                     },
                     {
