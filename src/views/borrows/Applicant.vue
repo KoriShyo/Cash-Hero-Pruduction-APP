@@ -445,8 +445,9 @@
                     '.borrow-rejected',
                     '.borrow-delete',
                     '.borrow-edit',
-                    '.borrow-show',
+                    '.borrow-show'
                 ])
+
                 $(document).on('click', '.borrow-approved', function (e) {
                     self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved', true)
                 })

@@ -376,14 +376,47 @@
                     }
                 })
             },
+            updateToLoandisk(id) {
+                var self = this
+                this.$swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You want to update client to Loandisk system.',
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, I am sure!'
+                }).then((result) => {
+                    if (result.value) {
+                        this.$isLoading(true)
+                        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', {id: id})
+                            .then((response) => {
+                                if (response.data.code === 1) {
+                                    self.oTable.draw(true)
+                                }
+                                self.$swal.fire(
+                                    'Update to Loandisk',
+                                    response.data.message,
+                                    response.data.code === 1 ? 'success' : 'error'
+                                )
+                            }).finally((response) => {
+                            this.$isLoading(false)
+                        })
+                    }
+                })
+            },
             setButtonAction() {
                 this.clearEventHandlers([
                     '.borrow-delete',
                     '.borrow-show',
                     '.borrow-edit',
                     '.borrow-new-loan',
+                    '.borrow-update-to-loandisk'
                 ])
                 let self = this
+                $(document).on('click', '.borrow-update-to-loandisk', function (e) {
+                    self.updateToLoandisk($(this).attr('data-borrow'))
+                })
                 $(document).on('click', '.borrow-delete', function (e) {
                     e.preventDefault()
                     self.onClickDeleteRecord($(this).attr('data-borrow'))
