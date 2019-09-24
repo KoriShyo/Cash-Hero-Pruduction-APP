@@ -353,6 +353,7 @@
                     confirmButtonText: `Yes, ${status}!`
                 }).then((result) => {
                     if (result.value) {
+                        this.$isLoading(true)
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
                             id: borrowId,
                             status: status
@@ -376,6 +377,8 @@
                             } else {
                                 self.$toastr(type, message, title)
                             }
+                        }).finally((response) => {
+                            this.$isLoading(false)
                         })
                     }
                 })
