@@ -15,6 +15,7 @@
       </div>
       <div class="row">
         <cash-hero-chart-item :data="applicant"
+                              column="col-xs-12"
                               :chart-data-amount="applicant.amountChart"
                               :chart-data-total="applicant.totalChart"
                               :title="$t('label.applicant')"
@@ -22,6 +23,7 @@
                               :second-label="$t('label.numberOfApplicants')"
                               :chart-settings="chartSettings"/>
         <cash-hero-chart-item :data="client"
+                              column="col-xs-12"
                               :chart-data-total="client.totalChart"
                               :chart-data-amount="client.amountChart"
                               :title="$t('label.client')"

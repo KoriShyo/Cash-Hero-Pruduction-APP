@@ -51,11 +51,11 @@
                 <tr>
                   <th>{{ $t('table.actions') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.gender') }}</th>
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.email') }}</th>
-                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.sourceData') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
@@ -120,6 +120,13 @@
                         titleKey: 'table.approvedAt',
                         width: "8%"
                     },
+                    {
+                        data: 'borrower_id',
+                        name: 'borrower_id',
+                        title: this.$t('table.borrowerId'),
+                        titleKey: 'table.borrowerId',
+                        width: "8%"
+                    },
                     {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
                     {
                         data: 'gender',
@@ -130,13 +137,6 @@
                     },
                     {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
                     {data: 'email', name: 'email', title: this.$t('table.email'), titleKey: 'table.email', width: "8%"},
-                    {
-                        data: 'borrower_id',
-                        name: 'borrower_id',
-                        title: this.$t('table.borrowerId'),
-                        titleKey: 'table.borrowerId',
-                        width: "8%"
-                    },
                     {
                         data: 'source_data',
                         name: 'source_data',
@@ -356,6 +356,7 @@
                     serverSide: true,
                     scrollX: true,
                     scrollCollapse: true,
+                    pageLength: 100,
                     ajax: {
                         method: 'POST',
                         url: process.env.VUE_APP_API + '/api/v1/borrows',

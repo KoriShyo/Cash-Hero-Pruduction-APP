@@ -1,5 +1,5 @@
 <template>
-  <div class="col-md-12">
+  <div :class="column">
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ title }}</h3>
@@ -29,36 +29,40 @@
 </template>
 
 <script>
-  import CashHeroBlockRate from "./cashHeroBlockRate"
-  import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction"
+    import CashHeroBlockRate from "./cashHeroBlockRate"
+    import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction"
 
-  export default {
-    name: "cashHeroChartItem",
-    components: {CashHeroBoxToolsAction, CashHeroBlockRate},
-    props: {
-      title: {
-        type: String
-      },
-      data: {
-        type: Object
-      },
-      chartDataTotal: {
-        type: Object
-      },
-      chartDataAmount: {
-        type: Object
-      },
-      chartSettings: {
-        type: Object
-      },
-      firstLabel: {
-        type: String
-      },
-      secondLabel: {
-        type: String
-      }
+    export default {
+        name: "cashHeroChartItem",
+        components: {CashHeroBoxToolsAction, CashHeroBlockRate},
+        props: {
+            title: {
+                type: String
+            },
+            data: {
+                type: Object
+            },
+            chartDataTotal: {
+                type: Object
+            },
+            chartDataAmount: {
+                type: Object
+            },
+            chartSettings: {
+                type: Object
+            },
+            firstLabel: {
+                type: String
+            },
+            secondLabel: {
+                type: String
+            },
+            column: {
+                type: String,
+                default: 'col-md-12'
+            }
+        }
     }
-  }
 </script>
 
 <style scoped>

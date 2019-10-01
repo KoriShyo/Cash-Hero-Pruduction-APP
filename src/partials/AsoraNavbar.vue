@@ -17,7 +17,7 @@
         <li class="header">{{ $t('label.mainFeatures') }}</li>
         <li :class="$route.name === 'Dashboard' ? 'active' : ''">
           <router-link :to="{name: 'Dashboard'}">
-            <i class="fa fa-dashboard"></i> <span>{{ $t('menu.dashboard') }}</span>
+            <i class="fa fa-home"></i> <span>{{ $t('menu.dashboard') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('applicant') ? 'active' : ''">
@@ -74,6 +74,11 @@
         <li :class="$route.path.includes('personal-interest-rate') ? 'active' : ''">
           <router-link to="/admin/personal-interest-rate">
             <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('profile-scoring') ? 'active' : ''">
+          <router-link to="/admin/profile-scoring">
+            <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
           </router-link>
         </li>
       </ul>

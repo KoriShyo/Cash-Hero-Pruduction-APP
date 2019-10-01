@@ -1,7 +1,6 @@
 import Primary from '../layouts/Primary'
 
 import Dashboard from './../views/Dashboard'
-
 // borrow
 import BorrowLayout from './../views/borrows/Index'
 import Borrower from './../views/borrows/Borrower'
@@ -12,41 +11,38 @@ import Rejected from './../views/borrows/Rejected'
 import BorrowerShow from './../views/borrows/Show'
 import BorrowerEdit from './../views/borrows/Edit'
 import NewLoan from './../views/borrows/NewLoan'
-
 // invest
 import InvestLayout from './../views/invests/Index'
 import InvestList from './../views/invests/List'
 import InvestEdit from './../views/invests/Edit'
 import InvestShow from './../views/invests/Show'
-
 // referral
 import ReferralLayout from './../views/referrals/Index'
 import ReferralList from './../views/referrals/List'
 import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
-
 // interest rate
 import InterestRateLayout from './../views/payDayLoanInterestRate/Index'
 import InterestRateList from './../views/payDayLoanInterestRate/List'
 import InterestRateShow from './../views/payDayLoanInterestRate/Show'
 import InterestRateEdit from './../views/payDayLoanInterestRate/Edit'
 import InterestRateCreate from './../views/payDayLoanInterestRate/Create'
-
 // interest rate personal
 import PersonalLoanInterestRateLayout from './../views/personalLoanInterestRate/Index'
 import PersonalLoanInterestRateList from './../views/personalLoanInterestRate/List'
 import PersonalLoanInterestRateShow from './../views/personalLoanInterestRate/Show'
 import PersonalLoanInterestRateEdit from './../views/personalLoanInterestRate/Edit'
 import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/Create'
-
 // loan
 import LoanLayout from './../views/loan/Index'
 import PayDayLoanList from './../views/loan/PayDayLoanList'
 import PersonalLoanList from './../views/loan/PersonalLoanList'
-
 // user
 import UserLayout from '../views/users/Layout'
 import UserIndex from '../views/users/Index'
+// profile scoring
+import Criteria from '../views/profileScoring/Index'
+import ListCriteria from '../views/profileScoring/List'
 
 export const pagesRouter = {
   path: '/admin',
@@ -223,6 +219,18 @@ export const pagesRouter = {
           path: 'show/:id',
           name: 'PersonalLoanInterestRateShow',
           component: PersonalLoanInterestRateShow
+        }
+      ]
+    },
+    {
+      path: 'profile-scoring',
+      component: Criteria,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'list-criteria',
+          component: ListCriteria
         }
       ]
     },
