@@ -8,7 +8,8 @@ const state = {
     criteria: null,
     from: '',
     to: ''
-  }
+  },
+  scoreDescription: []
 }
 
 const getters = {
@@ -83,6 +84,9 @@ const mutations = {
       from: score.value_number_primary,
       to: score.value_number_secondary
     }
+  },
+  setScoreDescription(state, scoreDesc) {
+    state.scoreDescription = scoreDesc
   }
 }
 

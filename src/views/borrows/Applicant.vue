@@ -4,9 +4,12 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.applicant') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
+          <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm margin-right-5">
             <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
           </a>
+          <button class="btn btn-success btn-sm" @click="calculateScore">
+            <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
+          </button>
         </div>
       </div>
       <div class="box-body">
@@ -51,7 +54,10 @@
                      class="table table-hover table-striped table-bordered">
                 <thead>
                 <tr>
+                  <th>{{ $t('table.actions') }}</th>
+                  <th>{{ $t('table.createdAt') }}</th>
                   <th>{{ $t('table.name') }}</th>
+                  <th>{{ $t('table.score') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.email') }}</th>
@@ -84,8 +90,6 @@
                   <th>{{ $t('table.bankName') }}</th>
                   <th>{{ $t('table.bankAccountNumber') }}</th>
                   <th>{{ $t('table.facebookName') }}</th>
-                  <th>{{ $t('table.createdAt') }}</th>
-                  <th>{{ $t('table.actions') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -96,12 +100,15 @@
         </div>
       </div>
     </div>
+    <show-score-description-modal/>
   </div>
 </template>
 
 <script>
+    import ShowScoreDescriptionModal from "./ShowScoreDescriptionModal";
     export default {
         name: 'Applicant',
+        components: {ShowScoreDescriptionModal},
         metaInfo: {
             title: process.env.VUE_APP_NAME,
             titleTemplate: '%s | Applicant'
@@ -125,6 +132,7 @@
                         title: this.$t('table.createdAt'), width: '8%'
                     },
                     {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
+                    {data: 'score', name: 'score', titleKey: 'table.score', title: this.$t('table.score'), width: '8%'},
                     {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
                     {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
                     {
@@ -411,6 +419,22 @@
                     }
                 })
             },
+            calculateScore() {
+                this.$isLoading(true)
+                this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
+                    status: ['Pending']
+                }).then((response) => {
+                        this.oTable.draw(true)
+                        this.$toastr(
+                            'success',
+                            this.$t('string.theRequestHaveBeenProceeded'),
+                            this.$t('string.calculated')
+                        )
+                    })
+                    .finally((response) => {
+                        this.$isLoading(false)
+                    })
+            },
             dataTable() {
                 let self = this
                 return $('#applicant-table').DataTable({
@@ -448,9 +472,17 @@
                     '.borrow-rejected',
                     '.borrow-delete',
                     '.borrow-edit',
-                    '.borrow-show'
+                    '.borrow-show',
+                    '.show-score-description'
                 ])
 
+                $(document).on('click', '.show-score-description', function (e) {
+                    self.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/show-score-description', {
+                        borrow_uuid: $(this).attr('data-uuid')
+                    }).then((response) => {
+                        self.$store.commit('setScoreDescription', response.data.data)
+                    })
+                })
                 $(document).on('click', '.borrow-approved', function (e) {
                     self.onClickApprovedOrRejected($(this).attr('data-borrow'), 'Approved', true)
                 })
@@ -491,6 +523,5 @@
 </script>
 
 <style scoped>
-
 
 </style>

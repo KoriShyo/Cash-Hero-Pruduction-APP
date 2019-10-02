@@ -1,5 +1,6 @@
 {
   "button": {
+    "calculateScore": "Calculate score",
     "close": "បិទ",
     "newScore": "បង្កើតពិន្ទុ",
     "processing": "កំពុងដំណើរការ...",
@@ -212,10 +213,12 @@
   },
   "string": {
     "areYouSure?": "តើលោកអ្នកប្រាកដទេ?",
+    "calculated": "បានគណនារួចរាល់ហើយ",
     "cancel": "បោះបង់",
     "deleted": "បានលុប",
     "login": "ចូលប្រព័ន្ធ",
     "moved": "បានធ្វើការផ្លាស់ប្តូរ",
+    "scoreDescription": "តារាងវាយតម្លៃនៃពិន្ទុ",
     "success": "ជោគជ័យ",
     "theRequestHaveBeenProceeded": "សំណ្នើរបស់អ្នកត្រូវបានអនុវត្តដោយជោគជ័យ",
     "yesIDeleteIt!": "បាទ/ចាស​ យល់ព្រមលុប",
@@ -245,6 +248,7 @@
     "companyName": "ឈ្មោះក្រុមហ៊ុន",
     "companyType": "ប្រភេទនៃក្រុមហ៊ុន",
     "createdAt": "កាលបរិច្ឆេទ",
+    "criteria": "លក្ខណៈវិនិច្ឆ័យ",
     "dateOfBirth": "ថ្ងៃខែឆ្នាំកំណើត",
     "dayDifference": "ភាពខុសគ្នានៃថ្ងៃ",
     "daysOverdue": "ថ្ងៃដែលហួសពេល",
