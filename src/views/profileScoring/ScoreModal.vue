@@ -22,7 +22,7 @@
               <label class="required">{{ $t('label.from') }}</label>
               <input type="text"
                      :value="score.from"
-                     @input="updateFormDataTo"
+                     @input="updateFormDataFrom"
                      class="form-control"
                      :placeholder="$t('label.from')"/>
               <span class="label-error"
