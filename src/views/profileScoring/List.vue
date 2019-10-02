@@ -23,6 +23,9 @@
                      :class="`list-group-item ${item.selected ? 'active' : null}`"
                      v-for="(item, key) in criteria">
                     {{ item.name }}
+                    <div class="pull-right">
+                      <i class="fa fa-circle" :style="`color:${item.active ? 'green': 'red'}`"></i>
+                    </div>
                   </a>
                 </div>
               </div>
