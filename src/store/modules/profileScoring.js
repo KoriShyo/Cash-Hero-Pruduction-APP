@@ -53,7 +53,7 @@ const mutations = {
     state.score.to = to
   },
   updateFormDataFrom(state, from) {
-    state.score.to = from
+    state.score.from = from
   },
   updateFormDataScore(state, score) {
     state.score.score = score
