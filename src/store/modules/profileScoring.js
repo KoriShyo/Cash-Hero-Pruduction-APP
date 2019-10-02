@@ -1,17 +1,13 @@
 const state = {
-  criteria: [
-    {name: 'Age', code: 'age', selected: false},
-    {name: 'Marital Status', code: 'Marital Status', selected: true},
-    {name: 'Company Name', code: 'Company Name', selected: false},
-    {name: 'Gross Monthly Income', code: 'Gross Monthly Income', selected: false},
-    {name: 'Distinct', code: 'Distinct', selected: false},
-    {name: 'Province', code: 'Province', selected: false},
-  ],
-  selectedCriteria: {name: 'Marital Status', code: 'Marital Status', selected: true},
+  criteria: [],
+  selectedCriteria: null,
   score: {
+    id: null,
     value: '',
-    score: 0,
-    criteria: null
+    score: '',
+    criteria: null,
+    from: '',
+    to: ''
   }
 }
 
@@ -50,6 +46,42 @@ const mutations = {
           return item.name = item.name_km
         }
       })
+    }
+  },
+
+  updateFormDataTo(state, to) {
+    state.score.to = to
+  },
+  updateFormDataFrom(state, from) {
+    state.score.to = from
+  },
+  updateFormDataScore(state, score) {
+    state.score.score = score
+  },
+  updateFormDataValue(state, value) {
+    state.score.value = value
+  },
+  updateFormDataCriteria(state, criteria) {
+    state.score.criteria = criteria
+  },
+  resetScoreState(state) {
+    state.score = {
+      id: null,
+      value: '',
+      score: '',
+      criteria: null,
+      from: '',
+      to: ''
+    }
+  },
+  setFormDataScore(state, score) {
+    state.score = {
+      id: score.id,
+      value: score.value_string !== null ? score.value_string : score.value_reference_id,
+      score: score.score,
+      criteria: score.scoring_criteria,
+      from: score.value_number_primary,
+      to: score.value_number_secondary
     }
   }
 }

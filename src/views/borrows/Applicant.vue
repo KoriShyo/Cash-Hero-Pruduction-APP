@@ -344,12 +344,13 @@
             onClickApprovedOrRejected(borrowId, status, isNewLoan = null) {
                 var self = this
                 this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                    title: this.$t('string.areYouSure?'),
+                    text: this.$t('string.youWillNotBeRevert'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
+                    cancelButtonText: this.$t('string.cancel'),
                     confirmButtonText: `Yes, ${status}!`
                 }).then((result) => {
                     if (result.value) {
@@ -386,13 +387,14 @@
             onClickDeleteRecord(recordId) {
                 var self = this
                 this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                    title: this.$t('string.areYouSure?'),
+                    text: this.$t('string.youWillNotBeRevert'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
+                    confirmButtonText: this.$t('string.yesIDeleteIt!'),
+                    cancelButtonText: this.$t('string.cancel')
                 }).then((result) => {
                     if (result.value) {
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
@@ -401,9 +403,9 @@
                                     self.oTable.draw(true)
                                 }
                                 self.$swal.fire(
-                                    'Delete Applicant Request!',
-                                    response.data.message,
-                                    response.data.code === 1 ? 'success' : 'error'
+                                    this.$t('string.deleted'),
+                                    this.$t('string.theRequestHaveBeenProceeded'),
+                                    'success'
                                 )
                             })
                     }

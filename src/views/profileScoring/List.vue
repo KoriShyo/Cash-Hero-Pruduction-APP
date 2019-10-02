@@ -35,6 +35,7 @@
                 <div class="box-tools">
                   <button class="btn btn-primary btn-sm"
                           data-toggle="modal"
+                          @click="resetStateScoreModal"
                           data-target="#newScoreModal">{{ $t('button.newScore') }}
                   </button>
                 </div>
@@ -46,10 +47,8 @@
                     <tr>
                       <th>{{ $t('table.action') }}</th>
                       <th>{{ $t('table.createdAt') }}</th>
+                      <th>{{ $t('table.value') }}</th>
                       <th>{{ $t('table.score') }}</th>
-                      <th>{{ $t('table.from') }}</th>
-                      <th>{{ $t('table.to') }}</th>
-                      <th>{{ $t('table.string') }}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -61,8 +60,8 @@
           </div>
         </div>
       </div>
-      <score-modal @refreshTable="refreshDataTable"/>
-      <criteria-modal @refreshTable="getCriteria"/>
+      <score-modal @refreshTable="refreshDataTable" ref="scoreModal"/>
+      <criteria-modal @refreshTable="getCriteria" ref="criteriaModal"/>
     </section>
   </div>
 </template>
@@ -71,7 +70,7 @@
     import {mapState} from 'vuex'
     import SubHeader from "../../components/SubHeader"
     import ScoreModal from "./ScoreModal"
-    import CriteriaModal from "./CriteriaModal";
+    import CriteriaModal from "./CriteriaModal"
 
 
     export default {
@@ -107,6 +106,10 @@
             }
         },
         methods: {
+            resetStateScoreModal() {
+                this.$refs.scoreModal.resetState()
+                this.$refs.criteriaModal.resetState()
+            },
             getCriteria() {
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-criterias')
                     .then((response) => {
@@ -142,13 +145,14 @@
             deleteScore(id) {
                 var self = this
                 this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                    title: this.$t('string.areYouSure?'),
+                    text: this.$t('string.youWillNotBeRevert'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
+                    confirmButtonText: this.$t('string.yesIDeleteIt!'),
+                    cancelButtonText: this.$t('string.cancel')
                 }).then((result) => {
                     if (result.value) {
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/delete-criteria-scores', {
@@ -158,9 +162,9 @@
                                 this.refreshDataTable()
                             }
                             self.$swal.fire(
-                                'Deleted!',
-                                response.data.message,
-                                response.data.code === 1 ? 'success' : 'error'
+                                this.$t('string.deleted'),
+                                this.$t('string.theRequestHaveBeenProceeded'),
+                                'success'
                             )
                         })
                     }
@@ -181,7 +185,7 @@
                         data: (d) => {
                             d.labelEdit = self.labelEdit
                             d.labelDelete = self.labelDelete
-                            d.criteria_id = self.selectedCriteria.id
+                            d.criteria_id = self.selectedCriteria !== null ? self.selectedCriteria.id : -1
                         }
                     },
                     columns: [
@@ -200,25 +204,13 @@
                             width: '8%',
                             title: this.$t('table.createdAt')
                         },
+                        {
+                            data: 'value',
+                            name: 'value',
+                            width: '8%',
+                            title: this.$t('table.value')
+                        },
                         {data: 'score', name: 'score', width: '8%', title: this.$t('table.score')},
-                        {
-                            data: 'value_number_primary',
-                            name: 'value_number_primary',
-                            width: '8%',
-                            title: this.$t('table.from')
-                        },
-                        {
-                            data: 'value_number_secondary',
-                            name: 'value_number_secondary',
-                            width: '8%',
-                            title: this.$t('table.to')
-                        },
-                        {
-                            data: 'value_string',
-                            name: 'value_string',
-                            width: '8%',
-                            title: this.$t('table.string')
-                        }
                     ],
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
@@ -234,6 +226,18 @@
                 let self = this
                 $(document).on('click', '.btn-delete', function () {
                     self.deleteScore($(this).attr('data-id'))
+                })
+                $(document).on('click', '.btn-edit', function () {
+                    self.getCriteriaScore($(this).attr('data-id'))
+                })
+            },
+            getCriteriaScore(criteria_score_id) {
+                this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/show-criteria-score', {
+                    criteria_score_id: criteria_score_id
+                }).then((response) => {
+                    if (response.data.code === 1) {
+                        this.$store.commit('setFormDataScore', response.data.data)
+                    }
                 })
             }
         },

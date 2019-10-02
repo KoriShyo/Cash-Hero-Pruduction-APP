@@ -380,13 +380,14 @@
             revertToApplicant(recordId) {
                 var self = this
                 this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                    title: this.$t('string.areYouSure?'),
+                    text: this.$t('string.youWillNotBeRevert'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: `Yes, I revert it!`
+                    confirmButtonText: this.$t('string.yesIDeleteIt!'),
+                    cancelButtonText: this.$t('string.cancel')
                 }).then((result) => {
                     if (result.value) {
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
@@ -395,9 +396,9 @@
                                     self.oTable.draw(true)
                                 }
                                 self.$swal.fire(
-                                    `The applicant was moved`,
-                                    response.data.message,
-                                    response.data.code === 1 ? 'success' : 'error'
+                                    this.$t('string.moved'),
+                                    this.$t('string.theRequestHaveBeenProceeded'),
+                                    'success'
                                 )
                             })
                     }

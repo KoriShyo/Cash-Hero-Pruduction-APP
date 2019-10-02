@@ -15,7 +15,7 @@
             aria-hidden="true">&times;</span></button>
           <h4 class="modal-title" id="criteriaModalLabel">{{ $t('label.criteria') }}</h4>
         </div>
-        <div class="modal-body">
+        <div class="modal-body" v-if="selectedCriteria !== null">
           <div
             :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name_en') ? 'has-error' : '')">
             <label class="required">{{ $t('label.englishName') }}</label>
@@ -101,6 +101,9 @@
             })
         },
         methods: {
+            resetState() {
+                this.validations = null
+            },
             store() {
                 this.isSubmitting = true
                 this.selectedCriteria.criteria_id = this.selectedCriteria.id
