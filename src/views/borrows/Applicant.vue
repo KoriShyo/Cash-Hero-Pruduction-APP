@@ -417,12 +417,14 @@
                             .then((response) => {
                                 if (response.data.code === 1) {
                                     self.oTable.draw(true)
+                                    self.$swal.fire(
+                                        this.$t('string.deleted'),
+                                        this.$t('string.theRequestHaveBeenProceeded'),
+                                        'success'
+                                    )
+                                } else {
+                                    this.$toastr('warning', response.data.message, 'Delete Applicant')
                                 }
-                                self.$swal.fire(
-                                    this.$t('string.deleted'),
-                                    this.$t('string.theRequestHaveBeenProceeded'),
-                                    'success'
-                                )
                             })
                     }
                 })
