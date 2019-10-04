@@ -432,7 +432,7 @@
             calculateScore() {
                 this.$isLoading(true)
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
-                    status: ['Pending']
+                    status: ['Pending', 'Approved']
                 }).then((response) => {
                         this.oTable.draw(true)
                         this.$toastr(
