@@ -56,6 +56,7 @@
                 <tr>
                   <th>{{ $t('table.actions') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.score') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
@@ -130,6 +131,13 @@
                         searchable: false,
                         titleKey: 'table.createdAt',
                         title: this.$t('table.createdAt'), width: '8%'
+                    },
+                    {
+                        data: 'borrower_id',
+                        name: 'borrower_id',
+                        title: this.$t('table.borrowerId'),
+                        titleKey: 'table.borrowerId',
+                        width: "8%"
                     },
                     {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
                     {data: 'score', name: 'score', titleKey: 'table.score', title: this.$t('table.score'), width: '8%'},
