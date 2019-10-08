@@ -21,6 +21,12 @@ import ReferralLayout from './../views/referrals/Index'
 import ReferralList from './../views/referrals/List'
 import ReferralShow from './../views/referrals/Show'
 import ReferralEdit from './../views/referrals/Edit'
+// Membership
+import MembershipLayout from './../views/membership/Index'
+import MembershipList from './../views/membership/List'
+import MembershipShow from './../views/membership/Show'
+import MembershipEdit from './../views/membership/Edit'
+import MembershipCreate from './../views/membership/Create'
 // interest rate
 import InterestRateLayout from './../views/payDayLoanInterestRate/Index'
 import InterestRateList from './../views/payDayLoanInterestRate/List'
@@ -165,6 +171,33 @@ export const pagesRouter = {
           path: 'show/:id',
           name: 'ReferralShow',
           component: ReferralShow
+        }
+      ]
+    },
+    {
+      path: 'membership',
+      component: MembershipLayout,
+      redirect: '',
+      children: [
+        {
+          path: '',
+          name: 'Membership',
+          component: MembershipList
+        },
+        {
+          path: 'create',
+          name: 'MembershipCreate',
+          component: MembershipCreate
+        },
+        {
+          path: 'edit/:uuid',
+          name: 'MembershipEdit',
+          component: MembershipEdit
+        },
+        {
+          path: 'show/:uuid',
+          name: 'MembershipShow',
+          component: MembershipShow
         }
       ]
     },

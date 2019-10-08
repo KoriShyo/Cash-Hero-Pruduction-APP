@@ -79,6 +79,11 @@
             <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('membership') ? 'active' : ''">
+          <router-link to="/admin/membership">
+            <i class="fa fa-id-card-o" aria-hidden="true"></i> <span>{{ $t('menu.membership') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('profile-scoring') ? 'active' : ''">
           <router-link to="/admin/profile-scoring">
             <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
