@@ -7,20 +7,24 @@
       </div>
       <div class="box-body">
         <div class="row">
-          <div class="col-md-12 col-sm-12">
+          <div class="col-md-4">
             <cash-hero-block-rate :borrow="data"
                                   :label-second-side="firstLabel"
                                   :label-first-side="secondLabel"/>
           </div>
-          <div class="col-md-6 col-sm-6">
-            <ve-line :data="chartDataTotal"
-                     :colors="['#FF0000']"
-                     height="300px"/>
-          </div>
-          <div class="col-md-6 col-sm-6">
-            <ve-line :data="chartDataAmount"
-                     :colors="['#0000FF']"
-                     height="300px"/>
+          <div class="col-md-8">
+            <div class="row">
+              <div class="col-md-6">
+                <ve-line :data="chartDataTotal"
+                         :colors="['#FF0000']"
+                         height="300px"/>
+              </div>
+              <div class="col-md-6">
+                <ve-line :data="chartDataAmount"
+                         :colors="['#0000FF']"
+                         height="300px"/>
+              </div>
+            </div>
           </div>
         </div>
       </div>

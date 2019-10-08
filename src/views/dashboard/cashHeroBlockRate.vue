@@ -106,7 +106,7 @@
   }
 
   .text-number {
-    font-size: 2em;
+    font-size: 1em;
     font-weight: 800;
   }
 
@@ -115,6 +115,6 @@
   }
 
   .description-percentage {
-    font-size: 2em;
+    font-size: 1em;
   }
 </style>

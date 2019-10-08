@@ -126,7 +126,9 @@
     "here": "Here", 
     "interestRate": "Interest rate", 
     "invest": "Invest", 
+    "investAndReferral": "Invest and referral", 
     "khmerName": "Khmer name", 
+    "loan": "Loan", 
     "location": "Location", 
     "mainFeatures": "Main features", 
     "newLoan": "New loan", 
@@ -191,7 +193,7 @@
   "menu": {
     "applicant": "Applicant", 
     "approvedRate": "Approval rate", 
-    "borrower": "Clients", 
+    "borrower": "Client", 
     "cashhero": "CashHero", 
     "dashboard": "Dashboard", 
     "draft": "Draft", 
