@@ -375,8 +375,24 @@
                                     })
                                 }
                             } else {
-                                self.$toastr(type, message, title)
+                                if (status === 'Approved') {
+                                    if (response.data.code === 0) {
+                                        if (response.data.message.length > 0) {
+                                            let messages = response.data.message
+                                            let html = '<ul>';
+                                            messages.forEach((message) => {
+                                                html += '<li>'+message+'</li>'
+                                            })
+                                            html += '</ul>'
+                                            self.$toastr('warning', html, 'Loandisk Integration')
+                                        }
+
+                                    }
+                                } else {
+                                    self.$toastr(type, message, title)
+                                }
                             }
+
                         }).finally((response) => {
                             this.$isLoading(false)
                         })
