@@ -21,17 +21,17 @@
             <i class="fa fa-home"></i> <span>{{ $t('menu.dashboard') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('applicant') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'applicant' ? 'active' : ''">
           <router-link to="/admin/borrow/applicant">
             <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('draft') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'draft' ? 'active' : ''">
           <router-link to="/admin/borrow/draft">
             <i class="fa fa-pencil-square-o"></i> <span>{{ $t('menu.draft') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Borrower' ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'client' ? 'active' : ''">
           <router-link to="/admin/borrow/borrower">
             <i class="fa fa-user"></i> <span>{{ $t('menu.borrower') }}</span>
           </router-link>
@@ -41,7 +41,7 @@
             <i class="fa fa-ban"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('trash') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'trash' ? 'active' : ''">
           <router-link to="/admin/borrow/trash">
             <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
           </router-link>

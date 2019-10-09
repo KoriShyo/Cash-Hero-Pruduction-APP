@@ -69,47 +69,74 @@ export const pagesRouter = {
         {
           path: 'borrower',
           name: 'Borrower',
-          component: Borrower
+          component: Borrower,
+          meta: {
+            groups: 'client'
+          }
         },
         {
           path: 'draft',
           name: 'Draft',
-          component: Draft
+          component: Draft,
+          meta: {
+            groups: 'draft'
+          }
         },
         {
           path: 'trash',
           name: 'Trash',
-          component: Trash
+          component: Trash,
+          meta: {
+            groups: 'trash'
+          }
         },
         {
           path: 'applicant',
           name: 'Applicant',
-          component: Applicant
+          component: Applicant,
+          meta: {
+            groups: 'applicant'
+          }
         },
         {
           path: 'rejected',
           name: 'Rejected',
-          component: Rejected
+          component: Rejected,
+          meta: {
+            groups: 'rejected'
+          }
         },
         {
           path: 'show/:id',
           name: 'BorrowerShow',
-          component: BorrowerShow
+          component: BorrowerShow,
+          meta: {
+            groups: 'applicant'
+          }
         },
         {
           path: 'edit/:id',
           name: 'BorrowerEdit',
-          component: BorrowerEdit
+          component: BorrowerEdit,
+          meta: {
+            groups: 'applicant'
+          }
         },
         {
           path: 'new-loan/:borrowerId/:loanId?',
           name: 'NewLoan',
-          component: NewLoan
+          component: NewLoan,
+          meta: {
+            groups: 'applicant'
+          }
         },
         {
           path: 'show-loan/:borrowerId/:loanId',
           name: 'ShowLoan',
-          component: NewLoan
+          component: NewLoan,
+          meta: {
+            groups: 'applicant'
+          }
         }
       ]
     },
