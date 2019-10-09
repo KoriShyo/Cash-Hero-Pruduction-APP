@@ -32,31 +32,38 @@
             </div>
           </div>
           <div class="col-md-9">
-            <div class="box box-primary">
-              <div class="box-header with-border">
-                <h3 class="box-title">{{ $t('list.score') }}</h3>
-                <div class="box-tools">
-                  <button class="btn btn-primary btn-sm"
-                          data-toggle="modal"
-                          @click="resetStateScoreModal"
-                          data-target="#newScoreModal">{{ $t('button.newScore') }}
-                  </button>
-                </div>
+            <div class="row">
+              <div class="col-md-12">
+                <cash-hero-statistic/>
               </div>
-              <div class="box-body">
-                <div>
-                  <table id="criteria-table" class="table table-hover table-striped table-bordered">
-                    <thead>
-                    <tr>
-                      <th>{{ $t('table.action') }}</th>
-                      <th>{{ $t('table.createdAt') }}</th>
-                      <th>{{ $t('table.value') }}</th>
-                      <th>{{ $t('table.score') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                  </table>
+              <div class="col-md-12">
+                <div class="box box-primary">
+                  <div class="box-header with-border">
+                    <h3 class="box-title">{{ $t('list.score') }}</h3>
+                    <div class="box-tools">
+                      <button class="btn btn-primary btn-sm"
+                              data-toggle="modal"
+                              @click="resetStateScoreModal"
+                              data-target="#newScoreModal">{{ $t('button.newScore') }}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="box-body">
+                    <div>
+                      <table id="criteria-table" class="table table-hover table-striped table-bordered">
+                        <thead>
+                        <tr>
+                          <th>{{ $t('table.action') }}</th>
+                          <th>{{ $t('table.createdAt') }}</th>
+                          <th>{{ $t('table.value') }}</th>
+                          <th>{{ $t('table.score') }}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -74,11 +81,12 @@
     import SubHeader from "../../components/SubHeader"
     import ScoreModal from "./ScoreModal"
     import CriteriaModal from "./CriteriaModal"
+    import CashHeroStatistic from "../../components/CashHeroStatistic";
 
 
     export default {
         name: 'List',
-        components: {CriteriaModal, ScoreModal, SubHeader},
+        components: {CashHeroStatistic, CriteriaModal, ScoreModal, SubHeader},
         metaInfo: {
             title: process.env.VUE_APP_NAME,
             titleTemplate: '%s | Criteria'

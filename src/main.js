@@ -14,6 +14,7 @@ import VueToastr from '@deveodk/vue-toastr'
 import VueSweetalert2 from 'vue-sweetalert2'
 import VCharts from 'v-charts'
 import cashhero from './plugins/cashhero'
+import HighchartsVue from 'highcharts-vue'
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -22,6 +23,8 @@ Vue.use(loading)
 Vue.use(VueSweetalert2)
 Vue.use(VCharts)
 Vue.use(cashhero)
+Vue.use(HighchartsVue)
+
 
 // vue moment js
 const moment = require('moment')
