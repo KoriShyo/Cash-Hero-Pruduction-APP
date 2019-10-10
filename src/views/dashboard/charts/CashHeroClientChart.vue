@@ -27,6 +27,7 @@
 </template>
 
 <script>
+    import {mapState} from 'vuex'
     import CashHeroBlockRate from "./../cashHeroBlockRate"
     import CashHeroBoxToolsAction from "../../../components/CashHeroBoxToolsAction"
     import CashHeroTableWithChart from "./CashHeroTableWithChart"
@@ -123,10 +124,20 @@
                 }
             }
         },
+        computed: {
+            ...mapState({
+                type: state => state.dashboard.buttonGroupActive
+            })
+        },
+        watch: {
+            type () {
+                this.getClientChart()
+            }
+        },
         methods: {
             getClientChart() {
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-client-chart', {
-                    type: 'DAY',
+                    type: this.type.value.toUpperCase(),
                 }).then((response) => {
                     if (response.data.code === 1) {
                         this.chartOptions.series = response.data.data['series']

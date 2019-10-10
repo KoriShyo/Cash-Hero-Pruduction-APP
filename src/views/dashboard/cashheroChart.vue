@@ -72,60 +72,6 @@
                     {label: this.$t('filter.year'), value: 'year', active: false},
                     {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
                 ],
-                applicant: {
-                    amountChart: {
-                        columns: ['date', 'amount'],
-                        rows: []
-                    },
-                    totalChart: {
-                        columns: ['date', 'total'],
-                        rows: [],
-                    },
-                    currentAmount: 0,
-                    amountRate: 0,
-                    amountResult: 0,
-                    currentTotal: 0,
-                    priceRate: 0,
-                    priceResult: 0,
-                    previousAmount: 0,
-                    previousTotal: 0,
-                },
-                client: {
-                    amountChart: {
-                        columns: ['date', 'amount'],
-                        rows: [],
-                    },
-                    totalChart: {
-                        columns: ['date', 'total'],
-                        rows: [],
-                    },
-                    currentAmount: 0,
-                    amountRate: 0,
-                    amountResult: 0,
-                    currentTotal: 0,
-                    priceRate: 0,
-                    priceResult: 0,
-                    previousAmount: 0,
-                    previousTotal: 0,
-                },
-                rejected: {
-                    amountChart: {
-                        columns: ['date', 'amount'],
-                        rows: [],
-                    },
-                    totalChart: {
-                        columns: ['date', 'total'],
-                        rows: [],
-                    },
-                    currentAmount: 0,
-                    amountRate: 0,
-                    amountResult: 0,
-                    currentTotal: 0,
-                    priceRate: 0,
-                    priceResult: 0,
-                    previousAmount: 0,
-                    previousTotal: 0,
-                },
                 invest: {
                     amountChart: {
                         columns: ['date', 'amount'],
@@ -191,6 +137,7 @@
                 })
             },
             chartRecords(eachFilter) {
+                this.$store.commit('dashboard/setButtonGroupActive', eachFilter)
                 this.onFilterData(eachFilter)
                 this.$isLoading(true)
                 let self = this
@@ -199,38 +146,6 @@
                 }).then((response) => {
                     if (response.data.code === 1) {
                         let result = response.data.data
-                        self.applicant.amountChart.rows = result.applicant.chartData
-                        self.applicant.totalChart.rows = result.applicant.chartData
-                        self.applicant.currentAmount = result.applicant.currentAmount
-                        self.applicant.currentTotal = result.applicant.currentTotal
-                        self.applicant.previousAmount = result.applicant.previousAmount
-                        self.applicant.previousTotal = result.applicant.previousTotal
-                        self.applicant.amountRate = result.applicant.amountRate
-                        self.applicant.amountResult = result.applicant.amountResult
-                        self.applicant.priceRate = result.applicant.priceRate
-                        self.applicant.priceResult = result.applicant.priceResult
-
-                        self.client.amountChart.rows = result.client.chartData
-                        self.client.totalChart.rows = result.client.chartData
-                        self.client.currentAmount = result.client.currentAmount
-                        self.client.currentTotal = result.client.currentTotal
-                        self.client.previousAmount = result.client.previousAmount
-                        self.client.previousTotal = result.client.previousTotal
-                        self.client.amountRate = result.client.amountRate
-                        self.client.amountResult = result.client.amountResult
-                        self.client.priceRate = result.client.priceRate
-                        self.client.priceResult = result.client.priceResult
-
-                        self.rejected.amountChart.rows = result.rejected.chartData
-                        self.rejected.totalChart.rows = result.rejected.chartData
-                        self.rejected.currentAmount = result.rejected.currentAmount
-                        self.rejected.currentTotal = result.rejected.currentTotal
-                        self.rejected.previousTotal = result.rejected.previousTotal
-                        self.rejected.previousAmount = result.rejected.previousAmount
-                        self.rejected.amountRate = result.rejected.amountRate
-                        self.rejected.amountResult = result.rejected.amountResult
-                        self.rejected.priceRate = result.rejected.priceRate
-                        self.rejected.priceResult = result.rejected.priceResult
 
                         self.invest.amountChart.rows = result.invest.chartData
                         self.invest.totalChart.rows = result.invest.chartData
@@ -255,6 +170,7 @@
         },
         mounted() {
             this.chartRecords(this.filters[0])
+            this.$store.commit('dashboard/setButtonGroupActive', {label: this.$t('filter.day'), value: 'day', active: true})
         }
     }
 </script>
