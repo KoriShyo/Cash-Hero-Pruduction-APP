@@ -47,12 +47,12 @@
               <p class="text-number">$ {{ currencyFormat(parseFloat(previousAmount).toFixed(2)) }}</p>
             </td>
             <td>
-              <template v-if="(currentAmount/previousAmount) > 0">
+              <template v-if="(currentAmount > previousAmount)">
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i> {{ 100 - parseFloat((previousAmount/currentAmount) * 100).toFixed(2) }}%
                 </span>
               </template>
-              <template v-else-if="(currentAmount/previousAmount) === 0">
+              <template v-else-if="currentAmount === previousAmount">
                 <span class="description-percentage text-black">
                   0%
                 </span>

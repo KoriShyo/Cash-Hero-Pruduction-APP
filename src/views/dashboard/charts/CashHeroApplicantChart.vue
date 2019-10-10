@@ -29,10 +29,10 @@
 <script>
     import CashHeroBlockRate from "./../cashHeroBlockRate"
     import CashHeroBoxToolsAction from "../../../components/CashHeroBoxToolsAction"
-    import CashHeroTableWithChart from "./CashHeroTableWithChart";
+    import CashHeroTableWithChart from "./CashHeroTableWithChart"
 
     export default {
-        name: "cashHeroChartItem",
+        name: "CashHeroApplicantChart",
         components: {CashHeroTableWithChart, CashHeroBoxToolsAction, CashHeroBlockRate},
         props: {
             title: {
@@ -104,15 +104,16 @@
         },
         methods: {
             getApplicantChart() {
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-applicant-chart')
-                    .then((response) => {
-                        if (response.data.code === 1) {
-                            this.chartOptions.series = response.data.data['series']
-                            this.chartOptions.xAxis.categories = response.data.data['categories']
-                            this.total = response.data.data['series'][0]['data']
-                            this.amount = response.data.data['series'][1]['data']
-                        }
-                    })
+                this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-applicant-chart', {
+                    type: 'DAY',
+                }).then((response) => {
+                    if (response.data.code === 1) {
+                        this.chartOptions.series = response.data.data['series']
+                        this.chartOptions.xAxis.categories = response.data.data['categories']
+                        this.total = response.data.data['series'][0]['data']
+                        this.amount = response.data.data['series'][1]['data']
+                    }
+                })
             }
         },
         created() {
