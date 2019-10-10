@@ -53,63 +53,84 @@
                     width: '100%',
 
                     title: {
-                        text: this.title
+                        text: this.title,
                     },
-
-                    xAxis: {
-                        title: {
-                            text: 'Date'
-                        },
-                        categories: []
-                    },
-                    yAxis: {
-                        title: {
-                            text: 'Amount'
+                    xAxis: [
+                        {
+                            categories: [],
                         }
-                    },
-
-                    legend: {
-                        align: 'center',
-                        verticalAlign: 'bottom'
-                    },
-
-                    plotOptions: {
-                        series: {
-                            label: {
-                                connectorAllowed: false
-                            }
-                        }
-                    },
-
-                    colors: ['red', 'yellow'],
-
-                    series: [],
-
-                    responsive: {
-                        rules: [{
-                            condition: {
-                                maxWidth: 500
-                            },
-                            chartOptions: {
-                                legend: {
-                                    layout: 'horizontal',
-                                    align: 'center',
-                                    verticalAlign: 'bottom'
+                    ],
+                    yAxis: [
+                        {
+                            gridLineWidth: 1,
+                            labels: {
+                                format: '{value} $',
+                                style: {
+                                    color: 'red'
                                 }
+                            },
+                            title: {
+                                text: 'Amount',
+                                style: {
+                                    color: 'red'
+                                }
+                            },
+                            opposite: true
+                        },
+                        {
+                            gridLineWidth: 0,
+                            title: {
+                                text: 'Total',
+                                style: {
+                                    color: 'black'
+                                }
+                            },
+                            labels: {
+                                format: '{value} Applicants',
+                                style: {
+                                    color: 'black'
+                                }
+                            },
+                            opposite: false
+                        }
+                    ],
+                    tooltip: {
+                        shared: true
+                    },
+                    colors: ['black', 'red'],
+                    series: [
+                        {
+                            name: 'Total',
+                            type: 'spline',
+                            yAxis: 1,
+                            data: [],
+                            marker: {
+                                enabled: false
+                            },
+                            tooltip: {
+                                valueSuffix: ' Applicants'
                             }
-                        }]
-                    }
+                        },
+                        {
+                            name: 'Amount',
+                            type: 'spline',
+                            data: [],
+                            tooltip: {
+                                valueSuffix: ' $'
+                            }
+                        }
+                    ]
                 }
             }
         },
         methods: {
             getApplicantChart() {
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-applicant-chart', {
-                    type: 'DAY',
+                    type: 'MONTH',
                 }).then((response) => {
                     if (response.data.code === 1) {
                         this.chartOptions.series = response.data.data['series']
-                        this.chartOptions.xAxis.categories = response.data.data['categories']
+                        this.chartOptions.xAxis[0].categories = response.data.data['categories']
                         this.total = response.data.data['series'][0]['data']
                         this.amount = response.data.data['series'][1]['data']
                     }
