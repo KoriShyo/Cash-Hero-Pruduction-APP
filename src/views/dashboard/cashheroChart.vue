@@ -14,37 +14,47 @@
         </div>
       </div>
       <div class="row">
-        <cash-hero-chart-item :data="applicant"
-                              column="col-xs-12"
-                              :chart-data-amount="applicant.amountChart"
-                              :chart-data-total="applicant.totalChart"
-                              :title="$t('label.applicant')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfApplicants')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item :data="client"
-                              column="col-xs-12"
-                              :chart-data-total="client.totalChart"
-                              :chart-data-amount="client.amountChart"
-                              :title="$t('label.client')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfClients')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item :data="rejected"
-                              :chart-data-total="rejected.totalChart"
-                              :chart-data-amount="rejected.amountChart"
-                              :title="$t('label.rejected')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfRejected')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item-approval-rate :approved-rate="approvedRate"/>
-        <cash-hero-chart-item :data="invest"
-                              :chart-data-total="invest.totalChart"
-                              :chart-data-amount="invest.amountChart"
-                              :title="$t('label.invest')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfInvestors')"
-                              :chart-settings="chartSettings"/>
+        <div class="col-md-6">
+          <cash-hero-applicant-chart :data="applicant"
+                                column="row"
+                                :chart-data-amount="applicant.amountChart"
+                                :chart-data-total="applicant.totalChart"
+                                :title="$t('label.applicant')"
+                                :first-label="$t('label.amount')"
+                                :second-label="$t('label.numberOfApplicants')"
+                                :chart-settings="chartSettings"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-chart-item :data="client"
+                                column="row"
+                                :chart-data-total="client.totalChart"
+                                :chart-data-amount="client.amountChart"
+                                :title="$t('label.client')"
+                                :first-label="$t('label.amount')"
+                                :second-label="$t('label.numberOfClients')"
+                                :chart-settings="chartSettings"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-chart-item :data="rejected"
+                                :chart-data-total="rejected.totalChart"
+                                :chart-data-amount="rejected.amountChart"
+                                :title="$t('label.rejected')"
+                                :first-label="$t('label.amount')"
+                                :second-label="$t('label.numberOfRejected')"
+                                :chart-settings="chartSettings"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-chart-item-approval-rate :approved-rate="approvedRate"/>
+        </div>
+        <div class="col-md-12">
+          <cash-hero-chart-item :data="invest"
+                                :chart-data-total="invest.totalChart"
+                                :chart-data-amount="invest.amountChart"
+                                :title="$t('label.invest')"
+                                :first-label="$t('label.amount')"
+                                :second-label="$t('label.numberOfInvestors')"
+                                :chart-settings="chartSettings"/>
+        </div>
       </div>
     </div>
   </div>
@@ -55,10 +65,13 @@
   import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction";
   import CashHeroChartItem from "./cashHeroChartItem";
   import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate";
+  import CashHeroApplicantChart from "./charts/CashHeroApplicantChart";
 
   export default {
     name: "CashHeroChart",
-    components: {CashHeroChartItemApprovalRate, CashHeroChartItem, CashHeroBoxToolsAction, CashHeroBlockRate},
+    components: {
+        CashHeroApplicantChart,
+        CashHeroChartItemApprovalRate, CashHeroChartItem, CashHeroBoxToolsAction, CashHeroBlockRate},
     data() {
       return {
         filters: [
