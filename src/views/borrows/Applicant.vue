@@ -7,9 +7,6 @@
           <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm margin-right-5">
             <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
           </a>
-          <button class="btn btn-success btn-sm" @click="calculateScore">
-            <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
-          </button>
         </div>
       </div>
       <div class="box-body">
@@ -428,22 +425,6 @@
                             })
                     }
                 })
-            },
-            calculateScore() {
-                this.$isLoading(true)
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
-                    status: ['Pending', 'Approved']
-                }).then((response) => {
-                        this.oTable.draw(true)
-                        this.$toastr(
-                            'success',
-                            this.$t('string.theRequestHaveBeenProceeded'),
-                            this.$t('string.calculated')
-                        )
-                    })
-                    .finally((response) => {
-                        this.$isLoading(false)
-                    })
             },
             dataTable() {
                 let self = this

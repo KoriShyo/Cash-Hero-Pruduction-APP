@@ -9,10 +9,13 @@
               <div class="box-header with-border">
                 <h3 class="box-title">{{ $t('list.criteria') }}</h3>
                 <div class="box-tools">
-                  <button class="btn btn-primary btn-xs"
+                  <button class="btn btn-primary btn-xs margin-right-5"
                           data-toggle="modal"
                           data-target="#criteriaModal">
                     <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-success btn-xs" @click="calculateScore">
+                    <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
                   </button>
                 </div>
               </div>
@@ -120,6 +123,21 @@
             resetStateScoreModal() {
                 this.$refs.scoreModal.resetState()
                 this.$refs.criteriaModal.resetState()
+            },
+            calculateScore() {
+                this.$isLoading(true)
+                this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
+                    status: ['Pending', 'Approved']
+                }).then((response) => {
+                    this.oTable.draw(true)
+                    this.$toastr(
+                        'success',
+                        this.$t('string.theRequestHaveBeenProceeded'),
+                        this.$t('string.calculated')
+                    )
+                }).finally((response) => {
+                    this.$isLoading(false)
+                })
             },
             getCriteria() {
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-criterias')
