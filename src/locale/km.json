@@ -239,6 +239,8 @@
     "usernameOrPasswordIsIncorrect!": "អ៊ីម៉ែល រឺ ​ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ!"
   },
   "string": {
+    "approvalRate": "ភាគរយយល់ព្រម",
+    "approvalRateDisplayBy:": "ភាគរយយល់ព្រមបង្ហាញតាម:",
     "areYouSure?": "តើលោកអ្នកប្រាកដទេ?",
     "calculated": "បានគណនារួចរាល់ហើយ",
     "cancel": "បោះបង់",
@@ -246,6 +248,7 @@
     "deleted": "បានលុប",
     "login": "ចូលប្រព័ន្ធ",
     "moved": "បានធ្វើការផ្លាស់ប្តូរ",
+    "percentage": "ភាគរយ",
     "scoreDescription": "តារាងវាយតម្លៃនៃពិន្ទុ",
     "success": "ជោគជ័យ",
     "theRequestHaveBeenProceeded": "សំណ្នើរបស់អ្នកត្រូវបានអនុវត្តដោយជោគជ័យ",

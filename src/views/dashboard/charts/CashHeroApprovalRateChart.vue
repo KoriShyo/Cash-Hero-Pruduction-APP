@@ -3,11 +3,55 @@
     <div class="col-md-12">
       <div class="box box-primary">
         <div class="box-header with-border">
-          <h3 class="box-title">Approval Rate</h3>
+          <h3 class="box-title">{{ $t('string.approvalRate') }}</h3>
           <cash-hero-box-tools-action/>
         </div>
         <div class="box-body">
           <div class="row">
+            <template v-if="preventRate !== null && currentRate !== null">
+              <div class="col-xs-12" >
+                <div class="table-responsive">
+                  <table class="table table-hover table-bordered">
+                    <thead>
+                    <tr>
+                      <th></th>
+                      <th>{{ $t('label.current') }}</th>
+                      <th>{{ $t('label.previous') }}</th>
+                      <th>{{ $t('label.percentage') }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                      <td>{{ $t('string.approvalRate') }}</td>
+                      <td>
+                        <p class="text-number">{{ currentRate }} %</p>
+                      </td>
+                      <td>
+                        <p class="text-number">{{ preventRate }} %</p>
+                      </td>
+                      <td>
+                        <template v-if="currentRate > preventRate">
+                          <span class="description-percentage text-green">
+                            <i class="fa fa-caret-up"></i> {{ (100 - parseFloat((preventRate/currentRate) * 100)).toFixed(2) }}%
+                          </span>
+                        </template>
+                        <template v-else-if="currentRate === preventRate">
+                          <span class="description-percentage text-black">
+                            0%
+                          </span>
+                        </template>
+                        <template v-else>
+                          <span class="description-percentage text-red">
+                            <i class="fa fa-caret-down"></i> {{ (100 - parseFloat((currentRate/preventRate) * 100)).toFixed(2) }}%
+                          </span>
+                        </template>
+                      </td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </template>
             <div class="col-xs-12">
               <highcharts :options="chartOptions"></highcharts>
             </div>
@@ -29,28 +73,25 @@
         components: {CashHeroTableWithChart, CashHeroBoxToolsAction, CashHeroBlockRate},
         data() {
             return {
-                amount: null,
-                total: null,
+                preventRate: null,
+                currentRate: null,
                 chartOptions: {
-                    chart: {
-                        type: 'area'
-                    },
                     title: {
-                        text: 'Historic and Estimated Worldwide Population Growth by Region'
+                        text: this.$t('string.approvalRate')
                     },
                     subtitle: {
-                        text: 'Source: Wikipedia.org'
+                        text: null,
                     },
+                    colors: ['red'],
                     xAxis: {
                         categories: [],
-                        tickmarkPlacement: 'on',
                         title: {
                             enabled: false
                         }
                     },
                     yAxis: {
                         title: {
-                            text: 'Percentage'
+                            text: this.$t('string.percentage')
                         },
                         labels: {
                             formatter: function () {
@@ -62,20 +103,9 @@
                         split: true,
                         valueSuffix: ' %'
                     },
-                    plotOptions: {
-                        area: {
-                            stacking: 'normal',
-                            lineColor: '#666666',
-                            lineWidth: 1,
-                            marker: {
-                                lineWidth: 1,
-                                lineColor: '#666666'
-                            }
-                        }
-                    },
                     series: [
                         {
-                            name: 'Approval Rate',
+                            name: this.$t('string.approvalRate'),
                             data: []
                         }
                     ]
@@ -88,8 +118,16 @@
             })
         },
         watch: {
+            "$i18n.locale"() {
+                this.getApprovalRateChart()
+                this.chartOptions.title.text = this.$t('string.approvalRate')
+                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
+                this.chartOptions.yAxis.title = this.$t('string.percentage')
+                this.chartOptions.series[0].name = this.$t('string.approvalRate')
+            },
             type() {
                 this.getApprovalRateChart()
+                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
             }
         },
         methods: {
@@ -98,8 +136,13 @@
                     type: this.type.value.toUpperCase(),
                 }).then((response) => {
                     if (response.data.code === 1) {
-                        this.chartOptions.series[0].data = response.data.data['rates']
-                        this.chartOptions.xAxis.categories = response.data.data['categories']
+                        let rates = response.data.data['rates']
+                        if (rates.length >= 2) {
+                            this.chartOptions.series[0].data = rates
+                            this.chartOptions.xAxis.categories = response.data.data['categories']
+                            this.preventRate = rates[rates.length - 2]
+                            this.currentRate = rates[rates.length - 1]
+                        }
                     }
                 })
             }
@@ -107,6 +150,7 @@
         mounted() {
             if (this.type !== null) {
                 this.getApprovalRateChart()
+                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
             }
         }
     }

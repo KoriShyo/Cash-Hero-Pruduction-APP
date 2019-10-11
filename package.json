@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "sserve": "vue-cli-service serve --https",
-    "i18n": "python ./geni18n.py ./src ./src/locale km en",
+    "i18n": "python3 ./geni18n.py ./src ./src/locale km en",
     "build": "vue-cli-service build"
   },
   "dependencies": {

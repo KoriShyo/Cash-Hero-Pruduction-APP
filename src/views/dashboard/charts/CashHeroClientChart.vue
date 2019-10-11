@@ -83,13 +83,13 @@
                             title: {
                                 text: 'Total',
                                 style: {
-                                    color: 'black'
+                                    color: 'green'
                                 }
                             },
                             labels: {
                                 format: '{value} Clients',
                                 style: {
-                                    color: 'black'
+                                    color: 'green'
                                 }
                             },
                             opposite: false
@@ -98,7 +98,7 @@
                     tooltip: {
                         shared: true
                     },
-                    colors: ['black', 'red'],
+                    colors: ['red', 'green'],
                     series: [
                         {
                             name: 'Total',

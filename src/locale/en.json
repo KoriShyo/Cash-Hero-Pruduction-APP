@@ -239,6 +239,8 @@
     "usernameOrPasswordIsIncorrect!": "Username or password is incorrect!"
   },
   "string": {
+    "approvalRate": "Approval rate",
+    "approvalRateDisplayBy:": "Approval rate display by:",
     "areYouSure?": "Are you sure?",
     "calculated": "Calculated",
     "cancel": "Cancel",
@@ -246,6 +248,7 @@
     "deleted": "Deleted",
     "login": "Login",
     "moved": "Moved",
+    "percentage": "Percentage",
     "scoreDescription": "Score description",
     "success": "Success",
     "theRequestHaveBeenProceeded": "The request have been proceeded",
