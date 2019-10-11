@@ -130,7 +130,7 @@
             })
         },
         watch: {
-            type () {
+            type() {
                 this.getClientChart()
             }
         },
@@ -148,8 +148,10 @@
                 })
             }
         },
-        created() {
-            this.getClientChart()
+        mounted() {
+            if (this.type !== null) {
+                this.getClientChart()
+            }
         }
     }
 </script>

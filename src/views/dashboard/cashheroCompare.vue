@@ -233,7 +233,7 @@
       fetchFilterRecords() {
         var start = this.$moment(this.filter.start).format('YYYY-MM-DD')
         var end = this.$moment(this.filter.end).format('YYYY-MM-DD')
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/filter-records', {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/filter-records', {
           start: start,
           end: end
         }).then((response) => {
@@ -245,7 +245,7 @@
       fetchSecondFilterRecords() {
         var start = this.$moment(this.secondFilter.filter.start).format('YYYY-MM-DD')
         var end = this.$moment(this.secondFilter.filter.end).format('YYYY-MM-DD')
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/filter-records', {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/filter-records', {
           start: start,
           end: end
         }).then((response) => {

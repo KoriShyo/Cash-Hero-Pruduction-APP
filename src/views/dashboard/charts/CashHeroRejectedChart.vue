@@ -148,8 +148,10 @@
                 })
             }
         },
-        created() {
-            this.getRejectedChart()
+        mounted() {
+            if (this.type !== null) {
+                this.getRejectedChart()
+            }
         }
     }
 </script>

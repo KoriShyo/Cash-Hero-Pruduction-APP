@@ -23,7 +23,7 @@
             <td>
               <template v-if="currentTotal > previousTotal">
                 <span class="description-percentage text-green">
-                  <i class="fa fa-caret-up"></i> {{ 100 - parseFloat((previousTotal/currentTotal) * 100).toFixed(2) }}%
+                  <i class="fa fa-caret-up"></i> {{ (100 - parseFloat((previousTotal/currentTotal) * 100)).toFixed(2) }}%
                 </span>
               </template>
               <template v-else-if="currentTotal === previousTotal">
@@ -33,7 +33,7 @@
               </template>
               <template v-else>
                 <span class="description-percentage text-red">
-                  <i class="fa fa-caret-down"></i> {{ 100 - parseFloat((currentTotal/previousTotal) * 100).toFixed(2) }}%
+                  <i class="fa fa-caret-down"></i> {{ (100 - parseFloat((currentTotal/previousTotal) * 100)).toFixed(2) }}%
                 </span>
               </template>
             </td>
@@ -49,7 +49,7 @@
             <td>
               <template v-if="(currentAmount > previousAmount)">
                 <span class="description-percentage text-green">
-                  <i class="fa fa-caret-up"></i> {{ 100 - parseFloat((previousAmount/currentAmount) * 100).toFixed(2) }}%
+                  <i class="fa fa-caret-up"></i> {{ (100 - parseFloat((previousAmount/currentAmount) * 100)).toFixed(2) }}%
                 </span>
               </template>
               <template v-else-if="currentAmount === previousAmount">
@@ -59,7 +59,7 @@
               </template>
               <template v-else>
                 <span class="description-percentage text-red">
-                  <i class="fa fa-caret-down"></i> {{ 100 - parseFloat((currentAmount/previousAmount) * 100).toFixed(2) }}%
+                  <i class="fa fa-caret-down"></i>{{ (100 - parseFloat((currentAmount/previousAmount) * 100)).toFixed(2) }}%
                 </span>
               </template>
             </td>
