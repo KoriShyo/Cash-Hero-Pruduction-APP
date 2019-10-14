@@ -15,26 +15,26 @@
       </div>
       <div class="row">
         <div class="col-md-6">
-          <cash-hero-applicant-chart :first-label="$t('label.amount')"
-                                     :second-label="$t('label.numberOfApplicants')"
+          <cash-hero-applicant-chart :first-label="$t('label.dollarOfApplicants')"
+                                     :second-label="$t('label.applicant')"
                                      :title="$t('label.applicant')"/>
         </div>
         <div class="col-md-6">
-          <cash-hero-client-chart :first-label="$t('label.amount')"
-                                  :second-label="$t('label.numberOfClients')"
+          <cash-hero-client-chart :first-label="$t('label.dollarOfClients')"
+                                  :second-label="$t('label.client')"
                                   :title="$t('label.client')"/>
         </div>
         <div class="col-md-6">
-          <cash-hero-rejected-chart :first-label="$t('label.amount')"
-                                    :second-label="$t('label.numberOfRejected')"
+          <cash-hero-rejected-chart :first-label="$t('label.dollarOfRejected')"
+                                    :second-label="$t('label.rejected')"
                                     :title="$t('label.rejected')"/>
         </div>
         <div class="col-md-6">
           <cash-hero-approval-rate-chart/>
         </div>
         <div class="col-md-12">
-          <cash-hero-invest-chart :first-label="$t('label.amount')"
-                                  :second-label="$t('label.numberOfInvestors')"
+          <cash-hero-invest-chart :first-label="$t('label.dollarOfInvestors')"
+                                  :second-label="$t('label.invest')"
                                   :title="$t('label.invest')"/>
         </div>
       </div>

@@ -67,13 +67,13 @@
                             labels: {
                                 format: '{value} $',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             title: {
-                                text: 'Amount',
+                                text: 'Dollar of invests',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             opposite: true
@@ -81,15 +81,15 @@
                         {
                             gridLineWidth: 0,
                             title: {
-                                text: 'Total',
+                                text: 'Invest',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             labels: {
-                                format: '{value} Investors',
+                                format: '{value}',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             opposite: false

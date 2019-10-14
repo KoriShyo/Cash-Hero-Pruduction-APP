@@ -67,13 +67,13 @@
                             labels: {
                                 format: '{value} $',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             title: {
-                                text: 'Amount',
+                                text: 'Dollar of clients',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             opposite: true
@@ -81,15 +81,15 @@
                         {
                             gridLineWidth: 0,
                             title: {
-                                text: 'Total',
+                                text: 'Client',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             labels: {
-                                format: '{value} Clients',
+                                format: '{value}',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             opposite: false
@@ -101,7 +101,7 @@
                     colors: ['red', 'green'],
                     series: [
                         {
-                            name: 'Total',
+                            name: 'Applicant',
                             type: 'spline',
                             yAxis: 1,
                             data: [],
@@ -113,7 +113,7 @@
                             }
                         },
                         {
-                            name: 'Amount',
+                            name: 'Dollar of applicant',
                             type: 'spline',
                             data: [],
                             tooltip: {
