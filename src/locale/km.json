@@ -117,7 +117,6 @@
     "approvedRate": "ភាគរយយល់ព្រម",
     "back": "ត្រលប់",
     "changeAvatar": "ប្តូររូបតំណាង",
-    "chooseAPhoto": "ជ្រើសរើសរូបថត",
     "client": "បញ្ជីឈ្មោះអ្នកបានខ្ចី",
     "companyName": "ឈ្មោះក្រុមហ៊ុន",
     "companyType": "ប្រភេទក្រុមហ៊ុន",
@@ -181,6 +180,8 @@
     "totalRecords": "ចំនួនសរុប",
     "totalRecordsDifferences": "គំលាតសរុបនៃទិន្នន័យ",
     "types": "ប្រភេទ",
+    "uploadPhotoHoldingTheNationalId": "សូមអាប់ឡូនរូបសែហ្វីយជាប់ជាមួយអត្តសញ្ញាប័ណ្ឌ",
+    "uploadPhotoNationalIdCard": "សូមអាប់ឡូនរូបអត្តសញ្ញាប័ណ្ឌ",
     "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី",
     "username": "ឈ្មោះអ្នកប្រើប្រាស់",
     "value": "តម្លៃ"

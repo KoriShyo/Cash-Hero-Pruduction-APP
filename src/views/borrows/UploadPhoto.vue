@@ -1,10 +1,17 @@
 <template>
-  <div class="change-avatar">
-    <p class="text-center">
-      <img :src="imgDataUrl" width="300" height="auto"/>
-    </p>
-    <a class="btn btn-primary"
-       @click="toggleShow">{{ $t('label.chooseAPhoto') }}</a>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="change-avatar">
+        <p class="text-center">
+          <img :src="imgDataUrl" width="300" height="auto"/>
+        </p>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="btn-upload" @click="toggleShow">
+        {{ $t('label.uploadPhotoHoldingTheNationalId').toUpperCase() }}
+      </div>
+    </div>
     <my-upload field="borrower_photo"
                @crop-success="cropSuccess"
                @crop-upload-success="cropUploadSuccess"
@@ -130,5 +137,17 @@
   .change-avatar {
     align-content: center;
     text-align: center;
+    border: 1px solid #d2d6de;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+  .btn-upload {
+    text-align: center;
+    padding: 15px;
+    background-color: #d2d6de;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    margin-bottom: 20px;
+    cursor: pointer;
   }
 </style>

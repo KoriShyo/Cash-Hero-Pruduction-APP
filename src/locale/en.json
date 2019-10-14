@@ -117,7 +117,6 @@
     "approvedRate": "Approved rate",
     "back": "Back",
     "changeAvatar": "Change avatar",
-    "chooseAPhoto": "Choose a photo",
     "client": "Client",
     "companyName": "Company name",
     "companyType": "Company type",
@@ -181,6 +180,8 @@
     "totalRecords": "Total records",
     "totalRecordsDifferences": "Total records differences",
     "types": "Types",
+    "uploadPhotoHoldingTheNationalId": "Upload photo holding the national id",
+    "uploadPhotoNationalIdCard": "Upload photo national id card",
     "uploadYourAvatar": "Upload your avatar",
     "username": "Username",
     "value": "Value"

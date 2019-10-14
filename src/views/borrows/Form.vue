@@ -2,7 +2,14 @@
   <div class="borrow" v-if="borrow != null">
     <div class="row">
       <div class="col-md-3">
-        <upload-photo :borrow="borrow"/>
+        <div class="row">
+          <div class="col-md-12">
+            <upload-photo :borrow="borrow"/>
+          </div>
+          <div class="col-md-12">
+            <upload-national-id-card :borrow="borrow"/>
+          </div>
+        </div>
       </div>
       <div class="col-md-9">
         <div class="box box-primary">
@@ -550,10 +557,11 @@
 
 <script>
     import UploadPhoto from "./UploadPhoto"
+    import UploadNationalIdCard from "./UploadNationalIdCard";
 
     export default {
         name: 'BorrowerForm',
-        components: {UploadPhoto},
+        components: {UploadNationalIdCard, UploadPhoto},
         props: {
             editable: {
                 type: Boolean,
