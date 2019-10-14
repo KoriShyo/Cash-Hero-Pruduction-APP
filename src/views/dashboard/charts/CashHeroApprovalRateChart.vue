@@ -105,8 +105,12 @@
                     },
                     series: [
                         {
+                            type: 'spline',
                             name: this.$t('string.approvalRate'),
-                            data: []
+                            data: [],
+                            marker: {
+                                enabled: false
+                            }
                         }
                     ]
                 }

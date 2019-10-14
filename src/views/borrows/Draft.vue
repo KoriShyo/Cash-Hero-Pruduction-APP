@@ -79,6 +79,7 @@
                   <th>{{ $t('table.relativeName') }}</th>
                   <th>{{ $t('table.relativeContactPhone') }}</th>
                   <th>{{ $t('table.relativeType') }}</th>
+                  <th>{{ $t('table.sourceOfInformation') }}</th>
                   <th>{{ $t('table.bankName') }}</th>
                   <th>{{ $t('table.bankAccountNumber') }}</th>
                   <th>{{ $t('table.facebookName') }}</th>
@@ -305,6 +306,13 @@
                         titleKey: 'table.howLongHaveBeenLivingThere',
                         title: this.$t('table.howLongHaveBeenLivingThere'),
                         width: '8%'
+                    },
+                    {
+                        data: 'source_of_information',
+                        name: 'source_of_information',
+                        title: this.$t('table.sourceOfInformation'),
+                        titleKey: 'table.sourceOfInformation',
+                        width: "8%"
                     },
                     {
                         data: 'bank_name',
