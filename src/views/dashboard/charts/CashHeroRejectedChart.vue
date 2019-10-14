@@ -67,13 +67,13 @@
                             labels: {
                                 format: '{value} $',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             title: {
-                                text: 'Amount',
+                                text: 'Dollar of rejected',
                                 style: {
-                                    color: 'red'
+                                    color: 'black'
                                 }
                             },
                             opposite: true
@@ -81,15 +81,15 @@
                         {
                             gridLineWidth: 0,
                             title: {
-                                text: 'Total',
+                                text: 'Rejected',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             labels: {
-                                format: '{value} Applicants',
+                                format: '{value}',
                                 style: {
-                                    color: 'green'
+                                    color: 'black'
                                 }
                             },
                             opposite: false
