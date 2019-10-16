@@ -130,6 +130,9 @@
             })
         },
         watch: {
+            "$i18n.locale" () {
+                this.chartOptions.title.text = this.title
+            },
             type() {
                 this.getInvestChart()
             }

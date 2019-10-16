@@ -132,10 +132,10 @@
     "newInterestRate": "បង្កើតអត្រា​ការ​ប្រាក់ថ្មី"
   },
   "label": {
-    "$Approved": "$ approved",
-    "$Invested": "$ invested",
-    "$Rejected": "$ rejected",
-    "$Requested": "$ requested",
+    "$Approved": "ចំនួន​ $ បានអនុម័ត",
+    "$Invested": "ចំនួន​ $ បានវិនិយោគ",
+    "$Rejected": "ចំនួន​ $ បានបដិសោធ",
+    "$Requested": "ចំនួន​ $ បានស្នើរ",
     "active": "សកម្ម",
     "addLoan": "អនុញ្ញាតកម្ចីប្រាក់ថ្មី",
     "addressDuration": "រយៈពេលតាំងទីលំនៅ",

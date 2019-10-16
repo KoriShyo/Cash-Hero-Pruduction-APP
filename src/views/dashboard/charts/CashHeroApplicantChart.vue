@@ -63,7 +63,7 @@
                     ],
                     yAxis: [
                         {
-                            gridLineWidth: 1,
+                            gridLineWidth: 0,
                             labels: {
                                 format: '{value} $',
                                 style: {
@@ -130,6 +130,9 @@
             })
         },
         watch: {
+            "$i18n.locale" () {
+                this.chartOptions.title.text = this.title
+            },
             type () {
                 this.getApplicantChart()
             }

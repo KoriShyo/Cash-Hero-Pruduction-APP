@@ -700,8 +700,18 @@
                                     self.$router.back()
                                 }
                                 if (response.data.code === 0) {
-                                    self.validations = response.data.message
-                                    self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                                    if (response.data.message.length > 0) {
+                                        let messages = response.data.message
+                                        let html = '<ul>';
+                                        messages.forEach((message) => {
+                                            html += '<li>'+message+'</li>'
+                                        })
+                                        html += '</ul>'
+                                        self.$toastr('warning', html, 'Loandisk Integration')
+                                    } else {
+                                        self.validations = response.data.message
+                                        self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                                    }
                                 }
                             }).finally((response) => {
                             this.$isLoading(false)
