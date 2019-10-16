@@ -134,11 +134,13 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gender') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.gender') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.gender"
-                       :placeholder="$t('fields.gender')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.gender">
+                  <option v-for="(gender, key) in genders"
+                          :key="key"
+                          :value="gender.value">
+                    {{ gender.label }}
+                  </option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('gender')">
                   {{  validations['gender'][0] }}
@@ -147,11 +149,11 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('marital_status') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.maritalStatus') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.marital_status"
-                       :placeholder="$t('fields.maritalStatus')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.marital_status">
+                  <option v-for="(marital_status, key) in maritalStatuses" :value="marital_status.value">
+                    {{ marital_status.label }}
+                  </option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('marital_status')">
                   {{  validations['marital_status'][0] }}
@@ -175,26 +177,34 @@
             </div>
             <div class="form-group row">
               <div
-                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('commune') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.commune') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.commune"
-                       :placeholder="$t('fields.commune')"
-                       class="form-control"/>
+                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('province') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.province') }}</label>
+                <select class="form-control"
+                        @change="getDistricts"
+                        v-model="borrow.province">
+                  <option v-for="(province, key) in provinces"
+                          :key="key"
+                          :value="province.name_latin">
+                    {{ province.name_km }}
+                  </option>
+                </select>
                 <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('commune')">
-                  {{  validations['commune'][0] }}
+                      v-if="validations !== null && validations.hasOwnProperty('province')">
+                  {{  validations['province'][0] }}
                 </span>
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('district') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.district') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.district"
-                       :placeholder="$t('fields.district')"
-                       class="form-control"/>
+                <select class="form-control"
+                        @change="getCommunes"
+                        v-model="borrow.district">
+                  <option v-for="(district, key) in districts"
+                          :key="key"
+                          :value="district.name_latin">
+                    {{ district.name_km }}
+                  </option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('district')">
                   {{  validations['district'][0] }}
@@ -203,26 +213,28 @@
             </div>
             <div class="form-group row">
               <div
-                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('province') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.province') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.province"
-                       :placeholder="$t('fields.province')"
-                       class="form-control"/>
+                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('commune') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.commune') }}</label>
+                <select class="form-control"
+                        v-model="borrow.commune">
+                  <option v-for="(commune, key) in communes"
+                          :key="key"
+                          :value="commune.name_latin">
+                    {{ commune.name_km }}
+                  </option>
+                </select>
                 <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('province')">
-                  {{  validations['province'][0] }}
+                      v-if="validations !== null && validations.hasOwnProperty('commune')">
+                  {{  validations['commune'][0] }}
                 </span>
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('how_long_have_been_living_there') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.howLongHaveBeenLivingThere') }}?</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.how_long_have_been_living_there"
-                       :placeholder="$t('fields.howLongHaveBeenLivingThere')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.how_long_have_been_living_there">
+                  <option selected disabled>{{ $t('fields.howLongHaveBeenLivingThere') }}</option>
+                  <option v-for="(living, key) in livings" :value="living.value">{{ living.label }}</option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('how_long_have_been_living_there')">
                   {{  validations['how_long_have_been_living_there'][0] }}
@@ -265,11 +277,12 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('graduate_year') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.graduateYear') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.graduate_year"
-                       :placeholder="$t('fields.graduateYear')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.graduate_year">
+                  <option selected disabled>{{ $t('fields.graduateYear') }}</option>
+                  <option v-for="(year, key) in graduateYears"
+                          :key="year"
+                          :value="year">{{ year }}</option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('graduate_year')">
                   {{  validations['graduate_year'][0] }}
@@ -278,11 +291,10 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('study_major') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.studyMajor') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.study_major"
-                       :placeholder="$t('fields.studyMajor')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.study_major">
+                  <option selected disabled>{{ $t('fields.studyMajor') }}</option>
+                  <option v-for="(major, key) in majors" :key="key" :value="major.value">{{ major.label }}</option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('study_major')">
                   {{  validations['study_major'][0] }}
@@ -293,11 +305,20 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('source_of_information') ? 'has-error' : '')">
                 <label>{{ $t('fields.howDidYouHearAboutUs?') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.source_of_information"
-                       :placeholder="$t('fields.howDidYouHearAboutUs?')"
-                       class="form-control"/>
+                <select v-model="borrow.source_of_information" class="form-control">
+                  <option v-for="(source, key) in sourceInformation"
+                          :placeholder="$t('fields.howDidYouHearAboutUs?')"
+                          :value="source.value">{{ source.label }}
+                  </option>
+                </select>
+                <template v-if="borrow.source_of_information === 'other'">
+                  <div class="margin-bottom"></div>
+                  <input type="text"
+                         :disabled="disabled"
+                         v-model="borrow.source_of_information_other"
+                         :placeholder="$t('fields.howDidYouHearAboutUs?')"
+                         class="form-control"/>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('source_of_information')">
                   {{  validations['source_of_information'][0] }}
@@ -310,7 +331,8 @@
                   <template v-if="memberships.length">
                     <option v-for="(item, key) in memberships"
                             :key="key"
-                            :value="item">{{ item.name_en }}</option>
+                            :value="item">{{ item.name_en }}
+                    </option>
                   </template>
                 </select>
               </div>
@@ -327,11 +349,13 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('occupation') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.occupation') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.occupation"
-                       :placeholder="$t('fields.occupation')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.occupation">
+                  <option selected disabled>{{ $t('fields.occupation') }}</option>
+                  <option v-for="(occupation, key) in occupations"
+                          :key="key"
+                          :value="occupation.value">{{ occupation.label }}
+                  </option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('occupation')">
                   {{  validations['occupation'][0] }}
@@ -355,11 +379,12 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gross_monthly_income') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.grossMonthlyIncome') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.gross_monthly_income"
-                       :placeholder="$t('fields.grossMonthlyIncome')"
-                       class="form-control"/>
+                <select v-model="borrow.gross_monthly_income" class="form-control">
+                  <option v-for="(income, key) in grossMonthlyIncomes"
+                          :key="key"
+                          :value="income.value">{{ income.label }}
+                  </option>
+                </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('gross_monthly_income')">
                   {{  validations['gross_monthly_income'][0] }}
@@ -413,6 +438,20 @@
                 </span>
               </div>
             </div>
+            <div class="form-group row">
+              <div
+                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_type') ? 'has-error' : '')">
+                <label class="required">{{ $t('fields.companyType') }}</label>
+                <select class="form-control" v-model="borrow.company_type">
+                  <option selected disabled>{{ $t('fields.companyType') }}</option>
+                  <option v-for="(companyType, key) in companyTypes" :value="companyType.value">{{ companyType.label }}</option>
+                </select>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('company_type')">
+                  {{  validations['company_type'][0] }}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
         <!--relative information-->
@@ -453,11 +492,16 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('relative_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.relativeType') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.relative_type"
-                       :placeholder="$t('fields.relativeType')"
-                       class="form-control"/>
+                <select class="form-control" v-model="borrow.relative_type">
+                  <option v-for="(relative, key) in relatives" :value="relative.value">{{ relative.label}}</option>
+                </select>
+                <template v-if="borrow.relative_type === 'other'">
+                  <div class="margin-bottom"></div>
+                  <input type="text"
+                         class="form-control"
+                         :placeholder="$t('label.relativeType')"
+                         v-model="borrow.relative_type_other"/>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('relative_type')">
                   {{  validations['relative_type'][0] }}
@@ -556,12 +600,15 @@
 </template>
 
 <script>
+    import {mapState} from 'vuex'
     import UploadPhoto from "./UploadPhoto"
-    import UploadNationalIdCard from "./UploadNationalIdCard";
+    import UploadNationalIdCard from "./UploadNationalIdCard"
+    import option from './options'
 
     export default {
         name: 'BorrowerForm',
         components: {UploadNationalIdCard, UploadPhoto},
+        mixins: [option],
         props: {
             editable: {
                 type: Boolean,
@@ -577,6 +624,21 @@
                 educations: null,
                 disabled: false,
                 memberships: []
+            }
+        },
+        computed: {
+            ...mapState({
+                provinces: state => state.location.provinces,
+                districts: state => state.location.districts,
+                communes: state => state.location.communes,
+            }),
+        },
+        watch: {
+            '$i18n.locale'() {
+                this.genders = [
+                    {label: this.$t('gender.male'), value: 'Male'},
+                    {label: this.$t('gender.female'), value: 'Female'},
+                ]
             }
         },
         methods: {
@@ -641,10 +703,78 @@
                                     self.validations = response.data.message
                                     self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
                                 }
-                            }).catch((error) => {
-                            console.log(error)
-                            self.$isLoading(false)
+                            }).finally((response) => {
+                            this.$isLoading(false)
                         })
+                    }
+                })
+            },
+            getProvinces() {
+                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code`).then((response) => {
+                    this.$store.commit('location/setProvincesOption', response.data.data)
+                    let province = this.provinces.find((item) => {
+                        return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
+                    })
+                    if (province === undefined) {
+                        this.borrow.province = this.province[0].name_latin
+                        this.$store.commit('location/setProvince', this.provinces[0])
+                    } else {
+                        this.borrow.province = province.name_latin
+                        this.$store.commit('location/setProvince', province)
+                    }
+                }).finally((response) => {
+                    this.getDistricts();
+                })
+            },
+            getDistricts() {
+                let province = this.provinces.find((item) => {
+                    return item.name_latin === this.borrow.province || item.name_latin === this.borrow.province
+                })
+                if (province === undefined) {
+                    this.$store.commit('location/setProvince', this.provinces[0])
+                    this.borrow.province = this.provinces[0].name_latin
+                } else {
+                    this.borrow.province = province.name_latin
+                    this.$store.commit('location/setProvince', province)
+                }
+                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
+                    this.$store.commit('location/setDistrictsOption', response.data.data)
+                    let district = this.districts.find((item) => {
+                        return item.name_latin === this.borrow.district || item.name_km === this.borrow.district
+                    })
+                    if (district === undefined) {
+                        this.$store.commit('location/setDistrict', this.districts[0])
+                        this.borrow.distirct = this.districts[0].name_latin
+                    } else {
+                        this.borrow.district = district.name_latin
+                        this.$store.commit('location/setDistrict', district)
+                    }
+                }).finally((response) => {
+                    this.getCommunes()
+                })
+            },
+            getCommunes() {
+                let district = this.districts.find((item) => {
+                    return item.name_latin === this.borrow.district || item.name_latin === this.borrow.district
+                })
+                if (district === undefined) {
+                    this.$store.commit('location/setDistrict', this.districts[0])
+                    this.borrow.district = this.districts[0].name_latin
+                } else {
+                    this.$store.commit('location/setDistrict', district)
+                    this.borrow.district = district.name_latin
+                }
+                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
+                    this.$store.commit('location/setCommunesOption', response.data.data)
+                    let commune = this.communes.find((item) => {
+                        return item.name_latin === this.borrow.commune || item.name_km === this.borrow.commune
+                    })
+                    if (commune === undefined) {
+                        this.$store.commit('location/setCommune', this.communes[0])
+                        this.borrow.commue = this.communes[0].name_latin
+                    } else {
+                        this.$store.commit('location/setCommune', commune)
+                        this.borrow.commune = commune.name_latin
                     }
                 })
             }
@@ -661,6 +791,7 @@
                 this.getLoanTypes()
                 this.getBorrowEducations()
                 this.getMemberships()
+                this.getProvinces()
             })
         }
     }
