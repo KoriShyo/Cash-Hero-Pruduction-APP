@@ -98,7 +98,7 @@
                     tooltip: {
                         shared: true
                     },
-                    colors: ['red', 'green'],
+                    colors: ['blue', 'darkgreen'],
                     series: [
                         {
                             name: 'Total',

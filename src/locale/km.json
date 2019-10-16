@@ -132,6 +132,10 @@
     "newInterestRate": "បង្កើតអត្រា​ការ​ប្រាក់ថ្មី"
   },
   "label": {
+    "$Approved": "$ approved",
+    "$Invested": "$ invested",
+    "$Rejected": "$ rejected",
+    "$Requested": "$ requested",
     "active": "សកម្ម",
     "addLoan": "អនុញ្ញាតកម្ចីប្រាក់ថ្មី",
     "addressDuration": "រយៈពេលតាំងទីលំនៅ",
@@ -153,10 +157,6 @@
     "defaultScore": "ពិន្ទុដើម",
     "delete": "លុប",
     "district": "ស្រុក",
-    "dollarOfApplicants": "ចំនួនទឹកប្រាក់",
-    "dollarOfClients": "ចំនួនទឹកប្រាក់",
-    "dollarOfInvestors": "ចំនួនទឹកប្រាក់",
-    "dollarOfRejected": "ចំនួនទឹកប្រាក់",
     "edit": "កែប្រែ",
     "educationLevel": "កម្រិតការសិក្សា",
     "englishName": "ឈ្មោះជាភាសាអង់គ្លេស",

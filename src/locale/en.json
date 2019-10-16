@@ -132,6 +132,10 @@
     "newInterestRate": "New interest rate"
   },
   "label": {
+    "$Approved": "$ Approved",
+    "$Invested": "$ Invested",
+    "$Rejected": "$ Rejected",
+    "$Requested": "$ Requested",
     "active": "Active",
     "addLoan": "Add loan",
     "addressDuration": "Address duration",
@@ -153,10 +157,6 @@
     "defaultScore": "Default score",
     "delete": "Delete",
     "district": "District",
-    "dollarOfApplicants": "Dollar of applicants",
-    "dollarOfClients": "Dollar of clients",
-    "dollarOfInvestors": "Dollar of investors",
-    "dollarOfRejected": "Dollar of rejected",
     "edit": "Edit",
     "educationLevel": "Education level",
     "englishName": "English name",
@@ -247,7 +247,6 @@
     "2y": "More than 2 years",
     "6m": " Less than 6 months",
     "6mn1y": "6 months to 1 year",
-    "label": "How long have you been living there?",
     "other": "Other"
   },
   "majors": {
