@@ -243,10 +243,11 @@
     "showReferral": "Show referral"
   },
   "livings": {
-    "1n2y": "1n2y",
-    "2y": "2y",
-    "6m": "6m",
-    "6mn1y": "6mn1y",
+    "1n2y": "1 year to 2 years",
+    "2y": "More than 2 years",
+    "6m": " Less than 6 months",
+    "6mn1y": "6 months to 1 year",
+    "label": "How long have you been living there?",
     "other": "Other"
   },
   "majors": {
