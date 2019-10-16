@@ -437,18 +437,6 @@
                   {{  validations['company_contact_phone'][0] }}
                 </span>
               </div>
-              <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_type') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.companyType') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.company_type"
-                       :placeholder="$t('fields.companyType')"
-                       class="form-control"/>
-                <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('company_type')">
-                  {{  validations['company_type'][0] }}
-                </span>
-              </div>
             </div>
             <div class="form-group row">
               <div
