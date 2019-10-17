@@ -3,7 +3,7 @@
     <div class="col-md-12">
       <div class="change-avatar">
         <p class="text-center">
-          <img :src="imgDataUrl" width="300" height="auto"/>
+          <img :src="imgDataUrl" class="img-responsive"/>
         </p>
       </div>
     </div>
@@ -101,7 +101,7 @@
             }
         },
         watch: {
-            '$i18n.locale' () {
+            '$i18n.locale'() {
                 if (this.$i18n.locale === 'km') {
                     this.locale = this.locales.km
                 }
@@ -146,8 +146,7 @@
     border: 1px solid #d2d6de;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding: 30px;
   }
 
   .btn-upload {
