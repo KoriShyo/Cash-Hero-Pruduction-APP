@@ -477,10 +477,19 @@
                 <label class="required">{{ $t('fields.companyType') }}</label>
                 <select class="form-control" v-model="borrow.company_type">
                   <option selected disabled>{{ $t('fields.companyType') }}</option>
-                  <option v-for="(companyType, key) in companyTypes" :value="companyType.value">{{ companyType.label
-                    }}
+                  <option v-for="(companyType, key) in companyTypes"
+                          :key="key"
+                          :value="companyType.value">
+                    {{ companyType.label }}
                   </option>
                 </select>
+                <template v-if="borrow.company_type === 'other'">
+                  <div class="margin-bottom"></div>
+                  <input type="text"
+                         class="form-control"
+                         v-model="borrow.company_type_other"
+                         :placeholder="$t('label.other')"/>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('company_type')">
                   {{  validations['company_type'][0] }}
@@ -728,6 +737,15 @@
                                 this.borrow.relative_type_other = this.borrow.relative_type
                                 this.borrow.relative_type = 'other'
                             }
+
+                            // study_major
+                            let company_type = this.companyTypes.find((item) => {
+                                return item.value === this.borrow.company_type
+                            })
+                            if (company_type === undefined) {
+                                this.borrow.company_type_other = this.borrow.company_type
+                                this.borrow.company_type = 'other'
+                            }
                         }
                     }
                 })
@@ -797,6 +815,11 @@
                         // relative_type
                         if (this.borrow.relative_type === 'other') {
                             this.borrow.relative_type = this.borrow.relative_type_other
+                        }
+
+                        // relative_type
+                        if (this.borrow.company_type === 'other') {
+                            this.borrow.company_type = this.borrow.company_type_other
                         }
 
                         self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
