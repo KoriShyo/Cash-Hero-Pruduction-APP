@@ -9,7 +9,7 @@
     </div>
     <div class="col-md-12">
       <div class="btn-upload" @click="toggleShow">
-        {{ $t('label.uploadPhotoHoldingTheNationalId').toUpperCase() }}
+        {{ $t('label.uploadNewPhotoHoldingTheNationalId') }}
       </div>
     </div>
     <my-upload field="borrower_photo"
