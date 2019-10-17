@@ -400,7 +400,8 @@
     "tukTukAds": "ផ្សព្វផ្សាយតាម​ Tuk tuk"
   },
   "stings": {
-    "usernameOrPasswordIsIncorrect!": "អ៊ីម៉ែល រឺ ​ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ!"
+    "usernameOrPasswordIsIncorrect!PleaseLoginAgain!": "Username or password is incorrect! please login again!",
+    "yourSessionHaveBeenExpired!": "Your session have been expired!"
   },
   "string": {
     "approvalRate": "ភាគរយយល់ព្រម",

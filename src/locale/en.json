@@ -400,7 +400,8 @@
     "tukTukAds": "Tuk tuk ads"
   },
   "stings": {
-    "usernameOrPasswordIsIncorrect!": "Username or password is incorrect!"
+    "usernameOrPasswordIsIncorrect!PleaseLoginAgain!": "Username or password is incorrect! please login again!",
+    "yourSessionHaveBeenExpired!": "Your session have been expired!"
   },
   "string": {
     "approvalRate": "Approval rate",

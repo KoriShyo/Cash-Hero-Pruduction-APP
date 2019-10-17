@@ -12,6 +12,11 @@
           aria-hidden="true">&times;</span></button>
         {{ $t('stings.usernameOrPasswordIsIncorrect!') }}
       </div>
+      <div v-if="expiredSession" class="alert alert-info alert-dismissible" role="alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+          aria-hidden="true">&times;</span></button>
+        {{ $t('stings.yourSessionHaveBeenExpired!') }}
+      </div>
       <form action="javascript:void(0)" method="post">
         <div
           :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
@@ -60,7 +65,8 @@
         },
         computed: {
             ...mapState({
-                user: state => state.user.main
+                user: state => state.user.main,
+                expiredSession: state => state.auth.expiredSession
             })
         },
         data() {
@@ -86,6 +92,7 @@
             ]),
             onClickLogin(e) {
                 e.preventDefault()
+                this.$store.commit('auth/setExpiredSession', false)
                 this.$isLoading(true)
                 this.validations = null
                 this.isLoginFail = false

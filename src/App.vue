@@ -16,7 +16,12 @@
             ])
         },
         mounted() {
+            let self = this
+
+            // set tooltips
             $(document.body).tooltip({selector: "[title]"})
+
+            // manage user
             if (localStorage.hasOwnProperty('user')) {
                 var user = JSON.parse(localStorage.getItem('user'))
                 this.setUserName(user.name)
@@ -28,6 +33,8 @@
             } else {
                 this.$axios.defaults.headers.common['X-localization'] = 'en'
             }
+
+            // set default ajax headers
             this.$nextTick(() => {
                 $.ajaxSetup({
                     beforeSend: function (xhr) {
@@ -37,6 +44,23 @@
                     }
                 })
             })
+
+            // Interceptor ajax request
+            $(document).ajaxError(function (event, jqxhr, settings, throwError) {
+                if (throwError === "Unauthorized") {
+                    localStorage.clear()
+                    self.$store.commit('auth/setExpiredSession', true)
+                    self.$router.push({path: ''})
+                }
+            })
+
+            // locale
+            if (!localStorage.hasOwnProperty('locale')) {
+                this.$i18n.locale = process.env.VUE_APP_LOCALE
+                localStorage.setItem('locale', process.env.VUE_APP_LOCALE)
+            } else {
+                this.$i18n.locale = localStorage.getItem('locale')
+            }
         }
     }
 </script>
