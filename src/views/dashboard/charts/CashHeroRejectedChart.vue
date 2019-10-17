@@ -98,16 +98,13 @@
                     tooltip: {
                         shared: true
                     },
-                    colors: ['red', 'green'],
+                    colors: ['#3c56a0', 'darkgreen'],
                     series: [
                         {
                             name: 'Total',
                             type: 'spline',
                             yAxis: 1,
                             data: [],
-                            marker: {
-                                enabled: false
-                            },
                             tooltip: {
                                 valueSuffix: ' Applicants'
                             }
@@ -130,6 +127,9 @@
             })
         },
         watch: {
+            "$i18n.locale" () {
+                this.chartOptions.title.text = this.title
+            },
             type () {
                 this.getRejectedChart()
             }

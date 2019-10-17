@@ -15,17 +15,17 @@
       </div>
       <div class="row">
         <div class="col-md-6">
-          <cash-hero-applicant-chart :first-label="$t('label.dollarOfApplicants')"
+          <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
                                      :second-label="$t('label.applicant')"
                                      :title="$t('label.applicant')"/>
         </div>
         <div class="col-md-6">
-          <cash-hero-client-chart :first-label="$t('label.dollarOfClients')"
+          <cash-hero-client-chart :first-label="$t('label.$Approved')"
                                   :second-label="$t('label.client')"
                                   :title="$t('label.client')"/>
         </div>
         <div class="col-md-6">
-          <cash-hero-rejected-chart :first-label="$t('label.dollarOfRejected')"
+          <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
                                     :second-label="$t('label.rejected')"
                                     :title="$t('label.rejected')"/>
         </div>
@@ -33,7 +33,7 @@
           <cash-hero-approval-rate-chart/>
         </div>
         <div class="col-md-12">
-          <cash-hero-invest-chart :first-label="$t('label.dollarOfInvestors')"
+          <cash-hero-invest-chart :first-label="$t('label.$Invested')"
                                   :second-label="$t('label.invest')"
                                   :title="$t('label.invest')"/>
         </div>

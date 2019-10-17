@@ -82,7 +82,7 @@
                     subtitle: {
                         text: null,
                     },
-                    colors: ['red'],
+                    colors: ['#3c56a0'],
                     xAxis: {
                         categories: [],
                         title: {
@@ -107,10 +107,7 @@
                         {
                             type: 'spline',
                             name: this.$t('string.approvalRate'),
-                            data: [],
-                            marker: {
-                                enabled: false
-                            }
+                            data: []
                         }
                     ]
                 }
