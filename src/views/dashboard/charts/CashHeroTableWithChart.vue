@@ -25,7 +25,7 @@
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i>
                   <template v-if="previousTotal > 0">
-                    {{ (parseFloat((currentTotal-previousTotal/previousTotal) * 100)).toFixed(2) }}%
+                    {{ (parseFloat(((currentTotal-previousTotal)/previousTotal) * 100)).toFixed(2) }}%
                   </template>
                   <template v-else>
                     {{ (parseFloat((currentTotal) * 100)).toFixed(2) }}%
@@ -41,7 +41,7 @@
                 <span class="description-percentage text-red">
                   <i class="fa fa-caret-down"></i>
                   <template v-if="previousTotal > 0">
-                    {{ (parseFloat((currentTotal-previousTotal/previousTotal) * 100)).toFixed(2) }}%
+                    {{(-1) * (parseFloat(((currentTotal-previousTotal)/previousTotal) * 100)).toFixed(2) }}%
                   </template>
                   <template v-else>
                     {{ (parseFloat((currentTotal) * 100)).toFixed(2) }}%
@@ -63,7 +63,7 @@
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i>
                   <template v-if="previousAmount > 0">
-                    {{ (parseFloat((currentAmount-previousAmount/previousAmount) * 100)).toFixed(2) }}%
+                    {{ (parseFloat(((currentAmount-previousAmount)/previousAmount) * 100)).toFixed(2) }}%
                   </template>
                   <template v-else>
                     {{ (parseFloat((currentAmount) * 100)).toFixed(2) }}%
@@ -79,7 +79,7 @@
                 <span class="description-percentage text-red">
                   <i class="fa fa-caret-down"></i>
                   <template v-if="previousAmount > 0">
-                    {{ (parseFloat((currentAmount-previousAmount/previousAmount) * 100)).toFixed(2) }}%
+                    {{(-1) * (parseFloat(((currentAmount-previousAmount)/previousAmount) * 100)).toFixed(2) }}%
                   </template>
                   <template v-else>
                     {{ (parseFloat((currentAmount) * 100)).toFixed(2) }}%
