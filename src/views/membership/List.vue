@@ -16,6 +16,7 @@
             <tr>
               <th>{{ $t('table.action') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
+              <th>{{ $t('table.color') }}</th>
               <th>{{ $t('table.khmerName') }}</th>
               <th>{{ $t('table.englishName') }}</th>
             </tr>
@@ -110,6 +111,7 @@
                             name: 'created_at',
                             searchable: false,
                         },
+                        {data: 'color', name: 'color'},
                         {data: 'name_km', name: 'name_km'},
                         {
                             data: 'name_en',

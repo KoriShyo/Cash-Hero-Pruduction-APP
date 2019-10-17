@@ -5,7 +5,7 @@
         <h3 class="box-title">{{ $t('list.newMembership') }}</h3>
       </div>
       <div class="box-body">
-        <form-membership/>
+        <form-membership />
       </div>
     </div>
   </div>
