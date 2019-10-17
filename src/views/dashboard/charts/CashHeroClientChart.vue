@@ -105,9 +105,6 @@
                             type: 'spline',
                             yAxis: 1,
                             data: [],
-                            marker: {
-                                enabled: false
-                            },
                             tooltip: {
                                 valueSuffix: ' Clients'
                             }
