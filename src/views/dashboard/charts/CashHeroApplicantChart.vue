@@ -63,7 +63,7 @@
                     ],
                     yAxis: [
                         {
-                            gridLineWidth: 0,
+                            gridLineWidth: 1,
                             labels: {
                                 format: '{value} $',
                                 style: {
