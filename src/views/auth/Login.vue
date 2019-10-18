@@ -116,14 +116,21 @@
                             })
                         }
                         if (response.data.code === 0) {
-                            this.validations = response.data.message
+                            if (!(typeof(response.data.message) === 'string')) {
+                                this.validations = response.data.message
+                            } else {
+                                this.isLoginFail = true
+                            }
                         }
-                    }).catch((error) => {
-                    if (error.response.status === 401) {
-                        this.isLoginFail = true
-                    }
-                    this.$isLoading(false)
-                })
+                    })
+                    .catch((error) => {
+                        if (error.response.status === 401) {
+                            this.isLoginFail = true
+                        }
+                    })
+                    .finally((response) => {
+                        this.$isLoading(false)
+                    })
             },
             onPressEnter(e) {
                 if (e.code === 'Enter') {
