@@ -190,15 +190,28 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('province') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.province') }}</label>
-                <select class="form-control"
-                        @change="getDistricts"
-                        v-model="borrow.province">
-                  <option v-for="(province, key) in provinces"
-                          :key="key"
-                          :value="province.name_latin">
-                    {{ province.name_km }}
-                  </option>
-                </select>
+                <template v-if="$i18n.locale === 'km'">
+                  <select class="form-control"
+                          @change="getProvinces"
+                          v-model="borrow.province">
+                    <option v-for="(province, key) in provinces"
+                            :key="key"
+                            :value="province.name_latin">
+                      {{ province.name_km }}
+                    </option>
+                  </select>
+                </template>
+                <template v-else>
+                  <select class="form-control"
+                          @change="getDistricts"
+                          v-model="borrow.province">
+                    <option v-for="(province, key) in provinces"
+                            :key="key"
+                            :value="province.name_latin">
+                      {{ province.name_latin }}
+                    </option>
+                  </select>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('province')">
                   {{  validations['province'][0] }}
@@ -207,15 +220,28 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('district') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.district') }}</label>
-                <select class="form-control"
-                        @change="getCommunes"
-                        v-model="borrow.district">
-                  <option v-for="(district, key) in districts"
-                          :key="key"
-                          :value="district.name_latin">
-                    {{ district.name_km }}
-                  </option>
-                </select>
+                <template v-if="$i18n.locale === 'km'">
+                  <select class="form-control"
+                          @change="getCommunes"
+                          v-model="borrow.district">
+                    <option v-for="(district, key) in districts"
+                            :key="key"
+                            :value="district.name_latin">
+                      {{ district.name_km }}
+                    </option>
+                  </select>
+                </template>
+                <template v-else>
+                  <select class="form-control"
+                          @change="getCommunes"
+                          v-model="borrow.district">
+                    <option v-for="(district, key) in districts"
+                            :key="key"
+                            :value="district.name_latin">
+                      {{ district.name_latin }}
+                    </option>
+                  </select>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('district')">
                   {{  validations['district'][0] }}
@@ -226,14 +252,26 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('commune') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.commune') }}</label>
-                <select class="form-control"
-                        v-model="borrow.commune">
-                  <option v-for="(commune, key) in communes"
-                          :key="key"
-                          :value="commune.name_latin">
-                    {{ commune.name_km }}
-                  </option>
-                </select>
+                <template v-if="$i18n.locale === 'km'">
+                  <select class="form-control"
+                          v-model="borrow.commune">
+                    <option v-for="(commune, key) in communes"
+                            :key="key"
+                            :value="commune.name_latin">
+                      {{ commune.name_km }}
+                    </option>
+                  </select>
+                </template>
+                <template v-else>
+                  <select class="form-control"
+                          v-model="borrow.commune">
+                    <option v-for="(commune, key) in communes"
+                            :key="key"
+                            :value="commune.name_latin">
+                      {{ commune.name_latin }}
+                    </option>
+                  </select>
+                </template>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('commune')">
                   {{  validations['commune'][0] }}
@@ -298,7 +336,6 @@
                 <select class="form-control" v-model="borrow.graduate_year">
                   <option selected disabled>{{ $t('fields.graduateYear') }}</option>
                   <option v-for="(year, key) in graduateYears"
-                          :key="year"
                           :value="year">{{ year }}
                   </option>
                 </select>
@@ -683,6 +720,9 @@
                     {label: this.$t('gender.male'), value: 'Male'},
                     {label: this.$t('gender.female'), value: 'Female'},
                 ]
+            },
+            'borrow.province' () {
+                this.getProvinces()
             }
         },
         methods: {
@@ -868,15 +908,9 @@
                 })
             },
             getDistricts() {
-                let province = this.provinces.find((item) => {
-                    return item.name_latin === this.borrow.province || item.name_latin === this.borrow.province
-                })
-                if (province === undefined) {
-                    this.$store.commit('location/setProvince', this.provinces[0])
-                    this.borrow.province = this.provinces[0].name_latin
-                } else {
-                    this.borrow.province = province.name_latin
-                    this.$store.commit('location/setProvince', province)
+                let province = this.$store.state.location.province
+                if (province === null) {
+                    return 0
                 }
                 this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
                     this.$store.commit('location/setDistrictsOption', response.data.data)
@@ -895,15 +929,9 @@
                 })
             },
             getCommunes() {
-                let district = this.districts.find((item) => {
-                    return item.name_latin === this.borrow.district || item.name_latin === this.borrow.district
-                })
-                if (district === undefined) {
-                    this.$store.commit('location/setDistrict', this.districts[0])
-                    this.borrow.district = this.districts[0].name_latin
-                } else {
-                    this.$store.commit('location/setDistrict', district)
-                    this.borrow.district = district.name_latin
+                let district = this.$store.state.location.district
+                if (district === null) {
+                    return 0
                 }
                 this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
                     this.$store.commit('location/setCommunesOption', response.data.data)
@@ -932,7 +960,6 @@
                 this.getLoanTypes()
                 this.getBorrowEducations()
                 this.getMemberships()
-                this.getProvinces()
             })
         }
     }
