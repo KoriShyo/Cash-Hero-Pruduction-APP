@@ -379,16 +379,11 @@
                             if (response.data.code === 1) {
                                 self.oTable.draw(true)
                                 self.$toastr(type, message, title)
-                                this.$router.push({name: 'Borrower'})
-                                /*if (isNewLoan) {
-                                    self.$router.push({
-                                        name: 'NewLoan',
-                                        params: {
-                                            borrowerId: response.data.borrower_id,
-                                            loanId: response.data.loan_id
-                                        }
-                                    })
-                                }*/
+                                if (status === 'Approved') {
+                                    this.$router.push({name: 'Borrower'})
+                                } else {
+                                    this.$router.push({name: 'Applicant'})
+                                }
                             } else {
                                 if (status === 'Approved') {
                                     if (response.data.code === 0) {
