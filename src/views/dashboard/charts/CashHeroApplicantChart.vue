@@ -98,7 +98,7 @@
                     tooltip: {
                         shared: true
                     },
-                    colors: ['#3c56a0', 'darkgreen'],
+                    colors: ['blue', 'yellow'],
                     series: [
                         {
                             name: 'Applicant',

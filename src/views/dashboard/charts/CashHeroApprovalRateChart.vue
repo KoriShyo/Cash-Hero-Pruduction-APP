@@ -82,7 +82,7 @@
                     subtitle: {
                         text: null,
                     },
-                    colors: ['#3c56a0'],
+                    colors: ['blue'],
                     xAxis: {
                         categories: [],
                         title: {
