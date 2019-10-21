@@ -113,7 +113,7 @@
                         this.column = 'education_level_id'
                         break
                     case 'School Name':
-                        this.column = ''
+                        this.column = 'school_name'
                         break
                     case 'Occupation':
                         this.column = 'occupation'
