@@ -1,17 +1,6 @@
 <template>
   <cash-hero-card :title="$t('label.statistic')">
     <div class="row">
-      <div class="col-md-12 margin-bottom">
-        <div class="form-inline">
-          <select class="form-control"
-                  v-model="selectedColumn">
-            <option v-for="(option, key) in columns"
-                    :key="key"
-                    :value="option">{{ option.label }}
-            </option>
-          </select>
-        </div>
-      </div>
       <div class="col-md-12">
         <table id="statistic-table"
                style="width: 100%"
@@ -31,63 +20,36 @@
 </template>
 
 <script>
-    import CashHeroCard from "./CashHeroCard";
+    import {mapState} from 'vuex'
+    import CashHeroCard from "./CashHeroCard"
 
     export default {
         name: "CashHeroStatistic",
         components: {CashHeroCard},
         data() {
             return {
-                selectedColumn: {label: this.$t('label.gender'), column: 'gender'},
-                columns: [
-                    {label: this.$t('label.gender'), column: 'gender'},
-                    {label: this.$t('label.province'), column: 'province'},
-                    {label: this.$t('label.addressDuration'), column: 'how_long_have_been_living_there'},
-                    {label: this.$t('label.educationLevel'), column: 'education_level_id'},
-                    {label: this.$t('label.schoolName'), column: 'school_name'},
-                    {label: this.$t('label.occupation'), column: 'occupation'},
-                    {label: this.$t('label.companyName'), column: 'company_name'},
-                    {label: this.$t('label.companyType'), column: 'company_type'},
-                    {label: this.$t('label.grossMonthlyIncome'), column: 'gross_monthly_income'},
-                    {label: this.$t('label.studyMajor'), column: 'study_major'},
-                    {label: this.$t('label.age'), column: 'age'},
-                    {label: this.$t('label.loanPurpose'), column: 'loan_type_id'},
-                    {label: this.$t('label.maritalStatus'), column: 'marital_status'},
-                    {label: this.$t('label.district'), column: 'district'}
-                ]
+                column: 'age'
             }
         },
+        computed: {
+            ...mapState({
+                selectedCriteria: state => state.profileScoring.selectedCriteria
+            })
+        },
         watch: {
-            selectedColumn () {
+            selectedCriteria() {
+                this.setColumn()
                 this.oTable.draw(true)
             },
-            '$i18n.locale' () {
-                this.columns =[
-                    {label: this.$t('label.gender'), column: 'gender'},
-                    {label: this.$t('label.province'), column: 'province'},
-                    {label: this.$t('label.addressDuration'), column: 'how_long_have_been_living_there'},
-                    {label: this.$t('label.educationLevel'), column: 'education_level_id'},
-                    {label: this.$t('label.schoolName'), column: 'school_name'},
-                    {label: this.$t('label.occupation'), column: 'occupation'},
-                    {label: this.$t('label.companyName'), column: 'company_name'},
-                    {label: this.$t('label.companyType'), column: 'company_type'},
-                    {label: this.$t('label.grossMonthlyIncome'), column: 'gross_monthly_income'},
-                    {label: this.$t('label.studyMajor'), column: 'study_major'},
-                    {label: this.$t('label.age'), column: 'age'},
-                    {label: this.$t('label.loanPurpose'), column: 'loan_type_id'},
-                    {label: this.$t('label.maritalStatus'), column: 'marital_status'},
-                    {label: this.$t('label.district'), column: 'district'}
-                ]
+            '$i18n.locale'() {
                 this.oTable.clear()
                 this.oTable.destroy()
                 this.oTable = this.refreshTable()
                 this.oTable.draw(true)
-                this.selectedColumn = this.columns[0]
             }
         },
         methods: {
             refreshTable() {
-                console.log(this.selectedColumn.value)
                 let self = this
                 return $('#statistic-table').DataTable({
                     stateSave: true,
@@ -100,7 +62,7 @@
                         method: 'POST',
                         url: process.env.VUE_APP_API + '/api/v1/report/get-statistic-by-column',
                         data: (d) => {
-                            d.column = self.selectedColumn.column
+                            d.column = self.column
                         }
                     },
                     columns: [
@@ -124,6 +86,54 @@
                     }
                 })
             },
+            setColumn() {
+                switch (this.selectedCriteria.name) {
+                    case 'Gender':
+                        this.column = 'gender'
+                        break
+                    case 'Marital Status':
+                        this.column = 'marital_status'
+                        break
+                    case 'Age':
+                        this.column = 'age'
+                        break
+                    case 'Province':
+                        this.column = 'province'
+                        break
+                    case 'District':
+                        this.column = 'district'
+                        break
+                    case 'Address Duration':
+                        this.column = 'how_long_have_been_living_there'
+                        break
+                    case 'Loan Purpose':
+                        this.column = 'loan_type_id'
+                        break
+                    case 'Education Level':
+                        this.column = 'education_level_id'
+                        break
+                    case 'School Name':
+                        this.column = ''
+                        break
+                    case 'Occupation':
+                        this.column = 'occupation'
+                        break
+                    case 'Company Name':
+                        this.column = 'company_name'
+                        break
+                    case 'Company Type':
+                        this.column = 'company_type'
+                        break
+                    case 'Gross Monthly Income':
+                        this.column = 'gross_monthly_income'
+                        break
+                    case 'Study Major':
+                        this.column = 'study_major'
+                        break
+                    default:
+                        break
+                }
+            }
         },
         mounted() {
             this.oTable = this.refreshTable()

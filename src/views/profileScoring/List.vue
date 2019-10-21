@@ -23,6 +23,7 @@
                 <div class="list-group">
                   <a href="#"
                      @click="changeActiveItem(item)"
+                     :key="key"
                      :class="`list-group-item ${item.selected ? 'active' : null}`"
                      v-for="(item, key) in criteria">
                     {{ item.name }}
