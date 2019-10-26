@@ -163,7 +163,7 @@
             <div class="form-group row">
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('home_number') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.homeNumber') }}</label>
+                <label class="">{{ $t('fields.homeNumber') }}</label>
                 <input class="form-control"
                        :disabled="disabled"
                        v-model="borrow.home_number"
@@ -175,7 +175,7 @@
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('street_number') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.streetNumber') }}</label>
+                <label class="">{{ $t('fields.streetNumber') }}</label>
                 <input class="form-control"
                        :disabled="disabled"
                        v-model="borrow.street_number"
@@ -367,7 +367,7 @@
             <div class="form-group row">
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('source_of_information') ? 'has-error' : '')">
-                <label>{{ $t('fields.howDidYouHearAboutUs?') }}</label>
+                <label class="required">{{ $t('fields.howDidYouHearAboutUs?') }}</label>
                 <select v-model="borrow.source_of_information" class="form-control">
                   <option v-for="(source, key) in sourceInformation"
                           :placeholder="$t('fields.howDidYouHearAboutUs?')"
@@ -600,7 +600,7 @@
             <div class="form-group row">
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('bank_account_number') ? 'has-error' : '')">
-                <label class="">{{ $t('fields.bankAccountNumber') }}</label>
+                <label class="required">{{ $t('fields.bankAccountNumber') }}</label>
                 <input type="text"
                        :disabled="disabled"
                        v-model="borrow.bank_account_number"
@@ -613,7 +613,7 @@
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('bank_name') ? 'has-error' : '')">
-                <label class="">{{ $t('fields.bankName') }}</label>
+                <label class="required">{{ $t('fields.bankName') }}</label>
                 <input type="text"
                        :disabled="disabled"
                        v-model="borrow.bank_name"
@@ -636,7 +636,7 @@
             <div class="form-group row">
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('facebook_name') ? 'has-error' : '')">
-                <label class="">{{ $t('fields.facebookName') }}</label>
+                <label class="required">{{ $t('fields.facebookName') }}</label>
                 <input type="text"
                        :disabled="disabled"
                        v-model="borrow.facebook_name"
@@ -649,7 +649,7 @@
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('facebook_link') ? 'has-error' : '')">
-                <label class="">{{ $t('fields.facebookLink') }}</label>
+                <label class="required">{{ $t('fields.facebookLink') }}</label>
                 <input type="text"
                        :disabled="disabled"
                        v-model="borrow.facebook_link"
