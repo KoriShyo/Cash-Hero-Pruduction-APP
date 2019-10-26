@@ -374,13 +374,16 @@
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
                             .then((response) => {
                                 if (response.data.code === 1) {
-                                    self.oTable.draw(true)
+                                    this.oTable.draw(true)
+                                    this.$swal(
+                                        `${status} Applicant Request!`,
+                                        response.data.message,
+                                        response.data.code === 1 ? 'success' : 'error'
+                                    )
                                 }
-                                self.$swal.fire(
-                                    `${status} Applicant Request!`,
-                                    response.data.message,
-                                    response.data.code === 1 ? 'success' : 'error'
-                                )
+                                if (response.data.code === 0) {
+                                    this.$toastr('error', response.data.message, 'Move Applicant')
+                                }
                             })
                     }
                 })
@@ -401,13 +404,18 @@
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
                             .then((response) => {
                                 if (response.data.code === 1) {
-                                    self.oTable.draw(true)
+                                    this.oTable.draw(true)
+                                    this.$swal(
+                                        this.$t('string.moved'),
+                                        this.$t('string.theRequestHaveBeenProceeded'),
+                                        'success'
+                                    )
                                 }
-                                self.$swal.fire(
-                                    this.$t('string.moved'),
-                                    this.$t('string.theRequestHaveBeenProceeded'),
-                                    'success'
-                                )
+                                if (response.data.code === 0) {
+                                    if (response.data.code === 0) {
+                                        this.$toastr('error', response.data.message, 'Move Applicant')
+                                    }
+                                }
                             })
                     }
                 })
