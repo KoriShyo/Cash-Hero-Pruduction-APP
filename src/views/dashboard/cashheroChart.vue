@@ -20,9 +20,19 @@
                                      :title="$t('label.applicant')"/>
         </div>
         <div class="col-md-6">
+          <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
+                                  :second-label="$t('label.newClient')"
+                                  :title="$t('label.newClient')"/>
+        </div>
+        <div class="col-md-6">
           <cash-hero-client-chart :first-label="$t('label.$Approved')"
                                   :second-label="$t('label.client')"
                                   :title="$t('label.client')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-loan-chart :first-label="$t('label.$Loan')"
+                                  :second-label="$t('label.loan')"
+                                  :title="$t('label.loan')"/>
         </div>
         <div class="col-md-6">
           <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
@@ -53,10 +63,14 @@
     import CashHeroRejectedChart from "./charts/CashHeroRejectedChart";
     import CashHeroInvestChart from "./charts/CashHeroInvestChart";
     import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart";
+    import CashHeroLoanChart from "./charts/CashHeroLoanChart";
+    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart";
 
     export default {
         name: "CashHeroChart",
         components: {
+            CashHeroNewClientChart,
+            CashHeroLoanChart,
             CashHeroApprovalRateChart,
             CashHeroInvestChart,
             CashHeroRejectedChart,
