@@ -71,7 +71,7 @@
                                 }
                             },
                             title: {
-                                text: 'Dollar of clients',
+                                text: 'Dollar of loans',
                                 style: {
                                     color: 'black'
                                 }
@@ -81,7 +81,7 @@
                         {
                             gridLineWidth: 0,
                             title: {
-                                text: 'Client',
+                                text: 'Loan',
                                 style: {
                                     color: 'black'
                                 }
@@ -101,16 +101,16 @@
                     colors: ['blue', 'gold'],
                     series: [
                         {
-                            name: 'Applicant',
+                            name: 'Loan',
                             type: 'spline',
                             yAxis: 1,
                             data: [],
                             tooltip: {
-                                valueSuffix: ' Clients'
+                                valueSuffix: ' loans'
                             }
                         },
                         {
-                            name: 'Dollar of applicant',
+                            name: 'Dollar of loan',
                             type: 'spline',
                             data: [],
                             tooltip: {
@@ -131,12 +131,12 @@
                 this.chartOptions.title.text = this.title
             },
             type() {
-                this.getClientChart()
+                this.getLoanChart()
             }
         },
         methods: {
-            getClientChart() {
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-client-chart', {
+            getLoanChart() {
+                this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-loan-chart', {
                     type: this.type.value.toUpperCase(),
                 }).then((response) => {
                     if (response.data.code === 1) {
@@ -150,7 +150,7 @@
         },
         mounted() {
             if (this.type !== null) {
-                this.getClientChart()
+                this.getLoanChart()
             }
         }
     }
