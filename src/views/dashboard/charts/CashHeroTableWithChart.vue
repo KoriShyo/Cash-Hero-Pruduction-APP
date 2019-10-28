@@ -25,10 +25,10 @@
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i>
                   <template v-if="previousTotal > 0">
-                    {{ ((currentTotal-previousTotal)/previousTotal) * 100 | percentage }}%
+                    {{ ((currentTotal-previousTotal)/previousTotal) * 100 | percentage }}
                   </template>
                   <template v-else>
-                    {{ (currentTotal) * 100 | percentage }}%
+                    {{ (currentTotal) * 100 | percentage }}
                   </template>
                 </span>
               </template>
@@ -41,10 +41,10 @@
                 <span class="description-percentage text-red">
                   <i class="fa fa-caret-down"></i>
                   <template v-if="previousTotal > 0">
-                    {{(-1) * ((currentTotal-previousTotal)/previousTotal) * 100 | percentage }}%
+                    {{(-1) * ((currentTotal-previousTotal)/previousTotal) * 100 | percentage }}
                   </template>
                   <template v-else>
-                    {{ (currentTotal) * 100 | percentage }}%
+                    {{ (currentTotal) * 100 | percentage }}
                   </template>
                 </span>
               </template>
@@ -63,7 +63,7 @@
                 <span class="description-percentage text-green">
                   <i class="fa fa-caret-up"></i>
                   <template v-if="previousAmount > 0">
-                    {{ ((currentAmount-previousAmount)/previousAmount) * 100 | percentage }}%
+                    {{ ((currentAmount-previousAmount)/previousAmount) * 100 | percentage }}
                   </template>
                   <template v-else>
                     {{ (currentAmount) * 100 | percentage }}
@@ -79,10 +79,10 @@
                 <span class="description-percentage text-red">
                   <i class="fa fa-caret-down"></i>
                   <template v-if="previousAmount > 0">
-                    {{(-1) * (((currentAmount-previousAmount)/previousAmount) * 100) | percentage }}%
+                    {{(-1) * (((currentAmount-previousAmount)/previousAmount) * 100) | percentage }}
                   </template>
                   <template v-else>
-                    {{ (currentAmount) * 100 | percentage }}%
+                    {{ (currentAmount) * 100 | percentage }}
                   </template>
                 </span>
               </template>
