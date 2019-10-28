@@ -24,15 +24,15 @@
                     <tr>
                       <td>{{ $t('string.approvalRate') }}</td>
                       <td>
-                        <p class="text-number">{{ currentRate }} %</p>
+                        <p class="text-number">{{ currentRate | percentage }}</p>
                       </td>
                       <td>
-                        <p class="text-number">{{ preventRate }} %</p>
+                        <p class="text-number">{{ preventRate | percentage }}</p>
                       </td>
                       <td>
                         <template v-if="currentRate > preventRate">
                           <span class="description-percentage text-green">
-                            <i class="fa fa-caret-up"></i> {{ (100 - parseFloat((preventRate/currentRate) * 100)).toFixed(2) }}%
+                            <i class="fa fa-caret-up"></i> {{ (preventRate/currentRate) * 100 | percentage }}
                           </span>
                         </template>
                         <template v-else-if="currentRate === preventRate">
@@ -42,7 +42,7 @@
                         </template>
                         <template v-else>
                           <span class="description-percentage text-red">
-                            <i class="fa fa-caret-down"></i> {{ (100 - parseFloat((currentRate/preventRate) * 100)).toFixed(2) }}%
+                            <i class="fa fa-caret-down"></i> {{ (100 - ((currentRate/preventRate) * 100)) | percentage }}
                           </span>
                         </template>
                       </td>
