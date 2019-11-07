@@ -5,8 +5,8 @@
         <div class="col-md-12">
           <div class="btn-group pull-right margin-bottom" role="group">
             <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
-                    @click="chartRecords(eachFilter)"
                     :key="key"
+                    @click="onFilterData(eachFilter)"
                     v-for="(eachFilter, key) in filters">
               {{ eachFilter.label }}
             </button>
@@ -14,243 +14,112 @@
         </div>
       </div>
       <div class="row">
-        <cash-hero-chart-item :data="applicant"
-                              :chart-data-amount="applicant.amountChart"
-                              :chart-data-total="applicant.totalChart"
-                              :title="$t('label.applicant')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfApplicants')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item :data="client"
-                              :chart-data-total="client.totalChart"
-                              :chart-data-amount="client.amountChart"
-                              :title="$t('label.client')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfClients')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item :data="rejected"
-                              :chart-data-total="rejected.totalChart"
-                              :chart-data-amount="rejected.amountChart"
-                              :title="$t('label.rejected')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfRejected')"
-                              :chart-settings="chartSettings"/>
-        <cash-hero-chart-item-approval-rate :approved-rate="approvedRate"/>
-        <cash-hero-chart-item :data="invest"
-                              :chart-data-total="invest.totalChart"
-                              :chart-data-amount="invest.amountChart"
-                              :title="$t('label.invest')"
-                              :first-label="$t('label.amount')"
-                              :second-label="$t('label.numberOfInvestors')"
-                              :chart-settings="chartSettings"/>
+        <div class="col-md-6">
+          <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
+                                     :second-label="$t('label.applicant')"
+                                     :title="$t('label.applicant')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
+                                  :second-label="$t('label.newClient')"
+                                  :title="$t('label.newClient')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-old-client-chart :first-label="$t('label.$oldClient')"
+                                  :second-label="$t('label.oldClient')"
+                                  :title="$t('label.oldClient')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-loan-chart :first-label="$t('label.$Loan')"
+                                  :second-label="$t('label.loan')"
+                                  :title="$t('label.loan')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
+                                    :second-label="$t('label.rejected')"
+                                    :title="$t('label.rejected')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-approval-rate-chart/>
+        </div>
+        <div class="col-md-12">
+          <cash-hero-invest-chart :first-label="$t('label.$Invested')"
+                                  :second-label="$t('label.invest')"
+                                  :title="$t('label.invest')"/>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-  import CashHeroBlockRate from "./cashHeroBlockRate";
-  import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction";
-  import CashHeroChartItem from "./cashHeroChartItem";
-  import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate";
+    import {mapState} from 'vuex'
+    import CashHeroBlockRate from "./cashHeroBlockRate";
+    import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction";
+    import CashHeroChartItem from "./cashHeroChartItem";
+    import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate";
+    import CashHeroApplicantChart from "./charts/CashHeroApplicantChart";
+    import CashHeroClientChart from "./charts/CashHeroClientChart";
+    import CashHeroRejectedChart from "./charts/CashHeroRejectedChart";
+    import CashHeroInvestChart from "./charts/CashHeroInvestChart";
+    import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart";
+    import CashHeroLoanChart from "./charts/CashHeroLoanChart";
+    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart";
+    import CashHeroOldClientChart from "./charts/CashHeroOldClientChart";
 
-  export default {
-    name: "CashHeroChart",
-    components: {CashHeroChartItemApprovalRate, CashHeroChartItem, CashHeroBoxToolsAction, CashHeroBlockRate},
-    data() {
-      return {
-        filters: [
-          {label: this.$t('filter.day'), value: 'day', active: true},
-          {label: this.$t('filter.week'), value: 'week', active: false},
-          {label: this.$t('filter.month'), value: 'month', active: false},
-          {label: this.$t('filter.year'), value: 'year', active: false},
-          {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
-        ],
-        applicant: {
-          amountChart: {
-            columns: ['date', 'amount'],
-            rows: []
-          },
-          totalChart: {
-            columns: ['date', 'total'],
-            rows: [],
-          },
-          currentAmount: 0,
-          amountRate: 0,
-          amountResult: 0,
-          currentTotal: 0,
-          priceRate: 0,
-          priceResult: 0,
-          previousAmount: 0,
-          previousTotal: 0,
+    export default {
+        name: "CashHeroChart",
+        components: {
+            CashHeroOldClientChart,
+            CashHeroNewClientChart,
+            CashHeroLoanChart,
+            CashHeroApprovalRateChart,
+            CashHeroInvestChart,
+            CashHeroRejectedChart,
+            CashHeroClientChart,
+            CashHeroApplicantChart,
+            CashHeroChartItemApprovalRate,
+            CashHeroChartItem,
+            CashHeroBoxToolsAction,
+            CashHeroBlockRate
         },
-        client: {
-          amountChart: {
-            columns: ['date', 'amount'],
-            rows: [],
-          },
-          totalChart: {
-            columns: ['date', 'total'],
-            rows: [],
-          },
-          currentAmount: 0,
-          amountRate: 0,
-          amountResult: 0,
-          currentTotal: 0,
-          priceRate: 0,
-          priceResult: 0,
-          previousAmount: 0,
-          previousTotal: 0,
+        computed: {
+            ...mapState({
+                filters: state => state.dashboard.filters,
+                selectedFilter: state => state.dashboard.buttonGroupActive
+            })
         },
-        rejected: {
-          amountChart: {
-            columns: ['date', 'amount'],
-            rows: [],
-          },
-          totalChart: {
-            columns: ['date', 'total'],
-            rows: [],
-          },
-          currentAmount: 0,
-          amountRate: 0,
-          amountResult: 0,
-          currentTotal: 0,
-          priceRate: 0,
-          priceResult: 0,
-          previousAmount: 0,
-          previousTotal: 0,
-        },
-        invest: {
-          amountChart: {
-            columns: ['date', 'amount'],
-            rows: [],
-          },
-          totalChart: {
-            columns: ['date', 'total'],
-            rows: [],
-          },
-          currentAmount: 0,
-          amountRate: 0,
-          amountResult: 0,
-          currentTotal: 0,
-          priceRate: 0,
-          priceResult: 0,
-          previousAmount: 0,
-          previousTotal: 0,
-        },
-        approvedRate: {
-          columns: ['date', 'approvedRate'],
-          rows: [],
-          amountRate: 0,
-          amountResult: 0,
-          approvedRateNow: 0,
-          approvedRatePrev: 0
-        },
-        markPoint: {
-          data: [
-            {
-              name: 'max',
-              type: 'max'
+        watch: {
+            "$i18n.locale": function () {
+                this.$store.commit('dashboard/setFilters', [
+                    {label: this.$t('filter.day'), value: 'day', active: true},
+                    {label: this.$t('filter.week'), value: 'week', active: false},
+                    {label: this.$t('filter.month'), value: 'month', active: false},
+                    {label: this.$t('filter.year'), value: 'year', active: false},
+                    {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
+                ])
             }
-          ]
         },
-        chartSettings: {
-          axisSite: {right: ['amount']},
-          yAxisType: ['normal', 'normal'],
-          yAxisName: ['total', 'amount'],
-          yAxis: {gridIndex: 100000}
+        methods: {
+            onFilterData(filter) {
+                this.$store.commit('dashboard/changeButtonGroupActive', filter)
+            }
+        },
+        mounted() {
+            this.$store.dispatch('dashboard/setButtonGroupActive', {
+                label: this.$t('filter.day'),
+                value: 'day',
+                active: true
+            })
+            this.$store.commit('dashboard/setFilters', [
+                {label: this.$t('filter.day'), value: 'day', active: true},
+                {label: this.$t('filter.week'), value: 'week', active: false},
+                {label: this.$t('filter.month'), value: 'month', active: false},
+                {label: this.$t('filter.year'), value: 'year', active: false},
+                {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
+            ])
         }
-      }
-    },
-    watch: {
-      "$i18n.locale": function () {
-        this.filters = []
-        this.filters = [
-          {label: this.$t('filter.day'), value: 'day', active: true},
-          {label: this.$t('filter.week'), value: 'week', active: false},
-          {label: this.$t('filter.month'), value: 'month', active: false},
-          {label: this.$t('filter.year'), value: 'year', active: false},
-          {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
-        ]
-      }
-    },
-    methods: {
-      onFilterData(eachFilter) {
-        this.filters.forEach((item) => {
-          if (item.value === eachFilter.value) {
-            item.active = true
-          } else {
-            item.active = false
-          }
-        })
-      },
-      chartRecords(eachFilter) {
-        this.onFilterData(eachFilter)
-        this.$isLoading(true)
-        let self = this
-        self.$axios.post(process.env.VUE_APP_API + '/api/v1/report/chart-records', {
-          type: eachFilter.value
-        }).then((response) => {
-          if (response.data.code === 1) {
-            let result = response.data.data
-            self.applicant.amountChart.rows = result.applicant.chartData
-            self.applicant.totalChart.rows = result.applicant.chartData
-            self.applicant.currentAmount = result.applicant.currentAmount
-            self.applicant.currentTotal = result.applicant.currentTotal
-            self.applicant.previousAmount = result.applicant.previousAmount
-            self.applicant.previousTotal = result.applicant.previousTotal
-            self.applicant.amountRate = result.applicant.amountRate
-            self.applicant.amountResult = result.applicant.amountResult
-            self.applicant.priceRate = result.applicant.priceRate
-            self.applicant.priceResult = result.applicant.priceResult
-
-            self.client.amountChart.rows = result.client.chartData
-            self.client.totalChart.rows = result.client.chartData
-            self.client.currentAmount = result.client.currentAmount
-            self.client.currentTotal = result.client.currentTotal
-            self.client.previousAmount = result.client.previousAmount
-            self.client.previousTotal = result.client.previousTotal
-            self.client.amountRate = result.client.amountRate
-            self.client.amountResult = result.client.amountResult
-            self.client.priceRate = result.client.priceRate
-            self.client.priceResult = result.client.priceResult
-
-            self.rejected.amountChart.rows = result.rejected.chartData
-            self.rejected.totalChart.rows = result.rejected.chartData
-            self.rejected.currentAmount = result.rejected.currentAmount
-            self.rejected.currentTotal = result.rejected.currentTotal
-            self.rejected.previousTotal = result.rejected.previousTotal
-            self.rejected.previousAmount = result.rejected.previousAmount
-            self.rejected.amountRate = result.rejected.amountRate
-            self.rejected.amountResult = result.rejected.amountResult
-            self.rejected.priceRate = result.rejected.priceRate
-            self.rejected.priceResult = result.rejected.priceResult
-
-            self.invest.amountChart.rows = result.invest.chartData
-            self.invest.totalChart.rows = result.invest.chartData
-            self.invest.currentAmount = result.invest.currentAmount
-            self.invest.currentTotal = result.invest.currentTotal
-            self.invest.previousAmount = result.invest.previousAmount
-            self.invest.previousTotal = result.invest.previousTotal
-            self.invest.amountRate = result.invest.amountRate
-            self.invest.amountResult = result.invest.amountResult
-            self.invest.priceRate = result.invest.priceRate
-            self.invest.priceResult = result.invest.priceResult
-
-            self.approvedRate.rows = result.approvedRate.chartData
-            self.approvedRate.amountRate = result.approvedRate.amountRate
-            self.approvedRate.amountResult = result.approvedRate.amountResult
-            self.approvedRate.approvedRateNow = result.approvedRate.approvedRateNow
-            self.approvedRate.approvedRatePrev = result.approvedRate.approvedRatePrev
-          }
-          self.$isLoading(false)
-        })
-      }
-    },
-    mounted() {
-      this.chartRecords(this.filters[0])
     }
-  }
 </script>
 
 <style scoped></style>

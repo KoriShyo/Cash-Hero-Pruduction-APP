@@ -4,12 +4,7 @@
       <div class="box box-success">
         <div class="box-header with-border">
           <h3 class="box-title">{{ $t('label.compare') }}</h3>
-          <div class="box-tools pull-right">
-            <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-            </button>
-            <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i>
-            </button>
-          </div>
+          <cash-hero-box-tools-action/>
         </div>
         <div class="box-body">
           <div class="row">
@@ -168,26 +163,20 @@
                 <td>{{ $t('menu.applicant') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_pending.total - filterItems.borrows_pending.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_pending.amount - filterItems.borrows_pending.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_pending.amount) - parseFloat(filterItems.borrows_pending.amount) }}</td>
               </tr>
               <tr>
                 <td>{{ $t('menu.borrower') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_approved.total - filterItems.borrows_approved.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_approved.amount - filterItems.borrows_approved.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_approved.amount) - parseFloat(filterItems.borrows_approved.amount) }}</td>
               </tr>
 
               <tr>
                 <td>{{ $t('menu.rejected') }}</td>
                 <td>{{ secondFilter.filterItems.borrows_rejected.total - filterItems.borrows_rejected.total }}
                 </td>
-                <td>$ {{ secondFilter.filterItems.borrows_rejected.amount - filterItems.borrows_rejected.amount
-                  }}
-                </td>
+                <td>$ {{ parseFloat(secondFilter.filterItems.borrows_rejected.amount) - parseFloat(filterItems.borrows_rejected.amount) }}</td>
               </tr>
 
               <tr>
@@ -244,7 +233,7 @@
       fetchFilterRecords() {
         var start = this.$moment(this.filter.start).format('YYYY-MM-DD')
         var end = this.$moment(this.filter.end).format('YYYY-MM-DD')
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/filter-records', {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/filter-records', {
           start: start,
           end: end
         }).then((response) => {
@@ -256,7 +245,7 @@
       fetchSecondFilterRecords() {
         var start = this.$moment(this.secondFilter.filter.start).format('YYYY-MM-DD')
         var end = this.$moment(this.secondFilter.filter.end).format('YYYY-MM-DD')
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/filter-records', {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/filter-records', {
           start: start,
           end: end
         }).then((response) => {

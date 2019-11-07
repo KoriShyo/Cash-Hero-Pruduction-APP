@@ -29,6 +29,15 @@ export default {
         labelNotPaid() {
           return this.$t('label.notPaid')
         }
+      },
+      methods: {
+        clearEventHandlers(classNames) {
+          if (classNames.length > 0) {
+            classNames.map((className) => {
+              return $(document).off('click', className)
+            })
+          }
+        }
       }
     })
   }

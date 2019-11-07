@@ -51,14 +51,15 @@
                 <tr>
                   <th>{{ $t('table.actions') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.gender') }}</th>
                   <th>{{ $t('table.phone') }}</th>
                   <th>{{ $t('table.email') }}</th>
-                  <th>{{ $t('table.borrowerId') }}</th>
+                  <th>{{ $t('table.sourceData') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
-                  <th>{{ $t('table.loanTypeId') }}</th>
+                  <th>{{ $t('table.purposeLoan') }}</th>
                   <th>{{ $t('table.dateOfBirth') }}</th>
                   <th>{{ $t('table.address') }}</th>
                   <th>{{ $t('table.province') }}</th>
@@ -119,6 +120,13 @@
                         titleKey: 'table.approvedAt',
                         width: "8%"
                     },
+                    {
+                        data: 'borrower_id',
+                        name: 'borrower_id',
+                        title: this.$t('table.borrowerId'),
+                        titleKey: 'table.borrowerId',
+                        width: "8%"
+                    },
                     {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
                     {
                         data: 'gender',
@@ -130,10 +138,10 @@
                     {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
                     {data: 'email', name: 'email', title: this.$t('table.email'), titleKey: 'table.email', width: "8%"},
                     {
-                        data: 'borrower_id',
-                        name: 'borrower_id',
-                        title: this.$t('table.borrowerId'),
-                        titleKey: 'table.borrowerId',
+                        data: 'source_data',
+                        name: 'source_data',
+                        title: this.$t('table.sourceData'),
+                        titleKey: 'table.sourceData',
                         width: "8%"
                     },
                     {
@@ -244,8 +252,8 @@
                     {
                         data: 'loan_type.name',
                         name: 'loanType.name',
-                        title: this.$t('table.loanType'),
-                        titleKey: 'table.loanType',
+                        title: this.$t('table.purposeLoan'),
+                        titleKey: 'table.purposeLoan',
                         width: "8%"
                     },
                     {
@@ -317,13 +325,14 @@
             onClickDeleteRecord(recordId) {
                 var self = this
                 this.$swal({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                    title: this.$t('string.areYouSure?'),
+                    text: this.$t('string.youWillNotBeRevert'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: `Yes, I delete it!`
+                    confirmButtonText: this.$t('string.yesIDeleteIt!'),
+                    cancelButtonText: this.$t('string.cancel')
                 }).then((result) => {
                     if (result.value) {
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
@@ -332,9 +341,9 @@
                                     self.oTable.draw(true)
                                 }
                                 self.$swal.fire(
-                                    `${status} Applicant Request!`,
-                                    response.data.message,
-                                    response.data.code === 1 ? 'success' : 'error'
+                                    this.$t('string.deleted'),
+                                    this.$t('string.theRequestHaveBeenProceeded'),
+                                    'success'
                                 )
                             })
                     }
@@ -348,6 +357,7 @@
                     serverSide: true,
                     scrollX: true,
                     scrollCollapse: true,
+                    pageLength: 100,
                     ajax: {
                         method: 'POST',
                         url: process.env.VUE_APP_API + '/api/v1/borrows',
@@ -361,15 +371,54 @@
                     },
                     columns: self.columns,
                     order: [
-                        [2, 'asc']
+                        [2, 'desc']
                     ],
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
                     }
                 })
             },
+            updateToLoandisk(id) {
+                var self = this
+                this.$swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You want to update client to Loandisk system.',
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, I am sure!'
+                }).then((result) => {
+                    if (result.value) {
+                        this.$isLoading(true)
+                        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', {id: id})
+                            .then((response) => {
+                                if (response.data.code === 1) {
+                                    self.oTable.draw(true)
+                                }
+                                self.$swal.fire(
+                                    'Update to Loandisk',
+                                    response.data.message,
+                                    response.data.code === 1 ? 'success' : 'error'
+                                )
+                            }).finally((response) => {
+                            this.$isLoading(false)
+                        })
+                    }
+                })
+            },
             setButtonAction() {
+                this.clearEventHandlers([
+                    '.borrow-delete',
+                    '.borrow-show',
+                    '.borrow-edit',
+                    '.borrow-new-loan',
+                    '.borrow-update-to-loandisk'
+                ])
                 let self = this
+                $(document).on('click', '.borrow-update-to-loandisk', function (e) {
+                    self.updateToLoandisk($(this).attr('data-borrow'))
+                })
                 $(document).on('click', '.borrow-delete', function (e) {
                     e.preventDefault()
                     self.onClickDeleteRecord($(this).attr('data-borrow'))
