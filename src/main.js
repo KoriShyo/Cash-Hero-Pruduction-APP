@@ -9,15 +9,24 @@ import store from './store/store'
 // import './registerServiceWorker'
 import Meta from 'vue-meta'
 import {i18n} from './locale'
-import loading from './plugins/loading/index'
+import loading from 'vuejs-loading-screen'
 import VueToastr from '@deveodk/vue-toastr'
 import VueSweetalert2 from 'vue-sweetalert2'
+import VCharts from 'v-charts'
+import cashhero from './plugins/cashhero'
+import HighchartsVue from 'highcharts-vue'
+import vueNumeralFilterInstaller from 'vue-numeral-filter'
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
 Vue.use(Meta)
 Vue.use(loading)
 Vue.use(VueSweetalert2)
+Vue.use(VCharts)
+Vue.use(cashhero)
+Vue.use(HighchartsVue)
+Vue.use(vueNumeralFilterInstaller, { locale: 'en-gb' })
+
 
 // vue moment js
 const moment = require('moment')
@@ -28,7 +37,7 @@ Vue.use(require('vue-moment'), {
 Vue.use(VueToastr, {
   defaultPosition: 'toast-top-right',
   defaultType: 'info',
-  defaultTimeout: 1000
+  defaultTimeout: 6000
 })
 
 // Add a request interceptor
@@ -47,11 +56,18 @@ axios.interceptors.response.use(function (response) {
 }, function (error) {
   // Do something with response error
   if (error.response.status === 401) {
-    localStorage.removeItem('token')
-    router.push({name: 'Login'})
+    localStorage.clear()
+    router.push({path: ''})
+    store.commit('auth/setExpiredSession', true)
   }
   return Promise.reject(error)
 })
+
+let token = localStorage.getItem('token')
+if (token != null) {
+  axios.defaults.headers.common['Authorization'] = token
+  axios.defaults.headers.common['Accept'] = 'application/json'
+}
 
 new Vue({
   router,

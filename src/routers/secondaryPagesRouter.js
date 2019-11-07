@@ -13,10 +13,10 @@ export const secondaryPagesRouter = {
       name: 'Login',
       component: Login
     },
-    {
-      path: 'register',
-      name: 'Register',
-      component: Register
-    }
+    // {
+    //   path: 'register',
+    //   name: 'Register',
+    //   component: Register
+    // }
   ]
 }

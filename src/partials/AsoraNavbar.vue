@@ -9,70 +9,58 @@
         </div>
         <div class="pull-left info">
           <p>{{ currentUser.name }}</p>
-          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{ currentUser.state.name }}</a>
+          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{
+            currentUser.state.name }}</a>
         </div>
       </div>
-      <!-- search form -->
-      <form action="javascript:void(0)" method="get" class="sidebar-form">
-        <div class="input-group">
-          <input type="text"
-                 name="q"
-                 class="form-control"
-                 :placeholder="$t('label.search')">
-          <span class="input-group-btn">
-                <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
-                </button>
-              </span>
-        </div>
-      </form>
-      <!-- /.search form -->
       <!-- sidebar menu: : style can be found in sidebar.less -->
       <ul class="sidebar-menu tree" data-widget="tree">
-        <li class="header">{{ $t('label.mainNavigation') }}</li>
+        <li class="header">{{ $t('label.mainFeatures') }}</li>
         <li :class="$route.name === 'Dashboard' ? 'active' : ''">
           <router-link :to="{name: 'Dashboard'}">
-            <i class="fa fa-dashboard"></i> <span>{{ $t('menu.dashboard') }}</span>
+            <i class="fa fa-home"></i> <span>{{ $t('menu.dashboard') }}</span>
           </router-link>
         </li>
-        <li class="header">{{ $t('label.mainFeatures') }}</li>
-        <li :class="$route.path.includes('applicant') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'applicant' ? 'active' : ''">
           <router-link to="/admin/borrow/applicant">
-            <i class="fa fa-users"></i> <span>{{ $t('menu.applicant') }}</span>
+            <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('draft') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'draft' ? 'active' : ''">
           <router-link to="/admin/borrow/draft">
-            <i class="fa fa-bullseye"></i> <span>{{ $t('menu.draft') }}</span>
+            <i class="fa fa-pencil-square-o"></i> <span>{{ $t('menu.draft') }}</span>
           </router-link>
         </li>
-        <li :class="$route.name === 'Borrower' ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'client' ? 'active' : ''">
           <router-link to="/admin/borrow/borrower">
-            <i class="fa fa-address-book"></i> <span>{{ $t('menu.borrower') }}</span>
+            <i class="fa fa-user"></i> <span>{{ $t('menu.borrower') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('rejected') ? 'active' : ''">
           <router-link to="/admin/borrow/rejected">
-            <i class="fa fa-window-close-o"></i> <span>{{ $t('menu.rejected') }}</span>
+            <i class="fa fa-ban"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
-        <li :class="$route.path.includes('pay-day-loan') ? 'active' : ''">
-          <router-link to="/admin/loan/pay-day-loan">
-            <i class="fa fa-leaf"></i> <span>{{ $t('menu.payDayLoan') }}</span>
-          </router-link>
-        </li>
-        <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
-          <router-link to="/admin/loan/personal-loan">
-            <i class="fa fa-leaf"></i> <span>{{ $t('menu.personalLoan') }}</span>
-          </router-link>
-        </li>
-        <li :class="$route.path.includes('trash') ? 'active' : ''">
+        <li :class="$route.meta !== null && $route.meta.groups === 'trash' ? 'active' : ''">
           <router-link to="/admin/borrow/trash">
             <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
           </router-link>
         </li>
+        <li class="header">{{ $t('label.loan') }}</li>
+        <li :class="$route.path.includes('pay-day-loan') ? 'active' : ''">
+          <router-link to="/admin/loan/pay-day-loan">
+            <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.payDayLoan') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
+          <router-link to="/admin/loan/personal-loan">
+            <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.personalLoan') }}</span>
+          </router-link>
+        </li>
+        <li class="header">{{ $t('label.investAndReferral') }}</li>
         <li :class="$route.path.includes('invest') ? 'active' : ''">
           <router-link to="/admin/invest">
-            <i class="fa fa-vcard-o"></i> <span>{{ $t('menu.invest') }}</span>
+            <i class="fa fa-bank"></i> <span>{{ $t('menu.invest') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('referral') ? 'active' : ''">
@@ -91,6 +79,16 @@
             <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('membership') ? 'active' : ''">
+          <router-link to="/admin/membership">
+            <i class="fa fa-id-card-o" aria-hidden="true"></i> <span>{{ $t('menu.membership') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('profile-scoring') ? 'active' : ''">
+          <router-link to="/admin/profile-scoring">
+            <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
+          </router-link>
+        </li>
       </ul>
     </section>
     <!-- /.sidebar -->
@@ -98,19 +96,19 @@
 </template>
 
 <script>
-  import { mapGetters } from 'vuex'
+    import {mapGetters} from 'vuex'
 
-  export default {
-    name: 'AsoradevSlider',
-    data () {
-      return {
-        apiUrl: process.env.VUE_APP_API
-      }
-    },
-    computed: {
-      ...mapGetters([
-        'currentUser'
-      ])
+    export default {
+        name: 'AsoradevSlider',
+        data() {
+            return {
+                apiUrl: process.env.VUE_APP_API
+            }
+        },
+        computed: {
+            ...mapGetters([
+                'currentUser'
+            ])
+        }
     }
-  }
 </script>

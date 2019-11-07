@@ -17,6 +17,67 @@ body {
   font-family: "fontAwesome" !important;
 }
 
-.table{
-  padding-bottom: 15px !important;
+/*Datatable custome style*/
+/*.table{*/
+/*  padding-bottom: 15px !important;*/
+/*}*/
+
+.dataTables_scrollBody {
+  padding-bottom: 30px !important;
+}
+
+div.dataTables_info {
+  padding-top: 25px !important;
+}
+
+div.dataTables_paginate {
+  padding-top: 15px;
+}
+
+.dataTable > tbody > tr > td,
+.dataTable > thead > tr > th
+{
+  white-space: nowrap;
+  height: 28px;
+  vertical-align: middle;
+}
+
+.dataTables_row_up {
+  position: relative;
+  z-index: 1;
+}
+
+@media screen and (max-width: 991px) {
+  .dataTables_wrapper > .row:first-child
+  {
+    display: none !important;
+  }
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media (max-width: 767px) {
+  .d-sm-none {
+    display: none;
+  }
+  .d-sm-block {
+    display: block;
+  }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media (min-width: 768px) {
+  .d-md-none {
+    display: none;
+  }
+  .d-md-block {
+    display: block;
+  }
+}
+
+.swal2-popup {
+  font-size: 1.6rem !important;
+}
+
+.tooltip {
+  position: fixed;
 }
