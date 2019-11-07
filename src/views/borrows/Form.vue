@@ -18,18 +18,35 @@
           </div>
           <div class="box-body">
             <div class="form-group row">
-              <div
-                :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
-                <label class="required">{{ $t('fields.name') }}</label>
-                <input type="text"
-                       :disabled="disabled"
-                       v-model="borrow.name"
-                       :placeholder="$t('fields.name')"
-                       class="form-control"/>
-                <span class="label-error"
-                      v-if="validations !== null && validations.hasOwnProperty('name')">
-                  {{  validations['name'][0] }}
-                </span>
+              <div class="col-md-6">
+                <div class="row">
+                  <div
+                    :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
+                    <label class="required">First name</label>
+                    <input type="text"
+                           :disabled="disabled"
+                           v-model="borrow.name"
+                           placeholder="First name"
+                           class="form-control"/>
+                      <span class="label-error"
+                            v-if="validations !== null && validations.hasOwnProperty('name')">
+                        {{  validations['name'][0] }}
+                      </span>
+                  </div>
+                  <div
+                    :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('last_name') ? 'has-error' : '')">
+                    <label class="required">Last name</label>
+                    <input type="text"
+                           :disabled="disabled"
+                           v-model="borrow.last_name"
+                           placeholder="Last name"
+                           class="form-control"/>
+                      <span class="label-error"
+                            v-if="validations !== null && validations.hasOwnProperty('last_name')">
+                        {{  validations['last_name'][0] }}
+                      </span>
+                  </div>
+                </div>
               </div>
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('phone') ? 'has-error' : '')">
