@@ -20,9 +20,19 @@
                                      :title="$t('label.applicant')"/>
         </div>
         <div class="col-md-6">
-          <cash-hero-client-chart :first-label="$t('label.$Approved')"
-                                  :second-label="$t('label.client')"
-                                  :title="$t('label.client')"/>
+          <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
+                                  :second-label="$t('label.newClient')"
+                                  :title="$t('label.newClient')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-old-client-chart :first-label="$t('label.$oldClient')"
+                                  :second-label="$t('label.oldClient')"
+                                  :title="$t('label.oldClient')"/>
+        </div>
+        <div class="col-md-6">
+          <cash-hero-loan-chart :first-label="$t('label.$Loan')"
+                                  :second-label="$t('label.loan')"
+                                  :title="$t('label.loan')"/>
         </div>
         <div class="col-md-6">
           <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
@@ -53,10 +63,16 @@
     import CashHeroRejectedChart from "./charts/CashHeroRejectedChart";
     import CashHeroInvestChart from "./charts/CashHeroInvestChart";
     import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart";
+    import CashHeroLoanChart from "./charts/CashHeroLoanChart";
+    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart";
+    import CashHeroOldClientChart from "./charts/CashHeroOldClientChart";
 
     export default {
         name: "CashHeroChart",
         components: {
+            CashHeroOldClientChart,
+            CashHeroNewClientChart,
+            CashHeroLoanChart,
             CashHeroApprovalRateChart,
             CashHeroInvestChart,
             CashHeroRejectedChart,
