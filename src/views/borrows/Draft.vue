@@ -391,14 +391,14 @@
             revertToApplicant(recordId) {
                 var self = this
                 this.$swal.fire({
-                    title: this.$t('string.areYouSure?'),
-                    text: this.$t('string.youWillNotBeRevert'),
+                    title: "Move As Application",
+                    text: "You want to move the client?",
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: this.$t('string.yesIDeleteIt!'),
-                    cancelButtonText: this.$t('string.cancel')
+                    confirmButtonText: "Yes, I want it",
+                    cancelButtonText: "No"
                 }).then((result) => {
                     if (result.value) {
                         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
