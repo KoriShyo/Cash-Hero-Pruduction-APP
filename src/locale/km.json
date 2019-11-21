@@ -58,6 +58,7 @@
     "estPaybackDate": "កាលបរិច្ឆេទថ្ងៃសងត្រលប់",
     "facebookLink": "តណរភ្ជាប់ Facebook",
     "facebookName": "តំណឈ្មោះគណនីក្នុង Facebook",
+    "firstName": "គោត្តនាម",
     "gender": "ភេទ",
     "graduateYear": "ឆ្នាំបញ្ចប់ការសិក្សា",
     "grossMonthlyIncome": "ប្រាក់ចំណូលប្រចាំខែ",
@@ -69,6 +70,7 @@
     "investType": "ប្រភេទនៃអ្នកវិនិយោគ",
     "isRepeatBorrower": "តើអ្នកខ្ចីម្តងទៀត?",
     "khmerName": "ឈ្មោះជាភាសាខ្មែរ",
+    "lastName": "នាមខ្លួន",
     "lateFee": "ថ្លៃយឺត",
     "loanPurpose": "គោលបំណងនៃកម្ចី",
     "loanType": "ប្រភេទកម្ចី",
@@ -106,7 +108,6 @@
     "startMonth": "ចាប់ពីចំនួនខែ",
     "streetNumber": "ផ្លូវលេខ",
     "studyMajor": "ជំនាញសិក្សា",
-    "type": "ប្រភេទកម្ចី",
     "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ",
     "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ"
   },
@@ -118,8 +119,8 @@
     "year": "ឆ្នាំ"
   },
   "gender": {
-    "female": "ប្រុស",
-    "male": "ស្រី"
+    "female": "ស្រី",
+    "male": "ប្រុស"
   },
   "grossMonthlyIncome": {
     "1501-2500 USD": "1501-2500  ដុល្លា",
@@ -214,6 +215,7 @@
     "bankInformation": "ព័ត៌មានអំពីធនាគារ",
     "borrowerInformation": "ព័ត៌មានអំពីអ្នកខ្ចី",
     "employeeInformation": "ព័ត៌មានអំពីបុគ្គលិក",
+    "loanInformation": "ព័ត៌មានប្រាក់កម្ចី",
     "relativeInformation": "ព័ត៌មានអំពីសាច់ញាតិ",
     "socialNetwork": "ព័ត៌មានអំពីបណ្តាញសង្គម"
   },
@@ -408,17 +410,18 @@
     "deleted": "បានលុប",
     "login": "ចូលប្រព័ន្ធ",
     "moved": "បានធ្វើការផ្លាស់ប្តូរ",
-    "newLoan": "New loan",
+    "newLoan": "បង្កើតកម្ជីថ្មី",
+    "noRecords": "មិនទិន្នន័យឡើយ។",
     "percentage": "ភាគរយ",
     "scoreDescription": "តារាងវាយតម្លៃនៃពិន្ទុ",
     "success": "ជោគជ័យ",
     "theRequestHaveBeenProceeded": "សំណ្នើរបស់អ្នកត្រូវបានអនុវត្តដោយជោគជ័យ",
-    "theRequestHaveBeenProcessed": "The request have been processed",
+    "theRequestHaveBeenProcessed": "សំណ្នើរបស់អ្នកត្រូវបានអនុវត្តដោយជោគជ័យ",
     "yesIDeleteIt!": "បាទ/ចាស​ យល់ព្រមលុប",
     "youWillNotBeRevert": "លោកអ្នកមិនអាចត្រលប់ក្រោយនៅសំណ្នើរនេះបានឡើយ។"
   },
   "strings": {
-    "register": "Register"
+    "register": "ចុះឈ្មោះ"
   },
   "table": {
     "actPaybackAmount": "ចំនួនទឹកប្រាក់សងត្រលប់វិញ",
