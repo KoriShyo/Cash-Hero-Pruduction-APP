@@ -109,8 +109,9 @@
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('last_name') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.lastName') }}</label>
                 <input type="text"
+                       v-model="borrow.last_name"
                        :disabled="disabled"
-                       :placeholder="$t('fields.firstName')"
+                       :placeholder="$t('fields.lastName')"
                        class="form-control"/>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('last_name')">
