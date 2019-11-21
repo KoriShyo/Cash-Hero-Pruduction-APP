@@ -24,7 +24,7 @@
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.amount') }}</label>
                 <input type="number"
-                       :disabled="loan.status === 'Pending' ? false : true"
+                       :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
                        v-model="loan.amount"
                        :placeholder="$t('fields.amount')"
                        class="form-control"/>
@@ -37,7 +37,7 @@
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('duration') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.duration') }}</label>
                 <input type="number"
-                       :disabled="loan.status === 'Pending' ? false : true"
+                       :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
                        v-model="loan.duration"
                        :placeholder="$t('fields.duration')"
                        class="form-control"/>
@@ -52,7 +52,7 @@
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.loanType') }}</label>
                 <select class="form-control"
-                        :disabled="loan.status === 'Pending' ? false : true"
+                        :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
                         v-model="loan.loan_type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
@@ -66,7 +66,7 @@
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.loanPurpose') }}</label>
                 <select class="form-control"
-                        :disabled="loan.status === 'Pending' ? false : true"
+                        :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
                         v-model="loan.purpose_loan">
                   <optgroup v-if="loanTypes !== null"
                             :label="loanType.name"
@@ -179,7 +179,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gender') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.gender') }}</label>
-                <select class="form-control" v-model="borrow.gender">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.gender">
                   <option v-for="(gender, key) in genders"
                           :key="key"
                           :value="gender.value">
@@ -194,7 +196,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('marital_status') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.maritalStatus') }}</label>
-                <select class="form-control" v-model="borrow.marital_status">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.marital_status">
                   <option v-for="(marital_status, key) in maritalStatuses" :value="marital_status.value">
                     {{ marital_status.label }}
                   </option>
@@ -237,6 +241,7 @@
                 <label class="required">{{ $t('fields.province') }}</label>
                 <template v-if="$i18n.locale === 'km'">
                   <select class="form-control"
+                          :disabled="disabled"
                           @change="getProvinces"
                           v-model="borrow.province">
                     <option v-for="(province, key) in provinces"
@@ -248,6 +253,7 @@
                 </template>
                 <template v-else>
                   <select class="form-control"
+                          :disabled="disabled"
                           @change="getDistricts"
                           v-model="borrow.province">
                     <option v-for="(province, key) in provinces"
@@ -267,6 +273,7 @@
                 <label class="required">{{ $t('fields.district') }}</label>
                 <template v-if="$i18n.locale === 'km'">
                   <select class="form-control"
+                          :disabled="disabled"
                           @change="getCommunes"
                           v-model="borrow.district">
                     <option v-for="(district, key) in districts"
@@ -278,6 +285,7 @@
                 </template>
                 <template v-else>
                   <select class="form-control"
+                          :disabled="disabled"
                           @change="getCommunes"
                           v-model="borrow.district">
                     <option v-for="(district, key) in districts"
@@ -299,6 +307,7 @@
                 <label class="required">{{ $t('fields.commune') }}</label>
                 <template v-if="$i18n.locale === 'km'">
                   <select class="form-control"
+                          :disabled="disabled"
                           v-model="borrow.commune">
                     <option v-for="(commune, key) in communes"
                             :key="key"
@@ -309,6 +318,7 @@
                 </template>
                 <template v-else>
                   <select class="form-control"
+                          :disabled="disabled"
                           v-model="borrow.commune">
                     <option v-for="(commune, key) in communes"
                             :key="key"
@@ -325,13 +335,16 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('how_long_have_been_living_there') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.howLongHaveBeenLivingThere') }}?</label>
-                <select class="form-control" v-model="borrow.how_long_have_been_living_there">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.how_long_have_been_living_there">
                   <option selected disabled>{{ $t('fields.howLongHaveBeenLivingThere') }}</option>
                   <option v-for="(living, key) in livings" :value="living.value">{{ living.label }}</option>
                 </select>
                 <template v-if="borrow.how_long_have_been_living_there === 'other'">
                   <div class="margin-bottom"></div>
                   <input type="text"
+                         :disabled="disabled"
                          class="form-control"
                          :placeholder="$t('label.other')"
                          v-model="borrow.lived_other"/>
@@ -378,7 +391,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('graduate_year') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.graduateYear') }}</label>
-                <select class="form-control" v-model="borrow.graduate_year">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.graduate_year">
                   <option selected disabled>{{ $t('fields.graduateYear') }}</option>
                   <option v-for="(year, key) in graduateYears"
                           :value="year">{{ year }}
@@ -392,13 +407,16 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('study_major') ? 'has-error' : '')">
                 <label class="">{{ $t('fields.studyMajor') }}</label>
-                <select class="form-control" v-model="borrow.study_major">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.study_major">
                   <option selected disabled>{{ $t('fields.studyMajor') }}</option>
                   <option v-for="(major, key) in majors" :key="key" :value="major.value">{{ major.label }}</option>
                 </select>
                 <template v-if="borrow.study_major === 'other'">
                   <div class="margin-bottom"></div>
                   <input type="text"
+                         :disabled="disabled"
                          class="form-control"
                          :placeholder="$t('label.other')"
                          v-model="borrow.study_major_other"/>
@@ -413,7 +431,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('source_of_information') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.howDidYouHearAboutUs?') }}</label>
-                <select v-model="borrow.source_of_information" class="form-control">
+                <select v-model="borrow.source_of_information"
+                        :disabled="disabled"
+                        class="form-control">
                   <option v-for="(source, key) in sourceInformation"
                           :placeholder="$t('fields.howDidYouHearAboutUs?')"
                           :value="source.value">{{ source.label }}
@@ -434,7 +454,9 @@
               </div>
               <div class="col-md-6 form-group">
                 <label>{{ $t('fields.membership') }}</label>
-                <select class="form-control" v-model="borrow.membership">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.membership">
                   <option value="null" selected disabled>{{ $t('string.chooseMembership') }}</option>
                   <template v-if="memberships.length">
                     <option v-for="(item, key) in memberships"
@@ -457,7 +479,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('occupation') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.occupation') }}</label>
-                <select class="form-control" v-model="borrow.occupation">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.occupation">
                   <option selected disabled>{{ $t('fields.occupation') }}</option>
                   <option v-for="(occupation, key) in occupations"
                           :key="key"
@@ -467,6 +491,7 @@
                 <template v-if="borrow.occupation === 'other'">
                   <div class="margin-bottom"></div>
                   <input type="text"
+                         :disabled="disabled"
                          class="form-control"
                          :placeholder="$t('label.other')"
                          v-model="borrow.occupation_other"/>
@@ -494,7 +519,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('gross_monthly_income') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.grossMonthlyIncome') }}</label>
-                <select v-model="borrow.gross_monthly_income" class="form-control">
+                <select v-model="borrow.gross_monthly_income"
+                        :disabled="disabled"
+                        class="form-control">
                   <option v-for="(income, key) in grossMonthlyIncomes"
                           :key="key"
                           :value="income.value">{{ income.label }}
@@ -536,7 +563,9 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('company_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.companyType') }}</label>
-                <select class="form-control" v-model="borrow.company_type">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.company_type">
                   <option selected disabled>{{ $t('fields.companyType') }}</option>
                   <option v-for="(companyType, key) in companyTypes"
                           :key="key"
@@ -547,6 +576,7 @@
                 <template v-if="borrow.company_type === 'other'">
                   <div class="margin-bottom"></div>
                   <input type="text"
+                         :disabled="disabled"
                          class="form-control"
                          v-model="borrow.company_type_other"
                          :placeholder="$t('label.other')"/>
@@ -597,12 +627,15 @@
               <div
                 :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('relative_type') ? 'has-error' : '')">
                 <label class="required">{{ $t('fields.relativeType') }}</label>
-                <select class="form-control" v-model="borrow.relative_type">
+                <select class="form-control"
+                        :disabled="disabled"
+                        v-model="borrow.relative_type">
                   <option v-for="(relative, key) in relatives" :value="relative.value">{{ relative.label}}</option>
                 </select>
                 <template v-if="borrow.relative_type === 'other'">
                   <div class="margin-bottom"></div>
                   <input type="text"
+                         :disabled="disabled"
                          class="form-control"
                          :placeholder="$t('label.relativeType')"
                          v-model="borrow.relative_type_other"/>
