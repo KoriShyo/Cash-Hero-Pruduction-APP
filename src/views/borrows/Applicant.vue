@@ -123,8 +123,8 @@
                         title: this.$t('table.actions'), width: '8%'
                     },
                     {
-                        data: 'created_at',
-                        name: 'created_at',
+                        data: 'updated_at',
+                        name: 'updated_at',
                         searchable: false,
                         titleKey: 'table.createdAt',
                         title: this.$t('table.createdAt'), width: '8%'
