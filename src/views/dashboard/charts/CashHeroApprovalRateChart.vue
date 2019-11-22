@@ -32,7 +32,13 @@
                       <td>
                         <template v-if="currentRate > preventRate">
                           <span class="description-percentage text-green">
-                            <i class="fa fa-caret-up"></i> {{(((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                            <i class="fa fa-caret-up"></i>
+                            <template v-if="preventRate > 0">
+                              {{(((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                            </template>
+                            <template v-else>
+                              {{ currentRate * 100 }}%
+                            </template>
                           </span>
                         </template>
                         <template v-else-if="currentRate === preventRate">
@@ -42,7 +48,13 @@
                         </template>
                         <template v-else>
                           <span class="description-percentage text-red">
-                            <i class="fa fa-caret-down"></i> {{((-1) * ((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                            <i class="fa fa-caret-down"></i>
+                            <template v-if="preventRate > 0">
+                              {{((-1) * ((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                            </template>
+                            <template v-else>
+                              {{ currentRate * 100 }}%
+                            </template>
                           </span>
                         </template>
                       </td>
