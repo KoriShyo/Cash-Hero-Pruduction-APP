@@ -9,7 +9,7 @@
         <div class="box-body">
           <div class="row">
             <template v-if="preventRate !== null && currentRate !== null">
-              <div class="col-xs-12" >
+              <div class="col-xs-12">
                 <div class="table-responsive">
                   <table class="table table-hover table-bordered">
                     <thead>
@@ -24,15 +24,15 @@
                     <tr>
                       <td>{{ $t('string.approvalRate') }}</td>
                       <td>
-                        <p class="text-number">{{ currentRate | percentage }}</p>
+                        <p class="text-number">{{ currentRate }}%</p>
                       </td>
                       <td>
-                        <p class="text-number">{{ preventRate | percentage }}</p>
+                        <p class="text-number">{{ preventRate }}%</p>
                       </td>
                       <td>
                         <template v-if="currentRate > preventRate">
                           <span class="description-percentage text-green">
-                            <i class="fa fa-caret-up"></i> {{ (preventRate/currentRate) * 100 | percentage }}
+                            <i class="fa fa-caret-up"></i> {{((currentRate/(currentRate-preventRate)) * 100).toFixed(2) }}%
                           </span>
                         </template>
                         <template v-else-if="currentRate === preventRate">
@@ -42,7 +42,7 @@
                         </template>
                         <template v-else>
                           <span class="description-percentage text-red">
-                            <i class="fa fa-caret-down"></i> {{ (100 - ((currentRate/preventRate) * 100)) | percentage }}
+                            <i class="fa fa-caret-down"></i> {{((currentRate/(currentRate-preventRate)) * 100).toFixed(2) }}%
                           </span>
                         </template>
                       </td>
