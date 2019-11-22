@@ -84,8 +84,8 @@
                         title: this.$t('table.action')
                     },
                     {
-                        data: 'start',
-                        name: 'start',
+                        data: 'approved_at',
+                        name: 'approved_at',
                         searchable: false,
                         orderable: false,
                         width: "8%",
