@@ -42,7 +42,7 @@
                         </template>
                         <template v-else>
                           <span class="description-percentage text-red">
-                            <i class="fa fa-caret-down"></i> {{((preventRate/(currentRate-preventRate)) * 100).toFixed(2) }}%
+                            <i class="fa fa-caret-down"></i> {{((-1) * (preventRate/(currentRate-preventRate)) * 100).toFixed(2) }}%
                           </span>
                         </template>
                       </td>
