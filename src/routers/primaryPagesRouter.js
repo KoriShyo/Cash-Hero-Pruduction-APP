@@ -43,6 +43,7 @@ import PersonalLoanInterestRateCreate from './../views/personalLoanInterestRate/
 import LoanLayout from './../views/loan/Index'
 import PayDayLoanList from './../views/loan/PayDayLoanList'
 import PersonalLoanList from './../views/loan/PersonalLoanList'
+import UnknownLoanTypeList from './../views/loan/UnknownLoanTypeList'
 // user
 import UserLayout from '../views/users/Layout'
 import UserIndex from '../views/users/Index'
@@ -154,6 +155,11 @@ export const pagesRouter = {
           path: 'personal-loan',
           name: 'PersonalLoanList',
           component: PersonalLoanList
+        },
+        {
+          path: 'unknown-loan-type',
+          name: 'UnknownLoanType',
+          component: UnknownLoanTypeList
         }
       ]
     },
