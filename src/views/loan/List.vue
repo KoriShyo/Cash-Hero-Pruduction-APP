@@ -217,10 +217,39 @@
                         }).then((response) => {
                             if (response.data.code === 1) {
                                 self.refreshDataTable()
-                                self.$isLoading(false)
+                                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
                             }
                         })
                     }
+                }).finally((response) => {
+                    this.$isLoading(false)
+                })
+            },
+            updateUnknownLoanType(uuid, loan_type) {
+                var self = this
+                this.$swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You won\'t be able to revert this!',
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: `Update`
+                }).then((result) => {
+                    if (result.value) {
+                        self.$isLoading(true)
+                        self.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/update-unknown-loan-type', {
+                            uuid: uuid,
+                            loan_type: loan_type
+                        }).then((response) => {
+                            if (response.data.code === 1) {
+                                self.refreshDataTable()
+                                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+                            }
+                        })
+                    }
+                }).finally((response) => {
+                    this.$isLoading(false)
                 })
             },
             dataTable() {
@@ -258,11 +287,23 @@
                     '.edit',
                     '.showLoan',
                     '.revert',
+                    '.payday',
+                    '.personal',
+                    '.delete',
                 ])
                 let self = this
                 $(document).on('click', '.refund', function () {
                     let id = $(this).attr('data-loan')
                     self.refundOrRevert(id, 'refund')
+                })
+                $(document).on('click', '.payday', function () {
+                    self.updateUnknownLoanType($(this).attr('data-loan'), 'Payday')
+                })
+                $(document).on('click', '.personal', function () {
+                    self.updateUnknownLoanType($(this).attr('data-loan'), 'Personal')
+                })
+                $(document).on('click', '.delete', function () {
+                    self.updateUnknownLoanType($(this).attr('data-loan'), 'delete')
                 })
                 $(document).on('click', '.view-client', function (e) {
                     e.preventDefault()

@@ -205,6 +205,7 @@
     "totalRecords": "ចំនួនសរុប",
     "totalRecordsDifferences": "គំលាតសរុបនៃទិន្នន័យ",
     "types": "ប្រភេទ",
+    "unknownLoanType": "បញ្ជីមិនដឹងប្រភេទប្រាក់កម្ជី",
     "uploadNewPhotoHoldingTheNationalId": "សូមអាប់ឡូនរូបសែហ្វីជាប់ជាមួយអត្តសញ្ញាប័ណ្ណ",
     "uploadNewPhotoNationalIdCard": "សូមអាប់ឡូនរូបអត្តសញ្ញាប័ណ្ណ",
     "uploadYourAvatar": "សូមមេត្តាបញ្ជូលរូបតំណាងថ្មី",
@@ -316,7 +317,8 @@
     "profileScoring": "បញ្ជីវាយតម្លៃតាមពិន្ទុ",
     "referral": "បញ្ជីអ្នកណែនាំ",
     "rejected": "បញ្ជីឈ្មោះអ្នកត្រូវបដិសេធ",
-    "trash": "បញ្ជីឈ្មោះដែលបានលុប"
+    "trash": "បញ្ជីឈ្មោះដែលបានលុប",
+    "unknownLoanType": "បញ្ជីមិនដឹងប្រភេទប្រាក់កម្ជី"
   },
   "occupations": {
     "accountant": "គណនេយ្យករ",
@@ -411,7 +413,6 @@
     "login": "ចូលប្រព័ន្ធ",
     "moved": "បានធ្វើការផ្លាស់ប្តូរ",
     "newLoan": "បង្កើតកម្ជីថ្មី",
-    "noRecords": "មិនទិន្នន័យឡើយ។",
     "percentage": "ភាគរយ",
     "scoreDescription": "តារាងវាយតម្លៃនៃពិន្ទុ",
     "success": "ជោគជ័យ",

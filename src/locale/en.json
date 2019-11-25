@@ -205,6 +205,7 @@
     "totalRecords": "Total records",
     "totalRecordsDifferences": "Total records differences",
     "types": "Types",
+    "unknownLoanType": "Unknown loan type",
     "uploadNewPhotoHoldingTheNationalId": "Upload New Photo Holding the National ID",
     "uploadNewPhotoNationalIdCard": "Upload New Photo National ID card",
     "uploadYourAvatar": "Upload your avatar",
@@ -316,7 +317,8 @@
     "profileScoring": "Profile Scoring",
     "referral": "Referral",
     "rejected": "Rejected",
-    "trash": "Trash"
+    "trash": "Trash",
+    "unknownLoanType": "Unknown loan type"
   },
   "occupations": {
     "accountant": "Accountant",
@@ -411,7 +413,6 @@
     "login": "Login",
     "moved": "Moved",
     "newLoan": "New loan",
-    "noRecords": "No records",
     "percentage": "Percentage",
     "scoreDescription": "Score description",
     "success": "Success",

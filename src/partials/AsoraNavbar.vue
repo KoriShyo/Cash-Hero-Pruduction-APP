@@ -57,6 +57,11 @@
             <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.personalLoan') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('unknown-loan-type') ? 'active' : ''">
+          <router-link to="/admin/loan/unknown-loan-type">
+            <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.unknownLoanType') }}</span>
+          </router-link>
+        </li>
         <li class="header">{{ $t('label.investAndReferral') }}</li>
         <li :class="$route.path.includes('invest') ? 'active' : ''">
           <router-link to="/admin/invest">
