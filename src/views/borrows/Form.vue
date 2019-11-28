@@ -739,8 +739,8 @@
 
 <script>
     import {mapState} from 'vuex'
-    import UploadPhoto from "./UploadPhoto"
-    import UploadNationalIdCard from "./UploadNationalIdCard"
+    import UploadPhoto from "./includes/UploadPhoto"
+    import UploadNationalIdCard from "./includes/UploadNationalIdCard"
     import option from './options'
 
     export default {

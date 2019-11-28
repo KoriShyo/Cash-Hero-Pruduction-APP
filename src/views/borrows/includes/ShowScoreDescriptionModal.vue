@@ -1,5 +1,4 @@
 <template>
-
   <div class="modal fade" id="showScoreDesc" tabindex="-1" role="dialog" aria-labelledby="showScoreDescLabel">
     <div class="modal-dialog" role="document">
       <div class="modal-content">

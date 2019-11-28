@@ -99,14 +99,17 @@
       </div>
     </div>
     <show-score-description-modal/>
+    <approved-repeated-client-modal @refreshDatatable="refreshDatatable"/>
   </div>
 </template>
 
 <script>
-    import ShowScoreDescriptionModal from "./ShowScoreDescriptionModal";
+    import ShowScoreDescriptionModal from "./includes/ShowScoreDescriptionModal";
+    import ApprovedRepeatedClientModal from "./includes/ApprovedRepeatedClientModal";
+
     export default {
         name: 'Applicant',
-        components: {ShowScoreDescriptionModal},
+        components: {ApprovedRepeatedClientModal, ShowScoreDescriptionModal},
         metaInfo: {
             title: process.env.VUE_APP_NAME,
             titleTemplate: '%s | Applicant'
@@ -350,6 +353,9 @@
             },
         },
         methods: {
+            refreshDatatable() {
+                this.oTable.draw(true)
+            },
             toggleColumn(column) {
                 column = this.oTable.column(column);
                 column.visible(!column.visible());
@@ -391,7 +397,7 @@
                                             let messages = response.data.message
                                             let html = '<ul>';
                                             messages.forEach((message) => {
-                                                html += '<li>'+message+'</li>'
+                                                html += '<li>' + message + '</li>'
                                             })
                                             html += '</ul>'
                                             self.$toastr('warning', html, 'Loandisk Integration')
@@ -476,7 +482,8 @@
                     '.borrow-delete',
                     '.borrow-edit',
                     '.borrow-show',
-                    '.show-score-description'
+                    '.show-score-description',
+                    '.btn-approved-repeated-client'
                 ])
 
                 $(document).on('click', '.show-score-description', function (e) {
@@ -484,6 +491,12 @@
                         borrow_uuid: $(this).attr('data-uuid')
                     }).then((response) => {
                         self.$store.commit('setScoreDescription', response.data.data)
+                    })
+                })
+                $(document).on('click', '.btn-approved-repeated-client', function (e) {
+                    self.$store.commit('approvedRepeatedClient/setApprovedRepeatedData', {
+                        previous_id: $(this).attr('data-previous-id'),
+                        current_id: $(this).attr('data-current-id'),
                     })
                 })
                 $(document).on('click', '.borrow-approved', function (e) {
