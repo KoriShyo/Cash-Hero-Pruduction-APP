@@ -40,7 +40,7 @@
                     </div>
                     <div class="sync">
                       <div class="sync-icon">
-                        <i class="fa fa-refresh"></i>
+                        <i class="fa fa-refresh"></i> 
                       </div>
                     </div>
                     <div class="borrow-previous"
