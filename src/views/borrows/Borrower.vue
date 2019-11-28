@@ -395,12 +395,24 @@
                             .then((response) => {
                                 if (response.data.code === 1) {
                                     self.oTable.draw(true)
+                                    self.$swal.fire(
+                                        'Update to Loandisk',
+                                        'Uploaded',
+                                        'success'
+                                    )
+                                } else {
+                                    if (response.data.message.length > 0) {
+                                        let messages = response.data.message
+                                        let html = '<ul>';
+                                        messages.forEach((message) => {
+                                            html += '<li>'+message+'</li>'
+                                        })
+                                        html += '</ul>'
+                                        self.$toastr('warning', html, 'Loandisk Integration')
+                                    } else {
+                                        self.$toastr('warning', response.data.message, 'Loandisk Integration')
+                                    }
                                 }
-                                self.$swal.fire(
-                                    'Update to Loandisk',
-                                    response.data.message,
-                                    response.data.code === 1 ? 'success' : 'error'
-                                )
                             }).finally((response) => {
                             this.$isLoading(false)
                         })
