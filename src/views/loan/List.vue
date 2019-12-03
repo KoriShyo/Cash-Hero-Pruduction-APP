@@ -86,8 +86,6 @@
                     {
                         data: 'approved_at',
                         name: 'approved_at',
-                        searchable: false,
-                        orderable: false,
                         width: "8%",
                         title: this.$t('table.lendingDate')
                     },
@@ -276,7 +274,7 @@
                     language: {
                         url: `/locale/${localStorage.getItem('locale')}.json`
                     },
-                    order: [[4, "desc"]]
+                    order: [[1, "desc"]]
                 })
 
             },
