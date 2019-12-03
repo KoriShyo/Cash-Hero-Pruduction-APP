@@ -741,7 +741,7 @@
     import {mapState} from 'vuex'
     import UploadPhoto from "./includes/UploadPhoto"
     import UploadNationalIdCard from "./includes/UploadNationalIdCard"
-    import option from './options'
+    import option from './includes/options'
 
     export default {
         name: 'BorrowerForm',

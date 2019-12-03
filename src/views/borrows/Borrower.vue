@@ -351,6 +351,20 @@
           }
         })
       },
+      onSyncLoans(borrow_id) {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
+          borrow_id: borrow_id
+        }).then((response) => {
+          if (response.data.code == 1) {
+            this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+          } else {
+            this.$toastr('error', response.data.message, this.$t('string.error'))
+          }
+        }).finally((response) => {
+          this.$isLoading(false)
+        })
+      },
       dataTable() {
         let self = this
         return $('#borrow-table').DataTable({
@@ -427,11 +441,15 @@
           '.borrow-show',
           '.borrow-edit',
           '.borrow-new-loan',
-          '.borrow-update-to-loandisk'
+          '.borrow-update-to-loandisk',
+          '.borrow-sync-loans',
         ])
         let self = this
         $(document).on('click', '.borrow-update-to-loandisk', function (e) {
           self.updateToLoandisk($(this).attr('data-borrow'))
+        })
+        $(document).on('click', '.borrow-sync-loans', function (e) {
+          self.onSyncLoans($(this).attr('data-borrow'))
         })
         $(document).on('click', '.borrow-delete', function (e) {
           e.preventDefault()
