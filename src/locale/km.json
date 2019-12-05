@@ -387,6 +387,15 @@
     "relatives": "សាច់ញាតិ",
     "sister": "បងប្អូនស្រី"
   },
+  "score": {
+    "defaulted": "Defaulted",
+    "fullyPaid": "Fully paid",
+    "loan": "Loan",
+    "open": "Open",
+    "restructured": "Restructured",
+    "totalClient": "Total client",
+    "totalLoans": "Total loans"
+  },
   "sourceOfInfo": {
     "anotherWebsite": "គេហទំព័រផ្សេង",
     "byMail": "Email",
@@ -418,6 +427,7 @@
     "login": "ចូលប្រព័ន្ធ",
     "moved": "បានធ្វើការផ្លាស់ប្តូរ",
     "newLoan": "បង្កើតកម្ជីថ្មី",
+    "noMatchingRecordsFound": "មិនមានទិន្នន័យត្រូវតាមលក្ខខណ្ឌស្វែងរកទេ",
     "percentage": "ភាគរយ",
     "rejectedApplication": "បដិសោធសំណ្នើរ",
     "scoreDescription": "តារាងវាយតម្លៃនៃពិន្ទុ",
@@ -478,7 +488,6 @@
     "interestIncome": "ចំណូលការប្រាក់",
     "isRepeatBorrower": "តើអ្នកខ្ចីម្តងទៀត?",
     "khmerName": "ឈ្មោះជាភាសាខ្មែរ",
-    "label": "តម្លៃ",
     "lateFee": "ថ្លៃយឺត",
     "lendingDate": "កាលបរិច្ឆេទផ្តល់ប្រាក់កម្ចី",
     "loanId": "លេខសម្គាល់ប្រាក់កម្ចី",
@@ -516,7 +525,6 @@
     "startDay": "ថ្ងៃចាប់ផ្ដើម",
     "startMonth": "ខែចាប់ផ្ដើម",
     "studyMajor": "ជំនាញ",
-    "total": "សរុប",
     "type": "ប្រភេទ",
     "typeOfCollacteral": "ប្រភេទនៃការប្រមូល",
     "value": "តម្លៃ"
