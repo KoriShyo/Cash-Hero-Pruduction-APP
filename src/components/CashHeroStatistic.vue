@@ -10,7 +10,6 @@
           <tr class="bg-gray text-uppercase">
             <th rowspan="3"></th>
             <th rowspan="3" class="text-center">{{ $t('score.totalClient') }}</th>
-            <th rowspan="3" class="text-center">{{ $t('score.totalLoan') }}</th>
             <th colspan="5" class="text-center">{{ $t('score.loan') }}</th>
           </tr>
           <tr class="bg-gray text-uppercase">
@@ -29,21 +28,16 @@
             <tr v-for="(item, key) in counts" :key="key">
               <td>{{ item.label }}</td>
               <td>{{ item.clients }}</td>
-              <td>{{ item.loans }}</td>
-              <template v-for="(loan, index) in item.each_loans_status">
-                <template v-if="index === 1">
-                  <td :key="index">{{ loan.count }}</td>
-                  <td>{{ (loan.count/item.clients) | percentage }}</td>
-                </template>
-                <template v-else>
-                  <td>{{ loan.count }}</td>
-                </template>
-              </template>
+              <td>{{ item.open }}</td>
+              <td>{{ item.defaulted }}</td>
+              <td>{{ (item.defaulted/item.clients) | percentage }}</td>
+              <td>{{ item.fully_paid }}</td>
+              <td>{{ item.restructured }}</td>
             </tr>
           </template>
           <template v-else>
             <tr>
-              <td class="text-center" colspan="8">{{ $t('string.noMatchingRecordsFound') }}</td>
+              <td class="text-center" colspan="7">{{ $t('string.noMatchingRecordsFound') }}</td>
             </tr>
           </template>
           </tbody>
