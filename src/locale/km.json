@@ -388,13 +388,15 @@
     "sister": "បងប្អូនស្រី"
   },
   "score": {
+    "amount": "Amount",
     "defaulted": "Defaulted",
     "fullyPaid": "Fully paid",
     "loan": "Loan",
     "open": "Open",
+    "percentage": "Percentage",
     "restructured": "Restructured",
     "totalClient": "Total client",
-    "totalLoans": "Total loans"
+    "totalLoan": "Total loan"
   },
   "sourceOfInfo": {
     "anotherWebsite": "គេហទំព័រផ្សេង",

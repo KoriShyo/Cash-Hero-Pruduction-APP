@@ -5,19 +5,23 @@
     </div>
     <div class="box-body">
       <div class="table-responsive">
-        <table class="table table-striped table-bordered table-condensed">
+        <table style="width: 100%;   border-collapse: collapse;">
           <thead>
-          <tr>
-            <th rowspan="2"></th>
-            <th rowspan="2" class="text-center">{{ $t('score.totalClient') }}</th>
-            <th rowspan="2" class="text-center">{{ $t('score.totalLoans') }}</th>
-            <th colspan="4" class="text-center">{{ $t('score.loan') }}</th>
+          <tr class="bg-gray text-uppercase">
+            <th rowspan="3"></th>
+            <th rowspan="3" class="text-center">{{ $t('score.totalClient') }}</th>
+            <th rowspan="3" class="text-center">{{ $t('score.totalLoan') }}</th>
+            <th colspan="5" class="text-center">{{ $t('score.loan') }}</th>
           </tr>
-          <tr>
-            <th class="text-primary">{{ $t('score.open') }}</th>
-            <th class="text-success">{{ $t('score.fullyPaid') }}</th>
-            <th class="text-danger">{{ $t('score.defaulted') }}</th>
-            <th class="text-warning">{{ $t('score.restructured') }}</th>
+          <tr class="bg-gray text-uppercase">
+            <th class="text-primary text-center" rowspan="2">{{ $t('score.open') }}</th>
+            <th class="text-danger text-center" colspan="2">{{ $t('score.defaulted') }}</th>
+            <th class="text-success text-center" rowspan="2">{{ $t('score.fullyPaid') }}</th>
+            <th class="text-warning text-center" rowspan="2">{{ $t('score.restructured') }}</th>
+          </tr>
+          <tr class="bg-gray text-uppercase">
+            <th class="text-center">{{ $t('score.amount') }}</th>
+            <th class="text-center">{{ $t('score.percentage') }}</th>
           </tr>
           </thead>
           <tbody>
@@ -26,19 +30,20 @@
               <td>{{ item.label }}</td>
               <td>{{ item.clients }}</td>
               <td>{{ item.loans }}</td>
-              <template v-for="(index, key) in 4">
-                <template v-if="item.each_loans_status && item.each_loans_status[key]">
-                  <td :key="index">{{ item.each_loans_status[key].count }}</td>
+              <template v-for="(loan, index) in item.each_loans_status">
+                <template v-if="index === 1">
+                  <td :key="index">{{ loan.count }}</td>
+                  <td>{{ (loan.count/item.clients) | percentage }}</td>
                 </template>
                 <template v-else>
-                  <td :key="index">-</td>
+                  <td>{{ loan.count }}</td>
                 </template>
               </template>
             </tr>
           </template>
           <template v-else>
             <tr>
-              <td class="text-center" colspan="7">{{ $t('string.noMatchingRecordsFound') }}</td>
+              <td class="text-center" colspan="8">{{ $t('string.noMatchingRecordsFound') }}</td>
             </tr>
           </template>
           </tbody>
@@ -148,5 +153,9 @@
 </script>
 
 <style scoped>
-
+  table, th, td {
+    border: 1px solid black;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
 </style>
