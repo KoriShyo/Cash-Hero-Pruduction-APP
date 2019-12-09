@@ -387,6 +387,17 @@
     "relatives": "Relatives",
     "sister": "Sister"
   },
+  "score": {
+    "amount": "Amount",
+    "defaulted": "Defaulted",
+    "fullyPaid": "Fully paid",
+    "loan": "Loan",
+    "open": "Open",
+    "percentage": "Percentage",
+    "restructured": "Restructured",
+    "totalClient": "Total client",
+    "totalLoan": "Total loan"
+  },
   "sourceOfInfo": {
     "anotherWebsite": "Another website",
     "byMail": "By mail",
@@ -418,6 +429,7 @@
     "login": "Login",
     "moved": "Moved",
     "newLoan": "New loan",
+    "noMatchingRecordsFound": "No matching records found",
     "percentage": "Percentage",
     "rejectedApplication": "Rejected application",
     "scoreDescription": "Score description",
@@ -478,7 +490,6 @@
     "interestIncome": "Interest income",
     "isRepeatBorrower": "Is repeat borrower",
     "khmerName": "Khmer name",
-    "label": "Label",
     "lateFee": "Late fee",
     "lendingDate": "Lending date",
     "loanId": "Loan ID",
@@ -516,7 +527,6 @@
     "startDay": "Start day",
     "startMonth": "Start month",
     "studyMajor": "Major",
-    "total": "Total",
     "type": "Type of Loan",
     "typeOfCollacteral": "Type of collateral",
     "value": "Value"

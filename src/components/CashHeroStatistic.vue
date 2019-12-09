@@ -1,22 +1,50 @@
 <template>
-  <cash-hero-card :title="$t('label.statistic')">
-    <div class="row">
-      <div class="col-md-12">
-        <table id="statistic-table"
-               style="width: 100%"
-               class="table table-hover table-striped table-bordered">
+  <div class="box box-primary">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ $t('label.statistic') }}</h3>
+    </div>
+    <div class="box-body">
+      <div class="table-responsive">
+        <table style="width: 100%;   border-collapse: collapse;">
           <thead>
-          <tr>
-            <th>{{ $t('table.label') }}</th>
-            <th>{{ $t('table.total') }}</th>
+          <tr class="bg-gray text-uppercase">
+            <th rowspan="3"></th>
+            <th rowspan="3" class="text-center">{{ $t('score.totalClient') }}</th>
+            <th colspan="5" class="text-center">Client</th>
+          </tr>
+          <tr class="bg-gray text-uppercase">
+            <th class="text-primary text-center" rowspan="2">{{ $t('score.open') }}</th>
+            <th class="text-danger text-center" colspan="2">{{ $t('score.defaulted') }}</th>
+            <th class="text-success text-center" rowspan="2">{{ $t('score.fullyPaid') }}</th>
+            <th class="text-warning text-center" rowspan="2">{{ $t('score.restructured') }}</th>
+          </tr>
+          <tr class="bg-gray text-uppercase">
+            <th class="text-center">{{ $t('score.amount') }}</th>
+            <th class="text-center">{{ $t('score.percentage') }}</th>
           </tr>
           </thead>
           <tbody>
+          <template v-if="counts.length > 0">
+            <tr v-for="(item, key) in counts" :key="key">
+              <td>{{ item.label }}</td>
+              <td>{{ item.clients }}</td>
+              <td>{{ item.open }}</td>
+              <td>{{ item.defaulted }}</td>
+              <td>{{ (item.defaulted/item.clients) | percentage }}</td>
+              <td>{{ item.fully_paid }}</td>
+              <td>{{ item.restructured }}</td>
+            </tr>
+          </template>
+          <template v-else>
+            <tr>
+              <td class="text-center" colspan="7">{{ $t('string.noMatchingRecordsFound') }}</td>
+            </tr>
+          </template>
           </tbody>
         </table>
       </div>
     </div>
-  </cash-hero-card>
+  </div>
 </template>
 
 <script>
@@ -28,7 +56,8 @@
     components: {CashHeroCard},
     data() {
       return {
-        column: 'age'
+        column: 'age',
+        counts: []
       }
     },
     computed: {
@@ -39,7 +68,7 @@
     watch: {
       selectedCriteria() {
         this.setColumn()
-        this.oTable.draw(true)
+        this.getData()
       },
       '$i18n.locale'() {
         if (this.oTable !== null) {
@@ -50,43 +79,6 @@
       }
     },
     methods: {
-      refreshTable() {
-        let self = this
-        return $('#statistic-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          scrollCollapse: true,
-          pageLength: 100,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/report/get-statistic-by-column',
-            data: (d) => {
-              d.column = self.column
-            }
-          },
-          columns: [
-            {
-              data: 'label',
-              name: 'label',
-              searchable: false,
-              title: this.$t('table.label'),
-              orderable: false
-            },
-            {
-              data: 'total',
-              name: 'total',
-              title: this.$t('table.total'),
-              searchable: false,
-              orderable: false
-            }
-          ],
-          language: {
-            url: `/locale/${localStorage.getItem('locale')}.json`
-          }
-        })
-      },
       setColumn() {
         switch (this.selectedCriteria.name_en) {
           case 'Gender':
@@ -111,7 +103,7 @@
             this.column = 'loan_type_id'
             break
           case 'Education Level':
-            this.column = 'education_level_id'
+            this.column = 'borrow_education_id'
             break
           case 'School Name':
             this.column = 'school_name'
@@ -134,14 +126,30 @@
           default:
             break
         }
+      },
+      getData() {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-data', {
+          column: this.column,
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.counts = response.data.data
+          }
+        }).finally((response) => {
+          this.$isLoading(false)
+        })
       }
     },
     mounted() {
-      this.oTable = this.refreshTable()
+      this.getData()
     }
   }
 </script>
 
 <style scoped>
-
+  table, th, td {
+    border: 1px solid black;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
 </style>
