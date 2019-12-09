@@ -126,8 +126,8 @@
             title: this.$t('table.actions'), width: '8%'
           },
           {
-            data: 'updated_at',
-            name: 'updated_at',
+            data: 'marked_at',
+            name: 'marked_at',
             searchable: false,
             titleKey: 'table.createdAt',
             title: this.$t('table.createdAt'), width: '8%'
