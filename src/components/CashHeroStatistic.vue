@@ -10,7 +10,7 @@
           <tr class="bg-gray text-uppercase">
             <th rowspan="3"></th>
             <th rowspan="3" class="text-center">{{ $t('score.totalClient') }}</th>
-            <th colspan="5" class="text-center">{{ $t('score.loan') }}</th>
+            <th colspan="5" class="text-center">Client</th>
           </tr>
           <tr class="bg-gray text-uppercase">
             <th class="text-primary text-center" rowspan="2">{{ $t('score.open') }}</th>
