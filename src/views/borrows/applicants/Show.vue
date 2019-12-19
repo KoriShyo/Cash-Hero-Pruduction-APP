@@ -16,6 +16,4 @@
 </script>
 
 <style scoped>
-  input{
-  }
 </style>

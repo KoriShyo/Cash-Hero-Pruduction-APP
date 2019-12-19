@@ -1,5 +1,7 @@
 import Client from "../../views/borrows/clients/Index";
 import List from "../../views/borrows/clients/List";
+import Show from "../../views/borrows/clients/Show";
+import Edit from "../../views/borrows/clients/Edit";
 import NewLoan from "../../views/borrows/clients/NewLoan";
 
 export const clientRouters = {
@@ -12,6 +14,16 @@ export const clientRouters = {
       path: '',
       name: 'list-client',
       component: List
+    },
+    {
+      path: 'show/:borrow_id',
+      name: 'show-client',
+      component: Show
+    },
+    {
+      path: 'edit/:borrow_id',
+      name: 'edit-client',
+      component: Edit
     },
     {
       path: 'create-loan/:borrowerId',

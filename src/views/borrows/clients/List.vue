@@ -458,18 +458,18 @@
         $(document).on('click', '.borrow-show', function (e) {
           e.preventDefault()
           self.$router.push({
-            name: 'BorrowerShow',
+            name: 'show-client',
             params: {
-              id: $(this).attr('data-borrow')
+              borrow_id: $(this).attr('data-borrow')
             }
           })
         })
         $(document).on('click', '.borrow-edit', function (e) {
           e.preventDefault()
           self.$router.push({
-            name: 'BorrowerEdit',
+            name: 'edit-client',
             params: {
-              id: $(this).attr('data-borrow')
+              borrow_id: $(this).attr('data-borrow')
             }
           })
         })

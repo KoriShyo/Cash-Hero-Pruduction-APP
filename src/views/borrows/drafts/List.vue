@@ -467,9 +467,9 @@
         })
         $(document).on('click', '.borrow-edit', function () {
           self.$router.push({
-            name: 'BorrowerEdit',
+            name: 'edit-draft',
             params: {
-              id: $(this).attr('data-borrow')
+              borrow_id: $(this).attr('data-borrow')
             }
           })
         })

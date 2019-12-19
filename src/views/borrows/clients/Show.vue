@@ -1,0 +1,240 @@
+<template>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="row">
+        <div class="col-md-3" v-if="client !== null">
+          <div class="row">
+            <div class="col-md-12 margin-bottom">
+              <img :src="`${baseUrl}/${client.borrower_photo}`"
+                   class="img-thumbnail img-responsive"/>
+            </div>
+            <div class="col-md-12">
+              <img :src="`${baseUrl}/${client.borrower_national_id_photo}`"
+                   class="img-thumbnail img-responsive"/>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="box box-primary">
+                <div class="box-header with-border">
+                  <h3 class="box-title">{{ $t('label.information') }}</h3>
+                  <div class="box-tools">
+                    <button @click="$router.push({name: 'list-client'})"
+                            class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+                    </button>
+                  </div>
+                </div>
+                <div class="box-body">
+                  <table class="table table-bordered table-striped"
+                         v-if="client !== null">
+                    <tbody>
+                    <tr>
+                      <th>{{ $t('label.name') }}</th>
+                      <td class="text-bold">: {{ client.name }} {{ client.last_name }}</td>
+                      <th>{{ $t('label.nationalIdNumber') }}</th>
+                      <td class="text-bold">: {{ client.national_id_number }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.phone') }}</th>
+                      <td class="text-bold">: {{ client.phone }}</td>
+                      <th>{{ $t('label.email') }}</th>
+                      <td class="text-bold">: {{ client.email }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.dateOfBirth') }}</th>
+                      <td class="text-bold">: {{ client.date_of_birth }}</td>
+                      <th>{{ $t('label.gender') }}</th>
+                      <td class="text-bold">: {{ client.gender }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.streetNumber') }}</th>
+                      <td class="text-bold">: {{ client.street_number || 'N/A' }}</td>
+                      <th>{{ $t('label.homeNumber') }}</th>
+                      <td class="text-bold">: {{ client.home_number || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.village') }}</th>
+                      <td class="text-bold">: {{ client.village || 'N/A' }}</td>
+                      <th>{{ $t('label.commune') }}</th>
+                      <td class="text-bold">: {{ client.commune || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.district') }}</th>
+                      <td class="text-bold">: {{ client.district || 'N/A' }}</td>
+                      <th>{{ $t('label.province') }}</th>
+                      <td class="text-bold">: {{ client.province || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.bankName') }}</th>
+                      <td class="text-bold">: {{ client.bank_name || 'N/A' }}</td>
+                      <th>{{ $t('label.bankAccountNumber') }}</th>
+                      <td class="text-bold">: {{ client.bank_account_number || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.relativeName') }}</th>
+                      <td class="text-bold">: {{ client.relative_name || 'N/A' }}</td>
+                      <th>{{ $t('label.relativeContactPhone') }}</th>
+                      <td class="text-bold">: {{ client.relative_contact_phone || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.relativeType') }}</th>
+                      <td class="text-bold">: {{ client.relative_type || 'N/A' }}</td>
+                      <th>{{ $t('label.sourceOfInformation') }}</th>
+                      <td class="text-bold">: {{ client.source_of_information || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.companyName') }}</th>
+                      <td class="text-bold">: {{ client.company_name || 'N/A' }}</td>
+                      <th>{{ $t('label.companyType') }}</th>
+                      <td class="text-bold">: {{ client.company_type || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.companyContactName') }}</th>
+                      <td class="text-bold">: {{ client.company_contact_name || 'N/A' }}</td>
+                      <th>{{ $t('label.companyContactPhone') }}</th>
+                      <td class="text-bold">: {{ client.company_contact_phone || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('label.grossMonthlyIncome') }}</th>
+                      <td class="text-bold">: {{ client.gross_monthly_income || 'N/A' }}</td>
+                      <th>{{ $t('label.studyMajor') }}</th>
+                      <td class="text-bold">: {{ client.study_major || 'N/A' }}</td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="box box-primary">
+        <div class="box-header with-border">
+          <h3 class="box-title">{{ $t('label.loanHistory') }}</h3>
+        </div>
+        <div class="box-body">
+          <table id="client-table"
+                 style="width: 100%"
+                 class="table table-hover table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>{{ $t('table.approvedAt') }}</th>
+              <th>{{ $t('table.loanNumber') }}</th>
+              <th>{{ $t('table.amount') }}</th>
+              <th>{{ $t('table.loanType') }}</th>
+              <th>{{ $t('table.purposeLoan') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default {
+    name: 'Show',
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: '%s | Show Borrower'
+    },
+    data() {
+      return {
+        oTable: null,
+        client: null,
+        baseUrl: process.env.VUE_APP_API
+      }
+    },
+    watch: {
+      "$i18n.locale": function () {
+        if (this.oTable !== null) {
+          this.oTable.destroy()
+          this.oTable = this.dataTable()
+          this.oTable.draw(true)
+        }
+      }
+    },
+    methods: {
+      dataTable() {
+        let self = this
+        return $('#client-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollX: true,
+          scrollCollapse: true,
+          pageLength: 100,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/client/datatable-loans',
+            data: (d) => {
+              d.borrow_id = self.$route.params.borrow_id
+            }
+          },
+          columns: [
+            {
+              data: 'approved_at',
+              name: 'approved_at',
+              title: this.$t('table.approvedAt'),
+              titleKey: 'table.approvedAt',
+            },
+            {
+              data: 'loan_id',
+              name: 'loan_id',
+              title: this.$t('table.loanNumber'),
+              titleKey: 'table.loanNumber',
+            },
+            {
+              data: 'amount',
+              name: 'amount',
+              title: this.$t('table.amount'),
+              titleKey: 'table.amount',
+            },
+            {
+              data: 'loan_type',
+              name: 'loan_type',
+              title: this.$t('table.loanType'),
+              titleKey: 'table.loanType',
+            },
+            {
+              data: 'purpose_loan.name',
+              name: 'purposeLoan.name',
+              title: this.$t('table.purposeLoan'),
+              titleKey: 'table.purposeLoan',
+            },
+          ],
+          order: [
+            [0, 'desc']
+          ],
+          language: {
+            url: `/locale/${localStorage.getItem('locale')}.json`
+          }
+        })
+      },
+      getClient() {
+        console.log('hello')
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
+          borrow_id: this.$route.params.borrow_id
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.client = response.data.data
+          }
+        })
+      }
+    },
+    mounted() {
+      this.oTable = this.dataTable()
+      this.getClient()
+    }
+  }
+</script>
+
+<style scoped>
+</style>
