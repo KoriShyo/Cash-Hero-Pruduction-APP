@@ -115,6 +115,11 @@
       <div class="box box-primary">
         <div class="box-header with-border">
           <h3 class="box-title">{{ $t('label.loanHistory') }}</h3>
+          <div class="box-tools">
+            <button class="btn btn-primary btn-sm" @click="onSyncLoans">
+              <i class="fa fa-refresh"></i> {{ $t('string.syncLoans') }}
+            </button>
+          </div>
         </div>
         <div class="box-body">
           <table id="client-table"
@@ -122,6 +127,7 @@
                  class="table table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.action') }}</th>
               <th>{{ $t('table.approvedAt') }}</th>
               <th>{{ $t('table.loanNumber') }}</th>
               <th>{{ $t('table.amount') }}</th>
@@ -180,6 +186,14 @@
           },
           columns: [
             {
+              data: 'action',
+              name: 'action',
+              title: this.$t('table.action'),
+              titleKey: 'table.action',
+              orderable: false,
+              searchable: false,
+            },
+            {
               data: 'approved_at',
               name: 'approved_at',
               title: this.$t('table.approvedAt'),
@@ -226,10 +240,64 @@
             this.client = response.data.data
           }
         })
+      },
+      onSyncLoans() {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
+          borrow_id: this.$route.params.borrow_id
+        }).then((response) => {
+          if (response.data.code == 1) {
+            this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+          } else {
+            this.$toastr('error', response.data.message, this.$t('string.error'))
+          }
+        }).finally((response) => {
+          this.$isLoading(false)
+        })
+      },
+      onDeleteLoan(loan_id) {
+        this.$swal({
+          title: this.$t('string.areYouSure?'),
+          text: this.$t('string.youWillNotBeRevert'),
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: this.$t('string.yesIDeleteIt!'),
+          cancelButtonText: this.$t('string.cancel')
+        }).then((result) => {
+          if (result.value) {
+            this.$isLoading(true)
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/delete', {
+              loan_id: loan_id
+            }).then((response) => {
+              if (response.data.code === 1) {
+                this.oTable.draw(true)
+                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+              } else {
+                this.$toastr('error', response.data.message, this.$t('string.error'))
+              }
+            }).catch(({response}) => {
+              this.$toastr('error', response.data.message, this.$t('string.error'))
+            }).finally((response) => {
+              this.$isLoading(false)
+            })
+          }
+        })
+      },
+      loanActions() {
+        this.clearEventHandlers([
+          '.btn-delete-loan',
+        ])
+        let self = this
+        $(document).on('click', '.btn-delete-loan', function (e) {
+          self.onDeleteLoan($(this).attr('data-loan-id'))
+        })
       }
     },
     mounted() {
       this.oTable = this.dataTable()
+      this.loanActions()
       this.getClient()
     }
   }

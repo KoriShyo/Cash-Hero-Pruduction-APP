@@ -63,7 +63,7 @@
             }
           })
           .catch(({response}) => {
-            this.$toastr('error', response.data.message, 'error')
+            this.$toastr('error', response.data.message, this.$t('string.error'))
           })
           .finally(response => {
             this.$isLoading(false)

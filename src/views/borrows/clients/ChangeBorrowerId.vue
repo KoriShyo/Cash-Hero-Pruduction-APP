@@ -107,7 +107,7 @@
             this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
           } else {
             if (typeof (response.data.message) === 'string') {
-              this.$toastr('error', response.data.message, 'Error')
+              this.$toastr('error', response.data.message, this.$t('string.error'))
             } else {
               this.validations = response.data.message
             }
