@@ -21,28 +21,28 @@
             <i class="fa fa-home"></i> <span>{{ $t('menu.dashboard') }}</span>
           </router-link>
         </li>
-        <li :class="$route.meta !== null && $route.meta.groups === 'applicant' ? 'active' : ''">
-          <router-link to="/admin/borrow/applicant">
+        <li :class="$route.path.includes('applicant') ? 'active' : ''">
+          <router-link :to="{name: 'list-applicant'}">
             <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}</span>
           </router-link>
         </li>
-        <li :class="$route.meta !== null && $route.meta.groups === 'draft' ? 'active' : ''">
-          <router-link to="/admin/borrow/draft">
+        <li :class="$route.path.includes('draft') ? 'active' : ''">
+          <router-link :to="{name: 'list-draft'}">
             <i class="fa fa-pencil-square-o"></i> <span>{{ $t('menu.draft') }}</span>
           </router-link>
         </li>
-        <li :class="$route.meta !== null && $route.meta.groups === 'client' ? 'active' : ''">
-          <router-link to="/admin/borrow/borrower">
+        <li :class="$route.path.includes('client') ? 'active' : ''">
+          <router-link :to="{name: 'list-client'}">
             <i class="fa fa-user"></i> <span>{{ $t('menu.borrower') }}</span>
           </router-link>
         </li>
         <li :class="$route.path.includes('rejected') ? 'active' : ''">
-          <router-link to="/admin/borrow/rejected">
+          <router-link :to="{name: 'list-rejected'}">
             <i class="fa fa-ban"></i> <span>{{ $t('menu.rejected') }}</span>
           </router-link>
         </li>
-        <li :class="$route.meta !== null && $route.meta.groups === 'trash' ? 'active' : ''">
-          <router-link to="/admin/borrow/trash">
+        <li :class="$route.path.includes('trashed') ? 'active' : ''">
+          <router-link :to="{name: 'list-trashed'}">
             <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
           </router-link>
         </li>
@@ -104,7 +104,7 @@
     import {mapGetters} from 'vuex'
 
     export default {
-        name: 'AsoradevSlider',
+        name: 'AsoradevNavbar',
         data() {
             return {
                 apiUrl: process.env.VUE_APP_API

@@ -7,7 +7,7 @@
 
 <script>
   export default {
-    name: "AsoraFooter",
+    name: "AsoradevFooter",
     data() {
       return {
         appName: process.env.VUE_APP_NAME,

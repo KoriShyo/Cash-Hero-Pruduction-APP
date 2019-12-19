@@ -100,7 +100,7 @@
 <script>
     var oTable = null
     export default {
-        name: 'Trash',
+        name: 'List',
         metaInfo: {
             title: process.env.VUE_APP_NAME,
             titleTemplate: '%s | Trash'

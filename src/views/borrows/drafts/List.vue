@@ -101,7 +101,7 @@
 <script>
   var oTable = null
   export default {
-    name: 'Draft',
+    name: 'List',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Draft'

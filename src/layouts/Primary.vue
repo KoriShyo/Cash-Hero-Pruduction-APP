@@ -1,22 +1,26 @@
 <template>
   <div>
     <div class="wrapper">
-      <asora-navbar/>
-      <asora-header/>
+      <asoradev-navbar/>
+      <asoradev-header/>
       <router-view/>
-      <asora-footer/>
+      <asoradev-footer/>
     </div>
   </div>
 </template>
 
 <script>
-  import AsoraNavbar from "../partials/AsoraNavbar"
-  import AsoraHeader from "../partials/AsoraHeader"
-  import AsoraFooter from "../partials/AsoraFooter"
+  import AsoradevNavbar from "../partials/AsoraNavbar"
+  import AsoradevHeader from "../partials/AsoraHeader"
+  import AsoradevFooter from "../partials/AsoraFooter"
 
   export default {
     name: "Primary",
-    components: {AsoraFooter, AsoraHeader, AsoraNavbar,}
+    components: {
+      AsoradevFooter,
+      AsoradevHeader,
+      AsoradevNavbar,
+    }
   }
 </script>
 

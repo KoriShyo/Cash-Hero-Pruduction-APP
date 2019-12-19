@@ -10,7 +10,7 @@
 <script>
 	import SubHeader from "../../components/SubHeader";
   export default {
-	  name: 'BorrowLayout',
+	  name: 'Borrow',
     components: {SubHeader}
   }
 </script>

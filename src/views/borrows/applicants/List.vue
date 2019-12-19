@@ -104,11 +104,11 @@
 </template>
 
 <script>
-  import ShowScoreDescriptionModal from "./includes/ShowScoreDescriptionModal";
-  import ApprovedRepeatedClientModal from "./includes/ApprovedRepeatedClientModal";
+  import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal";
+  import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal";
 
   export default {
-    name: 'Applicant',
+    name: 'List',
     components: {ApprovedRepeatedClientModal, ShowScoreDescriptionModal},
     metaInfo: {
       title: process.env.VUE_APP_NAME,
@@ -529,7 +529,7 @@
         })
         $(document).on('click', '.borrow-edit', function () {
           self.$router.push({
-            name: 'BorrowerEdit',
+            name: 'edit-applicant',
             params: {
               id: $(this).attr('data-borrow')
             }
@@ -537,7 +537,7 @@
         })
         $(document).on('click', '.borrow-show', function () {
           self.$router.push({
-            name: 'BorrowerShow',
+            name: 'show-applicant',
             params: {
               id: $(this).attr('data-borrow')
             }

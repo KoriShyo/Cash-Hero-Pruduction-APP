@@ -72,7 +72,7 @@
 
 <script>
   export default {
-    name: 'Rejected',
+    name: 'List',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Rejected'

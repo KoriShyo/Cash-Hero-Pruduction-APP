@@ -95,7 +95,7 @@
 <script>
   var oTable = null
   export default {
-    name: 'Borrower',
+    name: 'List',
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Borrower'
@@ -492,7 +492,7 @@
         }).then((result) => {
           if (result.value) {
             self.$router.push({
-              name: 'NewLoan',
+              name: 'create-loan',
               params: {
                 borrowerId: borrowerId
               }

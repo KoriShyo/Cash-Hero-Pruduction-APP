@@ -73,7 +73,7 @@
     import {mapActions, mapGetters} from 'vuex'
 
     export default {
-        name: 'AsoradevBoxNavbar',
+        name: 'AsoradevHeader',
         data() {
             return {
                 appName: process.env.VUE_APP_NAME,
