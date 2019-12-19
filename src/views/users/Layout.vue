@@ -32,11 +32,11 @@
 </template>
 
 <script>
-  import {mapGetters, mapActions} from 'vuex'
+  import {mapActions, mapGetters} from 'vuex'
 
   export default {
     name: 'Layout',
-    data () {
+    data() {
       return {
         apiUrl: process.env.VUE_APP_API
       }
@@ -50,7 +50,7 @@
       ...mapActions([
         'setToken'
       ]),
-      signOut () {
+      signOut() {
         this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
           .then((response) => {
@@ -62,8 +62,10 @@
               this.$router.push({name: 'Login'})
             }
           })
-          .catch((error) => {
-            console.log(error)
+          .catch(({response}) => {
+            this.$toastr('error', response.data.message, 'error')
+          })
+          .finally(response => {
             this.$isLoading(false)
           })
       }

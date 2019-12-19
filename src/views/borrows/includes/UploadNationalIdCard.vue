@@ -106,7 +106,6 @@
                     this.locale = this.locales.km
                 }
                 this.locale = this.locales.en
-                console.log(this.locale)
             }
         },
         methods: {

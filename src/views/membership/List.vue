@@ -147,7 +147,6 @@
                     })
                 })
                 $(document).on('click', '.membership-delete', function () {
-                    console.log('hello')
                     self.deleteMembership($(this).attr('data-uuid'))
                 })
             }

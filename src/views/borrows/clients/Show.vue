@@ -219,7 +219,6 @@
         })
       },
       getClient() {
-        console.log('hello')
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
           borrow_id: this.$route.params.borrow_id
         }).then((response) => {

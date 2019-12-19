@@ -443,8 +443,17 @@
           '.borrow-new-loan',
           '.borrow-update-to-loandisk',
           '.borrow-sync-loans',
+          '.borrow-change-id'
         ])
         let self = this
+        $(document).on('click', '.borrow-change-id', function (e) {
+          self.$router.push({
+            name: 'change-borrower-id',
+            params: {
+              borrow_id: $(this).attr('data-borrow')
+            }
+          })
+        })
         $(document).on('click', '.borrow-update-to-loandisk', function (e) {
           self.updateToLoandisk($(this).attr('data-borrow'))
         })

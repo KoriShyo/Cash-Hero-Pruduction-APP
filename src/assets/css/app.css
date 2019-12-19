@@ -2,9 +2,11 @@
   content: ' *';
   color: #dd4b39;
 }
+
 .margin-right-5 {
   margin-right: 5px;
 }
+
 .label-error {
   color: #dd4b39;
 }
@@ -35,8 +37,7 @@ div.dataTables_paginate {
 }
 
 .dataTable > tbody > tr > td,
-.dataTable > thead > tr > th
-{
+.dataTable > thead > tr > th {
   white-space: nowrap;
   height: 28px;
   vertical-align: middle;
@@ -48,8 +49,7 @@ div.dataTables_paginate {
 }
 
 @media screen and (max-width: 991px) {
-  .dataTables_wrapper > .row:first-child
-  {
+  .dataTables_wrapper > .row:first-child {
     display: none !important;
   }
 }
@@ -59,6 +59,7 @@ div.dataTables_paginate {
   .d-sm-none {
     display: none;
   }
+
   .d-sm-block {
     display: block;
   }
@@ -69,6 +70,7 @@ div.dataTables_paginate {
   .d-md-none {
     display: none;
   }
+
   .d-md-block {
     display: block;
   }
@@ -80,4 +82,14 @@ div.dataTables_paginate {
 
 .tooltip {
   position: fixed;
+}
+
+.btn-primary.btn-system {
+  color: #ffffff;
+  background-color: #001e5e;
+  border-color: #001e5e;
+}
+
+.btn-primary.btn-system:hover {
+  background-color: #001e5e;
 }
