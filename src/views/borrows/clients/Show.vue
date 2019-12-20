@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-12 margin-bottom">
       <div class="row">
         <div class="col-md-3" v-if="client !== null">
           <div class="row">
@@ -32,75 +32,75 @@
                     <tbody>
                     <tr>
                       <th>{{ $t('label.name') }}</th>
-                      <td class="text-bold">: {{ client.name }} {{ client.last_name }}</td>
+                      <td class="text-muted">: {{ client.name }} {{ client.last_name }}</td>
                       <th>{{ $t('label.nationalIdNumber') }}</th>
-                      <td class="text-bold">: {{ client.national_id_number }}</td>
+                      <td class="text-muted">: {{ client.national_id_number }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.phone') }}</th>
-                      <td class="text-bold">: {{ client.phone }}</td>
+                      <td class="text-muted">: {{ client.phone }}</td>
                       <th>{{ $t('label.email') }}</th>
-                      <td class="text-bold">: {{ client.email }}</td>
+                      <td class="text-muted">: {{ client.email }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.dateOfBirth') }}</th>
-                      <td class="text-bold">: {{ client.date_of_birth }}</td>
+                      <td class="text-muted">: {{ client.date_of_birth }}</td>
                       <th>{{ $t('label.gender') }}</th>
-                      <td class="text-bold">: {{ client.gender }}</td>
+                      <td class="text-muted">: {{ client.gender }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.streetNumber') }}</th>
-                      <td class="text-bold">: {{ client.street_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.street_number || 'N/A' }}</td>
                       <th>{{ $t('label.homeNumber') }}</th>
-                      <td class="text-bold">: {{ client.home_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.home_number || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.village') }}</th>
-                      <td class="text-bold">: {{ client.village || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.village || 'N/A' }}</td>
                       <th>{{ $t('label.commune') }}</th>
-                      <td class="text-bold">: {{ client.commune || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.commune || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.district') }}</th>
-                      <td class="text-bold">: {{ client.district || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.district || 'N/A' }}</td>
                       <th>{{ $t('label.province') }}</th>
-                      <td class="text-bold">: {{ client.province || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.province || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.bankName') }}</th>
-                      <td class="text-bold">: {{ client.bank_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.bank_name || 'N/A' }}</td>
                       <th>{{ $t('label.bankAccountNumber') }}</th>
-                      <td class="text-bold">: {{ client.bank_account_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.bank_account_number || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.relativeName') }}</th>
-                      <td class="text-bold">: {{ client.relative_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_name || 'N/A' }}</td>
                       <th>{{ $t('label.relativeContactPhone') }}</th>
-                      <td class="text-bold">: {{ client.relative_contact_phone || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_contact_phone || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.relativeType') }}</th>
-                      <td class="text-bold">: {{ client.relative_type || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_type || 'N/A' }}</td>
                       <th>{{ $t('label.sourceOfInformation') }}</th>
-                      <td class="text-bold">: {{ client.source_of_information || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.source_of_information || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.companyName') }}</th>
-                      <td class="text-bold">: {{ client.company_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_name || 'N/A' }}</td>
                       <th>{{ $t('label.companyType') }}</th>
-                      <td class="text-bold">: {{ client.company_type || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_type || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.companyContactName') }}</th>
-                      <td class="text-bold">: {{ client.company_contact_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_contact_name || 'N/A' }}</td>
                       <th>{{ $t('label.companyContactPhone') }}</th>
-                      <td class="text-bold">: {{ client.company_contact_phone || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_contact_phone || 'N/A' }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.grossMonthlyIncome') }}</th>
-                      <td class="text-bold">: {{ client.gross_monthly_income || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.gross_monthly_income || 'N/A' }}</td>
                       <th>{{ $t('label.studyMajor') }}</th>
-                      <td class="text-bold">: {{ client.study_major || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.study_major || 'N/A' }}</td>
                     </tr>
                     </tbody>
                   </table>
