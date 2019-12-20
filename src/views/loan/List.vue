@@ -307,9 +307,9 @@
                     e.preventDefault()
                     let id = $(this).attr('data-id')
                     self.$router.push({
-                        name: 'BorrowerShow',
+                        name: 'show-client',
                         params: {
-                            id: id
+                            borrow_id: id
                         }
                     })
                 })
