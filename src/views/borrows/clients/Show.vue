@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-md-12 margin-bottom">
+    <div class="col-md-12">
       <div class="row">
         <div class="col-md-3" v-if="client !== null">
           <div class="row">
@@ -16,7 +16,7 @@
         </div>
         <div class="col-md-9">
           <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-12 margin-bottom">
               <div class="box box-primary">
                 <div class="box-header with-border">
                   <h3 class="box-title">{{ $t('label.information') }}</h3>
@@ -107,37 +107,37 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-12">
+              <div class="box box-primary">
+                <div class="box-header with-border">
+                  <h3 class="box-title">{{ $t('label.loanHistory') }}</h3>
+                  <div class="box-tools">
+                    <button class="btn btn-primary btn-sm" @click="onSyncLoans">
+                      <i class="fa fa-refresh"></i> {{ $t('string.syncLoans') }}
+                    </button>
+                  </div>
+                </div>
+                <div class="box-body">
+                  <table id="client-table"
+                         style="width: 100%"
+                         class="table table-hover table-striped table-bordered">
+                    <thead>
+                    <tr>
+                      <th>{{ $t('table.action') }}</th>
+                      <th>{{ $t('table.approvedAt') }}</th>
+                      <th>{{ $t('table.loanNumber') }}</th>
+                      <th>{{ $t('table.amount') }}</th>
+                      <th>{{ $t('table.loanType') }}</th>
+                      <th>{{ $t('table.purposeLoan') }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-12">
-      <div class="box box-primary">
-        <div class="box-header with-border">
-          <h3 class="box-title">{{ $t('label.loanHistory') }}</h3>
-          <div class="box-tools">
-            <button class="btn btn-primary btn-sm" @click="onSyncLoans">
-              <i class="fa fa-refresh"></i> {{ $t('string.syncLoans') }}
-            </button>
-          </div>
-        </div>
-        <div class="box-body">
-          <table id="client-table"
-                 style="width: 100%"
-                 class="table table-hover table-striped table-bordered">
-            <thead>
-            <tr>
-              <th>{{ $t('table.action') }}</th>
-              <th>{{ $t('table.approvedAt') }}</th>
-              <th>{{ $t('table.loanNumber') }}</th>
-              <th>{{ $t('table.amount') }}</th>
-              <th>{{ $t('table.loanType') }}</th>
-              <th>{{ $t('table.purposeLoan') }}</th>
-            </tr>
-            </thead>
-            <tbody>
-            </tbody>
-          </table>
         </div>
       </div>
     </div>
