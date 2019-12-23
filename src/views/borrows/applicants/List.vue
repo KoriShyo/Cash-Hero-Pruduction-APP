@@ -385,6 +385,9 @@
                 this.$router.push({name: 'Borrower'})
               } else {
                 if (response.data.code === 0) {
+                  if (typeof (response.data.message) === 'string') {
+                      this.$toastr('error', response.data.message, this.$t('string.error'))
+                  }
                   if (response.data.message.length > 0) {
                     let messages = response.data.message
                     let html = '<ul>';
@@ -394,9 +397,7 @@
                     html += '</ul>'
                     this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
                   }
-                  if (typeof (response.data.message) === 'string') {
-                    this.$toastr('error', response.data.message, this.$t('string.error'))
-                  }
+
                 }
               }
             }).finally((response) => {
