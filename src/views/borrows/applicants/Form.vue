@@ -254,7 +254,7 @@
                 <template v-else>
                   <select class="form-control"
                           :disabled="disabled"
-                          @change="getDistricts"
+                          @change="getProvinces"
                           v-model="borrow.province">
                     <option v-for="(province, key) in provinces"
                             :key="key"
@@ -738,308 +738,312 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
-    import UploadPhoto from "../includes/UploadPhoto"
-    import UploadNationalIdCard from "../includes/UploadNationalIdCard"
-    import option from '../includes/options'
+  import {mapState} from 'vuex'
+  import UploadPhoto from "../includes/UploadPhoto"
+  import UploadNationalIdCard from "../includes/UploadNationalIdCard"
+  import option from '../includes/options'
 
-    export default {
-        name: 'BorrowerForm',
-        components: {UploadNationalIdCard, UploadPhoto},
-        mixins: [option],
-        props: {
-            editable: {
-                type: Boolean,
-                default: true
+  export default {
+    name: 'BorrowerForm',
+    components: {UploadNationalIdCard, UploadPhoto},
+    mixins: [option],
+    props: {
+      editable: {
+        type: Boolean,
+        default: true
+      }
+    },
+    data() {
+      return {
+        borrow: null,
+        validations: null,
+        baseApi: process.env.VUE_APP_API,
+        loanTypes: null,
+        educations: null,
+        disabled: false,
+        memberships: [],
+        loan: null,
+      }
+    },
+    computed: {
+      ...mapState({
+        provinces: state => state.location.provinces,
+        districts: state => state.location.districts,
+        communes: state => state.location.communes,
+      }),
+    },
+    watch: {
+      '$i18n.locale'() {
+        this.genders = [
+          {label: this.$t('gender.male'), value: 'Male'},
+          {label: this.$t('gender.female'), value: 'Female'},
+        ]
+      },
+      'borrow.province'() {
+        this.getProvinces()
+      },
+      'borrow.district'() {
+        this.getDistricts()
+      }
+    },
+    methods: {
+      getBorrow() {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
+          id: this.$route.params.id
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.borrow = response.data.data
+            if (this.borrow.loans.length > 0) {
+              this.loan = this.borrow.loans[0]
+            } else {
+              this.loan = null
             }
-        },
-        data() {
-            return {
-                borrow: null,
-                validations: null,
-                baseApi: process.env.VUE_APP_API,
-                loanTypes: null,
-                educations: null,
-                disabled: false,
-                memberships: [],
-                loan: null,
+            if (this.borrow !== null) {
+              // how_long_have_been_living_there
+              let lived = this.livings.find((item) => {
+                return item.value === this.borrow.how_long_have_been_living_there
+              })
+              if (lived === undefined) {
+                this.borrow.lived_other = this.borrow.how_long_have_been_living_there
+                this.borrow.how_long_have_been_living_there = 'other'
+              }
+
+              // occupation
+              let occupation = this.livings.find((item) => {
+                return item.value === this.borrow.occupation
+              })
+              if (occupation === undefined) {
+                this.borrow.occupation_other = this.borrow.occupation
+                this.borrow.occupation = 'other'
+              }
+
+              // source information
+              let sourceInfo = this.sourceInformation.find((item) => {
+                return item.value === this.borrow.source_of_information
+              })
+              if (sourceInfo === undefined) {
+                this.borrow.source_of_information_other = this.borrow.source_of_information
+                this.borrow.source_of_information = 'other'
+              }
+
+              // study_major
+              let study_major = this.majors.find((item) => {
+                return item.value === this.borrow.study_major
+              })
+              if (study_major === undefined) {
+                this.borrow.study_major_other = this.borrow.study_major
+                this.borrow.study_major = 'other'
+              }
+
+              // study_major
+              let relative_type = this.relatives.find((item) => {
+                return item.value === this.borrow.relative_type
+              })
+              if (relative_type === undefined) {
+                this.borrow.relative_type_other = this.borrow.relative_type
+                this.borrow.relative_type = 'other'
+              }
+
+              // study_major
+              let company_type = this.companyTypes.find((item) => {
+                return item.value === this.borrow.company_type
+              })
+              if (company_type === undefined) {
+                this.borrow.company_type_other = this.borrow.company_type
+                this.borrow.company_type = 'other'
+              }
             }
-        },
-        computed: {
-            ...mapState({
-                provinces: state => state.location.provinces,
-                districts: state => state.location.districts,
-                communes: state => state.location.communes,
-            }),
-        },
-        watch: {
-            '$i18n.locale'() {
-                this.genders = [
-                    {label: this.$t('gender.male'), value: 'Male'},
-                    {label: this.$t('gender.female'), value: 'Female'},
-                ]
-            },
-            'borrow.province'() {
-                this.getProvinces()
+          }
+        }).finally((response) => {
+          this.$isLoading(false)
+        })
+      },
+      getBorrowEducations() {
+        this.$axios.get(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow-educations', {
+          id: this.$route.params.id
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.educations = response.data.data
+          }
+        })
+      },
+      getMemberships() {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/membership/get-option')
+          .then((response) => {
+            if (response.data.code === 1 && response.data.data.length > 0) {
+              this.memberships = response.data.data
             }
-        },
-        methods: {
-            getBorrow() {
-                this.$isLoading(true)
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
-                    id: this.$route.params.id
-                }).then((response) => {
-                    if (response.data.code === 1) {
-                        this.borrow = response.data.data
-                        if (this.borrow.loans.length > 0) {
-                            this.loan = this.borrow.loans[0]
-                        } else {
-                            this.loan = null
-                        }
-                        if (this.borrow !== null) {
-                            // how_long_have_been_living_there
-                            let lived = this.livings.find((item) => {
-                                return item.value === this.borrow.how_long_have_been_living_there
-                            })
-                            if (lived === undefined) {
-                                this.borrow.lived_other = this.borrow.how_long_have_been_living_there
-                                this.borrow.how_long_have_been_living_there = 'other'
-                            }
+          })
+      },
+      getLoanTypes() {
+        this.$axios.get(process.env.VUE_APP_API + '/api/v1/loan/get-loan-types')
+          .then((response) => {
+            if (response.data.code === 1) {
+              this.loanTypes = response.data.data
+            }
+          })
+      },
+      onClickBack() {
+        this.$router.back()
+      },
+      onClickUpdate() {
+        let self = this
+        this.$swal({
+          title: 'Update Borrow Info',
+          text: 'Do you really want to update borrow information?',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: `Yes, I want it!`
+        }).then((result) => {
+          if (result.value) {
+            self.$isLoading(true)
 
-                            // occupation
-                            let occupation = this.livings.find((item) => {
-                                return item.value === this.borrow.occupation
-                            })
-                            if (occupation === undefined) {
-                                this.borrow.occupation_other = this.borrow.occupation
-                                this.borrow.occupation = 'other'
-                            }
+            // loan
+            if (this.loan !== null) {
+              if (this.loan.purpose_loan) {
+                this.borrow.loan_type = this.loan.purpose_loan
+              }
+              this.borrow.loan_uuid = this.loan.uuid
+              this.borrow.amount = this.loan.amount
+              this.borrow.type = this.loan.loan_type
+              this.borrow.duration = this.loan.duration
+            }
 
-                            // source information
-                            let sourceInfo = this.sourceInformation.find((item) => {
-                                return item.value === this.borrow.source_of_information
-                            })
-                            if (sourceInfo === undefined) {
-                                this.borrow.source_of_information_other = this.borrow.source_of_information
-                                this.borrow.source_of_information = 'other'
-                            }
+            // how_long_have_been_living_there
+            if (this.borrow.how_long_have_been_living_there === 'other') {
+              this.borrow.how_long_have_been_living_there = this.borrow.lived_other
+            }
 
-                            // study_major
-                            let study_major = this.majors.find((item) => {
-                                return item.value === this.borrow.study_major
-                            })
-                            if (study_major === undefined) {
-                                this.borrow.study_major_other = this.borrow.study_major
-                                this.borrow.study_major = 'other'
-                            }
+            // occupation
+            if (this.borrow.occupation === 'other') {
+              this.borrow.occupation = this.borrow.occupation_other
+            }
 
-                            // study_major
-                            let relative_type = this.relatives.find((item) => {
-                                return item.value === this.borrow.relative_type
-                            })
-                            if (relative_type === undefined) {
-                                this.borrow.relative_type_other = this.borrow.relative_type
-                                this.borrow.relative_type = 'other'
-                            }
+            // source_of_information
+            if (this.borrow.source_of_information === 'other') {
+              this.borrow.source_of_information = this.borrow.source_of_information_other
+            }
 
-                            // study_major
-                            let company_type = this.companyTypes.find((item) => {
-                                return item.value === this.borrow.company_type
-                            })
-                            if (company_type === undefined) {
-                                this.borrow.company_type_other = this.borrow.company_type
-                                this.borrow.company_type = 'other'
-                            }
-                        }
-                    }
-                }).finally((response) => {
-                    this.$isLoading(false)
-                })
-            },
-            getBorrowEducations() {
-                this.$axios.get(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow-educations', {
-                    id: this.$route.params.id
-                }).then((response) => {
-                    if (response.data.code === 1) {
-                        this.educations = response.data.data
-                    }
-                })
-            },
-            getMemberships() {
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/membership/get-option')
-                    .then((response) => {
-                        if (response.data.code === 1 && response.data.data.length > 0) {
-                            this.memberships = response.data.data
-                        }
-                    })
-            },
-            getLoanTypes() {
-                this.$axios.get(process.env.VUE_APP_API + '/api/v1/loan/get-loan-types')
-                    .then((response) => {
-                        if (response.data.code === 1) {
-                            this.loanTypes = response.data.data
-                        }
-                    })
-            },
-            onClickBack() {
-                this.$router.back()
-            },
-            onClickUpdate() {
-                let self = this
-                this.$swal({
-                    title: 'Update Borrow Info',
-                    text: 'Do you really want to update borrow information?',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: `Yes, I want it!`
-                }).then((result) => {
-                    if (result.value) {
-                        self.$isLoading(true)
+            // study_major
+            if (this.borrow.study_major === 'other') {
+              this.borrow.study_major = this.borrow.study_major_other
+            }
 
-                        // loan
-                        if (this.loan !== null) {
-                            if (this.loan.purpose_loan) {
-                                this.borrow.loan_type = this.loan.purpose_loan
-                            }
-                            this.borrow.loan_uuid = this.loan.uuid
-                            this.borrow.amount = this.loan.amount
-                            this.borrow.type = this.loan.loan_type
-                            this.borrow.duration = this.loan.duration
-                        }
+            // relative_type
+            if (this.borrow.relative_type === 'other') {
+              this.borrow.relative_type = this.borrow.relative_type_other
+            }
 
-                        // how_long_have_been_living_there
-                        if (this.borrow.how_long_have_been_living_there === 'other') {
-                            this.borrow.how_long_have_been_living_there = this.borrow.lived_other
-                        }
+            // relative_type
+            if (this.borrow.company_type === 'other') {
+              this.borrow.company_type = this.borrow.company_type_other
+            }
 
-                        // occupation
-                        if (this.borrow.occupation === 'other') {
-                            this.borrow.occupation = this.borrow.occupation_other
-                        }
-
-                        // source_of_information
-                        if (this.borrow.source_of_information === 'other') {
-                            this.borrow.source_of_information = this.borrow.source_of_information_other
-                        }
-
-                        // study_major
-                        if (this.borrow.study_major === 'other') {
-                            this.borrow.study_major = this.borrow.study_major_other
-                        }
-
-                        // relative_type
-                        if (this.borrow.relative_type === 'other') {
-                            this.borrow.relative_type = this.borrow.relative_type_other
-                        }
-
-                        // relative_type
-                        if (this.borrow.company_type === 'other') {
-                            this.borrow.company_type = this.borrow.company_type_other
-                        }
-
-                        self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
-                            .then((response) => {
-                                self.$isLoading(false)
-                                if (response.data.code === 1) {
-                                    self.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
-                                    self.$router.back()
-                                }
-                                if (response.data.code === 0) {
-                                    if (response.data.message.length > 0) {
-                                        let messages = response.data.message
-                                        let html = '<ul>';
-                                        messages.forEach((message) => {
-                                            html += '<li>' + message + '</li>'
-                                        })
-                                        html += '</ul>'
-                                        self.$toastr('warning', html, 'Loandisk Integration')
-                                    } else {
-                                        self.validations = response.data.message
-                                        self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
-                                    }
-                                }
-                            })
-                            .finally((response) => {
-                                this.$isLoading(false)
-                            })
-                    }
-                })
-            },
-            getProvinces() {
-                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code`).then((response) => {
-                    this.$store.commit('location/setProvincesOption', response.data.data)
-                    let province = this.provinces.find((item) => {
-                        return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
-                    })
-                    if (province === undefined) {
-                        this.borrow.province = this.province[0].name_latin
-                        this.$store.commit('location/setProvince', this.provinces[0])
-                    } else {
-                        this.borrow.province = province.name_latin
-                        this.$store.commit('location/setProvince', province)
-                    }
-                }).finally((response) => {
-                    this.getDistricts();
-                })
-            },
-            getDistricts() {
-                let province = this.$store.state.location.province
-                if (province === null) {
-                    return 0
+            self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+              .then((response) => {
+                self.$isLoading(false)
+                if (response.data.code === 1) {
+                  self.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
+                  self.$router.back()
                 }
-                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
-                    this.$store.commit('location/setDistrictsOption', response.data.data)
-                    let district = this.districts.find((item) => {
-                        return item.name_latin === this.borrow.district || item.name_km === this.borrow.district
+                if (response.data.code === 0) {
+                  if (response.data.message.length > 0) {
+                    let messages = response.data.message
+                    let html = '<ul>';
+                    messages.forEach((message) => {
+                      html += '<li>' + message + '</li>'
                     })
-                    if (district === undefined) {
-                        this.$store.commit('location/setDistrict', this.districts[0])
-                        this.borrow.distirct = this.districts[0].name_latin
-                    } else {
-                        this.borrow.district = district.name_latin
-                        this.$store.commit('location/setDistrict', district)
-                    }
-                }).finally((response) => {
-                    this.getCommunes()
-                })
-            },
-            getCommunes() {
-                let district = this.$store.state.location.district
-                if (district === null) {
-                    return 0
+                    html += '</ul>'
+                    self.$toastr('warning', html, 'Loandisk Integration')
+                  } else {
+                    self.validations = response.data.message
+                    self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                  }
                 }
-                this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
-                    this.$store.commit('location/setCommunesOption', response.data.data)
-                    let commune = this.communes.find((item) => {
-                        return item.name_latin === this.borrow.commune || item.name_km === this.borrow.commune
-                    })
-                    if (commune === undefined) {
-                        this.$store.commit('location/setCommune', this.communes[0])
-                        this.borrow.commue = this.communes[0].name_latin
-                    } else {
-                        this.$store.commit('location/setCommune', commune)
-                        this.borrow.commune = commune.name_latin
-                    }
-                })
-            }
-        },
-        mounted() {
-            let self = this
-            $(function () {
-                if (self.$route.name === "BorrowerShow") {
-                    self.disabled = true
-                }
-            })
-            this.$nextTick(() => {
-                this.getBorrow()
-                this.getLoanTypes()
-                this.getBorrowEducations()
-                this.getMemberships()
-            })
+              })
+              .finally((response) => {
+                this.$isLoading(false)
+              })
+          }
+        })
+      },
+      getProvinces() {
+        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code`).then((response) => {
+          this.$store.commit('location/setProvincesOption', response.data.data)
+          let province = this.provinces.find((item) => {
+            return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
+          })
+          if (province === undefined) {
+            this.borrow.province = this.provinces[0].name_latin
+            this.$store.commit('location/setProvince', this.provinces[0])
+          } else {
+            this.borrow.province = province.name_latin
+            this.$store.commit('location/setProvince', province)
+          }
+        }).finally((response) => {
+          this.getDistricts();
+        })
+      },
+      getDistricts() {
+        let province = this.$store.state.location.province
+        if (province === null) {
+          return 0
         }
+        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
+          this.$store.commit('location/setDistrictsOption', response.data.data)
+          let district = this.districts.find((item) => {
+            return item.name_latin === this.borrow.district || item.name_km === this.borrow.district
+          })
+
+          if (district === undefined) {
+            this.$store.commit('location/setDistrict', this.districts[0])
+            this.borrow.distirct = this.districts[0].name_latin
+          } else {
+            this.borrow.district = district.name_latin
+            this.$store.commit('location/setDistrict', district)
+          }
+        }).finally((response) => {
+          this.getCommunes()
+        })
+      },
+      getCommunes() {
+        let district = this.$store.state.location.district
+        if (district === null) {
+          return 0
+        }
+        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
+          this.$store.commit('location/setCommunesOption', response.data.data)
+          let commune = this.communes.find((item) => {
+            return item.name_latin === this.borrow.commune || item.name_km === this.borrow.commune
+          })
+          if (commune === undefined) {
+            this.$store.commit('location/setCommune', this.communes[0])
+            this.borrow.commue = this.communes[0].name_latin
+          } else {
+            this.$store.commit('location/setCommune', commune)
+            this.borrow.commune = commune.name_latin
+          }
+        })
+      }
+    },
+    mounted() {
+      let self = this
+      $(function () {
+        if (self.$route.name === "BorrowerShow") {
+          self.disabled = true
+        }
+      })
+      this.$nextTick(() => {
+        this.getBorrow()
+        this.getLoanTypes()
+        this.getBorrowEducations()
+        this.getMemberships()
+      })
     }
+  }
 </script>
 
 <style scoped></style>

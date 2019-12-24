@@ -708,6 +708,9 @@
       },
       'borrow.province'() {
         this.getProvinces()
+      },
+      'borrow.district'() {
+        this.getDistricts()
       }
     },
     methods: {
@@ -898,7 +901,7 @@
             return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
           })
           if (province === undefined) {
-            this.borrow.province = this.province[0].name_latin
+            this.borrow.province = this.provinces[0].name_latin
             this.$store.commit('location/setProvince', this.provinces[0])
           } else {
             this.borrow.province = province.name_latin
