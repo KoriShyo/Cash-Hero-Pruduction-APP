@@ -1,0 +1,215 @@
+<template>
+  <div class="background">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('list.background') }}</h3>
+        <div class="box-tools">
+          <router-link :to="{name: 'create-background'}"
+                       class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
+          </router-link>
+        </div>
+      </div>
+      <div class="box-body">
+        <div>
+          <table id="background-table"
+                 class="table table-hover table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+              <th>{{ $t('table.status') }}</th>
+              <th>{{ $t('table.image') }}</th>
+              <th>{{ $t('table.titleEn') }}</th>
+              <th>{{ $t('table.titleKm') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default {
+    name: 'List',
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: '%s | List backgrounds'
+    },
+    data() {
+      return {
+        oTable: null,
+      }
+    },
+    watch: {
+      '$i18n.locale': function () {
+        this.oTable.clear()
+        this.oTable.destroy()
+        this.oTable = this.refreshTable()
+        this.oTable.draw(true)
+        this.loadAction()
+      }
+    },
+    methods: {
+      deleteBackground(uuid) {
+        this.$swal({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/background/delete', {
+              background_uuid: uuid
+            }).then((response) => {
+              if (response.data.code === 1) {
+                this.oTable.draw(true)
+              }
+              this.$swal(
+                'Deleted!',
+                'The request have been processed',
+                'success'
+              )
+            })
+          }
+        })
+      },
+      toggleBackground(uuid) {
+        this.$swal({
+          title: 'Are you sure?',
+          text: 'You won\'t be able to revert this!',
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, toggle it!'
+        }).then((result) => {
+          if (result.value) {
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/background/toggle', {
+              background_uuid: uuid
+            }).then((response) => {
+              if (response.data.code === 1) {
+                this.oTable.draw(true)
+                this.$swal(
+                  'Toggled!',
+                  'The request have been processed',
+                  'success'
+                )
+              }
+            })
+          }
+        })
+      },
+      refreshTable() {
+        return $('#background-table').DataTable({
+          stateSave: true,
+          processing: true,
+          serverSide: true,
+          scrollCollapse: true,
+          pageLength: 100,
+          ajax: {
+            method: 'POST',
+            url: process.env.VUE_APP_API + '/api/v1/background/datatable',
+          },
+          columns: [
+            {
+              data: 'action',
+              name: 'action',
+              searchable: false,
+              orderable: false,
+              render: (data, type, row) => {
+                return `
+                  <button class="btn btn-primary btn-xs btn-edit"
+                      data-toggle="tooltip"
+                      title="${this.$t('label.edit')}"
+                      data-uuid="${row.uuid}">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-info btn-xs btn-toggle"
+                        data-toggle="tooltip"
+                        title="${this.$t('label.toggle')}"
+                        data-uuid="${row.uuid}">
+                     <i class="fa fa-refresh"></i>
+                   </button>
+                  <button class="btn btn-danger btn-xs btn-delete"
+                        data-toggle="tooltip"
+                        title="${this.$t('label.delete')}"
+                        data-uuid="${row.uuid}">
+                     <i class="fa fa-trash"></i>
+                   </button>
+                `
+              }
+            },
+            {
+              data: 'created_at',
+              name: 'created_at',
+              searchable: false,
+            },
+            {
+              data: 'active',
+              name: 'active',
+              searchable: false,
+              render: (data, type, row) => {
+                if (row.active === '1') {
+                  return `<label class="label label-primary">${this.$t('string.active')}</label>`
+                } else {
+                  return `<label class="label label-default">${this.$t('string.inactive')}</label>`
+                }
+              }
+            },
+            {
+              data: 'image',
+              name: 'image',
+              render: (data, type, row) => {
+                return `<img src='${process.env.VUE_APP_API}/${row.image}' width="40px" height="40px"/>`
+              }
+            },
+            {data: 'title_en', name: 'title_en',},
+            {data: 'title_km', name: 'title_km',},
+          ],
+          language: {
+            url: `/locale/${this.$i18n.locale}.json`
+          },
+          order: [
+            [1, 'desc']
+          ]
+        })
+      },
+      loadAction() {
+        this.clearEventHandlers([
+          '.btn-edit',
+          '.btn-toggle',
+          '.btn-delete',
+        ])
+        let self = this
+        $(document).on('click', '.btn-edit', function () {
+          self.$router.push({
+            name: 'edit-background',
+            params: {uuid: $(this).attr('data-uuid')}
+          })
+        })
+        $(document).on('click', '.btn-delete', function () {
+          self.deleteBackground($(this).attr('data-uuid'))
+        })
+        $(document).on('click', '.btn-toggle', function () {
+          self.toggleBackground($(this).attr('data-uuid'))
+        })
+      }
+    },
+    mounted() {
+      this.oTable = this.refreshTable()
+      this.loadAction()
+    }
+  }
+</script>
+
+<style scoped>
+
+</style>

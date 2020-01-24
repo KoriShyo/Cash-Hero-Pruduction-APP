@@ -172,6 +172,7 @@
         "delete": "Delete",
         "district": "District",
         "edit": "Edit",
+        "editBackground": "Edit background",
         "email": "Email",
         "englishName": "English name",
         "exportAsExcel": "Export as excel",
@@ -192,6 +193,7 @@
         "mainFeatures": "Main features",
         "name": "Name",
         "nationalIdNumber": "National id number",
+        "newBackground": "New Background",
         "newClient": "New client",
         "newLoan": "New loan",
         "newMembership": "New membership",
@@ -231,6 +233,7 @@
         "studyMajor": "Study major",
         "to": "To",
         "toBeApplicant": "To be applicant",
+        "toggle": "Toggle",
         "totalRecords": "Total records",
         "totalRecordsDifferences": "Total records differences",
         "types": "Types",
@@ -251,6 +254,7 @@
         "socialNetwork": "Social network"
     },
     "list": {
+        "background": "Background",
         "createPayDayLoanInterestRate": "Create pay day loan interest rate",
         "createPersonalLoanInterestRate": "Create personal loan interest rate",
         "criteria": "Criteria",
@@ -334,6 +338,7 @@
     "menu": {
         "applicant": "Applicant",
         "approvedRate": "Approval rate",
+        "background": "Background",
         "borrower": "Client",
         "cashhero": "CashHero",
         "dashboard": "Dashboard",
@@ -444,6 +449,7 @@
         "yourSessionHaveBeenExpired!": "Your session have been expired!"
     },
     "string": {
+        "active": "Active",
         "approvalApplication": "Approval application",
         "approvalRate": "Approval rate",
         "approvalRateDisplayBy:": "Approval rate display by:",
@@ -456,6 +462,7 @@
         "deleted": "Deleted",
         "doYouWantToApproveThisApplicant?": "Do you want to approve this applicant?",
         "error": "Error",
+        "inactive": "Inactive",
         "loandiskIntegration": "Loandisk integration",
         "login": "Login",
         "moved": "Moved",
@@ -519,6 +526,7 @@
         "graduateYear": "Graduate year",
         "grossMonthlyIncome": "Monthly Salary",
         "howLongHaveBeenLivingThere": "How long lived in address",
+        "image": "Image",
         "interestIncome": "Interest income",
         "isRepeatBorrower": "Is repeat borrower",
         "khmerName": "Khmer name",
@@ -559,7 +567,10 @@
         "startAmount": "Start amount",
         "startDay": "Start day",
         "startMonth": "Start month",
+        "status": "Status",
         "studyMajor": "Major",
+        "titleEn": "Title (English)",
+        "titleKm": "Title (Khmer)",
         "type": "Type of Loan",
         "typeOfCollacteral": "Type of collateral",
         "value": "Value"

@@ -244,7 +244,7 @@
             {data: 'score', name: 'score', width: '8%', title: this.$t('table.score')},
           ],
           language: {
-            url: `/locale/${localStorage.getItem('locale')}.json`
+            url: `/locale/${this.$i18n.locale}.json`
           },
           fixedColumns: true
         })

@@ -172,6 +172,7 @@
         "delete": "លុប",
         "district": "ស្រុក",
         "edit": "កែប្រែ",
+        "editBackground": "កែសម្រួលផ្ទៃខាងក្រោយ",
         "email": "អ៊ីម៉ែល",
         "englishName": "ឈ្មោះជាភាសាអង់គ្លេស",
         "exportAsExcel": "ទាញយកទិន្នន័យជា Excel",
@@ -192,6 +193,7 @@
         "mainFeatures": "មុខងារសំខាន់ៗ",
         "name": "ឈ្មោះ",
         "nationalIdNumber": "លេខអត្តសញ្ញាប័ណ្ឌ",
+        "newBackground": "បន្ថែម",
         "newClient": "អតិថិជនថ្មី",
         "newLoan": "បង្កើតកម្ចី",
         "newMembership": "បង្កើតប័ណ្ឌសមាជិក",
@@ -231,6 +233,7 @@
         "studyMajor": "សិក្សាផ្នែក",
         "to": "ទៅដល់",
         "toBeApplicant": "ប្តូរទៅជាអ្នកស្នើរសុំកម្ចីប្រាក់",
+        "toggle": "បិទបើក",
         "totalRecords": "ចំនួនសរុប",
         "totalRecordsDifferences": "គំលាតសរុបនៃទិន្នន័យ",
         "types": "ប្រភេទ",
@@ -251,6 +254,7 @@
         "socialNetwork": "ព័ត៌មានអំពីបណ្តាញសង្គម"
     },
     "list": {
+        "background": "ផ្ទៃខាងក្រោយ",
         "createPayDayLoanInterestRate": "បង្កើតអត្រាការប្រាក់កម្ចីប្រចាំថ្ងៃ",
         "createPersonalLoanInterestRate": "បង្កើតអត្រាការប្រាក់កម្ចីផ្ទាល់ខ្លួន",
         "criteria": "បញ្ជីលក្ខណៈវិនិច្ឆ័យ",
@@ -334,6 +338,7 @@
     "menu": {
         "applicant": "បញ្ជីឈ្មោះអ្នកស្នើសុំខ្ចី",
         "approvedRate": "ភាគរយយល់ព្រម",
+        "background": "បញ្ជីផ្ទៃខាងក្រោយ",
         "borrower": "បញ្ជីឈ្មោះអ្នកបានខ្ចី",
         "cashhero": "CashHero",
         "dashboard": "កិច្ចការទូទៅ",
@@ -444,6 +449,7 @@
         "yourSessionHaveBeenExpired!": "សិទ្ធិក្នុងប្រព័ន្ធរបស់អ្នកត្រូវអស់សុពលភាព"
     },
     "string": {
+        "active": "ដែលសកម្ម",
         "approvalApplication": "អនុញ្ញាតអោយកម្ជី",
         "approvalRate": "ភាគរយយល់ព្រម",
         "approvalRateDisplayBy:": "ភាគរយយល់ព្រមបង្ហាញតាម:",
@@ -456,6 +462,7 @@
         "deleted": "បានលុប",
         "doYouWantToApproveThisApplicant?": "តើអ្នកចង់ផ្តល់ប្រាកកម្ជីដល់អថិជននេះរឺ?",
         "error": "មានបញ្ហា",
+        "inactive": "អសកម្ម",
         "loandiskIntegration": "មានបញ្ហាជាមួយ​ Loandisk",
         "login": "ចូលប្រព័ន្ធ",
         "moved": "បានធ្វើការផ្លាស់ប្តូរ",
@@ -519,6 +526,7 @@
         "graduateYear": "ឆ្នាំបញ្ចប់ការសិក្សា",
         "grossMonthlyIncome": "ប្រាក់ចំណូលប្រចាំខែ",
         "howLongHaveBeenLivingThere": "រយៈពេលដែលអ្នកបានរស់នៅ",
+        "image": "រូបភាព",
         "interestIncome": "ចំណូលការប្រាក់",
         "isRepeatBorrower": "តើអ្នកខ្ចីម្តងទៀត?",
         "khmerName": "ឈ្មោះជាភាសាខ្មែរ",
@@ -559,7 +567,10 @@
         "startAmount": "ចំនួនចាប់ផ្តើម",
         "startDay": "ថ្ងៃចាប់ផ្ដើម",
         "startMonth": "ខែចាប់ផ្ដើម",
+        "status": "ស្ថានភាព",
         "studyMajor": "ជំនាញ",
+        "titleEn": "ចំណងជើង (អង់គ្លេស)",
+        "titleKm": "ចំណងជើង (ខ្មែរ)",
         "type": "ប្រភេទ",
         "typeOfCollacteral": "ប្រភេទនៃការប្រមូល",
         "value": "តម្លៃ"

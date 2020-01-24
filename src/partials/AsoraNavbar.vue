@@ -89,6 +89,11 @@
             <i class="fa fa-id-card-o" aria-hidden="true"></i> <span>{{ $t('menu.membership') }}</span>
           </router-link>
         </li>
+        <li :class="$route.path.includes('background') ? 'active' : ''">
+          <router-link :to="{name: 'list-background'}">
+            <i class="fa fa-play-circle" aria-hidden="true"></i> <span>{{ $t('menu.background') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('profile-scoring') ? 'active' : ''">
           <router-link to="/admin/profile-scoring">
             <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
@@ -101,19 +106,19 @@
 </template>
 
 <script>
-    import {mapGetters} from 'vuex'
+  import {mapGetters} from 'vuex'
 
-    export default {
-        name: 'AsoradevNavbar',
-        data() {
-            return {
-                apiUrl: process.env.VUE_APP_API
-            }
-        },
-        computed: {
-            ...mapGetters([
-                'currentUser'
-            ])
-        }
+  export default {
+    name: 'AsoradevNavbar',
+    data() {
+      return {
+        apiUrl: process.env.VUE_APP_API
+      }
+    },
+    computed: {
+      ...mapGetters([
+        'currentUser'
+      ])
     }
+  }
 </script>

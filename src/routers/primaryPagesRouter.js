@@ -1,14 +1,15 @@
 import Primary from '../layouts/Primary'
-import {borrowRouters} from "./borrows";
-import {loanRouters} from "./loan";
-import {investRouters} from "./invest";
-import {referralRouters} from "./referral";
-import {membershipRouters} from "./membership";
-import {paydayRouters} from "./payday";
-import {personalRouters} from "./personal";
-import {profileScoringRouters} from "./profileScoring";
-import {userRouters} from "./user";
-import {dashboardRouters} from "./dashboard";
+import {borrowRouters} from "./borrows"
+import {loanRouters} from "./loan"
+import {investRouters} from "./invest"
+import {referralRouters} from "./referral"
+import {membershipRouters} from "./membership"
+import {paydayRouters} from "./payday"
+import {personalRouters} from "./personal"
+import {profileScoringRouters} from "./profileScoring"
+import {userRouters} from "./user"
+import {dashboardRouters} from "./dashboard"
+import {backgroundRouters} from "./background"
 
 export const pagesRouter = {
   path: '/admin',
@@ -26,5 +27,6 @@ export const pagesRouter = {
     personalRouters,
     profileScoringRouters,
     userRouters,
+    backgroundRouters,
   ]
 }

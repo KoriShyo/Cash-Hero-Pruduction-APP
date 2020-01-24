@@ -119,7 +119,7 @@
                         },
                     ],
                     language: {
-                        url: `/locale/${localStorage.getItem('locale')}.json`
+                        url: `/locale/${this.$i18n.locale}.json`
                     },
                     order: [
                         [1, 'desc']
