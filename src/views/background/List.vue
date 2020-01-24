@@ -124,6 +124,7 @@
               name: 'action',
               searchable: false,
               orderable: false,
+              title: this.$t('table.action'),
               render: (data, type, row) => {
                 return `
                   <button class="btn btn-primary btn-xs btn-edit"
@@ -151,10 +152,12 @@
               data: 'created_at',
               name: 'created_at',
               searchable: false,
+              title: this.$t('table.createdAt'),
             },
             {
               data: 'active',
               name: 'active',
+              title: this.$t('table.status'),
               searchable: false,
               render: (data, type, row) => {
                 if (row.active === '1') {
@@ -167,12 +170,17 @@
             {
               data: 'image',
               name: 'image',
+              title: this.$t('table.image'),
               render: (data, type, row) => {
-                return `<img src='${process.env.VUE_APP_API}/${row.image}' width="40px" height="40px"/>`
+                if (row.image !== null) {
+                  return `<img src='${process.env.VUE_APP_API}/${row.image}' width="40px" height="40px"/>`
+                } else {
+                  return this.$t('string.na')
+                }
               }
             },
-            {data: 'title_en', name: 'title_en',},
-            {data: 'title_km', name: 'title_km',},
+            {data: 'title_en', name: 'title_en',title: this.$t('table.titleEn'),},
+            {data: 'title_km', name: 'title_km',title: this.$t('table.titleKm'),},
           ],
           language: {
             url: `/locale/${this.$i18n.locale}.json`

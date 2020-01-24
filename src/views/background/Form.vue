@@ -33,7 +33,7 @@
         </div>
 
         <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('image') ? 'has-error' : '')">
-          <label class="col-sm-3 control-label">{{ $t('fields.icon')}}</label>
+          <label class="col-sm-3 control-label">{{ $t('fields.image')}}</label>
           <div class="col-sm-9">
             <input type="file"
                    id="icon"
