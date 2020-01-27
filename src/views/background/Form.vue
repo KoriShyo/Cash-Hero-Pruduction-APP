@@ -38,6 +38,7 @@
             <input type="file"
                    id="icon"
                    ref="image"
+                   accept="image/jpeg,image/png,image/jpg"
                    class="custom-file-input"
                    @change="previewFiles">
             <label for="icon">
@@ -74,12 +75,10 @@
 
         <div class="form-group">
           <div class="col-sm-offset-3 col-sm-9">
-            <template v-if="editable">
-              <button @click="newBackground"
-                      class="btn btn-primary margin-right-5 btn-sm btn-update">
-                {{ $t('buttons.update') }}
-              </button>
-            </template>
+            <button @click="newBackground"
+                    class="btn btn-primary margin-right-5 btn-sm btn-update">
+              {{ $t('buttons.save') }}
+            </button>
             <button @click="$router.push({name: 'list-background'})"
                     class="btn btn-default btn-sm btn-back">
               {{ $t('buttons.cancel') }}
