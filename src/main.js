@@ -16,6 +16,7 @@ import VCharts from 'v-charts'
 import cashhero from './plugins/cashhero'
 import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
+import Multiselect from 'vue-multiselect'
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -68,6 +69,9 @@ if (token != null) {
   axios.defaults.headers.common['Authorization'] = token
   axios.defaults.headers.common['Accept'] = 'application/json'
 }
+
+// register globally
+Vue.component('multiselect', Multiselect)
 
 new Vue({
   router,

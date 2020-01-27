@@ -39,7 +39,29 @@
                 </div>
               </div>
             </template>
-            <div :class="'form-group row ' + (validations !== null && validations.hasOwnProperty('new_borrower_id') ? 'has-error' : '')">
+            <div :class="'form-group row ' + (validations !== null && validations.hasOwnProperty('borrowUser') ? 'has-error' : '')">
+              <label class="col-sm-3 control-label">{{ $t('label.user') }}</label>
+              <div class="col-sm-9">
+                <multiselect v-model="user"
+                             tracky="id"
+                             label="name"
+                             :options="users"
+                             @search-change="getUsers"
+                             :searchable="true"
+                             :close-on-select="true"
+                             :show-labels="false"
+                             :placeholder="$t('string.selectUser')">
+                  <template slot="noOptions">{{ $t('string.empty') }}</template>
+                  <template slot="noResult">{{ $t('string.noResult') }}</template>
+                </multiselect>
+                <span class="label-error"
+                      v-if="validations !== null && validations.hasOwnProperty('borrowUser')">
+                  {{  validations['borrowUser'][0] }}
+                </span>
+              </div>
+            </div>
+            <div
+              :class="'form-group row ' + (validations !== null && validations.hasOwnProperty('new_borrower_id') ? 'has-error' : '')">
               <label class="col-sm-3 control-label required">{{ $t('label.borrowerId') }}</label>
               <div class="col-sm-9">
                 <input type="number"
@@ -72,6 +94,8 @@
 </template>
 
 <script>
+  import {debounce} from 'debounce'
+
   export default {
     name: 'ChangeBorrowerId',
     metaInfo: {
@@ -83,6 +107,8 @@
         client: null,
         new_borrower_id: '',
         validations: null,
+        user: null,
+        users: []
       }
     },
     methods: {
@@ -92,15 +118,37 @@
         }).then((response) => {
           if (response.data.code === 1) {
             this.client = response.data.data
+            if (this.client.user) {
+              let user = this.client.user
+              this.user = {
+                id: user.id,
+                name: `${user.name} (${user.phone})`
+              }
+            } else {
+              this.user = null
+            }
+            if (this.client.borrower_id) {
+              this.new_borrower_id = this.client.borrower_id
+            }
           }
         })
       },
+      getUsers: debounce(function (query_text) {
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/remote-users-option', {
+          query_text: query_text
+        }).then((response) => {
+          if (response.data.code === 1) {
+            this.users = response.data.data
+          }
+        })
+      }, 300),
       changeBorrowerID() {
         this.validations = null
         this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/change-borrower-id', {
           borrow_id: this.$route.params.borrow_id,
           new_borrower_id: this.new_borrower_id,
+          borrowUser: this.user,
         }).then((response) => {
           if (response.data.code === 1) {
             this.$router.push({name: 'list-client'})
@@ -117,8 +165,9 @@
         })
       }
     },
-    mounted() {
+    created() {
       this.getClient()
+      this.getUsers()
     }
   }
 </script>

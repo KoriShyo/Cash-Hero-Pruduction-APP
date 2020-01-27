@@ -43,6 +43,13 @@
             <label for="icon">
               {{ $i18n.locale === "km" ? 'ជ្រើសរើសរូបតំណាង' : 'Choose an image'}}
             </label>
+            <tooltip-info>
+              <p>Background image size: </p>
+              <ul style="margin: 15px;padding: 0;">
+                <li>Dimension 1920x1080 Pixels</li>
+                <li>Aspect ratio 1:1</li>
+              </ul>
+            </tooltip-info>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('image')">
                 <br/>{{  validations['image'][0] }}
@@ -85,8 +92,10 @@
 </template>
 
 <script>
+  import TooltipInfo from "../../components/TooltipInfo";
   export default {
     name: 'BackgroundForm',
+    components: {TooltipInfo},
     props: {
       editable: {
         type: Boolean,
