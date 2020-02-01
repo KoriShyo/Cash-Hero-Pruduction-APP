@@ -10,6 +10,7 @@ import {profileScoringRouters} from "./profileScoring"
 import {userRouters} from "./user"
 import {dashboardRouters} from "./dashboard"
 import {backgroundRouters} from "./background"
+import {administrationRouters} from "./administration";
 
 export const pagesRouter = {
   path: '/admin',
@@ -28,5 +29,6 @@ export const pagesRouter = {
     profileScoringRouters,
     userRouters,
     backgroundRouters,
+    administrationRouters,
   ]
 }

@@ -1,8 +1,8 @@
 <template>
   <div class="modal fade" id="approveRepeatedClient" tabindex="-1" role="dialog"
        aria-labelledby="approveRepeatedClientLabel">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content modal-lg">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
             aria-hidden="true">&times;</span></button>
@@ -40,7 +40,7 @@
                     </div>
                     <div class="sync">
                       <div class="sync-icon">
-                        <i class="fa fa-refresh"></i> 
+                        <i class="fa fa-refresh"></i>
                       </div>
                     </div>
                     <div class="borrow-previous"

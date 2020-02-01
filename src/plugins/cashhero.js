@@ -37,6 +37,15 @@ export default {
               return $(document).off('click', className)
             })
           }
+        },
+        onResponseError(error) {
+          console.log(error)
+        },
+        onResponseSuccess() {
+          this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+        },
+        clearAllEventListener(classes) {
+          classes.map(className => $(document).off('click', className))
         }
       }
     })

@@ -93,3 +93,7 @@ div.dataTables_paginate {
 .btn-primary.btn-system:hover {
   background-color: #001e5e;
 }
+
+.table {
+  width: 100% !important;
+}

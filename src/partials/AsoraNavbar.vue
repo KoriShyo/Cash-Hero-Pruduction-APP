@@ -99,6 +99,17 @@
             <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
           </router-link>
         </li>
+        <li class="header">{{ $t('string.administration') }}</li>
+        <li :class="$route.path.includes('role') ? 'active' : ''">
+          <router-link :to="{name: 'list-role'}">
+            <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.roleList') }}</span>
+          </router-link>
+        </li>
+        <li :class="$route.path.includes('permission') ? 'active' : ''">
+          <router-link :to="{name: 'list-permission'}">
+            <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.permissionList') }}</span>
+          </router-link>
+        </li>
       </ul>
     </section>
     <!-- /.sidebar -->

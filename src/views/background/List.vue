@@ -113,7 +113,7 @@
           processing: true,
           serverSide: true,
           scrollCollapse: true,
-          pageLength: 100,
+          pageLength: process.env.VUE_APP_PAGE_LENGTH,
           ajax: {
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/background/datatable',
