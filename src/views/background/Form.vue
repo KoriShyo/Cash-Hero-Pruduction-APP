@@ -162,6 +162,7 @@
               this.validations = error.response.data.errors
             } else {
               this.validations = []
+              this.onResponseError(error)
             }
           })
           .finally((res) => {

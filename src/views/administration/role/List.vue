@@ -3,9 +3,11 @@
     <div class="box-header with-border">
       <h3 class="box-title">{{ $t('label.roleList') }}</h3>
       <div class="box-tools">
-        <router-link :to="{name: 'create-role'}" class="btn btn-primary btn-sm">
-          <i class="fa fa-plus"></i> {{ $t('string.add')}}
-        </router-link>
+        <template v-if="can(['create-role'])">
+          <router-link :to="{name: 'create-role'}" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> {{ $t('string.add')}}
+          </router-link>
+        </template>
       </div>
     </div>
     <div class="box-body">
@@ -55,6 +57,9 @@
               d.show = this.$t('string.show')
               d.edit = this.$t('string.edit')
               d.delete = this.$t('string.delete')
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: [
@@ -103,10 +108,12 @@
             }).then((response) => {
               if (response.data.code === 1) {
                 this.oTable.draw(true)
+                this.onResponseSuccess()
               }
-              this.onResponseSuccess()
             })
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         })
       },
       enabledAction() {

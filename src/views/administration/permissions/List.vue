@@ -44,6 +44,9 @@
           ajax: {
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/permission/datatable',
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
+            }
           },
           columns: [
             {

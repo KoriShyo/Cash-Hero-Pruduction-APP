@@ -3,9 +3,11 @@
     <div class="box-header with-border">
       <h3 class="box-title">{{ $t('label.userList') }}</h3>
       <div class="box-tools">
-        <router-link :to="{name: 'create-user'}" class="btn btn-primary btn-sm">
-          <i class="fa fa-plus"></i> {{ $t('string.add')}}
-        </router-link>
+        <template v-if="can(['create-user'])">
+          <router-link :to="{name: 'create-user'}" class="btn btn-primary btn-sm">
+            <i class="fa fa-plus"></i> {{ $t('string.add')}}
+          </router-link>
+        </template>
       </div>
     </div>
     <div class="box-body">
@@ -64,6 +66,10 @@
               d.active = this.$t('string.active')
               d.deactivate = this.$t('string.deactivate')
               d.resetPassword = this.$t('string.restPassword')
+              d.noPermission = this.$t('string.noPermission')
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: [
@@ -117,10 +123,12 @@
             }).then((response) => {
               if (response.data.code === 1) {
                 this.oTable.draw(true)
+                this.onResponseSuccess()
               }
-              this.onResponseSuccess()
             })
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         })
       },
       activeUser(id) {

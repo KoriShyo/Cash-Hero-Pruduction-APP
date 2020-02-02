@@ -9,14 +9,18 @@
               <div class="box-header with-border">
                 <h3 class="box-title">{{ $t('list.criteria') }}</h3>
                 <div class="box-tools">
-                  <button class="btn btn-primary btn-xs margin-right-5"
-                          data-toggle="modal"
-                          data-target="#criteriaModal">
-                    <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn btn-success btn-xs" @click="calculateScore">
-                    <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
-                  </button>
+                  <template v-if="can(['edit-criteria'])">
+                    <button class="btn btn-primary btn-xs margin-right-5"
+                            data-toggle="modal"
+                            data-target="#criteriaModal">
+                      <i class="fa fa-edit"></i>
+                    </button>
+                  </template>
+                  <template v-if="can(['calculate-score'])">
+                    <button class="btn btn-success btn-xs" @click="calculateScore">
+                      <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
+                    </button>
+                  </template>
                 </div>
               </div>
               <div class="box-body">
@@ -37,7 +41,8 @@
           </div>
           <div class="col-md-9">
             <div class="row">
-              <div class="col-md-12">
+              <div class="col-md-12"
+                   v-if="can(['view-statistic'])">
                 <cash-hero-statistic/>
               </div>
               <div class="col-md-12">
@@ -45,11 +50,13 @@
                   <div class="box-header with-border">
                     <h3 class="box-title">{{ $t('list.score') }}</h3>
                     <div class="box-tools">
-                      <button class="btn btn-primary btn-sm"
-                              data-toggle="modal"
-                              @click="resetStateScoreModal"
-                              data-target="#newScoreModal">{{ $t('button.newScore') }}
-                      </button>
+                      <template v-if="can(['add-score'])">
+                        <button class="btn btn-primary btn-sm"
+                                data-toggle="modal"
+                                @click="resetStateScoreModal"
+                                data-target="#newScoreModal">{{ $t('button.newScore') }}
+                        </button>
+                      </template>
                     </div>
                   </div>
                   <div class="box-body">
@@ -217,6 +224,7 @@
               d.labelEdit = self.labelEdit
               d.labelDelete = self.labelDelete
               d.criteria_id = self.selectedCriteria !== null ? self.selectedCriteria.id : -1
+              d.noPermission = this.$t('string.noPermission')
             }
           },
           columns: [
