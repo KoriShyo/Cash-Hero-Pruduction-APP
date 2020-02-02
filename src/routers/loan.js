@@ -1,7 +1,9 @@
-import LoanLayout from "../views/loan/Index";
-import PayDayLoanList from "../views/loan/PayDayLoanList";
-import PersonalLoanList from "../views/loan/PersonalLoanList";
-import UnknownLoanTypeList from "../views/loan/UnknownLoanTypeList";
+import LoanLayout from "../views/loan/Index"
+import PayDayLoanList from "../views/loan/PayDayLoanList"
+import PersonalLoanList from "../views/loan/PersonalLoanList"
+import UnknownLoanTypeList from "../views/loan/UnknownLoanTypeList"
+import Show from "../views/loan/Show"
+import Edit from "../views/loan/Edit"
 
 export const loanRouters = {
   path: 'loan',
@@ -12,6 +14,16 @@ export const loanRouters = {
       path: 'pay-day-loan',
       name: 'PayDayLoanList',
       component: PayDayLoanList
+    },
+    {
+      path: 'show/:loan_id',
+      name: 'show-loan',
+      component: Show
+    },
+    {
+      path: 'edit/:loan_id',
+      name: 'edit-loan',
+      component: Edit
     },
     {
       path: 'personal-loan',
