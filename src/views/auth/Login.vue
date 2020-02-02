@@ -10,7 +10,7 @@
       <div v-if="isLoginFail" class="alert alert-danger alert-dismissible" role="alert">
         <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
           aria-hidden="true">&times;</span></button>
-        {{ $t('stings.usernameOrPasswordIsIncorrect!') }}
+        {{ messageLoginFail }}
       </div>
       <div v-if="expiredSession" class="alert alert-info alert-dismissible" role="alert">
         <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
@@ -55,94 +55,96 @@
 </template>
 
 <script>
-    import {mapActions, mapState} from 'vuex'
+  import {mapActions, mapState} from 'vuex'
 
-    export default {
-        name: 'Login',
-        metaInfo: {
-            title: process.env.VUE_APP_NAME,
-            titleTemplate: '%s | Login'
+  export default {
+    name: 'Login',
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: '%s | Login'
+    },
+    computed: {
+      ...mapState({
+        user: state => state.user.main,
+        expiredSession: state => state.auth.expiredSession
+      })
+    },
+    data() {
+      return {
+        appName: process.env.VUE_APP_NAME,
+        credentials: {
+          grant_type: 'password',
+          username: '',
+          password: '',
+          client_id: process.env.VUE_APP_CLIENT_ID,
+          client_secret: process.env.VUE_APP_CLIENT_SECRET
         },
-        computed: {
-            ...mapState({
-                user: state => state.user.main,
-                expiredSession: state => state.auth.expiredSession
-            })
-        },
-        data() {
-            return {
-                appName: process.env.VUE_APP_NAME,
-                credentials: {
-                    grant_type: 'password',
-                    username: '',
-                    password: '',
-                    client_id: process.env.VUE_APP_CLIENT_ID,
-                    client_secret: process.env.VUE_APP_CLIENT_SECRET
-                },
-                validations: null,
-                isLoginFail: false
-            }
-        },
-        methods: {
-            ...mapActions([
-                'setToken',
-                'setUser',
-                'setUserName',
-                'setUserAvatar'
-            ]),
-            onClickLogin(e) {
-                e.preventDefault()
-                this.$store.commit('auth/setExpiredSession', false)
-                this.$isLoading(true)
-                this.validations = null
-                this.isLoginFail = false
-                this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
-                    .then((response) => {
-                        this.$isLoading(false)
-                        if (response.data.code === 1) {
-                            window.removeEventListener('keyup', this.onPressEnter)
-                            var result = response.data.data
-                            var token = result.token_type + ' ' + result.access_token
-                            localStorage.setItem('token', token)
-                            localStorage.setItem('user', JSON.stringify(result.user))
-                            this.setToken(token)
-                            this.$axios.defaults.headers.common['Authorization'] = token
-                            this.$axios.defaults.headers.common['Accept'] = 'application/json'
-                            this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
-                            this.setUserName(result.user.name)
-                            this.setUser(result.user)
-                            this.$router.push({
-                                path: localStorage.getItem('fromRoutePath')
-                            })
-                        }
-                        if (response.data.code === 0) {
-                            if (!(typeof(response.data.message) === 'string')) {
-                                this.validations = response.data.message
-                            } else {
-                                this.isLoginFail = true
-                            }
-                        }
-                    })
-                    .catch((error) => {
-                        if (error.response.status === 401) {
-                            this.isLoginFail = true
-                        }
-                    })
-                    .finally((response) => {
-                        this.$isLoading(false)
-                    })
-            },
-            onPressEnter(e) {
-                if (e.code === 'Enter') {
-                    this.onClickLogin(e)
-                }
-            }
-        },
-        mounted() {
+        validations: null,
+        isLoginFail: false,
+        messageLoginFail: this.$t('stings.usernameOrPasswordIsIncorrect!')
+      }
+    },
+    methods: {
+      ...mapActions([
+        'setToken',
+        'setUser',
+        'setUserName',
+        'setUserAvatar'
+      ]),
+      onClickLogin(e) {
+        e.preventDefault()
+        this.$store.commit('auth/setExpiredSession', false)
+        this.$isLoading(true)
+        this.validations = null
+        this.isLoginFail = false
+        this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
+          .then((response) => {
             this.$isLoading(false)
-            window.addEventListener("keyup", this.onPressEnter);
+            if (response.data.code === 1) {
+              window.removeEventListener('keyup', this.onPressEnter)
+              var result = response.data.data
+              var token = result.token_type + ' ' + result.access_token
+              localStorage.setItem('token', token)
+              localStorage.setItem('user', JSON.stringify(result.user))
+              this.setToken(token)
+              this.$axios.defaults.headers.common['Authorization'] = token
+              this.$axios.defaults.headers.common['Accept'] = 'application/json'
+              this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+              this.setUserName(result.user.name)
+              this.setUser(result.user)
+              this.$router.push({
+                path: localStorage.getItem('fromRoutePath')
+              })
+            }
+            if (response.data.code === 0) {
+              if (!(typeof (response.data.message) === 'string')) {
+                this.validations = response.data.message
+              } else {
+                this.isLoginFail = true
+                this.messageLoginFail = response.data.message
+              }
+            }
+          })
+          .catch((error) => {
+            if (error.response.status === 401) {
+              this.isLoginFail = true
+            }
+          })
+          .finally((response) => {
+            this.$isLoading(false)
+          })
+      },
+      onPressEnter(e) {
+        if (e.code === 'Enter') {
+          this.onClickLogin(e)
         }
+      }
+    },
+    mounted() {
+      this.$isLoading(false)
+      window.addEventListener("keyup", this.onPressEnter);
     }
+  }
 </script>
 
 <style>

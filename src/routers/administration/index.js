@@ -1,6 +1,7 @@
 import Administration from '../../views/administration/Index'
 import {permissionRouters} from "./permission"
 import {roleRouters} from "./role"
+import {userRouters} from "./user"
 
 export const administrationRouters = {
   path: 'administration',
@@ -8,6 +9,7 @@ export const administrationRouters = {
   component: Administration,
   redirect: 'user-list',
   children: [
+    userRouters,
     roleRouters,
     permissionRouters,
   ]

@@ -19,20 +19,22 @@ const state = {
 }
 
 const mutations = {
-  setToken (state, payload) {
+  setToken(state, payload) {
     state.main.token = payload
   },
-  setUserName (state, payload) {
+  setUserName(state, payload) {
     state.main.name = payload
   },
-  setUserAvatar (state, payload) {
+  setUserAvatar(state, payload) {
     if (payload.avatar !== null) {
       state.main.avatar = payload.avatar
     }
   },
-  setUser (state, payload) {
+  setUser(state, payload) {
     if (payload.avatar !== null) {
       state.main.avatar = payload.avatar
+    } else {
+      state.main.avatar = 'img/avatar.png'
     }
     state.main.name = payload.name
     state.main.email = payload.email
@@ -43,16 +45,16 @@ const mutations = {
 }
 
 const actions = {
-  setToken (context, payload) {
+  setToken(context, payload) {
     context.commit('setToken', payload)
   },
-  setUserName (context, payload) {
+  setUserName(context, payload) {
     context.commit('setUserName', payload)
   },
-  setUserAvatar (context, payload) {
+  setUserAvatar(context, payload) {
     context.commit('setUserAvatar', payload)
   },
-  setUser (context, payload) {
+  setUser(context, payload) {
     context.commit('setUser', payload)
   }
 }

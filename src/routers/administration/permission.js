@@ -3,7 +3,6 @@ import List from '../../views/administration/permissions/List'
 
 export const permissionRouters = {
   path: 'permission',
-  name: 'permission',
   component: Permission,
   redirect: '',
   children: [

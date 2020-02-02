@@ -51,14 +51,6 @@
           self.$router.push({path: ''})
         }
       })
-
-      // locale
-      if (!localStorage.hasOwnProperty('locale')) {
-        this.$i18n.locale = process.env.VUE_APP_LOCALE
-        localStorage.setItem('locale', process.env.VUE_APP_LOCALE)
-      } else {
-        this.$i18n.locale = localStorage.getItem('locale')
-      }
     }
   }
 </script>

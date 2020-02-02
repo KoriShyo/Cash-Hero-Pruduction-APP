@@ -100,6 +100,11 @@
           </router-link>
         </li>
         <li class="header">{{ $t('string.administration') }}</li>
+        <li :class="$route.path.includes('user') ? 'active' : ''">
+          <router-link :to="{name: 'list-user'}">
+            <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.userList') }}</span>
+          </router-link>
+        </li>
         <li :class="$route.path.includes('role') ? 'active' : ''">
           <router-link :to="{name: 'list-role'}">
             <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.roleList') }}</span>

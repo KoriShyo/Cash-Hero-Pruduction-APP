@@ -6,7 +6,6 @@ import Show from '../../views/administration/role/Show'
 
 export const roleRouters = {
   path: 'role',
-  name: 'role',
   component: Permission,
   redirect: '',
   children: [
