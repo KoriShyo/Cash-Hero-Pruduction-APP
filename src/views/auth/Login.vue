@@ -102,8 +102,8 @@
             this.$isLoading(false)
             if (response.data.code === 1) {
               window.removeEventListener('keyup', this.onPressEnter)
-              var result = response.data.data
-              var token = result.token_type + ' ' + result.access_token
+              let result = response.data.data
+              let token = result.token_type + ' ' + result.access_token
               localStorage.setItem('token', token)
               localStorage.setItem('user', JSON.stringify(result.user))
               this.setToken(token)
@@ -112,6 +112,17 @@
               this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
               this.setUserName(result.user.name)
               this.setUser(result.user)
+
+              let permissions = result.permissions.map(permission => permission.name)
+              localStorage.setItem('permissions', JSON.stringify(permissions))
+              this.permissions = permissions
+
+              let roles = result.roles.map(role => role.name)
+              localStorage.setItem('roles', JSON.stringify(roles))
+              this.roles = roles
+
+
+              localStorage.setItem('roles', JSON.stringify(result.roles.map(role => role.name)))
               this.$router.push({
                 path: localStorage.getItem('fromRoutePath')
               })

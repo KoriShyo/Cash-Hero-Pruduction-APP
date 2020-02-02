@@ -14,7 +14,7 @@ const state = {
     state: {
       color: 'green',
       name: 'Online'
-    }
+    },
   }
 }
 

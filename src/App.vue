@@ -16,16 +16,14 @@
       ])
     },
     mounted() {
-      let self = this
-      // set tooltips
       $(document.body).tooltip({selector: "[title]"})
-      // manage user
+
       if (localStorage.hasOwnProperty('user')) {
-        var user = JSON.parse(localStorage.getItem('user'))
+        let user = JSON.parse(localStorage.getItem('user'))
         this.setUserName(user.name)
         this.setUser(user)
-        console.log('Welcome to ' + process.env.VUE_APP_NAME)
       }
+
       if (localStorage.hasOwnProperty('locale')) {
         this.$axios.defaults.headers.common['X-localization'] = localStorage.getItem('locale')
       } else {
@@ -44,6 +42,7 @@
       })
 
       // Interceptor ajax request
+      let self = this
       $(document).ajaxError(function (event, jqxhr, settings, throwError) {
         if (throwError === "Unauthorized") {
           localStorage.clear()

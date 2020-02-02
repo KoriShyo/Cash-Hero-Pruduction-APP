@@ -15,37 +15,51 @@
       </div>
       <div class="row">
         <div class="col-md-6">
-          <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
-                                     :second-label="$t('label.applicant')"
-                                     :title="$t('label.applicant')"/>
+          <template v-if="can(['view-applicant-chart'])">
+            <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
+                                       :second-label="$t('label.applicant')"
+                                       :title="$t('label.applicant')"/>
+          </template>
         </div>
         <div class="col-md-6">
-          <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
-                                  :second-label="$t('label.newClient')"
-                                  :title="$t('label.newClient')"/>
+          <template v-if="can(['view-new-client-chart'])">
+            <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
+                                        :second-label="$t('label.newClient')"
+                                        :title="$t('label.newClient')"/>
+          </template>
         </div>
         <div class="col-md-6">
-          <cash-hero-old-client-chart :first-label="$t('label.$oldClient')"
-                                  :second-label="$t('label.oldClient')"
-                                  :title="$t('label.oldClient')"/>
+          <template v-if="can(['view-old-client-chart'])">
+            <cash-hero-old-client-chart :first-label="$t('label.$oldClient')"
+                                        :second-label="$t('label.oldClient')"
+                                        :title="$t('label.oldClient')"/>
+          </template>
         </div>
         <div class="col-md-6">
-          <cash-hero-loan-chart :first-label="$t('label.$Loan')"
+          <template v-if="can(['view-loan-client-chart'])">
+            <cash-hero-loan-chart :first-label="$t('label.$Loan')"
                                   :second-label="$t('label.loan')"
                                   :title="$t('label.loan')"/>
+          </template>
         </div>
         <div class="col-md-6">
-          <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
-                                    :second-label="$t('label.rejected')"
-                                    :title="$t('label.rejected')"/>
+          <template v-if="can(['view-rejected-chart'])">
+            <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
+                                      :second-label="$t('label.rejected')"
+                                      :title="$t('label.rejected')"/>
+          </template>
         </div>
         <div class="col-md-6">
-          <cash-hero-approval-rate-chart/>
+          <template v-if="can(['view-approved-chart'])">
+            <cash-hero-approval-rate-chart/>
+          </template>
         </div>
         <div class="col-md-12">
-          <cash-hero-invest-chart :first-label="$t('label.$Invested')"
-                                  :second-label="$t('label.invest')"
-                                  :title="$t('label.invest')"/>
+          <template v-if="can(['view-invest-chart'])">
+            <cash-hero-invest-chart :first-label="$t('label.$Invested')"
+                                    :second-label="$t('label.invest')"
+                                    :title="$t('label.invest')"/>
+          </template>
         </div>
       </div>
     </div>

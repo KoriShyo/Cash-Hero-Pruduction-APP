@@ -24,6 +24,9 @@
           <div class="col-md-9">
             <multiselect v-model="role.permissions"
                          label="name"
+                         :searchable="true"
+                         :internal-search="false"
+                         @search-change="getPermissions"
                          :multiple="true"
                          :placeholder="$t('string.choosePermissions')"
                          :options="permissions"

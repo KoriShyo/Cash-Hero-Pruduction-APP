@@ -372,6 +372,7 @@
         "unknownLoanType": "Unknown loan type",
         "userList": "User"
     },
+    "noPermission": "No Permission",
     "occupations": {
         "accountant": "Accountant",
         "administrator": "Administrator",
@@ -495,6 +496,7 @@
         "na": "(N/A)",
         "newLoan": "New loan",
         "noMatchingRecordsFound": "No matching records found",
+        "noPermission": "(No Permission)",
         "noResult": "No result",
         "percentage": "Percentage",
         "rejectedApplication": "Rejected application",

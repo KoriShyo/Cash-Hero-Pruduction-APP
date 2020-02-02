@@ -2,8 +2,22 @@
   <div class="content-wrapper">
     <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
-      <cash-hero-chart/>
-      <cash-hero-compare/>
+      <template v-if="can([
+        'view-applicant-chart',
+        'view-new-client-chart',
+        'view-old-client-chart',
+        'view-loan-chart',
+        'view-rejected-chart',
+        'view-approved-rate-chart',
+        'view-invest-chart',
+      ])">
+        <cash-hero-chart/>
+      </template>
+      <template v-if="can([
+        'view-compare-table'
+      ])">
+        <cash-hero-compare/>
+      </template>
     </section>
   </div>
 </template>

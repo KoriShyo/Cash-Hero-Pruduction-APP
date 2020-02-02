@@ -4,10 +4,12 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.background') }}</h3>
         <div class="box-tools">
-          <router-link :to="{name: 'create-background'}"
-                       class="btn btn-primary btn-sm">
-            <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
-          </router-link>
+          <template v-if="can(['create-background'])">
+            <router-link :to="{name: 'create-background'}"
+                         class="btn btn-primary btn-sm">
+              <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
+            </router-link>
+          </template>
         </div>
       </div>
       <div class="box-body">
@@ -126,26 +128,37 @@
               orderable: false,
               title: this.$t('table.action'),
               render: (data, type, row) => {
-                return `
+                let action = ''
+                if (this.can(['edit-background'])) {
+                  action += `
                   <button class="btn btn-primary btn-xs btn-edit"
                       data-toggle="tooltip"
                       title="${this.$t('label.edit')}"
                       data-uuid="${row.uuid}">
                     <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn btn-info btn-xs btn-toggle"
+                  </button>`
+                }
+                if (this.can(['toggle-background'])) {
+                  action += `
+                   <button class="btn btn-info btn-xs btn-toggle"
                         data-toggle="tooltip"
                         title="${this.$t('label.toggle')}"
                         data-uuid="${row.uuid}">
                      <i class="fa fa-refresh"></i>
-                   </button>
-                  <button class="btn btn-danger btn-xs btn-delete"
+                   </button>`
+                }
+                if (this.can(['delete-background'])) {
+                  action += `<button class="btn btn-danger btn-xs btn-delete"
                         data-toggle="tooltip"
                         title="${this.$t('label.delete')}"
                         data-uuid="${row.uuid}">
                      <i class="fa fa-trash"></i>
-                   </button>
-                `
+                   </button>`
+                }
+                if (action !== '') {
+                  return action
+                }
+                return this.$t('string.noPermission')
               }
             },
             {
@@ -179,8 +192,8 @@
                 }
               }
             },
-            {data: 'title_en', name: 'title_en',title: this.$t('table.titleEn'),},
-            {data: 'title_km', name: 'title_km',title: this.$t('table.titleKm'),},
+            {data: 'title_en', name: 'title_en', title: this.$t('table.titleEn'),},
+            {data: 'title_km', name: 'title_km', title: this.$t('table.titleKm'),},
           ],
           language: {
             url: `/locale/${this.$i18n.locale}.json`

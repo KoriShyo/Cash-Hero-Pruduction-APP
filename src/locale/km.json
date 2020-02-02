@@ -372,6 +372,7 @@
         "unknownLoanType": "បញ្ជីមិនដឹងប្រភេទប្រាក់កម្ជី",
         "userList": "បញ្ជីអ្នកប្រើប្រាស់"
     },
+    "noPermission": "គ្មានសិទ្ធិ",
     "occupations": {
         "accountant": "គណនេយ្យករ",
         "administrator": "ប្រធានគ្រប់គ្រង",
@@ -495,6 +496,7 @@
         "na": "(គ្មានទិន្នន័យ)",
         "newLoan": "បង្កើតកម្ជីថ្មី",
         "noMatchingRecordsFound": "មិនមានទិន្នន័យត្រូវតាមលក្ខខណ្ឌស្វែងរកទេ",
+        "noPermission": "(គ្មានសិទ្ធិ)",
         "noResult": "គ្មានលទ្ធផល",
         "percentage": "ភាគរយ",
         "rejectedApplication": "បដិសោធសំណ្នើរ",

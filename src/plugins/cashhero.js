@@ -1,6 +1,13 @@
 export default {
   install(Vue, options) {
     Vue.mixin({
+      data () {
+        return {
+          roles: [],
+          permissions: [],
+          superAdmins: ['admin']
+        }
+      },
       computed: {
         labelEdit() {
           return this.$t('label.edit')
@@ -46,6 +53,42 @@ export default {
         },
         clearAllEventListener(classes) {
           classes.map(className => $(document).off('click', className))
+        },
+        can(permissions) {
+          if (this.roles.some(role => this.superAdmins.includes(role))) {
+            return true
+          }
+          if (permissions.some(p => this.permissions.includes(p))) {
+            return true
+          }
+          return false
+        },
+        hasRoles(roles) {
+          if (this.roles.some(role => this.superAdmins.includes(role))) {
+            return true
+          }
+          if (roles.some(role => this.roles.includes(role))) {
+            return true
+          }
+          return false
+        },
+        onRefreshLocalStorage() {
+          localStorage.clear()
+          this.$router.push({
+            name: 'Login'
+          })
+        }
+      },
+      mounted() {
+        if (localStorage.hasOwnProperty('roles')) {
+          this.roles = JSON.parse(localStorage.getItem('roles'))
+        } else {
+          this.roles = []
+        }
+        if (localStorage.hasOwnProperty('permissions')) {
+          this.permissions = JSON.parse(localStorage.getItem('permissions'))
+        } else {
+          this.permissions = []
         }
       }
     })
