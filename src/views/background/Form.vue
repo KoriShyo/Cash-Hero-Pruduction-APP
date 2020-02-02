@@ -128,6 +128,8 @@
             }
             this.preview = process.env.VUE_APP_API + '/' + res.image
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         })
       },
       newBackground() {

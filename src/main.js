@@ -26,7 +26,7 @@ Vue.use(VueSweetalert2)
 Vue.use(VCharts)
 Vue.use(cashhero)
 Vue.use(HighchartsVue)
-Vue.use(vueNumeralFilterInstaller, { locale: 'en-gb' })
+Vue.use(vueNumeralFilterInstaller, {locale: 'en-gb'})
 
 
 // vue moment js
@@ -61,6 +61,11 @@ axios.interceptors.response.use(function (response) {
     router.push({path: ''})
     store.commit('auth/setExpiredSession', true)
   }
+  if (error.response.status === 403) {
+    router.push({
+      name: 'Dashboard',
+    })
+  }
   return Promise.reject(error)
 })
 
@@ -77,5 +82,7 @@ new Vue({
   router,
   store,
   i18n,
-  render: function (h) { return h(App) }
+  render: function (h) {
+    return h(App)
+  }
 }).$mount('#app')

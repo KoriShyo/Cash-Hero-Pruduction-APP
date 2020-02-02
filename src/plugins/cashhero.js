@@ -1,7 +1,7 @@
 export default {
   install(Vue, options) {
     Vue.mixin({
-      data () {
+      data() {
         return {
           roles: [],
           permissions: [],
@@ -46,7 +46,14 @@ export default {
           }
         },
         onResponseError(error) {
-          console.log(error)
+          if (error.response && error.response.status) {
+            let status = error.response.status
+            if (status === 403) {
+              this.showAccessDenied()
+            }
+          } else {
+            this.$toastr('error', error.response.data.message, this.$t('string.error'))
+          }
         },
         onResponseSuccess() {
           this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
@@ -77,6 +84,16 @@ export default {
           this.$router.push({
             name: 'Login'
           })
+        },
+        showAccessDenied() {
+          this.$toastr('error', 'You have no right to access.', 'Access Denied!')
+        },
+        onAccessDenied(xhr) {
+          let message = (JSON.parse(xhr.responseText))['message']
+          this.$toastr('error', message, 'Error')
+          if (xhr.status === 403) {
+            this.$router.push({name: 'Dashboard'})
+          }
         }
       },
       mounted() {
