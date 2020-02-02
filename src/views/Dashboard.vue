@@ -18,6 +18,27 @@
       ])">
         <cash-hero-compare/>
       </template>
+      <template v-if="show">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="box box-primary">
+              <div class="box-header with-border">
+                <h3 class="box-title">
+                  {{ $t('string.welcomeTo') }} <strong>CashHero Col., LTD</strong>
+                </h3>
+              </div>
+              <div class="box-body">
+                <div class="alert alert-success alert-dismissible">
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                  <p>{{ $t('string.introduction') }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
     </section>
   </div>
 </template>
@@ -39,6 +60,24 @@
     metaInfo: {
       title: process.env.VUE_APP_NAME,
       titleTemplate: '%s | Dashboard'
+    },
+    computed: {
+      show () {
+        let permissions = [
+          'view-applicant-chart',
+          'view-new-client-chart',
+          'view-old-client-chart',
+          'view-loan-chart',
+          'view-rejected-chart',
+          'view-approved-rate-chart',
+          'view-invest-chart',
+          'view-compare-table',
+        ]
+        if (!this.can(permissions)) {
+          return true
+        }
+        return false
+      }
     }
   }
 </script>
