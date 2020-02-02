@@ -384,7 +384,7 @@
               if (response.data.code === 1) {
                 this.oTable.draw(true)
                 this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-                this.$router.push({name: 'Borrower'})
+                this.$router.push({name: 'applicant'})
               } else {
                 if (response.data.code === 0) {
                   if (typeof (response.data.message) === 'string') {

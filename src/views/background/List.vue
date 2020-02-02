@@ -148,7 +148,7 @@
                         title="${this.$t('label.toggle')}"
                         data-uuid="${row.uuid}">
                      <i class="fa fa-refresh"></i>
-                   </button>`
+                   </button> `
                 }
                 if (this.can(['delete-background'])) {
                   action += `<button class="btn btn-danger btn-xs btn-delete"
