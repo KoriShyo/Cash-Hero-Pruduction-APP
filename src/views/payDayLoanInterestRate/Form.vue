@@ -95,6 +95,9 @@
               this.validations = response.data.message
             }
           })
+          .catch((error) => {
+            this.onResponseError(error)
+          })
       },
       getInterestRate() {
         this.$isLoading(true)
@@ -106,6 +109,9 @@
             if (response.data.code === 1 && response.data.data !== null) {
               this.interestRate = response.data.data
             }
+          })
+          .catch((error) => {
+            this.onResponseError(error)
           })
       }
     },

@@ -1,7 +1,8 @@
 <template>
   <div class="referral">
     <div class="form-group row">
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('invest_type_id') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('invest_type_id') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.investType') }}</label>
         <select class="form-control"
                 v-model="invest.invest_type_id"
@@ -15,7 +16,8 @@
           {{  validations['invest_type_id'][0] }}
         </span>
       </div>
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.name') }}</label>
         <input type="text"
                class="form-control"
@@ -29,7 +31,8 @@
     </div>
 
     <div class="form-group row">
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('amount') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.amount') }}</label>
         <input type="text"
                class="form-control"
@@ -40,7 +43,8 @@
           {{  validations['amount'][0] }}
         </span>
       </div>
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('phone') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.phone') }}</label>
         <input type="text"
                class="form-control"
@@ -54,7 +58,8 @@
     </div>
 
     <div class="form-group row">
-      <div :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('note') ? 'has-error' : '')">
+      <div
+        :class="'col-md-12 form-group ' + (validations !== null && validations.hasOwnProperty('note') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.note') }}</label>
         <textarea class="form-control" rows="4" v-model="invest.note"></textarea>
         <span class="label-error"
@@ -68,10 +73,12 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
-                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}</button>
+                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}
+          </button>
         </template>
         <button @click="onClickBack"
-                class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
+                class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+        </button>
       </div>
     </div>
   </div>
@@ -86,7 +93,7 @@
         default: true
       }
     },
-    data () {
+    data() {
       return {
         invest: {
           invest_type_id: null,
@@ -101,15 +108,18 @@
       }
     },
     methods: {
-      getInvest () {
+      getInvest() {
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/invests/get-invest', {id: this.id})
           .then((response) => {
             if (response.data.code === 1) {
               this.invest = response.data.data
             }
           })
+          .catch((error) => {
+            this.onResponseError(error)
+          })
       },
-      getInvestType () {
+      getInvestType() {
         this.$axios.get(process.env.VUE_APP_API + '/api/v1/invests/get-invest-type')
           .then((response) => {
             if (response.data.code === 1) {
@@ -119,12 +129,12 @@
             }
           })
       },
-      onClickBack () {
+      onClickBack() {
         this.$router.push({
           name: 'Invest'
         })
       },
-      onClickUpdate () {
+      onClickUpdate() {
         this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/invests/store', this.invest)
           .then((response) => {
@@ -137,9 +147,12 @@
               this.validations = response.data.message
             }
           })
+          .catch((error) => {
+            this.onResponseError(error)
+          })
       }
     },
-    mounted () {
+    mounted() {
       this.$nextTick(() => {
         this.id = this.$route.params.id
         this.getInvest()

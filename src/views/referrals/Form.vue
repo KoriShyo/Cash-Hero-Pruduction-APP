@@ -1,7 +1,8 @@
 <template>
   <div class="form-referral">
     <div class="form-group row">
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_name') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.refereeName') }}</label>
         <input type="text"
                class="form-control"
@@ -12,7 +13,8 @@
           {{  validations['referee_name'][0] }}
         </span>
       </div>
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_phone') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referee_phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.refereePhone') }}</label>
         <input type="text"
                class="form-control"
@@ -26,7 +28,8 @@
     </div>
 
     <div class="form-group row">
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_name') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_name') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.referredName') }}</label>
         <input type="text"
                class="form-control"
@@ -37,7 +40,8 @@
           {{  validations['referred_name'][0] }}
         </span>
       </div>
-      <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_phone') ? 'has-error' : '')">
+      <div
+        :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('referred_phone') ? 'has-error' : '')">
         <label class="required">{{ $t('fields.referredPhone') }}</label>
         <input type="text"
                class="form-control"
@@ -54,10 +58,12 @@
       <div class="col-md-12">
         <template v-if="editable">
           <button @click="onClickUpdate"
-                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}</button>
+                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.update') }}
+          </button>
         </template>
         <button @click="onClickBack"
-                class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}</button>
+                class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+        </button>
       </div>
     </div>
   </div>
@@ -72,7 +78,7 @@
         default: true
       }
     },
-    data () {
+    data() {
       return {
         referral: {
           referee_name: null,
@@ -85,20 +91,22 @@
       }
     },
     methods: {
-      getReferral () {
+      getReferral() {
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/get-refer', {id: this.id})
           .then((response) => {
             if (response.data.code === 1) {
               this.referral = response.data.data
             }
-          })
+          }).catch((error) => {
+          this.onResponseError(error)
+        })
       },
-      onClickBack () {
+      onClickBack() {
         this.$router.push({
           name: 'Referral'
         })
       },
-      onClickUpdate () {
+      onClickUpdate() {
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/store', this.referral)
           .then((response) => {
             if (response.data.code === 1) {
@@ -109,9 +117,12 @@
               this.validations = response.data.message
             }
           })
+          .catch((error) => {
+            this.onResponseError(error)
+          })
       }
     },
-    mounted () {
+    mounted() {
       this.$nextTick(() => {
         this.id = this.$route.params.id
         this.getReferral()
