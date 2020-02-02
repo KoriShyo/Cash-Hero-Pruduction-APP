@@ -4,9 +4,11 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.rejected') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <a :href="`${baseUrl}/export/rejected`" class="btn btn-info btn-sm">
-            <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
-          </a>
+          <template v-if="can(['export-reject'])">
+            <a :href="`${baseUrl}/export/rejected`" class="btn btn-info btn-sm">
+              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+            </a>
+          </template>
         </div>
       </div>
       <div class="box-body">
@@ -175,6 +177,9 @@
             url: process.env.VUE_APP_API + '/api/v1/borrows',
             data: (d) => {
               d.status = 'Rejected'
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: self.columns,

@@ -970,6 +970,8 @@
                 this.$isLoading(false)
               })
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         })
       },
       getProvinces() {

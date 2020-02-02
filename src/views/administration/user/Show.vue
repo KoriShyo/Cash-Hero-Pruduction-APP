@@ -75,6 +75,10 @@
 
   export default {
     name: "Show",
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: 'Show User | %s'
+    },
     components: {AsoraBackButton},
     data() {
       return {

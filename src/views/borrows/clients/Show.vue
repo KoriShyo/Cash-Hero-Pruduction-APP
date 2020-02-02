@@ -182,6 +182,9 @@
             url: process.env.VUE_APP_API + '/api/v1/client/datatable-loans',
             data: (d) => {
               d.borrow_id = self.$route.params.borrow_id
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: [

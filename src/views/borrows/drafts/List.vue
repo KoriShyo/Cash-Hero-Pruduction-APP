@@ -4,9 +4,11 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.draft') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <a :href="`${baseUrl}/export/draft`" class="btn btn-info btn-sm">
-            <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
-          </a>
+          <template v-if="can(['export-draft'])">
+            <a :href="`${baseUrl}/export/draft`" class="btn btn-info btn-sm">
+              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+            </a>
+          </template>
         </div>
       </div>
       <div class="box-body">
@@ -380,6 +382,9 @@
                   this.$toastr('error', response.data.message, this.$t('string.error'))
                 }
               })
+              .catch((error) => {
+                this.onResponseError(error)
+              })
           }
         })
       },
@@ -412,6 +417,9 @@
                   }
                 }
               })
+              .catch((error) => {
+                this.onResponseError(error)
+              })
           }
         })
       },
@@ -432,6 +440,10 @@
               d.labelDelete = self.labelDelete
               d.labelEdit = self.labelEdit
               d.labelToBeApplicant = self.labelToBeApplicant
+              d.noPermission = this.$t('string.noPermission')
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: self.columns,

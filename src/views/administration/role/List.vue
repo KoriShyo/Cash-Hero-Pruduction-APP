@@ -28,6 +28,10 @@
 <script>
   export default {
     name: "List",
+    metaInfo: {
+      title: process.env.VUE_APP_NAME,
+      titleTemplate: 'Role List | %s'
+    },
     data() {
       return {
         oTable: null,

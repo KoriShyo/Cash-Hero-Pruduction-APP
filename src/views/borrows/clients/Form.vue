@@ -782,6 +782,8 @@
               }
             }
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         }).finally((response) => {
           this.$isLoading(false)
         })
@@ -887,6 +889,9 @@
                     self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
                   }
                 }
+              })
+              .catch((error) => {
+                this.onResponseError(error)
               })
               .finally((response) => {
                 this.$isLoading(false)

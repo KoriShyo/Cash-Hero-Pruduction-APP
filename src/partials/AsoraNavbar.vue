@@ -123,21 +123,21 @@
         <template v-if="can(['list-user'])">
           <li :class="$route.path.includes('user') ? 'active' : ''">
             <router-link :to="{name: 'list-user'}">
-              <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.userList') }}</span>
+              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.userList') }}</span>
             </router-link>
           </li>
         </template>
         <template v-if="can(['list-role'])">
           <li :class="$route.path.includes('role') ? 'active' : ''">
             <router-link :to="{name: 'list-role'}">
-              <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.roleList') }}</span>
+              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.roleList') }}</span>
             </router-link>
           </li>
         </template>
         <template v-if="can(['list-permission'])">
           <li :class="$route.path.includes('permission') ? 'active' : ''">
             <router-link :to="{name: 'list-permission'}">
-              <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.permissionList') }}</span>
+              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.permissionList') }}</span>
             </router-link>
           </li>
         </template>

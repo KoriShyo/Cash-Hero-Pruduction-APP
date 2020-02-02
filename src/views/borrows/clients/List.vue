@@ -4,9 +4,11 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
-            <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
-          </a>
+          <template v-if="can(['export-client'])">
+            <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
+              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+            </a>
+          </template>
         </div>
       </div>
       <div class="box-body">
@@ -348,6 +350,9 @@
                   'success'
                 )
               })
+              .catch((error) => {
+                this.onResponseError(error)
+              })
           }
         })
       },
@@ -361,6 +366,8 @@
           } else {
             this.$toastr('error', response.data.message, this.$t('string.error'))
           }
+        }).catch((error) => {
+          this.onResponseError(error)
         }).finally((response) => {
           this.$isLoading(false)
         })
@@ -383,6 +390,10 @@
               d.labelEdit = self.labelEdit
               d.labelAddLoan = self.labelAddLoan
               d.labelDelete = self.labelDelete
+              d.noPermission = this.$t('string.noPermission')
+            },
+            error: (xhr, error, code) => {
+              this.onAccessDenied(xhr)
             }
           },
           columns: self.columns,
@@ -433,6 +444,8 @@
               this.$isLoading(false)
             })
           }
+        }).cache((error) => {
+          this.onResponseError(error)
         })
       },
       setButtonAction() {
