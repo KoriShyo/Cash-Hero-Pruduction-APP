@@ -1,55 +1,61 @@
 <template>
-  <div class="login-box">
-    <div class="login-logo">
-      <p class="text-center">
-        <img src="/img/icon.png">
-      </p>
-    </div>
-    <div class="login-box-body">
-      <p class="login-box-msg">{{ $t('string.login') }}</p>
-      <div v-if="isLoginFail" class="alert alert-danger alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
-          aria-hidden="true">&times;</span></button>
-        {{ messageLoginFail }}
+  <div class="wrapper-login">
+    <div class="login-box">
+      <div class="login-logo">
+        <p class="text-center">
+          <img src="/img/icon.png">
+        </p>
       </div>
-      <div v-if="expiredSession" class="alert alert-info alert-dismissible" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
-          aria-hidden="true">&times;</span></button>
-        {{ $t('stings.yourSessionHaveBeenExpired!') }}
-      </div>
-      <form action="javascript:void(0)" method="post">
-        <div
-          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
-          <input type="text"
-                 v-model="credentials.username"
-                 class="form-control"
-                 :placeholder="$t('label.username')">
-          <span class="label-error"
-                v-if="validations !== null && validations.hasOwnProperty('username')">
+      <div class="login-box-body">
+        <p class="login-box-msg">{{ $t('string.login') }} <br><b>CashHero</b></p>
+        <div v-if="isLoginFail" class="alert alert-danger alert-dismissible" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+          {{ messageLoginFail }}
+        </div>
+        <div v-if="expiredSession" class="alert alert-info alert-dismissible" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+          {{ $t('stings.yourSessionHaveBeenExpired!') }}
+        </div>
+        <form action="javascript:void(0)" method="post">
+          <div
+            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
+            <input type="text"
+                   v-model="credentials.username"
+                   class="form-control"
+                   :placeholder="$t('label.username')">
+            <span class="label-error"
+                  v-if="validations !== null && validations.hasOwnProperty('username')">
             {{  validations['username'][0] }}
           </span>
-        </div>
-        <div
-          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
-          <input type="password"
-                 class="form-control"
-                 v-model="credentials.password"
-                 :placeholder="$t('label.password')">
-          <span class="label-error"
-                v-if="validations !== null && validations.hasOwnProperty('password')">
+          </div>
+          <div
+            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
+            <input type="password"
+                   class="form-control"
+                   v-model="credentials.password"
+                   :placeholder="$t('label.password')">
+            <span class="label-error"
+                  v-if="validations !== null && validations.hasOwnProperty('password')">
             {{  validations['password'][0] }}
           </span>
-        </div>
-        <div class="row">
-          <div class="col-xs-12">
-            <button class="btn btn-primary btn-block btn-flat"
-                    @click="onClickLogin">{{ $t('button.signin') }}
-            </button>
-            <br/>
-            <!--<router-link to="/register">{{ $t('label.register') }}</router-link>-->
           </div>
-        </div>
-      </form>
+          <div class="row">
+            <div class="col-xs-12">
+              <button class="btn btn-primary btn-block btn-flat"
+                      @click="onClickLogin">
+                <i class="fa fa-sign-in"></i> {{ $t('button.signin') }}
+              </button>
+              <br/>
+            </div>
+          </div>
+        </form>
+        <p class="text-center">&copy; {{ $t('string.copyright') }} <b>Cash Hero Financial Co., Ltd</b></p>
+      </div>
+    </div>
+    <div class="version">
+      អភិវឌ្ឍន៍ដោយ <a href="https://asorasoft.com" target="_blank">Asorasoft Technology</a>
     </div>
   </div>
 </template>
@@ -160,11 +166,12 @@
 
 <style>
   .login-box {
+    width: 420px !important;
     box-shadow: 0px 10px 30px 5px #ddd;
   }
 
   .login-logo {
-    padding: 20px;
+    padding: 10px;
     border-bottom: 1px solid #ddd;
     display: flex;
     align-content: center;
@@ -177,5 +184,25 @@
 
   .login-logo img {
     max-width: 70%;
+  }
+
+  .wrapper-login {
+    height: 100vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .version {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: .2rem 1.6rem .2rem;
+    color: #888;
+    font-weight: 700;
+  }
+
+  .login-box-body {
+    padding-top: 0 !important;
   }
 </style>
