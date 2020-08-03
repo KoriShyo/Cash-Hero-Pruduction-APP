@@ -105,6 +105,13 @@
             </router-link>
           </li>
         </template>
+        <template v-if="can(['list-purchasing-interest-rate'])">
+          <li :class="$route.meta && $route.meta.groups.includes('purchasing-interest-rate') ? 'active' : ''">
+            <router-link :to="{name: 'list-purchasing-interest-rate'}">
+              <i class="fa fa-money"></i> <span>{{ $t('menu.purchasingInterestRate') }}</span>
+            </router-link>
+          </li>
+        </template>
         <template v-if="can(['list-membership'])">
           <li :class="$route.path.includes('membership') ? 'active' : ''">
             <router-link to="/admin/membership">
