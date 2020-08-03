@@ -1,5 +1,6 @@
 {
     "button": {
+        "add": "Add New",
         "back": "Back",
         "calculateScore": "Calculate score",
         "changeBorrowerId": "Change borrower ID",
@@ -365,6 +366,7 @@
         "draft": "Draft",
         "invest": "Invest",
         "membership": "Membership",
+        "pawnInterestRate": "Pawn Interest Rate",
         "payDayLoan": "PayDay Loan",
         "payDayLoanRate": "PayDay Loan Rate",
         "permissionList": "Permission",
@@ -506,6 +508,7 @@
         "moved": "Moved",
         "na": "(N/A)",
         "newLoan": "New loan",
+        "newPawnInterestRate": "New pawn interest rate",
         "noMatchingRecordsFound": "No matching records found",
         "noPermission": "(No Permission)",
         "noResult": "No result",

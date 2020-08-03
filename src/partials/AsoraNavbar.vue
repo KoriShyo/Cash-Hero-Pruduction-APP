@@ -98,6 +98,13 @@
             </router-link>
           </li>
         </template>
+        <template v-if="can(['list-pawn-interest-rate'])">
+          <li :class="$route.meta && $route.meta.groups.includes('pawn-interest-rate') ? 'active' : ''">
+            <router-link :to="{name: 'list-pawn-interest-rate'}">
+              <i class="fa fa-money"></i> <span>{{ $t('menu.pawnInterestRate') }}</span>
+            </router-link>
+          </li>
+        </template>
         <template v-if="can(['list-membership'])">
           <li :class="$route.path.includes('membership') ? 'active' : ''">
             <router-link to="/admin/membership">

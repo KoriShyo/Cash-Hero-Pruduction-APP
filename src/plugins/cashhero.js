@@ -50,9 +50,16 @@ export default {
             let status = error.response.status
             if (status === 403) {
               this.showAccessDenied()
+            } else {
+              let message = error.response.data.message
+              this.$toastr('error', message['message_' + this.$i18n.locale ], this.$t('string.error'))
             }
           } else {
-            this.$toastr('error', error.response.data.message, this.$t('string.error'))
+            let message = error
+            try {
+              message = error.response.data.message
+            } catch (e) {}
+            this.$toastr('error', message, this.$t('string.error'))
           }
         },
         onResponseSuccess() {
