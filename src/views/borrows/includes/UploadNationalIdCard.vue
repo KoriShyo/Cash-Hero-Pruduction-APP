@@ -3,7 +3,9 @@
     <div class="col-md-12">
       <div class="change-avatar">
         <p class="text-center">
-          <img :src="imgDataUrl" class="img-responsive"/>
+          <img :src="imgDataUrl"
+               onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+               class="img-responsive"/>
         </p>
       </div>
     </div>

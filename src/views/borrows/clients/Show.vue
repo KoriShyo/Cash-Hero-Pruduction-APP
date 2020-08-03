@@ -5,11 +5,13 @@
         <div class="col-md-3" v-if="client !== null">
           <div class="row">
             <div class="col-md-12 margin-bottom">
-              <img :src="`${baseUrl}/${client.borrower_photo}`"
+              <img :src="borrower_photo"
+                   onerror="javascript:this.src='/img/avatar.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
             <div class="col-md-12">
-              <img :src="`${baseUrl}/${client.borrower_national_id_photo}`"
+              <img :src="borrower_national_id_photo"
+                   onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
           </div>
@@ -158,6 +160,20 @@
         baseUrl: process.env.VUE_APP_API
       }
     },
+    computed: {
+      borrower_photo () {
+        if (this.client && this.client.borrower_photo) {
+          return `${this.baseUrl}/${this.client.borrower_photo}`
+        }
+        return `/img/avatar.jpg`
+      },
+      borrower_national_id_photo () {
+        if (this.client && this.client.borrower_national_id_photo) {
+          return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
+        }
+        return `/img/avatar.jpg`
+      }
+    },
     watch: {
       "$i18n.locale": function () {
         if (this.oTable !== null) {
@@ -168,6 +184,9 @@
       }
     },
     methods: {
+      getImageDefault () {
+        return `/img/avatar.jpg`
+      },
       dataTable() {
         let self = this
         return $('#client-table').DataTable({

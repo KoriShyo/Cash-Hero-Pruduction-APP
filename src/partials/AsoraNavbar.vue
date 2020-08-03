@@ -68,6 +68,20 @@
             </router-link>
           </li>
         </template>
+        <template v-if="can(['list-pawn-loan'])">
+          <li :class="$route.path.includes('pawn-loan') ? 'active' : ''">
+            <router-link :to="{name: 'list-pawn-loan'}">
+              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.pawnLoan') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-purchasing-loan'])">
+          <li :class="$route.path.includes('purchasing-loan') ? 'active' : ''">
+            <router-link :to="{name: 'list-purchasing-loan'}">
+              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.purchasingLoan') }}</span>
+            </router-link>
+          </li>
+        </template>
         <li class="header" v-if="showInvestReferralHeader">{{ $t('label.investAndReferral') }}</li>
         <template v-if="can(['list-invest'])">
           <li :class="$route.path.includes('invest') ? 'active' : ''">
