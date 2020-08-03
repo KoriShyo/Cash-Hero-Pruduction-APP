@@ -136,15 +136,21 @@
         },
         methods: {
             getNewClientChart() {
+                this.$isLoading(true)
                 this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-new-client-chart', {
                     type: this.type.value.toUpperCase(),
                 }).then((response) => {
+                    this.$isLoading(false)
                     if (response.data.code === 1) {
                         this.chartOptions.series = response.data.data['series']
                         this.chartOptions.xAxis[0].categories = response.data.data['categories']
                         this.total = response.data.data['series'][0]['data']
                         this.amount = response.data.data['series'][1]['data']
                     }
+                }).catch((error) => {
+                  this.$isLoading(false)
+                }).finally(() => {
+                  this.$isLoading(false)
                 })
             }
         },

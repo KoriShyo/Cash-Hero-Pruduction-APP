@@ -1,7 +1,7 @@
 <template>
   <footer class="main-footer">
-    <div class="pull-right hidden-xs">Cash Hero</div>
-    <strong>Copyright &copy; 2019 <a :href="baseUrl" target="_blank">Cash Hero</a>.</strong> All rights reserved.
+    <div class="pull-right hidden-xs">{{ $t('string.developedBy') }} <a href="http://asorasoft.com" target="_blank">Asorasoft Technology</a></div>
+    <strong>&copy; {{ $t('string.copyright') }} <a :href="baseUrl" target="_blank">Cash Hero Financial Co., Ltd</a>.</strong>
   </footer>
 </template>
 

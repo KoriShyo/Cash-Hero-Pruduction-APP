@@ -975,7 +975,7 @@
         })
       },
       getProvinces() {
-        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code`).then((response) => {
+        this.$axios.get(`https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code`).then((response) => {
           this.$store.commit('location/setProvincesOption', response.data.data)
           let province = this.provinces.find((item) => {
             return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
@@ -996,7 +996,7 @@
         if (province === null) {
           return 0
         }
-        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
+        this.$axios.get(`https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
           this.$store.commit('location/setDistrictsOption', response.data.data)
           let district = this.districts.find((item) => {
             return item.name_latin === this.borrow.district || item.name_km === this.borrow.district
@@ -1018,7 +1018,7 @@
         if (district === null) {
           return 0
         }
-        this.$axios.get(`https://geo-service.asoradev.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
+        this.$axios.get(`https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
           this.$store.commit('location/setCommunesOption', response.data.data)
           let commune = this.communes.find((item) => {
             return item.name_latin === this.borrow.commune || item.name_km === this.borrow.commune

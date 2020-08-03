@@ -20,6 +20,8 @@
           <tr>
             <th>{{ $t('table.action') }}</th>
             <th>{{ $t('table.createdAt') }}</th>
+            <th>{{ $t('table.startAmount') }}</th>
+            <th>{{ $t('table.endAmount') }}</th>
             <th>{{ $t('table.startDay') }}</th>
             <th>{{ $t('table.endDay') }}</th>
             <th>{{ $t('table.percentage') }}</th>
@@ -93,6 +95,8 @@
               width: '8%',
               title: this.$t('table.createdAt')
             },
+            {data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount')},
+            {data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount')},
             {data: 'start', name: 'start', width: '8%', title: this.$t('table.startDay')},
             {data: 'end', name: 'end', width: '8%', title: this.$t('table.endDay')},
             {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
