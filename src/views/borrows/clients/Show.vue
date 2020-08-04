@@ -6,12 +6,12 @@
           <div class="row">
             <div class="col-md-12 margin-bottom">
               <img :src="borrower_photo"
-                   onerror="javascript:this.src='/img/avatar.jpg'"
+                   onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
             <div class="col-md-12">
               <img :src="borrower_national_id_photo"
-                   onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+                   onerror="javascript:this.src='/img/national_id_card.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
           </div>
