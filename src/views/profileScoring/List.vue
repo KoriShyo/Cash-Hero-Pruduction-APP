@@ -98,9 +98,11 @@
   export default {
     name: 'List',
     components: {CashHeroStatistic, CriteriaModal, ScoreModal, SubHeader},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Criteria'
+    metaInfo() {
+      return {
+        title: this.$t('string.listCriteria'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

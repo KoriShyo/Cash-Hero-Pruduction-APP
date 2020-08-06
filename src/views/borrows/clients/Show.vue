@@ -149,9 +149,11 @@
 <script>
   export default {
     name: 'Show',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Show Borrower'
+    metaInfo() {
+      return {
+        title: this.$t('string.showBorrower'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

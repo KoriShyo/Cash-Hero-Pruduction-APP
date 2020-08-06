@@ -112,9 +112,11 @@
   export default {
     name: 'List',
     components: {ApprovedRepeatedClientModal, ShowScoreDescriptionModal},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Applicant'
+    metaInfo() {
+      return {
+        title: this.$t('string.applicant'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       columns() {

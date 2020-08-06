@@ -15,10 +15,12 @@
   export default {
     name: 'Create',
     components: {BackgroundForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Create Background'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.addNewBackground'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

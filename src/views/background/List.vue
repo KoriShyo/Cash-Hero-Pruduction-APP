@@ -38,9 +38,11 @@
 <script>
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | List backgrounds'
+    metaInfo() {
+      return {
+        title: this.$t('string.backgroundListing'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

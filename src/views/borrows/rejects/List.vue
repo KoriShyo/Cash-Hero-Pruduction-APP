@@ -75,9 +75,11 @@
 <script>
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Rejected'
+    metaInfo() {
+      return {
+        title: this.$t('string.rejected'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       columns() {

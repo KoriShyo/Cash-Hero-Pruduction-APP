@@ -65,9 +65,11 @@
 <script>
   export default {
     name: 'Register',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Register'
+    metaInfo() {
+      return {
+        title: this.$t('string.register'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data () {
       return {

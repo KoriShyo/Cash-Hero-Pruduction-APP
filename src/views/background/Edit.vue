@@ -15,10 +15,12 @@
   export default {
     name: 'Edit',
     components: {BackgroundForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Background'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.editBackground'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

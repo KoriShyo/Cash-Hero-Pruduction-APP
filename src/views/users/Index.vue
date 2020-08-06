@@ -35,10 +35,12 @@
   export default {
     name: 'ProfileWrapper',
     components: {Profile, ChangeAvatar, ResetPassword},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Profile'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.profile'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

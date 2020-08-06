@@ -57,9 +57,11 @@
       CashHeroChart,
       SubHeader
     },
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Dashboard'
+    metaInfo() {
+      return {
+        title: this.$t('string.dashboard'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       show () {

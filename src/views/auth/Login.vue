@@ -65,9 +65,11 @@
 
   export default {
     name: 'Login',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Login'
+    metaInfo() {
+      return {
+        title: this.$t('string.login'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       ...mapState({

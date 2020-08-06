@@ -5,14 +5,12 @@
 <script>
   export default {
     name: "Asora404",
-    metaInfo: {
-      title: '404',
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      meta: [
-        {charset: 'utf-8'},
-        {name: 'description', content: '404 not found'}
-      ]
-    }
+    metaInfo() {
+      return {
+        title: '404',
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

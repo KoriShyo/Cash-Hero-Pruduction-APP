@@ -98,9 +98,11 @@
   var oTable = null
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Borrower'
+    metaInfo() {
+      return {
+        title: this.$t('string.borrower'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       columns() {
