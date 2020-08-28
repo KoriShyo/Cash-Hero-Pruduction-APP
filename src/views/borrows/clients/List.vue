@@ -5,9 +5,7 @@
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <button class="btn btn-primary btn-sm margin-r-5"
-                  @click="onSyncAllLoans">
-            Sync All Loans
-          </button>
+                  @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}</button>
           <template v-if="can(['export-client'])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
