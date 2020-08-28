@@ -389,19 +389,23 @@
                 this.$router.push({name: 'applicant'})
               } else {
                 if (response.data.code === 0) {
-                  if (typeof (response.data.message) === 'string') {
+                  if (typeof response.data.message === 'string') {
                     this.$toastr('error', response.data.message, this.$t('string.error'))
+                  } else {
+                    if (response.data.message.length > 0) {
+                      let messages = response.data.message
+                      try {
+                        let html = '<ul>';
+                        messages.forEach((message) => {
+                          html += '<li>' + message + '</li>'
+                        })
+                        html += '</ul>'
+                        this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
+                      } catch (e) {
+                        this.$toastr('warning', "Problem on returning message.", this.$t('string.loandiskIntegration'))
+                      }
+                    }
                   }
-                  if (response.data.message.length > 0) {
-                    let messages = response.data.message
-                    let html = '<ul>';
-                    messages.forEach((message) => {
-                      html += '<li>' + message + '</li>'
-                    })
-                    html += '</ul>'
-                    this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
-                  }
-
                 }
               }
             }).catch((error) => {
