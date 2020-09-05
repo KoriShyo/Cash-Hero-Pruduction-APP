@@ -1,5 +1,5 @@
 <template>
-  <div class="borrow" v-if="borrow != null">
+  <div class="borrow" v-if="borrow">
     <div class="row">
       <div class="col-md-3">
         <div class="row">
@@ -9,6 +9,11 @@
           <div class="col-md-12">
             <upload-national-id-card :borrow="borrow"/>
           </div>
+          <template v-if="borrow.type === 'Purchasing' || borrow.type === 'Pawn'">
+            <div class="col-md-12">
+              <upload-employee-card :borrow="borrow"/>
+            </div>
+          </template>
         </div>
       </div>
       <div class="col-md-9">
@@ -56,6 +61,8 @@
                         v-model="loan.loan_type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.purchasing') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
                 </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('type')">
@@ -739,13 +746,18 @@
 
 <script>
   import {mapState} from 'vuex'
+  import option from '../includes/options'
   import UploadPhoto from "../includes/UploadPhoto"
   import UploadNationalIdCard from "../includes/UploadNationalIdCard"
-  import option from '../includes/options'
+  import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
 
   export default {
     name: 'BorrowerForm',
-    components: {UploadNationalIdCard, UploadPhoto},
+    components: {
+      UploadEmployeeCard,
+      UploadNationalIdCard,
+      UploadPhoto,
+    },
     mixins: [option],
     props: {
       editable: {

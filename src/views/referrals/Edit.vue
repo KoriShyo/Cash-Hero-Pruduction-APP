@@ -16,10 +16,12 @@
   export default {
     name: 'EditReferral',
     components: {FormReferral},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Referral'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.editReferral'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

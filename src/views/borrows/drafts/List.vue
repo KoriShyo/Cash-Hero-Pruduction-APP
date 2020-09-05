@@ -104,9 +104,11 @@
   var oTable = null
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Draft'
+    metaInfo() {
+      return {
+        title: this.$t('string.draft'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       columns() {

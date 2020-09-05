@@ -17,10 +17,12 @@
   export default {
     name: 'ShowPayDayLoanInterestRate',
     components: {PayDayLoanInterestRateForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Show Interest Rate'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.showInterestRate'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

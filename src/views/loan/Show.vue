@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="box-body">
-      <template v-if="loan !== null">
+      <template v-if="loan">
         <div class="row margin-bottom">
           <div class="col-md-3">{{ $t('label.client') }}</div>
           <div class="col-md-9">
@@ -51,30 +51,36 @@
 </template>
 
 <script>
-  import AsoraBackButton from "../../components/AsoraBackButton"
+import AsoraBackButton from "../../components/AsoraBackButton"
 
-  export default {
-    name: "Show",
-    components: {AsoraBackButton},
-    data() {
-      return {
-        loan: null,
-      }
-    },
-    methods: {
-      getLoan() {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/get-loan', {
-          id: this.$route.params.loan_id,
-        }).then((res) => {
-          if (res.data.data) {
-            this.loan = res.data.data
-          } else {
-            this.loan = []
-          }
-        }).catch((error) => {
-          this.onResponseError(error)
-        })
-      }
+export default {
+  name: "Show",
+  metaInfo() {
+    return {
+      title: this.$t('string.showLoanDetail'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  components: {AsoraBackButton},
+  data() {
+    return {
+      loan: null,
+    }
+  },
+  methods: {
+    getLoan() {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/get-loan', {
+        id: this.$route.params.loan_id,
+      }).then((res) => {
+        if (res.data.data) {
+          this.loan = res.data.data
+        } else {
+          this.loan = []
+        }
+      }).catch((error) => {
+        this.onResponseError(error)
+      })
+    }
     },
     created() {
       this.getLoan()

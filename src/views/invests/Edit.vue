@@ -17,10 +17,12 @@
   export default {
     name: 'EditInvest',
     components: {InvestForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Invest'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.editInvest'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

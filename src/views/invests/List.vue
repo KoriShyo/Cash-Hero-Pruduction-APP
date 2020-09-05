@@ -29,9 +29,11 @@
 <script>
   export default {
     name: 'Invest',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Invest'
+    metaInfo() {
+      return {
+        title: this.$t('string.investListing'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

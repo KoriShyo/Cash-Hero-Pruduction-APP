@@ -400,10 +400,12 @@
 
     export default {
         name: 'Loan',
-        metaInfo: {
-            title: process.env.VUE_APP_NAME,
-            titleTemplate: '%s | Loan'
-        },
+      metaInfo() {
+        return {
+          title: this.$t('string.loan'),
+          titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+        }
+      },
         components: {
             Datepicker
         },

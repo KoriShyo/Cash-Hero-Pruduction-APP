@@ -35,9 +35,11 @@
 <script>
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | List memberships'
+    metaInfo() {
+      return {
+        title: this.$t('string.listMembership'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

@@ -10,7 +10,9 @@ import {profileScoringRouters} from "./profileScoring"
 import {userRouters} from "./user"
 import {dashboardRouters} from "./dashboard"
 import {backgroundRouters} from "./background"
-import {administrationRouters} from "./administration";
+import {administrationRouters} from "./administration"
+import {pawnInterestRateRouters} from "./pawInterestRate"
+import {purchasingInterestRateRouters} from "./purchasingInterestRate"
 
 export const pagesRouter = {
   path: '/admin',
@@ -30,5 +32,7 @@ export const pagesRouter = {
     userRouters,
     backgroundRouters,
     administrationRouters,
+    pawnInterestRateRouters,
+    purchasingInterestRateRouters,
   ]
 }

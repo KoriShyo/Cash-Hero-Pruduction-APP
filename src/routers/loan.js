@@ -2,6 +2,8 @@ import LoanLayout from "../views/loan/Index"
 import PayDayLoanList from "../views/loan/PayDayLoanList"
 import PersonalLoanList from "../views/loan/PersonalLoanList"
 import UnknownLoanTypeList from "../views/loan/UnknownLoanTypeList"
+import PawnLoanList from "../views/loan/PawnLoanList"
+import PurchasingLoanList from "../views/loan/PurchasingLoanList"
 import Show from "../views/loan/Show"
 import Edit from "../views/loan/Edit"
 
@@ -34,6 +36,16 @@ export const loanRouters = {
       path: 'unknown-loan-type',
       name: 'UnknownLoanType',
       component: UnknownLoanTypeList
-    }
+    },
+    {
+      path: 'pawn-loan',
+      name: 'list-pawn-loan',
+      component: PawnLoanList
+    },
+    {
+      path: 'purchasing-loan',
+      name: 'list-purchasing-loan',
+      component: PurchasingLoanList
+    },
   ]
 }

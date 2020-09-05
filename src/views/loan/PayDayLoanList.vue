@@ -1,14 +1,21 @@
 <template>
   <loan-list filter="Payday"
-             :title="$t('label.payDayLoan')"/>
+             :title="$t('menu.payDayLoan')"/>
 </template>
 
 <script>
-    import LoanList from "./List";
-    export default {
-        name: "PayDayLoanList",
-      components: {LoanList}
-    }
+  import LoanList from "./List"
+
+  export default {
+    name: "PayDayLoanList",
+    metaInfo() {
+      return {
+        title: this.$t('menu.payDayLoan'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
+    components: {LoanList}
+  }
 </script>
 
 <style scoped>

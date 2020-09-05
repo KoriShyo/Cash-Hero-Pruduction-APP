@@ -16,10 +16,12 @@
   export default {
     name: 'Show',
     components: {FormMembership},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Show membership'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.showMembership'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 
