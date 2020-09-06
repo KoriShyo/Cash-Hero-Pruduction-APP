@@ -9,6 +9,11 @@
           <div class="col-md-12">
             <upload-national-id-card :borrow="borrow"/>
           </div>
+          <template v-if="borrow.type === 'Purchasing' || borrow.type === 'Pawn'">
+            <div class="col-md-12">
+              <upload-employee-card :borrow="borrow"/>
+            </div>
+          </template>
         </div>
       </div>
       <div class="col-md-9">
@@ -396,6 +401,39 @@
             </div>
           </div>
         </div>
+        <div class="box box-primary"
+             v-if="borrow && (borrow.type === 'Purchasing' || borrow.type === 'Pawn')">
+          <div class="box-header with-border">
+            <h3 class="box-title">{{ $t('string.installmentInfo') }}</h3>
+          </div>
+          <div class="box-body">
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_item') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_item"
+                       :placeholder="$t('fields.purchase_item')"
+                       class="form-control"/>
+              </div>
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_total_price') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_total_price"
+                       :placeholder="$t('fields.purchase_total_price')"
+                       class="form-control"/>
+              </div>
+            </div>
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.type_of_collateral') }}</label>
+                <input type="text"
+                       v-model="borrow.type_of_collateral"
+                       :placeholder="$t('fields.type_of_collateral')"
+                       class="form-control"/>
+              </div>
+            </div>
+          </div>
+        </div>
         <!--employee information-->
         <div class="box box-primary">
           <div class="box-header with-border">
@@ -669,10 +707,11 @@
   import UploadPhoto from "../includes/UploadPhoto"
   import UploadNationalIdCard from "../includes/UploadNationalIdCard"
   import option from '../includes/options'
+  import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
 
   export default {
     name: 'ClientForm',
-    components: {UploadNationalIdCard, UploadPhoto},
+    components: {UploadEmployeeCard, UploadNationalIdCard, UploadPhoto},
     mixins: [option],
     props: {
       editable: {

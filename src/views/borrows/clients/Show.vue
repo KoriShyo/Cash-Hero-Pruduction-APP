@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-md-12">
       <div class="row">
-        <div class="col-md-3" v-if="client !== null">
+        <div class="col-md-3" v-if="client">
           <div class="row">
             <div class="col-md-12 margin-bottom">
               <img :src="borrower_photo"
@@ -109,6 +109,30 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-12 margin-bottom"
+                 v-if="client && (client.type === 'Purchasing' || client.type === 'Pawn')">
+              <div class="box box-primary">
+                <div class="box-header with-border">
+                  <h3 class="box-title">{{ $t('string.installmentInfo') }}</h3>
+                </div>
+                <div class="box-body">
+                  <table class="table table-bordered table-striped">
+                    <tbody>
+                    <tr>
+                      <th>{{ $t('fields.purchase_item') }}</th>
+                      <td class="text-muted">: {{ client.purchase_item || 'N/A' }}</td>
+                      <th>{{ $t('fields.purchase_total_price') }}</th>
+                      <td class="text-muted">: ${{ client.purchase_total_price || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('fields.type_of_collateral') }}</th>
+                      <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
             <div class="col-md-12">
               <div class="box box-primary">
                 <div class="box-header with-border">
@@ -147,184 +171,185 @@
 </template>
 
 <script>
-  export default {
-    name: 'Show',
-    metaInfo() {
-      return {
-        title: this.$t('string.showBorrower'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+export default {
+  name: 'Show',
+  metaInfo() {
+    return {
+      title: this.$t('string.showBorrower'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  data() {
+    return {
+      oTable: null,
+      client: null,
+      baseUrl: process.env.VUE_APP_API
+    }
+  },
+  computed: {
+    borrower_photo() {
+      if (this.client && this.client.borrower_photo) {
+        return `${this.baseUrl}/${this.client.borrower_photo}`
       }
+      return `/img/avatar.jpg`
     },
-    data() {
-      return {
-        oTable: null,
-        client: null,
-        baseUrl: process.env.VUE_APP_API
+    borrower_national_id_photo() {
+      if (this.client && this.client.borrower_national_id_photo) {
+        return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
       }
-    },
-    computed: {
-      borrower_photo () {
-        if (this.client && this.client.borrower_photo) {
-          return `${this.baseUrl}/${this.client.borrower_photo}`
-        }
-        return `/img/avatar.jpg`
-      },
-      borrower_national_id_photo () {
-        if (this.client && this.client.borrower_national_id_photo) {
-          return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
-        }
-        return `/img/avatar.jpg`
+      return `/img/avatar.jpg`
+    }
+  },
+  watch: {
+    "$i18n.locale": function () {
+      if (this.oTable !== null) {
+        this.oTable.destroy()
+        this.oTable = this.dataTable()
+        this.oTable.draw(true)
       }
-    },
-    watch: {
-      "$i18n.locale": function () {
-        if (this.oTable !== null) {
-          this.oTable.destroy()
-          this.oTable = this.dataTable()
-          this.oTable.draw(true)
-        }
-      }
-    },
-    methods: {
-      getImageDefault () {
-        return `/img/avatar.jpg`
-      },
-      dataTable() {
-        let self = this
-        return $('#client-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          scrollCollapse: true,
-          pageLength: process.env.VUE_APP_PAGE_LENGTH,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/client/datatable-loans',
-            data: (d) => {
-              d.borrow_id = self.$route.params.borrow_id
-            },
-            error: (xhr, error, code) => {
-              this.onAccessDenied(xhr)
+    }
+  },
+  methods: {
+    dataTable() {
+      let self = this
+      return $('#client-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        scrollCollapse: true,
+        pageLength: process.env.VUE_APP_PAGE_LENGTH,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/client/datatable-loans',
+          data: (d) => {
+            d.borrow_id = self.$route.params.borrow_id
+          },
+          error: (xhr, error, code) => {
+            this.onAccessDenied(xhr)
+          }
+        },
+        columns: [
+          {
+            data: 'action',
+            name: 'action',
+            title: this.$t('table.action'),
+            orderable: false,
+            searchable: false,
+          },
+          {
+            data: 'approved_at',
+            name: 'approved_at',
+            title: this.$t('table.approvedAt'),
+          },
+          {
+            data: 'loan_id',
+            name: 'loan_id',
+            title: this.$t('table.loanNumber'),
+          },
+          {
+            data: 'amount',
+            name: 'amount',
+            title: this.$t('table.amount'),
+          },
+          {
+            data: 'loan_type',
+            name: 'loan_type',
+            title: this.$t('table.loanType'),
+          },
+          {
+            data: 'purpose_loan.name',
+            name: 'purposeLoan.name',
+            title: this.$t('table.purposeLoan'),
+            render: (data, type, row) => {
+              if (row['purpose_loan']) {
+                return row['purpose_loan']['name']
+              }
+              return 'N/A'
             }
           },
-          columns: [
-            {
-              data: 'action',
-              name: 'action',
-              title: this.$t('table.action'),
-              titleKey: 'table.action',
-              orderable: false,
-              searchable: false,
-            },
-            {
-              data: 'approved_at',
-              name: 'approved_at',
-              title: this.$t('table.approvedAt'),
-              titleKey: 'table.approvedAt',
-            },
-            {
-              data: 'loan_id',
-              name: 'loan_id',
-              title: this.$t('table.loanNumber'),
-              titleKey: 'table.loanNumber',
-            },
-            {
-              data: 'amount',
-              name: 'amount',
-              title: this.$t('table.amount'),
-              titleKey: 'table.amount',
-            },
-            {
-              data: 'loan_type',
-              name: 'loan_type',
-              title: this.$t('table.loanType'),
-              titleKey: 'table.loanType',
-            },
-            {
-              data: 'purpose_loan.name',
-              name: 'purposeLoan.name',
-              title: this.$t('table.purposeLoan'),
-              titleKey: 'table.purposeLoan',
-            },
-          ],
-          order: [
-            [0, 'desc']
-          ],
-          language: {
-            url: `/locale/${this.$i18n.locale}.json`
-          }
-        })
-      },
-      getClient() {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
-          borrow_id: this.$route.params.borrow_id
-        }).then((response) => {
-          if (response.data.code === 1) {
-            this.client = response.data.data
-          }
-        })
-      },
-      onSyncLoans() {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
-          borrow_id: this.$route.params.borrow_id
-        }).then((response) => {
-          if (response.data.code == 1) {
-            this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-          } else {
-            this.$toastr('error', response.data.message, this.$t('string.error'))
-          }
-        }).finally((response) => {
-          this.$isLoading(false)
-        })
-      },
-      onDeleteLoan(loan_id) {
-        this.$swal({
-          title: this.$t('string.areYouSure?'),
-          text: this.$t('string.youWillNotBeRevert'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: this.$t('string.yesIDeleteIt!'),
-          cancelButtonText: this.$t('string.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$isLoading(true)
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/delete', {
-              loan_id: loan_id
-            }).then((response) => {
-              if (response.data.code === 1) {
-                this.oTable.draw(true)
-                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-              } else {
-                this.$toastr('error', response.data.message, this.$t('string.error'))
-              }
-            }).catch(({response}) => {
-              this.$toastr('error', response.data.message, this.$t('string.error'))
-            }).finally((response) => {
-              this.$isLoading(false)
-            })
-          }
-        })
-      },
-      loanActions() {
-        this.clearEventHandlers([
-          '.btn-delete-loan',
-        ])
-        let self = this
-        $(document).on('click', '.btn-delete-loan', function (e) {
-          self.onDeleteLoan($(this).attr('data-loan-id'))
-        })
-      }
+        ],
+        order: [
+          [0, 'desc']
+        ],
+        language: {
+          url: `/locale/${this.$i18n.locale}.json`
+        }
+      })
     },
-    mounted() {
-      this.oTable = this.dataTable()
-      this.loanActions()
-      this.getClient()
+    getClient() {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
+        borrow_id: this.$route.params.borrow_id
+      }).then((response) => {
+        if (response.data.code === 1) {
+          this.client = response.data.data
+        }
+      })
+    },
+    onSyncLoans() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
+        borrow_id: this.$route.params.borrow_id
+      }).then((response) => {
+        if (response.data.code === 1) {
+          this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+        } else {
+          this.$toastr('error', response.data.message, this.$t('string.error'))
+        }
+      }).finally(() => {
+        this.$isLoading(false)
+      })
+    },
+    onDeleteLoan(loan_id) {
+      this.$swal({
+        title: this.$t('string.areYouSure?'),
+        text: this.$t('string.youWillNotBeRevert'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: this.$t('string.yesIDeleteIt!'),
+        cancelButtonText: this.$t('string.cancel')
+      }).then((result) => {
+        if (result.value) {
+          this.$isLoading(true)
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/delete', {
+            loan_id: loan_id
+          }).then((response) => {
+            if (response.data.code === 1) {
+              this.oTable.draw(true)
+              this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+            } else {
+              this.$toastr('error', response.data.message, this.$t('string.error'))
+            }
+          }).catch(({response}) => {
+            this.$toastr('error', response.data.message, this.$t('string.error'))
+          }).finally(() => {
+            this.$isLoading(false)
+          })
+        }
+      })
+    },
+    loanActions() {
+      this.clearEventHandlers([
+        '.btn-delete-loan',
+      ])
+      let self = this
+      $(document).on('click', '.btn-delete-loan', function (e) {
+        self.onDeleteLoan($(this).attr('data-loan-id'))
+      })
     }
+  },
+  mounted() {
+    this.oTable = this.dataTable()
+    this.loanActions()
+    this.getClient()
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
+}
 </script>
 
 <style scoped>
