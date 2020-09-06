@@ -98,6 +98,8 @@
         "principal": "Principal",
         "provideCollateral": "Provide collateral",
         "province": "Province",
+        "purchase_item": "Purchase item",
+        "purchase_total_price": "Purchase total price",
         "purposeLoan": "Purpose loan",
         "refereeName": "Referee name",
         "refereePhone": "Referee phone",
@@ -114,6 +116,7 @@
         "streetNumber": "Street number",
         "studyMajor": "Major",
         "typeOfCollateral": "Type of Collateral",
+        "type_of_collateral": "Type of collateral",
         "updatedAt": "Updated at"
     },
     "filter": {
@@ -192,6 +195,7 @@
         "here": "Here",
         "homeNumber": "Home number",
         "information": "Information",
+        "installment": "Installment",
         "interestRate": "Interest rate",
         "invest": "Invest",
         "investAndReferral": "Invest and referral",
@@ -517,6 +521,7 @@
         "emptyList": "Empty List",
         "error": "Error",
         "inactive": "Inactive",
+        "installmentInfo": "Installment information",
         "introduction": "CashHero is a financial technology loan service provider. We understand that accessing loan in Cambodia can be difficult, and for some, non-existence. That is why CashHero exists. Our mission is to give everyone access to the fund they need to support their families, grow their business or purchase an item that will make life easier.",
         "investListing": "Invest listing",
         "listCriteria": "List criteria",

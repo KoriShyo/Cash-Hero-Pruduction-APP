@@ -127,7 +127,7 @@
             this.$nextTick(() => {
                 this.params.id = this.borrow.id
                 if (this.borrow.borrower_photo === null) {
-                    this.imgDataUrl = this.apiUrl + '/img/default.png';
+                    this.imgDataUrl = this.apiUrl + '/img/tmp-default.png'
                 } else {
                     this.imgDataUrl = this.apiUrl + '/' + this.borrow.borrower_photo
                 }

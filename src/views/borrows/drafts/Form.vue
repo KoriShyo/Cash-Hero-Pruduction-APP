@@ -56,6 +56,8 @@
                         v-model="loan.loan_type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
                 </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('type')">
@@ -81,6 +83,39 @@
                       v-if="validations !== null && validations.hasOwnProperty('loan_type')">
                   {{  validations['loan_type'][0] }}
                 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box box-primary"
+             v-if="borrow && (borrow.type === 'Purchasing' || borrow.type === 'Pawn')">
+          <div class="box-header with-border">
+            <h3 class="box-title">{{ $t('string.installmentInfo') }}</h3>
+          </div>
+          <div class="box-body">
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_item') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_item"
+                       :placeholder="$t('fields.purchase_item')"
+                       class="form-control"/>
+              </div>
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_total_price') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_total_price"
+                       :placeholder="$t('fields.purchase_total_price')"
+                       class="form-control"/>
+              </div>
+            </div>
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.type_of_collateral') }}</label>
+                <input type="text"
+                       v-model="borrow.type_of_collateral"
+                       :placeholder="$t('fields.type_of_collateral')"
+                       class="form-control"/>
               </div>
             </div>
           </div>

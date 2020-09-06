@@ -3,7 +3,7 @@
 </template>
 
 <script>
-  import DraftForm from "./Form";
+  import DraftForm from "./Form"
   export default {
     name: 'Edit',
     components: {DraftForm},
