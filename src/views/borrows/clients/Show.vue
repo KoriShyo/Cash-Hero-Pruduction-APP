@@ -167,12 +167,17 @@
         </div>
       </div>
     </div>
+    <loan-cancel-modal/>
   </div>
 </template>
 
 <script>
+import {mapGetters} from 'vuex'
+import LoanCancelModal from "@/views/borrows/_components/LoanCancelModal"
+
 export default {
   name: 'Show',
+  components: {LoanCancelModal},
   metaInfo() {
     return {
       title: this.$t('string.showBorrower'),
@@ -187,6 +192,9 @@ export default {
     }
   },
   computed: {
+    ...mapGetters({
+      reloadLoanTable: 'applicantCancel/getReloadLoanTable'
+    }),
     borrower_photo() {
       if (this.client && this.client.borrower_photo) {
         return `${this.baseUrl}/${this.client.borrower_photo}`
@@ -205,6 +213,11 @@ export default {
       if (this.oTable !== null) {
         this.oTable.destroy()
         this.oTable = this.dataTable()
+        this.oTable.draw(true)
+      }
+    },
+    reloadLoanTable() {
+      if (this.reloadLoanTable) {
         this.oTable.draw(true)
       }
     }
@@ -333,10 +346,14 @@ export default {
     loanActions() {
       this.clearEventHandlers([
         '.btn-delete-loan',
+        '.btn-cancel-loan',
       ])
       let self = this
       $(document).on('click', '.btn-delete-loan', function (e) {
         self.onDeleteLoan($(this).attr('data-loan-id'))
+      })
+      $(document).on('click', '.btn-cancel-loan', function (e) {
+        self.$store.commit('applicantCancel/SET_LOAN_SELECTED', $(this).attr('data-loan-id'))
       })
     }
   },

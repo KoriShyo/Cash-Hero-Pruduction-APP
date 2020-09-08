@@ -55,6 +55,9 @@
           </template>
         </div>
         <div class="col-md-12">
+          <applicant-loan-cancel-box-chart/>
+        </div>
+        <div class="col-md-12">
           <template v-if="can(['view-invest-chart'])">
             <cash-hero-invest-chart :first-label="$t('label.$Invested')"
                                     :second-label="$t('label.invest')"
@@ -68,22 +71,24 @@
 
 <script>
     import {mapState} from 'vuex'
-    import CashHeroBlockRate from "./cashHeroBlockRate";
-    import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction";
-    import CashHeroChartItem from "./cashHeroChartItem";
-    import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate";
-    import CashHeroApplicantChart from "./charts/CashHeroApplicantChart";
-    import CashHeroClientChart from "./charts/CashHeroClientChart";
-    import CashHeroRejectedChart from "./charts/CashHeroRejectedChart";
-    import CashHeroInvestChart from "./charts/CashHeroInvestChart";
-    import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart";
-    import CashHeroLoanChart from "./charts/CashHeroLoanChart";
-    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart";
-    import CashHeroOldClientChart from "./charts/CashHeroOldClientChart";
+    import CashHeroBlockRate from "./cashHeroBlockRate"
+    import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction"
+    import CashHeroChartItem from "./cashHeroChartItem"
+    import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate"
+    import CashHeroApplicantChart from "./charts/CashHeroApplicantChart"
+    import CashHeroClientChart from "./charts/CashHeroClientChart"
+    import CashHeroRejectedChart from "./charts/CashHeroRejectedChart"
+    import CashHeroInvestChart from "./charts/CashHeroInvestChart"
+    import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart"
+    import CashHeroLoanChart from "./charts/CashHeroLoanChart"
+    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart"
+    import CashHeroOldClientChart from "./charts/CashHeroOldClientChart"
+    import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/ApplicantLoanCancelBoxChart"
 
     export default {
         name: "CashHeroChart",
         components: {
+          ApplicantLoanCancelBoxChart,
             CashHeroOldClientChart,
             CashHeroNewClientChart,
             CashHeroLoanChart,

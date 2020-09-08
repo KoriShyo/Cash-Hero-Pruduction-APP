@@ -40,9 +40,16 @@
           </li>
         </template>
         <template v-if="can(['list-reject'])">
+          <li :class="$route.path.includes('cancelled') ? 'active' : ''">
+            <router-link :to="{name: 'list-cancelled'}">
+              <i class="fa fa-ban"></i> <span>{{ $t('menu.cancelled') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-reject'])">
           <li :class="$route.path.includes('rejected') ? 'active' : ''">
             <router-link :to="{name: 'list-rejected'}">
-              <i class="fa fa-ban"></i> <span>{{ $t('menu.rejected') }}</span>
+              <i class="fa fa-times-circle-o"></i> <span>{{ $t('menu.rejected') }}</span>
             </router-link>
           </li>
         </template>
