@@ -40,9 +40,16 @@
           </li>
         </template>
         <template v-if="can(['list-reject'])">
+          <li :class="$route.path.includes('cancelled') ? 'active' : ''">
+            <router-link :to="{name: 'list-cancelled'}">
+              <i class="fa fa-ban"></i> <span>{{ $t('menu.cancelled') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-reject'])">
           <li :class="$route.path.includes('rejected') ? 'active' : ''">
             <router-link :to="{name: 'list-rejected'}">
-              <i class="fa fa-ban"></i> <span>{{ $t('menu.rejected') }}</span>
+              <i class="fa fa-times-circle-o"></i> <span>{{ $t('menu.rejected') }}</span>
             </router-link>
           </li>
         </template>
@@ -65,6 +72,20 @@
           <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
             <router-link to="/admin/loan/personal-loan">
               <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.personalLoan') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-pawn-loan'])">
+          <li :class="$route.path.includes('pawn-loan') ? 'active' : ''">
+            <router-link :to="{name: 'list-pawn-loan'}">
+              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.pawnLoan') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-purchasing-loan'])">
+          <li :class="$route.path.includes('purchasing-loan') ? 'active' : ''">
+            <router-link :to="{name: 'list-purchasing-loan'}">
+              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.purchasingLoan') }}</span>
             </router-link>
           </li>
         </template>
@@ -95,6 +116,20 @@
           <li :class="$route.path.includes('personal-interest-rate') ? 'active' : ''">
             <router-link to="/admin/personal-interest-rate">
               <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-pawn-interest-rate'])">
+          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('pawn-interest-rate') ? 'active' : ''">
+            <router-link :to="{name: 'list-pawn-interest-rate'}">
+              <i class="fa fa-money"></i> <span>{{ $t('menu.pawnInterestRate') }}</span>
+            </router-link>
+          </li>
+        </template>
+        <template v-if="can(['list-purchasing-interest-rate'])">
+          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('purchasing-interest-rate') ? 'active' : ''">
+            <router-link :to="{name: 'list-purchasing-interest-rate'}">
+              <i class="fa fa-money"></i> <span>{{ $t('menu.purchasingInterestRate') }}</span>
             </router-link>
           </li>
         </template>

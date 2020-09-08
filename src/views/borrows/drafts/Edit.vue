@@ -3,14 +3,16 @@
 </template>
 
 <script>
-  import DraftForm from "./Form";
+  import DraftForm from "./Form"
   export default {
     name: 'Edit',
     components: {DraftForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Borrower'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.editBorrower'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

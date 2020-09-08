@@ -4,6 +4,8 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
+          <button class="btn btn-primary btn-sm margin-r-5"
+                  @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}</button>
           <template v-if="can(['export-client'])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
@@ -98,9 +100,11 @@
   var oTable = null
   export default {
     name: 'List',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Borrower'
+    metaInfo() {
+      return {
+        title: this.$t('string.borrower'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
       columns() {
@@ -361,7 +365,7 @@
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
           borrow_id: borrow_id
         }).then((response) => {
-          if (response.data.code == 1) {
+          if (response.data.code === 1) {
             this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
           } else {
             this.$toastr('error', response.data.message, this.$t('string.error'))
@@ -371,6 +375,24 @@
         }).finally((response) => {
           this.$isLoading(false)
         })
+      },
+      onSyncAllLoans() {
+        this.$isLoading(true)
+        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
+          .then((response) => {
+            if (response.data.code === 1) {
+              let message = response.data.data
+              this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
+            } else {
+              this.$toastr('error', response.data.message, this.$t('string.error'))
+            }
+          })
+          .catch((error) => {
+            this.onResponseError(error)
+          })
+          .finally((response) => {
+            this.$isLoading(false)
+          })
       },
       dataTable() {
         let self = this

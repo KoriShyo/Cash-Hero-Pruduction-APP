@@ -3,7 +3,9 @@
     <div class="col-md-12">
       <div class="change-avatar">
         <p class="text-center">
-          <img :src="imgDataUrl" class="img-responsive"/>
+          <img :src="imgDataUrl"
+               onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+               class="img-responsive"/>
         </p>
       </div>
     </div>
@@ -125,7 +127,7 @@
             this.$nextTick(() => {
                 this.params.id = this.borrow.id
                 if (this.borrow.borrower_photo === null) {
-                    this.imgDataUrl = this.apiUrl + '/img/default.png';
+                    this.imgDataUrl = this.apiUrl + '/img/tmp-default.png'
                 } else {
                     this.imgDataUrl = this.apiUrl + '/' + this.borrow.borrower_photo
                 }

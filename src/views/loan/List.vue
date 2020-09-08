@@ -54,10 +54,6 @@
         type: String
       }
     },
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Loan'
-    },
     data() {
       return {
         oTable: null
@@ -288,12 +284,14 @@
           '.edit',
           '.showLoan',
           '.revert',
+          '.view-client',
         ])
         let self = this
         $(document).on('click', '.refund', function () {
           let id = $(this).attr('data-loan')
           self.refundOrRevert(id, 'refund')
         })
+
         $(document).on('click', '.showLoan', function (e) {
           self.$router.push({
             name: 'show-loan',
@@ -302,6 +300,7 @@
             }
           })
         })
+
         $(document).on('click', '.edit', function () {
           self.$router.push({
             name: 'edit-loan',
@@ -310,9 +309,15 @@
             }
           })
         })
+
         $(document).on('click', '.revert', function () {
           let id = $(this).attr('data-loan')
           self.refundOrRevert(id, 'revert')
+        })
+
+        $(document).on('click', '.view-client', function () {
+          let borrow_id = $(this).attr('data-id')
+          window.open(`/admin/borrow/client/show/${borrow_id}`, '_blank')
         })
       }
     },

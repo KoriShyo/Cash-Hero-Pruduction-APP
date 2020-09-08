@@ -7,10 +7,12 @@
 <script>
   export default {
     name: 'Asoradev404',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | 404'
-    }
+    metaInfo() {
+      return {
+        title: '404',
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

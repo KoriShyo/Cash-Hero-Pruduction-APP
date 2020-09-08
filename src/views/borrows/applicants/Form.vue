@@ -1,5 +1,5 @@
 <template>
-  <div class="borrow" v-if="borrow != null">
+  <div class="borrow" v-if="borrow">
     <div class="row">
       <div class="col-md-3">
         <div class="row">
@@ -9,6 +9,11 @@
           <div class="col-md-12">
             <upload-national-id-card :borrow="borrow"/>
           </div>
+          <template v-if="borrow.type === 'Purchasing' || borrow.type === 'Pawn'">
+            <div class="col-md-12">
+              <upload-employee-card :borrow="borrow"/>
+            </div>
+          </template>
         </div>
       </div>
       <div class="col-md-9">
@@ -56,6 +61,8 @@
                         v-model="loan.loan_type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
                 </select>
                 <span class="label-error"
                       v-if="validations !== null && validations.hasOwnProperty('type')">
@@ -81,6 +88,39 @@
                       v-if="validations !== null && validations.hasOwnProperty('loan_type')">
                   {{  validations['loan_type'][0] }}
                 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box box-primary"
+             v-if="borrow && (borrow.type === 'Purchasing' || borrow.type === 'Pawn')">
+          <div class="box-header with-border">
+            <h3 class="box-title">{{ $t('string.installmentInfo') }}</h3>
+          </div>
+          <div class="box-body">
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_item') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_item"
+                       :placeholder="$t('fields.purchase_item')"
+                       class="form-control"/>
+              </div>
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.purchase_total_price') }}</label>
+                <input type="text"
+                       v-model="borrow.purchase_total_price"
+                       :placeholder="$t('fields.purchase_total_price')"
+                       class="form-control"/>
+              </div>
+            </div>
+            <div class="form-group row">
+              <div class="col-md-6 form-group">
+                <label>{{ $t('fields.type_of_collateral') }}</label>
+                <input type="text"
+                       v-model="borrow.type_of_collateral"
+                       :placeholder="$t('fields.type_of_collateral')"
+                       class="form-control"/>
               </div>
             </div>
           </div>
@@ -739,13 +779,18 @@
 
 <script>
   import {mapState} from 'vuex'
+  import option from '../includes/options'
   import UploadPhoto from "../includes/UploadPhoto"
   import UploadNationalIdCard from "../includes/UploadNationalIdCard"
-  import option from '../includes/options'
+  import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
 
   export default {
     name: 'BorrowerForm',
-    components: {UploadNationalIdCard, UploadPhoto},
+    components: {
+      UploadEmployeeCard,
+      UploadNationalIdCard,
+      UploadPhoto,
+    },
     mixins: [option],
     props: {
       editable: {

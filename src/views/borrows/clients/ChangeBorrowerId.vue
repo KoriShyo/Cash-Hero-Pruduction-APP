@@ -98,9 +98,11 @@
 
   export default {
     name: 'ChangeBorrowerId',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Change Borrower ID'
+    metaInfo() {
+      return {
+        title: this.$t('string.changeBorrowerId'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

@@ -29,9 +29,11 @@
 <script>
   export default {
     name: 'ReferralList',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Referral'
+    metaInfo() {
+      return {
+        title: this.$t('string.listReferral'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

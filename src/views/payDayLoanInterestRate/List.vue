@@ -38,9 +38,11 @@
 <script>
   export default {
     name: 'InterestRate',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Interest rate'
+    metaInfo() {
+      return {
+        title: this.$t('string.listInterestRate'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {

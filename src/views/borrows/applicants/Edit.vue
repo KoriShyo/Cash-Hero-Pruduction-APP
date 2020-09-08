@@ -8,10 +8,12 @@
   export default {
     name: 'BorrowerEdit',
     components: {BorrowerForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Edit Borrower'
-    }
+    metaInfo() {
+      return {
+        title: this.$t('string.editBorrower'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
   }
 </script>
 

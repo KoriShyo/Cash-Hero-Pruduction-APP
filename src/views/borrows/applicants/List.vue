@@ -102,21 +102,33 @@
     </div>
     <show-score-description-modal/>
     <approved-repeated-client-modal @refreshDatatable="refreshDatatable"/>
+    <applicant-cancel-modal/>
   </div>
 </template>
 
 <script>
-  import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal";
-  import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal";
+  import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
+  import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
+  import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
+  import {mapGetters} from "vuex"
 
   export default {
     name: 'List',
-    components: {ApprovedRepeatedClientModal, ShowScoreDescriptionModal},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: '%s | Applicant'
+    components: {
+      ApplicantCancelModal,
+      ApprovedRepeatedClientModal,
+      ShowScoreDescriptionModal,
+    },
+    metaInfo() {
+      return {
+        title: this.$t('string.applicant'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     computed: {
+      ...mapGetters({
+        reloadOTable: 'applicantCancel/getReloadOTable',
+      }),
       columns() {
         return [
           {
@@ -340,7 +352,7 @@
         baseUrl: process.env.VUE_APP_API,
         oTable: null,
         windowSize: 0,
-        showPaging: true
+        showPaging: true,
       }
     },
     watch: {
@@ -355,6 +367,11 @@
       'oTable': function () {
         this.setButtonAction()
       },
+      reloadOTable () {
+        if (this.reloadOTable) {
+          this.oTable.draw(true)
+        }
+      }
     },
     methods: {
       refreshDatatable() {
@@ -387,19 +404,23 @@
                 this.$router.push({name: 'applicant'})
               } else {
                 if (response.data.code === 0) {
-                  if (typeof (response.data.message) === 'string') {
+                  if (typeof response.data.message === 'string') {
                     this.$toastr('error', response.data.message, this.$t('string.error'))
+                  } else {
+                    if (response.data.message.length > 0) {
+                      let messages = response.data.message
+                      try {
+                        let html = '<ul>';
+                        messages.forEach((message) => {
+                          html += '<li>' + message + '</li>'
+                        })
+                        html += '</ul>'
+                        this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
+                      } catch (e) {
+                        this.$toastr('warning', "Problem on returning message.", this.$t('string.loandiskIntegration'))
+                      }
+                    }
                   }
-                  if (response.data.message.length > 0) {
-                    let messages = response.data.message
-                    let html = '<ul>';
-                    messages.forEach((message) => {
-                      html += '<li>' + message + '</li>'
-                    })
-                    html += '</ul>'
-                    this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
-                  }
-
                 }
               }
             }).catch((error) => {
@@ -473,6 +494,36 @@
           }
         })
       },
+      onCancelApplicant(borrowId) {
+        this.$swal({
+          title: this.$t('string.canApplicant'),
+          text: this.$t('string.youWantToCancelThisApplicant?'),
+          type: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          cancelButtonText: this.$t('string.cancel'),
+          confirmButtonText: this.$t('string.yesCancel!')
+        }).then((result) => {
+          if (result.value) {
+            this.$isLoading(true)
+            this.$axios.post(process.env.VUE_APP_API + '/api/v1/status-cancel/cancel-applicant', {
+              borrow_id: borrowId,
+            }).then((response) => {
+              if (response.data.code === 1) {
+                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+                this.oTable.draw(true)
+              } else {
+                this.$toastr('error', response.data.message, this.$t('string.error'))
+              }
+            }).catch((error) => {
+              this.onResponseError(error)
+            }).finally((response) => {
+              this.$isLoading(false)
+            })
+          }
+        })
+      },
       dataTable() {
         let self = this
         return $('#applicant-table').DataTable({
@@ -516,7 +567,8 @@
           '.borrow-edit',
           '.borrow-show',
           '.show-score-description',
-          '.btn-approved-repeated-client'
+          '.btn-approved-repeated-client',
+          '.borrow-cancel',
         ])
 
         $(document).on('click', '.show-score-description', function (e) {
@@ -556,6 +608,9 @@
               id: $(this).attr('data-borrow')
             }
           })
+        })
+        $(document).on('click', '.borrow-cancel', function () {
+          self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
         })
       },
     },
