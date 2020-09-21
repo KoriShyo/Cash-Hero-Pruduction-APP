@@ -55,7 +55,7 @@
                 <label class="required">{{ $t('fields.loanType') }}</label>
                 <select class="form-control"
                         :disabled="true"
-                        v-model="borrow.loan_type">
+                        v-model="borrow.type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
                   <option value="Purchasing">{{ $t('label.installment') }}</option>
