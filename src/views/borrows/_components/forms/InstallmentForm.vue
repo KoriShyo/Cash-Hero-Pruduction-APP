@@ -271,7 +271,7 @@
               <input type="text"
                      :disabled="disabled"
                      v-model="borrow.date_of_birth"
-                     :placeholder="$t('fields.dateOfBirth')"
+                     :placeholder="$t('string.dateOfBirth')"
                      class="form-control"/>
               <template v-if="validations.hasOwnProperty('date_of_birth')">
                 <span class="label-error">
@@ -963,7 +963,7 @@ export default {
         }
       }).catch((error) => {
         this.onResponseError(error)
-      }).finally((response) => {
+      }).finally(() => {
         this.$isLoading(false)
       })
     },
@@ -1055,7 +1055,11 @@ export default {
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {
-                self.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
+                self.$toastr(
+                  'success',
+                  self.$t('string.theApplicantFormIsUpdatedSuccessfully'),
+                  self.$t('string.updateApplicantForm')
+                )
                 self.$router.back()
               }
               if (response.data.code === 0) {
@@ -1069,7 +1073,12 @@ export default {
                   self.$toastr('warning', html, 'Loandisk Integration')
                 } else {
                   self.validations = response.data.message
-                  self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                  self.$swal({
+                    title: self.$t('string.verifyRequiredFields'),
+                    text: self.$t('string.pleaseFillAllFieldsAreRequired'),
+                    type: 'warning',
+                    confirmButtonText: self.$t('button.ok'),
+                  })
                 }
               }
             })
