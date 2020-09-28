@@ -59,9 +59,11 @@
 
   export default {
     name: "Edit",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Edit Role | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('string.editRole'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     components: {AsoraBackButton},
     data() {

@@ -9,11 +9,18 @@
                    onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12 margin-bottom">
               <img :src="borrower_national_id_photo"
                    onerror="javascript:this.src='/img/national_id_card.jpg'"
                    class="img-thumbnail img-responsive"/>
             </div>
+            <template v-if="client.type === 'Pawn' || client.type === 'Purchasing'">
+              <div class="col-md-12">
+                <img :src="borrower_employment_card_photo"
+                     onerror="javascript:this.src='/img/employee_card.png'"
+                     class="img-thumbnail img-responsive"/>
+              </div>
+            </template>
           </div>
         </div>
         <div class="col-md-9">
@@ -29,8 +36,7 @@
                   </div>
                 </div>
                 <div class="box-body">
-                  <table class="table table-bordered table-striped"
-                         v-if="client !== null">
+                  <table class="table table-bordered table-striped" v-if="client">
                     <tbody>
                     <tr>
                       <th>{{ $t('label.name') }}</th>
@@ -104,30 +110,22 @@
                       <th>{{ $t('label.studyMajor') }}</th>
                       <td class="text-muted">: {{ client.study_major || 'N/A' }}</td>
                     </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-12 margin-bottom"
-                 v-if="client && (client.type === 'Purchasing' || client.type === 'Pawn')">
-              <div class="box box-primary">
-                <div class="box-header with-border">
-                  <h3 class="box-title">{{ $t('string.installmentInfo') }}</h3>
-                </div>
-                <div class="box-body">
-                  <table class="table table-bordered table-striped">
-                    <tbody>
-                    <tr>
-                      <th>{{ $t('fields.purchase_item') }}</th>
-                      <td class="text-muted">: {{ client.purchase_item || 'N/A' }}</td>
-                      <th>{{ $t('fields.purchase_total_price') }}</th>
-                      <td class="text-muted">: ${{ client.purchase_total_price || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('fields.type_of_collateral') }}</th>
-                      <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
-                    </tr>
+                    <template v-if="client.type === 'Pawn'">
+                      <tr>
+                        <th>{{ $t('string.typeOfCollateral') }}</th>
+                        <td class="text-muted">: {{ client.type_of_collacteral || 'N/A' }}</td>
+                        <th></th>
+                        <td class="text-muted"></td>
+                      </tr>
+                    </template>
+                    <template v-else-if="client.type === 'Purchasing'">
+                      <tr>
+                        <th>{{ $t('fields.purchaseItem') }}</th>
+                        <td class="text-muted">: {{ client.purchase_item || 'N/A' }}</td>
+                        <th>{{ $t('fields.purchasePrice') }}</th>
+                        <td class="text-muted">: {{ client.purchase_total_price || 'N/A' }}</td>
+                      </tr>
+                    </template>
                     </tbody>
                   </table>
                 </div>
@@ -204,6 +202,12 @@ export default {
     borrower_national_id_photo() {
       if (this.client && this.client.borrower_national_id_photo) {
         return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
+      }
+      return `/img/avatar.jpg`
+    },
+    borrower_employment_card_photo() {
+      if (this.client && this.client.borrower_employment_card_photo) {
+        return `${this.baseUrl}/${this.client.borrower_employment_card_photo}`
       }
       return `/img/avatar.jpg`
     }

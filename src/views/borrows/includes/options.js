@@ -10,7 +10,10 @@ export default {
       livings: [],
       companyTypes: [],
       majors: [],
-      graduateYears: []
+      graduateYears: [],
+
+      purchaseItems: [],
+      typeOfCollaterals: []
     }
   },
   watch: {
@@ -204,6 +207,29 @@ export default {
         this.graduateYears.push(parseInt(start)+parseInt(i))
       }
     },
+    setPurchaseItems() {
+      this.purchaseItems = [
+        {label_km: 'គ្រឿងអេឡិចត្រូនិច - ឧបករណ៍ប្រើប្រាស់', label_en: 'Electronic - Appliances', value: 'Electronic - Appliances', id: 'e-appliances'},
+        {label_km: 'គ្រឿងអេឡិចត្រូនិច - ទូរស័ព្ទ', label_en: 'Electronic - Phone', value: 'Electronic - Phone', id: 'e-phone'},
+        {label_km: 'គ្រឿងអេឡិចត្រូនិច - ថេប្លេត', label_en: 'Electronic - Tablet', value: 'Electronic - Tablet', id: 'e-tablet'},
+        {label_km: 'គ្រឿងអេឡិចត្រូនិច - កុំព្យូទ័រ', label_en: 'Electronic - Computer', value: 'Electronic - Computer', id: 'e-computer'},
+        {label_km: 'យានយន្ត - រថយន្ត', label_en: 'Auto - Car', value: 'Auto - Car', id: 'a-car'},
+        {label_km: 'យានយន្ត - ម៉ូតូ', label_en: 'Auto - Motorcycle', value: 'Auto - Motorcycle', id: 'a-moto'},
+        {label_km: 'អចលនទ្រព្យ - ដី', label_en: 'Real Estate - Land', value: 'Real Estate - Land', id: 're-land'},
+        {label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'other', id: 'other'},
+      ]
+    },
+    setTypeOfCollaterals(){
+      this.typeOfCollaterals = [
+        {label_km: 'ប័ណ្ណបើកបររថយន្ត', label_en: 'Car Identification', value: 'Car Identification', id: 'car_id'},
+        {label_km: 'ប័ណ្ណបើកបរម៉ូតូ', label_en: 'Motorcycle Identification Card', value: 'Motorcycle Identification Card', id: 'motorcycle_id'},
+        {label_km: 'ប័ណ្ណកម្មសិទ្ធិដីធ្លីឬប្លង់ផ្ទះ', label_en: 'Land Title or Home Title', value: 'Land Title or Home Title', id: 'land_home_title'},
+        {label_km: 'មូលប្បទានប័ត្រធនាគារ', label_en: 'Bank Cheque', value: 'Bank Cheque', id: 'bank_cheque'},
+        {label_km: 'កុំព្យូទ័រ', label_en: 'Computer', value: 'Computer', id: 'computer'},
+        {label_km: 'ទូរស័ព្ទ', label_en: 'Phone', value: 'Phone', id: 'Phone'},
+        {label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'other', id: 'other'},
+      ]
+    },
     loadDataOption() {
       this.setGenders()
       this.setMaritalStatuses()
@@ -215,6 +241,8 @@ export default {
       this.setCompanyTypes()
       this.setMajors()
       this.setGraduateYears()
+      this.setPurchaseItems()
+      this.setTypeOfCollaterals()
     }
   },
   mounted() {
