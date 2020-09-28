@@ -62,7 +62,7 @@
     },
     methods: {
       dataTable() {
-        let self = this
+        const self = this
         return $('#interest-rate-table').DataTable({
           stateSave: true,
           processing: true,
@@ -116,7 +116,7 @@
           '.interest-rate-mark-as-inactive',
           '.interest-rate-mark-as-active',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.interest-rate-delete', function () {
           self.deleteInterest($(this).attr('data-interest-rate'))
         })
@@ -138,39 +138,39 @@
         })
       },
       refreshDataTable() {
-        oTable.draw(true)
+        this.oTable.draw(true)
       },
       deleteInterest(id) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/delete', {id: id})
               .then((response) => {
-                if (response.data.code === 1) {
-                  self.refreshDataTable()
-                }
-                self.$swal.fire(
-                  'Delete Interest Rate Request!',
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
+                self.refreshDataTable()
+                self.$swal({
+                  title: self.$t('string.deleteInterestRateRequest!'),
+                  text: self.$t('string.theRecordHasBeenDeleted!'),
+                  type: response.data.code === 1 ? 'success' : 'error',
+                  confirmButtonText: self.$t('button.ok')
+                })
               })
           }
         })
       },
       markAsActiveInterestRate(id, active) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
@@ -186,7 +186,7 @@
                 if (response.data.code === 1) {
                   self.refreshDataTable()
                 }
-                self.$swal.fire(
+                self.$swal(
                   'Active Interest Rate Request!',
                   response.data.message,
                   response.data.code === 1 ? 'success' : 'error'
@@ -201,6 +201,10 @@
         this.oTable = this.dataTable()
         this.dataTableActions()
       })
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

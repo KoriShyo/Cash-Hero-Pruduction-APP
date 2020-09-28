@@ -15,7 +15,7 @@
   import InvestForm from './Form'
 
   export default {
-    name: 'EditInvest',
+    name: 'Edit',
     components: {InvestForm},
     metaInfo() {
       return {

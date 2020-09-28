@@ -92,8 +92,7 @@
   import SubHeader from "../../components/SubHeader"
   import ScoreModal from "./ScoreModal"
   import CriteriaModal from "./CriteriaModal"
-  import CashHeroStatistic from "../../components/CashHeroStatistic";
-
+  import CashHeroStatistic from "../../components/CashHeroStatistic"
 
   export default {
     name: 'List',
@@ -146,7 +145,7 @@
             this.$t('string.theRequestHaveBeenProceeded'),
             this.$t('string.calculated')
           )
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       },
@@ -183,8 +182,8 @@
         this.oTable.draw(true)
       },
       deleteScore(id) {
-        var self = this
-        this.$swal.fire({
+        const self = this
+        this.$swal({
           title: this.$t('string.areYouSure?'),
           text: this.$t('string.youWillNotBeRevert'),
           type: 'warning',
@@ -201,7 +200,7 @@
               if (response.data.code === 1) {
                 this.refreshDataTable()
               }
-              self.$swal.fire(
+              self.$swal(
                 this.$t('string.deleted'),
                 this.$t('string.theRequestHaveBeenProceeded'),
                 'success'
@@ -211,7 +210,7 @@
         })
       },
       refreshTable() {
-        let self = this
+        const self = this
         return $('#criteria-table').DataTable({
           stateSave: true,
           processing: true,
@@ -264,7 +263,7 @@
           '.btn-edit',
           '.btn-delete',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.btn-delete', function () {
           self.deleteScore($(this).attr('data-id'))
         })

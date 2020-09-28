@@ -14,12 +14,14 @@
 <script>
   import PersonalLoanInterestRateForm from "./Form";
   export default {
-    name: 'NewPersonalLoanInterestRate',
+    name: 'Create',
+    metaInfo() {
+      return {
+        title: this.$t('string.newPersonalLoanInterestRate'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
     components: {PersonalLoanInterestRateForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'New Personal Loan Interest Rate | %s'
-    }
   }
 </script>
 

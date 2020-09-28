@@ -125,7 +125,7 @@
         })
       },
       onClickUpdate() {
-        let self = this
+        const self = this
         let data = new FormData()
         if (self.membership.id) {
           data.append('id', self.membership.id)

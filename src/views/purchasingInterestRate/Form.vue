@@ -114,10 +114,15 @@
         })
       },
       onClickUpdate() {
+        const self = this
         this.$isLoading(true)
         this.$axios.post(`${this.api}/store`, this.interestRate)
           .then(() => {
-            this.$toastr('success', 'The record was updated', 'Interest Rate')
+            this.$toastr(
+              'success',
+              self.$t('string.theRecordWasUpdated'),
+              self.$t('string.interestRate')
+            )
             this.onClickBack()
           })
           .catch((error) => {

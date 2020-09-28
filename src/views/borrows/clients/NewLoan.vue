@@ -449,7 +449,7 @@
         },
         methods: {
             getLoan(id) {
-                let self = this
+                const self = this
                 this.$isLoading(true)
                 this.$axios.post(this.baseApi + '/api/v1/loan/get-loan', {id: id})
                     .then((response) => {
@@ -464,10 +464,10 @@
                     })
             },
             newLoan() {
-                var self = this
-                this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
+                const self = this
+                this.$swal({
+                    title: self.$t('string.areYouSure?'),
+                    text: self.$t('string.youWillNotBeAbleToRevertThis!'),
                     type: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
@@ -499,7 +499,7 @@
                             this.purposeLoans = []
                         }
                     })
-                    .finally((response) => {
+                    .finally(() => {
                         this.$isLoading(false)
                     })
             }

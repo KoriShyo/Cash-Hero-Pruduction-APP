@@ -38,9 +38,11 @@
 <script>
   export default {
     name: 'PersonalLoanInterestRate',
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Personal Loan Interest rate | %s'
+    metaInfo() {
+      return {
+        title: this.$t('string.personalLoanInterestRate'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
     },
     data() {
       return {
@@ -86,15 +88,16 @@
     },
     methods: {
       deleteInterest(id) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/delete', {id: id})
@@ -102,25 +105,27 @@
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
                 }
-                self.$swal.fire(
-                  'Delete Interest Rate Request!',
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
+                self.$swal({
+                  title: self.$t('string.deleteInterestRateRequest!'),
+                  text: self.$t('string.theRecordHasBeenDeleted!'),
+                  type: response.data.code === 1 ? 'success' : 'error',
+                  confirmButtonText: self.$t('button.ok')
+                })
               })
           }
         })
       },
       markAsActiveInterestRate(id, active) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, active it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/mark-as-active', {
@@ -131,7 +136,7 @@
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
                 }
-                self.$swal.fire(
+                self.$swal(
                   'Active Interest Rate Request!',
                   response.data.message,
                   response.data.code === 1 ? 'success' : 'error'
@@ -141,7 +146,7 @@
         })
       },
       refreshTable() {
-        let self = this
+        const self = this
         return $('#personal-loan-interest-rate-table').DataTable({
           stateSave: true,
           processing: true,
@@ -174,7 +179,7 @@
           '.interest-rate-mark-as-inactive',
           '.interest-rate-mark-as-active',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.interest-rate-delete', function () {
           self.deleteInterest($(this).attr('data-interest-rate'))
         })
@@ -197,12 +202,16 @@
       }
     },
     mounted() {
-      let self = this
+      const self = this
       this.$nextTick(() => {
         $(function () {
           self.oTable = self.refreshTable()
         })
       })
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

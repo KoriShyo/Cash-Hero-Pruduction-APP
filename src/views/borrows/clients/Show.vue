@@ -228,7 +228,7 @@ export default {
   },
   methods: {
     dataTable() {
-      let self = this
+      const self = this
       return $('#client-table').DataTable({
         stateSave: true,
         processing: true,
@@ -352,7 +352,7 @@ export default {
         '.btn-delete-loan',
         '.btn-cancel-loan',
       ])
-      let self = this
+      const self = this
       $(document).on('click', '.btn-delete-loan', function (e) {
         self.onDeleteLoan($(this).attr('data-loan-id'))
       })
