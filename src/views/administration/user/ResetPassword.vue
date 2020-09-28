@@ -83,12 +83,6 @@
         }
       },
     },
-    created() {
-      if (!this.can(['reset-password-user'])) {
-        this.showAccessDenied()
-        this.$router.back()
-      }
-    }
   }
 </script>
 

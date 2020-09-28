@@ -391,16 +391,16 @@
         })
       },
       revertToApplicant(recordId) {
-        var self = this
-        this.$swal.fire({
-          title: "Move As Application",
-          text: "You want to move the client?",
+        let self = this
+        this.$swal({
+          title: self.$t("string.moveAsApplication"),
+          text: self.$t('string.youWantToMoveTheClient?'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: "Yes, I want it",
-          cancelButtonText: "No"
+          confirmButtonText: self.$t('string.yesIWantIt'),
+          cancelButtonText: self.$t('button.cancel'),
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
@@ -408,14 +408,14 @@
                 if (response.data.code === 1) {
                   this.oTable.draw(true)
                   this.$swal(
-                    this.$t('string.moved'),
-                    this.$t('string.theRequestHaveBeenProceeded'),
+                    self.$t('string.moved'),
+                    self.$t('string.theRequestHaveBeenProceeded'),
                     'success'
                   )
                 }
                 if (response.data.code === 0) {
                   if (response.data.code === 0) {
-                    this.$toastr('error', response.data.message, 'Move Applicant')
+                    this.$toastr('error', response.data.message, self.$t('string.moveApplicant'))
                   }
                 }
               })

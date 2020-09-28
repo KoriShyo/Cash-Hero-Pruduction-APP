@@ -861,7 +861,7 @@ export default {
         }
       }).catch((error) => {
         this.onResponseError(error)
-      }).finally((response) => {
+      }).finally(() => {
         this.$isLoading(false)
       })
     },
@@ -896,13 +896,14 @@ export default {
     onClickUpdate() {
       let self = this
       this.$swal({
-        title: 'Update Borrow Info',
-        text: 'Do you really want to update borrow information?',
+        title: self.$t('string.updateBorrowInformation'),
+        text: self.$t('string.doYouReallyWantToUpdateBorrowInformation?'),
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
-        confirmButtonText: `Yes, I want it!`
+        confirmButtonText: self.$t('string.yesIWantIt'),
+        cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
           self.$isLoading(true)

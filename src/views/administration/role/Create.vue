@@ -59,9 +59,11 @@
 
   export default {
     name: "Create",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'New Role | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('string.createNewRole'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     components: {AsoraBackButton},
     data() {
