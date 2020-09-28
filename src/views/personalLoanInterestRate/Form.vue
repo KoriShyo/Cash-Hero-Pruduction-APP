@@ -10,7 +10,7 @@
                :placeholder="$t('fields.startAmount')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('start_amount')">
-          {{  validations['start_amount'][0] }}
+          {{ validations['start_amount'][0] }}
         </span>
       </div>
       <div
@@ -22,7 +22,7 @@
                :placeholder="$t('fields.endAmount')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('end_amount')">
-          {{  validations['end_amount'][0] }}
+          {{ validations['end_amount'][0] }}
         </span>
       </div>
       <div
@@ -34,7 +34,7 @@
                :placeholder="$t('fields.startMonth')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('start')">
-          {{  validations['start'][0] }}
+          {{ validations['start'][0] }}
         </span>
       </div>
 
@@ -47,7 +47,7 @@
                :placeholder="$t('fields.endMonth')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('end')">
-          {{  validations['end'][0] }}
+          {{ validations['end'][0] }}
         </span>
       </div>
 
@@ -60,7 +60,7 @@
                :placeholder="$t('fields.percentage')"/>
         <span class="label-error"
               v-if="validations !== null && validations.hasOwnProperty('percentage')">
-          {{  validations['percentage'][0] }}
+          {{ validations['percentage'][0] }}
         </span>
       </div>
     </div>
@@ -81,78 +81,84 @@
 </template>
 
 <script>
-  export default {
-    name: 'PersonalLoanInterestRateForm',
-    props: {
-      editable: {
-        type: Boolean,
-        default: true
-      }
-    },
-    data() {
-      return {
-        interestRate: {
-          percentage: null,
-          start: 0,
-          end: 0,
-          start_amount: null,
-          end_amount: null
-        },
-        id: null,
-        validations: null
-      }
-    },
-    methods: {
-      onClickBack() {
-        this.$router.push({
-          name: 'PersonalLoanInterestRateList'
-        })
+export default {
+  name: 'PersonalLoanInterestRateForm',
+  props: {
+    editable: {
+      type: Boolean,
+      default: true
+    }
+  },
+  data() {
+    return {
+      interestRate: {
+        percentage: null,
+        start: 0,
+        end: 0,
+        start_amount: null,
+        end_amount: null
       },
-      onClickUpdate() {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/store', this.interestRate)
-          .then((response) => {
-            this.$isLoading(false)
-            if (response.data.code === 1) {
-              this.$toastr('success', 'The record was updated', 'Interest Rate')
-              this.onClickBack()
-            }
-            if (response.data.code === 0) {
-              this.validations = response.data.message
-            }
-          })
-          .catch((error) => {
-            this.onResponseError(error)
-          })
-      },
-      getInterestRate() {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/get-interest-rate', {
-          id: this.$route.params.id
-        })
-          .then((response) => {
-            this.$isLoading(false)
-            if (response.data.code === 1 && response.data.data !== null) {
-              this.interestRate = response.data.data
-            }
-          })
-          .catch((error) => {
-            this.onResponseError(error)
-          })
-      }
+      id: null,
+      validations: null
+    }
+  },
+  methods: {
+    onClickBack() {
+      this.$router.push({
+        name: 'PersonalLoanInterestRateList'
+      })
     },
-    mounted() {
-      this.$nextTick(() => {
-        if (!this.editable) {
-          $('input').attr('disabled', 'disabled')
+    onClickUpdate() {
+      const self = this
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/store', this.interestRate)
+        .then((response) => {
+          if (response.data.code === 1) {
+            this.$toastr(
+              'success',
+              self.$t('string.theRecordWasUpdated'),
+              self.$t('string.interestRate')
+            )
+            this.onClickBack()
+          }
+          if (response.data.code === 0) {
+            this.validations = response.data.message
+          }
+        })
+        .catch((error) => {
+          this.onResponseError(error)
+        })
+        .finally(() => {
+          this.$isLoading(false)
+        })
+    },
+    getInterestRate() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/get-interest-rate', {
+        id: this.$route.params.id
+      }).then((response) => {
+        if (response.data.code === 1 && response.data.data !== null) {
+          this.interestRate = response.data.data
         }
-
-        if (this.$route.params.hasOwnProperty('id')) {
-          this.getInterestRate()
-        }
+      }).catch((error) => {
+        this.onResponseError(error)
+      }).finally(() => {
+        this.$isLoading(false)
       })
     }
+  },
+  mounted() {
+    this.$nextTick(() => {
+      if (!this.editable) {
+        $('input').attr('disabled', 'disabled')
+      }
+
+      if (this.$route.params.hasOwnProperty('id')) {
+        this.getInterestRate()
+      }
+    })
   }
+}
 </script>
 
 <style scoped>

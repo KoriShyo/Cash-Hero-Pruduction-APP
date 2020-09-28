@@ -77,7 +77,7 @@
     name: 'List',
     metaInfo() {
       return {
-        title: this.$t('string.rejected'),
+        title: this.$t('menu.rejected'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -141,7 +141,7 @@
         column.visible(!column.visible());
       },
       onClickDeleteRecord(recordId) {
-        var self = this
+        const self = this
         this.$swal({
           title: this.$t('string.areYouSure?'),
           text: this.$t('string.youWillNotBeRevert'),
@@ -166,7 +166,7 @@
         })
       },
       dataTable() {
-        let self = this
+        const self = this
         return $('#rejected-table').DataTable({
           stateSave: true,
           processing: true,
@@ -194,7 +194,7 @@
         })
       },
       setButtonAction() {
-        let self = this
+        const self = this
         this.clearEventHandlers([
           '.borrow-delete',
         ])
@@ -204,10 +204,8 @@
       }
     },
     mounted() {
-      var self = this
+      const self = this
       self.oTable = self.dataTable()
-
-
     }
   }
 </script>

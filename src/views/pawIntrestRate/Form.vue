@@ -114,10 +114,15 @@
         })
       },
       onClickUpdate() {
+        const self = this
         this.$isLoading(true)
         this.$axios.post(`${this.api}/store`, this.interestRate)
           .then(() => {
-            this.$toastr('success', 'The record was updated', 'Interest Rate')
+            this.$toastr(
+              'success',
+              self.$t('string.theRecordWasUpdated'),
+              self.$t('string.interestRate')
+            )
             this.onClickBack()
           })
           .catch((error) => {
@@ -136,8 +141,7 @@
         this.$axios.post(`${this.api}/get-interest-rate`, {
           id: this.$route.params.id
         }).then((response) => {
-          this.$isLoading(false)
-          if (response.data.code === 1 && response.data.data !== null) {
+          if (response.data &&  response.data.data) {
             this.interestRate = response.data.data
           }
         }).catch((error) => {

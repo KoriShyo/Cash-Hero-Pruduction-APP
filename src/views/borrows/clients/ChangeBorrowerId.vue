@@ -162,7 +162,7 @@
               this.validations = response.data.message
             }
           }
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       }

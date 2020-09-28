@@ -18,7 +18,7 @@
     name: 'Create',
     metaInfo() {
       return {
-        title: this.$t('string.newPawnInterestRate'),
+        title: this.$t('string.newPurchasingInterestRate'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },

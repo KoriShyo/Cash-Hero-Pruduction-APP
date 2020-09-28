@@ -99,14 +99,16 @@
         })
       },
       deleteRole(id) {
+        const self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/delete', {
@@ -123,7 +125,7 @@
         })
       },
       enabledAction() {
-        let self = this
+        const self = this
         this.clearAllEventListener([
           '.btn-show',
           '.btn-edit',

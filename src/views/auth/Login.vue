@@ -149,7 +149,7 @@
               this.isLoginFail = true
             }
           })
-          .finally((response) => {
+          .finally(() => {
             this.$isLoading(false)
           })
       },

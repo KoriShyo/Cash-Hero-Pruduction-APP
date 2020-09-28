@@ -121,7 +121,7 @@
     },
     metaInfo() {
       return {
-        title: this.$t('string.applicant'),
+        title: this.$t('menu.applicant'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -425,7 +425,7 @@
               }
             }).catch((error) => {
               this.onResponseError(error)
-            }).finally((response) => {
+            }).finally(() => {
               this.$isLoading(false)
             })
           }
@@ -456,15 +456,15 @@
               }
             }).catch((error) => {
               this.onResponseError(error)
-            }).finally((response) => {
+            }).finally(() => {
               this.$isLoading(false)
             })
           }
         })
       },
       onClickDeleteRecord(recordId) {
-        var self = this
-        this.$swal.fire({
+        const self = this
+        this.$swal({
           title: this.$t('string.deleteApplication'),
           text: this.$t('string.youWillNotBeRevert'),
           type: 'warning',
@@ -479,7 +479,7 @@
               .then((response) => {
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
-                  self.$swal.fire(
+                  self.$swal(
                     this.$t('string.deleted'),
                     this.$t('string.theRequestHaveBeenProceeded'),
                     'success'
@@ -518,14 +518,14 @@
               }
             }).catch((error) => {
               this.onResponseError(error)
-            }).finally((response) => {
+            }).finally(() => {
               this.$isLoading(false)
             })
           }
         })
       },
       dataTable() {
-        let self = this
+        const self = this
         return $('#applicant-table').DataTable({
           stateSave: true,
           processing: true,
@@ -559,7 +559,7 @@
         })
       },
       setButtonAction() {
-        let self = this
+        const self = this
         this.clearEventHandlers([
           '.borrow-approved',
           '.borrow-rejected',
@@ -615,7 +615,7 @@
       },
     },
     mounted() {
-      let self = this
+      const self = this
       this.$nextTick(() => {
         $(function () {
           $.fn.DataTable.ext.pager.numbers_length = 4

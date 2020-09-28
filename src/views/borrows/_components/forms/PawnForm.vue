@@ -995,7 +995,7 @@ export default {
       this.$router.back()
     },
     onClickUpdate() {
-      let self = this
+      const self = this
       this.$swal({
         title: self.$t('string.updateBorrowInformation'),
         text: self.$t('string.doYouReallyWantToUpdateBorrowInformation?'),
@@ -1007,6 +1007,7 @@ export default {
         cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
+          self.validations = null
           self.$isLoading(true)
 
           // loan
@@ -1064,11 +1065,16 @@ export default {
               if (response.data.code === 0) {
                 if (response.data.message.length > 0) {
                   let messages = response.data.message
-                  let html = '<ul>';
-                  messages.forEach((message) => {
-                    html += '<li>' + message + '</li>'
-                  })
-                  html += '</ul>'
+                  let html = ''
+                  try {
+                    html = '<ul>';
+                    messages.forEach((message) => {
+                      html += '<li>' + message + '</li>'
+                    })
+                    html += '</ul>'
+                  } catch (e) {
+                    html = messages
+                  }
                   self.$toastr('warning', html, 'Loandisk Integration')
                 } else {
                   self.validations = response.data.message
@@ -1081,7 +1087,7 @@ export default {
                 }
               }
             })
-            .finally((response) => {
+            .finally(() => {
               this.$isLoading(false)
             })
         }
@@ -1102,7 +1108,7 @@ export default {
           this.borrow.province = province.name_latin
           this.$store.commit('location/setProvince', province)
         }
-      }).finally((response) => {
+      }).finally(() => {
         this.getDistricts();
       })
     },
@@ -1124,7 +1130,7 @@ export default {
           this.borrow.district = district.name_latin
           this.$store.commit('location/setDistrict', district)
         }
-      }).finally((response) => {
+      }).finally(() => {
         this.getCommunes()
       })
     },
@@ -1149,7 +1155,7 @@ export default {
     }
   },
   mounted() {
-    let self = this
+    const self = this
     $(function () {
       if (self.$route.name === "BorrowerShow") {
         self.disabled = true
