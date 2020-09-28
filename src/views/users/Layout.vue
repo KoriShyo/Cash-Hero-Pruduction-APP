@@ -65,7 +65,7 @@
           .catch(({response}) => {
             this.$toastr('error', response.data.message, this.$t('string.error'))
           })
-          .finally(response => {
+          .finally(() => {
             this.$isLoading(false)
           })
       }

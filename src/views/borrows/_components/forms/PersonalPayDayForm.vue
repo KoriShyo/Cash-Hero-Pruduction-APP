@@ -357,7 +357,7 @@
           </div>
           <div class="form-group row">
             <div
-              :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('borrowEducation') ? 'has-error' : '')">
+              :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('borrow_education') ? 'has-error' : '')">
               <label class="required">{{ $t('fields.borrowEducation') }}</label>
               <select class="form-control"
                       :disabled="disabled"
@@ -369,8 +369,8 @@
                 </option>
               </select>
               <span class="label-error"
-                    v-if="validations !== null && validations.hasOwnProperty('borrowEducation')">
-                  {{  validations['borrowEducation'][0] }}
+                    v-if="validations !== null && validations.hasOwnProperty('borrow_education')">
+                  {{  validations['borrow_education'][0] }}
                 </span>
             </div>
             <div
@@ -894,7 +894,7 @@ export default {
       this.$router.back()
     },
     onClickUpdate() {
-      let self = this
+      const self = this
       this.$swal({
         title: self.$t('string.updateBorrowInformation'),
         text: self.$t('string.doYouReallyWantToUpdateBorrowInformation?'),
@@ -906,6 +906,7 @@ export default {
         cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
+          self.validations = null
           self.$isLoading(true)
 
           // loan
@@ -963,11 +964,16 @@ export default {
               if (response.data.code === 0) {
                 if (response.data.message.length > 0) {
                   let messages = response.data.message
-                  let html = '<ul>';
-                  messages.forEach((message) => {
-                    html += '<li>' + message + '</li>'
-                  })
-                  html += '</ul>'
+                  let html = ''
+                  try {
+                    html = '<ul>';
+                    messages.forEach((message) => {
+                      html += '<li>' + message + '</li>'
+                    })
+                    html += '</ul>'
+                  } catch (e) {
+                    html = messages
+                  }
                   self.$toastr('warning', html, 'Loandisk Integration')
                 } else {
                   self.validations = response.data.message
@@ -1051,7 +1057,7 @@ export default {
     }
   },
   mounted() {
-    let self = this
+    const self = this
     $(function () {
       if (self.$route.name === "BorrowerShow") {
         self.disabled = true

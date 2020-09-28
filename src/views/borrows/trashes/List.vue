@@ -105,7 +105,7 @@
     name: 'List',
     metaInfo() {
       return {
-        title: this.$t('string.trash'),
+        title: this.$t('menu.trash'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -349,15 +349,16 @@
         column.visible(!column.visible());
       },
       onClickDeleteRecord(recordId) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: `Yes, I delete it!`
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
@@ -365,7 +366,7 @@
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
                 }
-                self.$swal.fire(
+                self.$swal(
                   `${status} Applicant Request!`,
                   response.data.message,
                   response.data.code === 1 ? 'success' : 'error'
@@ -377,7 +378,7 @@
         })
       },
       dataTable() {
-        let self = this
+        const self = this
         return $('#borrow-table').DataTable({
           stateSave: true,
           processing: true,
@@ -416,7 +417,7 @@
           '.borrow-edit',
           '.borrow-new-loan',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.borrow-delete', function () {
           self.onClickDeleteRecord($(this).attr('data-borrow'))
         })

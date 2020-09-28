@@ -90,6 +90,15 @@
         validations: null
       }
     },
+    computed: {
+      api () {
+        let action = 'store'
+        if (this.$route.name === 'ReferralEdit') {
+          action = 'update'
+        }
+        return process.env.VUE_APP_API + `/api/v1/refers/${action}`
+      }
+    },
     methods: {
       getReferral() {
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/get-refer', {id: this.id})
@@ -107,10 +116,16 @@
         })
       },
       onClickUpdate() {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/store', this.referral)
+        const self = this
+        this.$isLoading(true)
+        this.$axios.post(this.api, this.referral)
           .then((response) => {
             if (response.data.code === 1) {
-              this.$toastr('success', 'The record was updated', 'Referral')
+              this.$toastr(
+                'success',
+                self.$t('string.theRecordHasBeenUpdated'),
+                self.$t('string.referral')
+              )
               this.onClickBack()
             }
             if (response.data.code === 0) {
@@ -120,6 +135,9 @@
           .catch((error) => {
             this.onResponseError(error)
           })
+        .finally(() => {
+          this.$isLoading(false)
+        })
       }
     },
     mounted() {

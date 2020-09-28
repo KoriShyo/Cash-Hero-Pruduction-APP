@@ -36,144 +36,146 @@
 </template>
 
 <script>
-  export default {
-    name: 'List',
-    metaInfo() {
-      return {
-        title: this.$t('menu.pawnInterestRate'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      }
-    },
-    data() {
-      return {
-        oTable: null
-      }
-    },
-    watch: {
-      "$i18n.locale": function () {
-        this.oTable.clear()
-        this.oTable.destroy()
-        this.oTable = this.refreshTable()
-        this.oTable.draw(true)
-      },
-      'oTable': function () {
-        this.setButtonAction()
-      },
-    },
-    computed: {
-      columns() {
-        return [
-          {
-            data: 'action',
-            name: 'action',
-            searchable: false,
-            orderable: false,
-            width: '2%',
-            title: this.$t('table.action')
-          },
-          {
-            data: 'created_at',
-            name: 'created_at',
-            searchable: false,
-            width: '8%',
-            title: this.$t('table.createdAt')
-          },
-          {data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount')},
-          {data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount')},
-          {data: 'start', name: 'start', width: '8%', title: this.$t('table.startMonth')},
-          {data: 'end', name: 'end', width: '8%', title: this.$t('table.endMonth')},
-          {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
-        ]
-      }
-    },
-    methods: {
-      deleteInterest(id) {
-        var self = this
-        this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-          if (result.value) {
-            self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/pawn/delete', {id: id})
-              .then((response) => {
-                if (response.data.code === 1) {
-                  self.oTable.draw(true)
-                }
-                self.$swal(
-                  'Delete Interest Rate Request!',
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
-              })
-          }
-        })
-      },
-      refreshTable() {
-        let self = this
-        return $('#personal-loan-interest-rate-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          scrollCollapse: true,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/interest-rate/pawn',
-            data: (d) => {
-              d.labelEdit = self.labelEdit
-              d.labelDelete = self.labelDelete
-              d.noPermission = this.$t('string.noPermission')
-            },
-            error: (xhr, error, code) => {
-              this.onAccessDenied(xhr)
-            }
-          },
-          columns: self.columns,
-          order: [[2, 'asc']],
-          language: {
-            url: `/locale/${this.$i18n.locale}.json`
-          }
-        })
-      },
-      setButtonAction() {
-        this.clearEventHandlers([
-          '.interest-rate-delete',
-          '.interest-rate-edit',
-        ])
-        let self = this
-        $(document).on('click', '.interest-rate-delete', function () {
-          self.deleteInterest($(this).attr('data-interest-rate'))
-        })
-
-        $(document).on('click', '.interest-rate-edit', function () {
-          var id = $(this).attr('data-interest-rate')
-          self.$router.push({
-            name: 'edit-pawn-interest-rate',
-            params: {
-              id: id
-            }
-          })
-        })
-      }
-    },
-    mounted() {
-      let self = this
-      this.$nextTick(() => {
-        $(function () {
-          self.oTable = self.refreshTable()
-        })
-      })
-    },
-    beforeDestroy() {
+export default {
+  name: 'List',
+  metaInfo() {
+    return {
+      title: this.$t('menu.pawnInterestRate'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  data() {
+    return {
+      oTable: null
+    }
+  },
+  watch: {
+    "$i18n.locale": function () {
       this.oTable.clear()
       this.oTable.destroy()
+      this.oTable = this.refreshTable()
+      this.oTable.draw(true)
+    },
+    'oTable': function () {
+      this.setButtonAction()
+    },
+  },
+  computed: {
+    columns() {
+      return [
+        {
+          data: 'action',
+          name: 'action',
+          searchable: false,
+          orderable: false,
+          width: '2%',
+          title: this.$t('table.action')
+        },
+        {
+          data: 'created_at',
+          name: 'created_at',
+          searchable: false,
+          width: '8%',
+          title: this.$t('table.createdAt')
+        },
+        {data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount')},
+        {data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount')},
+        {data: 'start', name: 'start', width: '8%', title: this.$t('table.startMonth')},
+        {data: 'end', name: 'end', width: '8%', title: this.$t('table.endMonth')},
+        {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
+      ]
     }
+  },
+  methods: {
+    deleteInterest(id) {
+      const self = this
+      this.$swal({
+        title: self.$t('string.areYouSure?'),
+        text: self.$t('string.youWillNotBeAbleToRevertThis!'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: self.$t('string.yesDeleteIt'),
+        cancelButtonText: self.$t('button.cancel')
+      }).then((result) => {
+        if (result.value) {
+          self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/pawn/delete', {id: id})
+            .then((response) => {
+              self.oTable.draw(true)
+              self.$swal({
+                title: self.$t('string.deleteInterestRateRequest!'),
+                text: self.$t('string.theRecordHasBeenDeleted!'),
+                type: response.data.code === 200 ? 'success' : 'error',
+                confirmButtonText: self.$t('button.ok')
+              })
+            })
+        }
+      }).catch((error) => {
+        this.onResponseError(error)
+      })
+    },
+    refreshTable() {
+      const self = this
+      return $('#personal-loan-interest-rate-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        scrollCollapse: true,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/interest-rate/pawn',
+          data: (d) => {
+            d.labelEdit = self.labelEdit
+            d.labelDelete = self.labelDelete
+            d.noPermission = this.$t('string.noPermission')
+          },
+          error: (xhr, error, code) => {
+            this.onAccessDenied(xhr)
+          }
+        },
+        columns: self.columns,
+        order: [[2, 'asc']],
+        language: {
+          url: `/locale/${this.$i18n.locale}.json`
+        }
+      })
+    },
+    setButtonAction() {
+      this.clearEventHandlers([
+        '.interest-rate-delete',
+        '.interest-rate-edit',
+      ])
+      const self = this
+      $(document).on('click', '.interest-rate-delete', function () {
+        self.deleteInterest($(this).attr('data-interest-rate'))
+      })
+
+      $(document).on('click', '.interest-rate-edit', function () {
+        var id = $(this).attr('data-interest-rate')
+        self.$router.push({
+          name: 'edit-pawn-interest-rate',
+          params: {
+            id: id
+          }
+        })
+      })
+    }
+  },
+  mounted() {
+    const self = this
+    this.$nextTick(() => {
+      $(function () {
+        self.oTable = self.refreshTable()
+      })
+    })
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
+}
 </script>
 
 <style scoped>

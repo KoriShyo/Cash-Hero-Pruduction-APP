@@ -15,11 +15,11 @@
   import InvestForm from './Form'
 
   export default {
-    name: 'ShowInvest',
+    name: 'Show',
     components: {InvestForm},
     metaInfo() {
       return {
-        title: this.$t('string.showInvesting'),
+        title: this.$t('string.showInvest'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },

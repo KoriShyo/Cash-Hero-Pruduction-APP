@@ -28,10 +28,10 @@
 
 <script>
   export default {
-    name: 'ReferralList',
+    name: 'List',
     metaInfo() {
       return {
-        title: this.$t('string.listReferral'),
+        title: this.$t('string.referralList'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -54,15 +54,16 @@
         this.oTable.draw(true)
       },
       deleteReferral(id) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/refers/delete', {id: id})
@@ -70,17 +71,18 @@
                 if (response.data.code === 1) {
                   this.refreshDataTable()
                 }
-                self.$swal.fire(
-                  'Delete Referral Request!',
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
+                self.$swal({
+                  title: self.$t('string.deleted!'),
+                  text: self.$t('string.theRecordHasBeenDeleted!'),
+                  type: response.data.code === 1 ? 'success' : 'error',
+                  confirmButtonText: self.$t('button.ok'),
+                })
               })
           }
         })
       },
       refreshTable() {
-        let self = this
+        const self = this
         return $('#referral-table').DataTable({
           stateSave: true,
           processing: true,
@@ -149,7 +151,7 @@
           '.referral-edit',
           '.referral-delete',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.referral-show', function () {
           var id = $(this).attr('data-referral')
           self.$router.push({
@@ -174,6 +176,10 @@
     mounted() {
       this.oTable = this.refreshTable()
       this.loadAction()
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

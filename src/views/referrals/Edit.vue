@@ -14,7 +14,7 @@
 <script>
   import FormReferral from './Form'
   export default {
-    name: 'EditReferral',
+    name: 'Edit',
     components: {FormReferral},
     metaInfo() {
       return {

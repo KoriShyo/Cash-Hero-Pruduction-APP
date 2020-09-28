@@ -102,7 +102,7 @@
     name: 'List',
     metaInfo() {
       return {
-        title: this.$t('string.borrower'),
+        title: this.$t('menu.borrower'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -331,7 +331,7 @@
         column.visible(!column.visible());
       },
       onClickDeleteRecord(recordId) {
-        var self = this
+        const self = this
         this.$swal({
           title: this.$t('string.areYouSure?'),
           text: this.$t('string.youWillNotBeRevert'),
@@ -348,7 +348,7 @@
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
                 }
-                self.$swal.fire(
+                self.$swal(
                   this.$t('string.deleted'),
                   this.$t('string.theRequestHaveBeenProceeded'),
                   'success'
@@ -372,7 +372,7 @@
           }
         }).catch((error) => {
           this.onResponseError(error)
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       },
@@ -390,12 +390,12 @@
           .catch((error) => {
             this.onResponseError(error)
           })
-          .finally((response) => {
+          .finally(() => {
             this.$isLoading(false)
           })
       },
       dataTable() {
-        let self = this
+        const self = this
         return $('#borrow-table').DataTable({
           stateSave: true,
           processing: true,
@@ -428,8 +428,8 @@
         })
       },
       updateToLoandisk(id) {
-        var self = this
-        this.$swal.fire({
+        const self = this
+        this.$swal({
           title: 'Are you sure?',
           text: 'You want to update client to Loandisk system.',
           type: 'warning',
@@ -444,7 +444,7 @@
               .then((response) => {
                 if (response.data.code === 1) {
                   self.oTable.draw(true)
-                  self.$swal.fire(
+                  self.$swal(
                     'Update to Loandisk',
                     'Uploaded',
                     'success'
@@ -462,7 +462,7 @@
                     self.$toastr('warning', response.data.message, 'Loandisk Integration')
                   }
                 }
-              }).finally((response) => {
+              }).finally(() => {
               this.$isLoading(false)
             })
           }
@@ -480,7 +480,7 @@
           '.borrow-sync-loans',
           '.borrow-change-id'
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.borrow-change-id', function (e) {
           self.$router.push({
             name: 'change-borrower-id',
@@ -524,7 +524,7 @@
         })
       },
       newLoan(borrowerId) {
-        let self = this
+        const self = this
         this.$swal({
           title: 'Are you sure?',
           text: 'You need to add new loan for this client?',

@@ -88,33 +88,36 @@
     },
     methods: {
       deleteInterest(id) {
-        var self = this
+        const self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/purchasing/delete', {id: id})
               .then((response) => {
-                if (response.data.code === 1) {
-                  self.oTable.draw(true)
-                }
-                self.$swal(
-                  'Delete Interest Rate Request!',
-                  response.data.message,
-                  response.data.code === 1 ? 'success' : 'error'
-                )
+                self.oTable.draw(true)
+                self.$swal({
+                  title: self.$t('string.deleteInterestRateRequest!'),
+                  text: self.$t('string.theRecordHasBeenDeleted!'),
+                  type: response.data.code === 200 ? 'success' : 'error',
+                  confirmButtonText: self.$t('button.ok')
+                })
               })
           }
         })
+        .catch((error) => {
+          this.onResponseError(error)
+        })
       },
       refreshTable() {
-        let self = this
+        const self = this
         return $('#personal-loan-interest-rate-table').DataTable({
           stateSave: true,
           processing: true,
@@ -145,7 +148,7 @@
           '.interest-rate-delete',
           '.interest-rate-edit',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.interest-rate-delete', function () {
           self.deleteInterest($(this).attr('data-interest-rate'))
         })
@@ -162,7 +165,7 @@
       }
     },
     mounted() {
-      let self = this
+      const self = this
       this.$nextTick(() => {
         $(function () {
           self.oTable = self.refreshTable()
