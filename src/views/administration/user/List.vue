@@ -29,9 +29,11 @@
 <script>
   export default {
     name: "List",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'User List | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('menu.userList'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     data() {
       return {
@@ -108,14 +110,16 @@
         })
       },
       deleteUser(id) {
+        let self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/delete', {
@@ -132,14 +136,16 @@
         })
       },
       activeUser(id) {
+        let self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, active it!'
+          confirmButtonText: self.$t('string.yesIWantIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/active', {
@@ -154,14 +160,16 @@
         })
       },
       deactivateUser(id) {
+        let self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, deactivate it!'
+          confirmButtonText: self.$t('string.yesDeactivateIt!'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/deactivate', {

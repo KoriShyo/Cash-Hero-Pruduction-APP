@@ -75,9 +75,11 @@
 
   export default {
     name: "Show",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Show User | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('string.showUser'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     components: {AsoraBackButton},
     data() {

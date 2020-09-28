@@ -1,6 +1,6 @@
 <template>
   <footer class="main-footer">
-    <div class="pull-right hidden-xs">{{ $t('string.developedBy') }} <a href="http://asorasoft.com" target="_blank">Asorasoft Technology</a></div>
+    <div class="pull-right hidden-xs">{{ $t('string.developedBy') }} <a href="http://asorasoft.com" target="_blank">Asorasoft.com</a></div>
     <strong>&copy; {{ $t('string.copyright') }} <a :href="baseUrl" target="_blank">Cash Hero Financial LTD</a>.</strong>
   </footer>
 </template>

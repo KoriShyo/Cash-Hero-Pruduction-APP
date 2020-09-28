@@ -5,7 +5,7 @@ export default {
         return {
           roles: [],
           permissions: [],
-          superAdmins: ['admin']
+          superAdmins: ['admin', 'administrator']
         }
       },
       computed: {
@@ -52,13 +52,14 @@ export default {
               this.showAccessDenied()
             } else {
               let message = error.response.data.message
-              this.$toastr('error', message['message_' + this.$i18n.locale ], this.$t('string.error'))
+              this.$toastr('error', message['message_' + this.$i18n.locale], this.$t('string.error'))
             }
           } else {
             let message = error
             try {
               message = error.response.data.message
-            } catch (e) {}
+            } catch (e) {
+            }
             this.$toastr('error', message, this.$t('string.error'))
           }
         },

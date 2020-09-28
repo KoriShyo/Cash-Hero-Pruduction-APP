@@ -28,9 +28,11 @@
 <script>
   export default {
     name: "List",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Role List | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('menu.roleList'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     data() {
       return {

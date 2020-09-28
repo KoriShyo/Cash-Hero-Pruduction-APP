@@ -20,9 +20,11 @@
 <script>
   export default {
     name: "List",
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Permission List | %s'
+    metaInfo() {
+    	return {
+    		title: this.$t('menu.permissionList'),
+    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    	}
     },
     data() {
       return {
