@@ -113,7 +113,7 @@
                     <template v-if="client.type === 'Pawn'">
                       <tr>
                         <th>{{ $t('string.typeOfCollateral') }}</th>
-                        <td class="text-muted">: {{ client.type_of_collacteral || 'N/A' }}</td>
+                        <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
                         <th></th>
                         <td class="text-muted"></td>
                       </tr>
