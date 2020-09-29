@@ -55,7 +55,7 @@
       </div>
     </div>
     <div class="version">
-      អភិវឌ្ឍន៍ដោយ <a href="https://asorasoft.com" target="_blank">Asorasoft Technology</a>
+      អភិវឌ្ឍន៍ដោយ <a href="https://asorasoft.com" target="_blank">Asorasoft.com</a>
     </div>
   </div>
 </template>
@@ -169,12 +169,13 @@
 <style>
   .login-box {
     width: 420px !important;
-    box-shadow: 0px 10px 30px 5px #ddd;
+    border: 1px solid #f1f1f1;
+    /*box-shadow: 0px 10px 30px 5px #ddd;*/
   }
 
   .login-logo {
     padding: 10px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #f1f1f1;
     display: flex;
     align-content: center;
     justify-content: center;
