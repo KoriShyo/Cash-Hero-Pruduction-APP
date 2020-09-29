@@ -49,14 +49,18 @@
             <div
               :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type') ? 'has-error' : '')">
               <label class="required">{{ $t('fields.loanType') }}</label>
-              <select class="form-control"
-                      :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
-                      v-model="loan.loan_type">
-                <option value="Payday">{{ $t('label.payday') }}</option>
-                <option value="Personal">{{ $t('label.personal') }}</option>
-                <option value="Purchasing">{{ $t('label.installment') }}</option>
-                <option value="Pawn">{{ $t('label.pawn') }}</option>
-              </select>
+              <div class="input-group">
+                <select class="form-control" :disabled="true" v-model="loan.loan_type">
+                  <option value="Payday">{{ $t('label.payday') }}</option>
+                  <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
+                </select>
+                <span class="input-group-addon cursor-pointer"
+                      data-toggle="modal"
+                      @click="changeBorrowType"
+                      data-target="#changeBorrowType">{{ $t('button.change') }}</span>
+              </div>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('type')">
                   {{  validations['type'][0] }}
@@ -733,6 +737,7 @@
         </div>
       </div>
     </div>
+    <change-borrow-type-modal/>
   </div>
 </template>
 
@@ -742,10 +747,12 @@ import option from '../../includes/options'
 import UploadPhoto from "../../includes/UploadPhoto"
 import UploadNationalIdCard from "../../includes/UploadNationalIdCard"
 import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
+import ChangeBorrowTypeModal from "@/views/borrows/_components/ChangeBorrowTypeModal"
 
 export default {
   name: 'PersonalPayDayForm',
   components: {
+    ChangeBorrowTypeModal,
     UploadEmployeeCard,
     UploadNationalIdCard,
     UploadPhoto,
@@ -791,6 +798,12 @@ export default {
     }
   },
   methods: {
+    changeBorrowType () {
+      this.$store.commit('changeBorrowType/SET_DATA', {
+        id: this.$route.params.id || this.$route.params.borrow_id,
+        type: this.borrow.type,
+      })
+    },
     getBorrow() {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {

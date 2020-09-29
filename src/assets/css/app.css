@@ -97,3 +97,7 @@ div.dataTables_paginate {
 .table {
   width: 100% !important;
 }
+
+.cursor-pointer {
+  cursor: pointer;
+}
