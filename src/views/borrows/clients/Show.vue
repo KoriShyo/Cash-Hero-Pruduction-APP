@@ -197,19 +197,19 @@ export default {
       if (this.client && this.client.borrower_photo) {
         return `${this.baseUrl}/${this.client.borrower_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     },
     borrower_national_id_photo() {
       if (this.client && this.client.borrower_national_id_photo) {
         return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     },
     borrower_employment_card_photo() {
       if (this.client && this.client.borrower_employment_card_photo) {
         return `${this.baseUrl}/${this.client.borrower_employment_card_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     }
   },
   watch: {
