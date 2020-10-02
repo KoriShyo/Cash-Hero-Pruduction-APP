@@ -11,6 +11,36 @@
       </div>
     </div>
     <div class="col-md-9">
+      <!--client edit-->
+      <div class="box box-primary" v-if="isClientForm">
+        <div class="box-header with-border">
+          <h3 class="box-title">{{ $t('string.loanType') }}</h3>
+        </div>
+        <div class="box-body">
+          <div class="row">
+            <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
+              <label class="required">{{ $t('fields.loanType') }}</label>
+              <div class="input-group">
+                <select class="form-control" :disabled="true" v-model="borrow.loan_type">
+                  <option value="Payday">{{ $t('label.payday') }}</option>
+                  <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
+                </select>
+                <span class="input-group-addon cursor-pointer"
+                      data-toggle="modal"
+                      @click="changeBorrowType"
+                      data-target="#changeBorrowType">{{ $t('button.change') }}</span>
+              </div>
+              <template v-if="validations && validations.hasOwnProperty('loan_type')">
+                  <span class="label-error">
+                    {{  validations['loan_type'][0] }}
+                  </span>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
       <!--loan information-->
       <div class="box box-primary" v-if="loan">
         <div class="box-header with-border">
@@ -762,6 +792,10 @@ export default {
     editable: {
       type: Boolean,
       default: true
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
