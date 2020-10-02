@@ -2,13 +2,13 @@
   <div class="row" v-if="borrow">
     <div class="col-md-12">
       <template v-if="borrow.type === 'Purchasing'">
-        <installment-form :editable="editable"/>
+        <installment-form :editable="editable" />
       </template>
       <template v-else-if="borrow.type === 'Pawn'">
-        <pawn-form :editable="editable"/>
+        <pawn-form :editable="editable" />
       </template>
       <template v-else>
-        <personal-pay-day-form :editable="editable"/>
+        <personal-pay-day-form :editable="editable" :is-client-form="true" />
       </template>
     </div>
   </div>
