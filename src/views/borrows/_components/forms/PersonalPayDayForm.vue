@@ -21,7 +21,7 @@
             <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
               <label class="required">{{ $t('fields.loanType') }}</label>
               <div class="input-group">
-                <select class="form-control" :disabled="true" v-model="borrow.loan_type">
+                <select class="form-control" :disabled="true" v-model="borrow.type">
                   <option value="Payday">{{ $t('label.payday') }}</option>
                   <option value="Personal">{{ $t('label.personal') }}</option>
                   <option value="Purchasing">{{ $t('label.installment') }}</option>
