@@ -23,7 +23,7 @@
               </select>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('loan_type')">
-                    {{  validations['loan_type'][0] }}
+                    {{ validations['loan_type'][0] }}
               </span>
             </div>
           </div>
@@ -41,7 +41,7 @@
               </div>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('amount')">
-                    {{  validations['amount'][0] }}
+                    {{ validations['amount'][0] }}
               </span>
             </div>
           </div>
@@ -57,7 +57,7 @@
                      :placeholder="$t('fields.duration')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('duration')">
-                    {{  validations['duration'][0] }}
+                    {{ validations['duration'][0] }}
               </span>
             </div>
           </div>
@@ -86,7 +86,7 @@
               </select>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('purpose_loan')">
-                    {{  validations['purpose_loan'][0] }}
+                    {{ validations['purpose_loan'][0] }}
               </span>
             </div>
           </div>
@@ -102,7 +102,7 @@
                           v-model="loan.est_payback_date"></datepicker>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('est_payback_date')">
-                    {{  validations['est_payback_date'][0] }}
+                    {{ validations['est_payback_date'][0] }}
               </span>
             </div>
           </div>
@@ -118,7 +118,7 @@
                           v-model="loan.act_payback_date"></datepicker>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('act_payback_date')">
-                    {{  validations['act_payback_date'][0] }}
+                    {{ validations['act_payback_date'][0] }}
               </span>
             </div>
           </div>
@@ -134,7 +134,7 @@
                      :placeholder="$t('fields.dayDifference')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('day_difference')">
-                    {{  validations['day_difference'][0] }}
+                    {{ validations['day_difference'][0] }}
               </span>
             </div>
           </div>
@@ -150,7 +150,7 @@
                      :placeholder="$t('fields.typeOfCollateral')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('type_of_collacteral')">
-                    {{  validations['type_of_collacteral'][0] }}
+                    {{ validations['type_of_collacteral'][0] }}
               </span>
             </div>
           </div>
@@ -166,7 +166,7 @@
                      :placeholder="$t('fields.daysOverdue')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('days_overdue')">
-                    {{  validations['days_overdue'][0] }}
+                    {{ validations['days_overdue'][0] }}
               </span>
             </div>
           </div>
@@ -182,7 +182,7 @@
                      :placeholder="$t('fields.monthlyInterest')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('monthly_interest')">
-                    {{  validations['monthly_interest'][0] }}
+                    {{ validations['monthly_interest'][0] }}
               </span>
             </div>
           </div>
@@ -198,7 +198,7 @@
                      :placeholder="$t('fields.estPaybackAmount')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('est_payback_amount')">
-                    {{  validations['est_payback_amount'][0] }}
+                    {{ validations['est_payback_amount'][0] }}
               </span>
             </div>
           </div>
@@ -214,7 +214,7 @@
                      :placeholder="$t('fields.actPaybackAmount')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('act_payback_amount')">
-                    {{  validations['act_payback_amount'][0] }}
+                    {{ validations['act_payback_amount'][0] }}
               </span>
             </div>
           </div>
@@ -230,7 +230,7 @@
                      :placeholder="$t('fields.monthYearPayback')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('month_year_payback')">
-                    {{  validations['month_year_payback'][0] }}
+                    {{ validations['month_year_payback'][0] }}
               </span>
             </div>
           </div>
@@ -245,7 +245,7 @@
                      :placeholder="$t('fields.principal')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('principal')">
-                    {{  validations['principal'][0] }}
+                    {{ validations['principal'][0] }}
               </span>
             </div>
           </div>
@@ -261,7 +261,7 @@
                      :placeholder="$t('fields.interestIncome')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('interest_income')">
-                    {{  validations['interest_income'][0] }}
+                    {{ validations['interest_income'][0] }}
               </span>
             </div>
           </div>
@@ -276,7 +276,7 @@
                      :placeholder="$t('fields.lateFee')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('late_fee')">
-                    {{  validations['late_fee'][0] }}
+                    {{ validations['late_fee'][0] }}
               </span>
             </div>
           </div>
@@ -292,7 +292,7 @@
                      :placeholder="$t('fields.collateralNumber')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('collacteral_number')">
-                    {{  validations['collacteral_number'][0] }}
+                    {{ validations['collacteral_number'][0] }}
               </span>
             </div>
           </div>
@@ -320,7 +320,7 @@
               </label>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('provide_collateral')">
-                    {{  validations['provide_collateral'][0] }}
+                    {{ validations['provide_collateral'][0] }}
               </span>
             </div>
           </div>
@@ -337,7 +337,7 @@
               </label>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('money_sent')">
-                    {{  validations['money_sent'][0] }}
+                    {{ validations['money_sent'][0] }}
               </span>
             </div>
           </div>
@@ -354,7 +354,7 @@
               </label>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('payback')">
-                    {{  validations['payback'][0] }}
+                    {{ validations['payback'][0] }}
               </span>
             </div>
           </div>
@@ -372,7 +372,7 @@
               </label>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('need_to_collect')">
-                    {{  validations['need_to_collect'][0] }}
+                    {{ validations['need_to_collect'][0] }}
               </span>
             </div>
           </div>
@@ -396,134 +396,134 @@
 </template>
 
 <script>
-    import Datepicker from 'vuejs-datepicker'
+import Datepicker from 'vuejs-datepicker'
 
-    export default {
-        name: 'Loan',
-      metaInfo() {
-        return {
-          title: this.$t('string.loan'),
-          titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-        }
-      },
-        components: {
-            Datepicker
-        },
-        data() {
-            return {
-                loan: {
-                    id: null,
-                    borrow_id: this.$route.params.borrowerId,
-                    amount: '',
-                    loan_type: "Payday",
-                    purpose_loan: null,
-                    duration: '',
-                    start: null,
-                    end: null,
-                    lender_id: null,
-                    receiver_id: null,
-                    is_repeat_borrower: false,
-                    est_payback_date: null,
-                    act_payback_date: null,
-                    day_difference: null,
-                    need_to_collect: false,
-                    days_overdue: null,
-                    monthly_interest: null,
-                    est_payback_amount: null,
-                    month_year_payback: null,
-                    principal: null,
-                    interest_income: null,
-                    late_fee: null,
-                    money_sent: false,
-                    payback: false,
-                    provide_collateral: false,
-                    type_of_collacteral: null,
-                    collacteral_number: null,
-                },
-                validations: null,
-                baseApi: process.env.VUE_APP_API,
-                locale: this.$i18n.locale,
-                inputDisable: false,
-                purposeLoans: []
-            }
-        },
-        methods: {
-            getLoan(id) {
-                let self = this
-                this.$isLoading(true)
-                this.$axios.post(this.baseApi + '/api/v1/loan/get-loan', {id: id})
-                    .then((response) => {
-                        this.$isLoading(false)
-                        if (response.data.code === 1) {
-                            let result = response.data.data
-                            this.loan = result
-                            if (result && result.borrower && result.borrower.type) {
-                                this.loan.loan_type = result.borrower.type
-                            }
-                        }
-                    })
-            },
-            newLoan() {
-                var self = this
-                this.$swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: `Yes, I am sure!`
-                }).then((result) => {
-                    if (result.value) {
-                        this.$axios.post(this.baseApi + '/api/v1/loan/store', this.loan).then((response) => {
-                            if (response.data.code === 1) {
-                                this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.newLoan'))
-                                this.$router.back();
-                            }
-                            if (response.data.code === 0) {
-                                if (typeof (response.data.message) !== 'string') {
-                                    this.validations = response.data.message
-                                }
-                            }
-                        })
-                    }
-                })
-            },
-            getPurposeLoans() {
-                this.$isLoading(true)
-                this.$axios.post(this.baseApi + '/api/v1/loan/get-purpose-loans')
-                    .then((response) => {
-                        if (response.data.code === 1) {
-                            this.purposeLoans = response.data.data
-                        } else {
-                            this.purposeLoans = []
-                        }
-                    })
-                    .finally((response) => {
-                        this.$isLoading(false)
-                    })
-            }
-        },
-        mounted() {
-            this.getPurposeLoans()
-            this.$nextTick(() => {
-                if (
-                    this.$route.params.hasOwnProperty('loanId') ||
-                    this.$route.params.hasOwnProperty('loanId') !== undefined
-                ) {
-                    this.getLoan(this.$route.params.loanId)
-                }
-                if (this.$route.name === 'ShowLoan') {
-                    this.inputDisable = true
-                    $('select, input, textarea').attr('disabled', true)
-                }
-            })
-        }
+export default {
+  name: 'Loan',
+  metaInfo() {
+    return {
+      title: this.$t('string.loan'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
     }
+  },
+  components: {
+    Datepicker
+  },
+  data() {
+    return {
+      loan: {
+        id: null,
+        borrow_id: this.$route.params.borrowerId,
+        amount: '',
+        loan_type: "Payday",
+        purpose_loan: null,
+        duration: '',
+        start: null,
+        end: null,
+        lender_id: null,
+        receiver_id: null,
+        is_repeat_borrower: false,
+        est_payback_date: null,
+        act_payback_date: null,
+        day_difference: null,
+        need_to_collect: false,
+        days_overdue: null,
+        monthly_interest: null,
+        est_payback_amount: null,
+        month_year_payback: null,
+        principal: null,
+        interest_income: null,
+        late_fee: null,
+        money_sent: false,
+        payback: false,
+        provide_collateral: false,
+        type_of_collacteral: null,
+        collacteral_number: null,
+      },
+      validations: null,
+      baseApi: process.env.VUE_APP_API,
+      locale: this.$i18n.locale,
+      inputDisable: false,
+      purposeLoans: []
+    }
+  },
+  methods: {
+    getLoan(id) {
+      const self = this
+      this.$isLoading(true)
+      this.$axios.post(this.baseApi + '/api/v1/loan/get-loan', {id: id})
+        .then((response) => {
+          this.$isLoading(false)
+          if (response.data.code === 1) {
+            let result = response.data.data
+            this.loan = result
+            if (result && result.borrower && result.borrower.type) {
+              this.loan.loan_type = result.borrower.type
+            }
+          }
+        })
+    },
+    newLoan() {
+      const self = this
+      this.$swal({
+        title: self.$t('string.areYouSure?'),
+        text: self.$t('string.youWillNotBeAbleToRevertThis!'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: `Yes, I am sure!`
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(this.baseApi + '/api/v1/loan/store', this.loan).then((response) => {
+            if (response.data.code === 1) {
+              this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.newLoan'))
+              this.$router.back();
+            }
+            if (response.data.code === 0) {
+              if (typeof (response.data.message) !== 'string') {
+                this.validations = response.data.message
+              }
+            }
+          })
+        }
+      })
+    },
+    getPurposeLoans() {
+      this.$isLoading(true)
+      this.$axios.post(this.baseApi + '/api/v1/loan/get-purpose-loans')
+        .then((response) => {
+          if (response.data.code === 1) {
+            this.purposeLoans = response.data.data
+          } else {
+            this.purposeLoans = []
+          }
+        })
+        .finally(() => {
+          this.$isLoading(false)
+        })
+    }
+  },
+  mounted() {
+    this.getPurposeLoans()
+    this.$nextTick(() => {
+      if (
+        this.$route.params.hasOwnProperty('loanId') ||
+        this.$route.params.hasOwnProperty('loanId') !== undefined
+      ) {
+        this.getLoan(this.$route.params.loanId)
+      }
+      if (this.$route.name === 'ShowLoan') {
+        this.inputDisable = true
+        $('select, input, textarea').attr('disabled', true)
+      }
+    })
+  }
+}
 </script>
 
 <style scoped>
-  .btn {
-    margin-right: 5px;
-  }
+.btn {
+  margin-right: 5px;
+}
 </style>

@@ -109,12 +109,17 @@
         })
       },
       onClickUpdate() {
+        const self = this
         this.$isLoading(true)
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/store', this.interestRate)
           .then((response) => {
             this.$isLoading(false)
             if (response.data.code === 1) {
-              this.$toastr('success', 'The record was updated', 'Interest Rate')
+              this.$toastr(
+                'success',
+                self.$t('string.theRecordWasUpdated'),
+                self.$t('string.interestRate')
+              )
               this.onClickBack()
             }
             if (response.data.code === 0) {

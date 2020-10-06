@@ -11,6 +11,36 @@
       </div>
     </div>
     <div class="col-md-9">
+      <!--client edit-->
+      <div class="box box-primary" v-if="isClientForm">
+        <div class="box-header with-border">
+          <h3 class="box-title">{{ $t('string.loanType') }}</h3>
+        </div>
+        <div class="box-body">
+          <div class="row">
+            <div :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('loan_type') ? 'has-error' : '')">
+              <label class="required">{{ $t('fields.loanType') }}</label>
+              <div class="input-group">
+                <select class="form-control" :disabled="true" v-model="borrow.type">
+                  <option value="Payday">{{ $t('label.payday') }}</option>
+                  <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
+                </select>
+                <span class="input-group-addon cursor-pointer"
+                      data-toggle="modal"
+                      @click="changeBorrowType"
+                      data-target="#changeBorrowType">{{ $t('button.change') }}</span>
+              </div>
+              <template v-if="validations && validations.hasOwnProperty('loan_type')">
+                  <span class="label-error">
+                    {{  validations['loan_type'][0] }}
+                  </span>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
       <!--loan information-->
       <div class="box box-primary" v-if="loan">
         <div class="box-header with-border">
@@ -49,14 +79,18 @@
             <div
               :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('type') ? 'has-error' : '')">
               <label class="required">{{ $t('fields.loanType') }}</label>
-              <select class="form-control"
-                      :disabled="disabled ? true : (loan.status === 'Pending' ? false : true)"
-                      v-model="loan.loan_type">
-                <option value="Payday">{{ $t('label.payday') }}</option>
-                <option value="Personal">{{ $t('label.personal') }}</option>
-                <option value="Purchasing">{{ $t('label.installment') }}</option>
-                <option value="Pawn">{{ $t('label.pawn') }}</option>
-              </select>
+              <div class="input-group">
+                <select class="form-control" :disabled="true" v-model="loan.loan_type">
+                  <option value="Payday">{{ $t('label.payday') }}</option>
+                  <option value="Personal">{{ $t('label.personal') }}</option>
+                  <option value="Purchasing">{{ $t('label.installment') }}</option>
+                  <option value="Pawn">{{ $t('label.pawn') }}</option>
+                </select>
+                <span class="input-group-addon cursor-pointer"
+                      data-toggle="modal"
+                      @click="changeBorrowType"
+                      data-target="#changeBorrowType">{{ $t('button.change') }}</span>
+              </div>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('type')">
                   {{  validations['type'][0] }}
@@ -167,7 +201,7 @@
               <input type="text"
                      :disabled="disabled"
                      v-model="borrow.date_of_birth"
-                     :placeholder="$t('fields.dateOfBirth')"
+                     :placeholder="$t('string.dateOfBirth')"
                      class="form-control"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('date_of_birth')">
@@ -357,7 +391,7 @@
           </div>
           <div class="form-group row">
             <div
-              :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('borrowEducation') ? 'has-error' : '')">
+              :class="'col-md-6 form-group ' + (validations !== null && validations.hasOwnProperty('borrow_education') ? 'has-error' : '')">
               <label class="required">{{ $t('fields.borrowEducation') }}</label>
               <select class="form-control"
                       :disabled="disabled"
@@ -369,8 +403,8 @@
                 </option>
               </select>
               <span class="label-error"
-                    v-if="validations !== null && validations.hasOwnProperty('borrowEducation')">
-                  {{  validations['borrowEducation'][0] }}
+                    v-if="validations !== null && validations.hasOwnProperty('borrow_education')">
+                  {{  validations['borrow_education'][0] }}
                 </span>
             </div>
             <div
@@ -733,6 +767,7 @@
         </div>
       </div>
     </div>
+    <change-borrow-type-modal/>
   </div>
 </template>
 
@@ -742,10 +777,12 @@ import option from '../../includes/options'
 import UploadPhoto from "../../includes/UploadPhoto"
 import UploadNationalIdCard from "../../includes/UploadNationalIdCard"
 import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
+import ChangeBorrowTypeModal from "@/views/borrows/_components/ChangeBorrowTypeModal"
 
 export default {
   name: 'PersonalPayDayForm',
   components: {
+    ChangeBorrowTypeModal,
     UploadEmployeeCard,
     UploadNationalIdCard,
     UploadPhoto,
@@ -755,6 +792,10 @@ export default {
     editable: {
       type: Boolean,
       default: true
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
@@ -791,6 +832,12 @@ export default {
     }
   },
   methods: {
+    changeBorrowType () {
+      this.$store.commit('changeBorrowType/SET_DATA', {
+        id: this.$route.params.id || this.$route.params.borrow_id,
+        type: this.borrow.type,
+      })
+    },
     getBorrow() {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
@@ -894,7 +941,7 @@ export default {
       this.$router.back()
     },
     onClickUpdate() {
-      let self = this
+      const self = this
       this.$swal({
         title: self.$t('string.updateBorrowInformation'),
         text: self.$t('string.doYouReallyWantToUpdateBorrowInformation?'),
@@ -906,6 +953,7 @@ export default {
         cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
+          self.validations = null
           self.$isLoading(true)
 
           // loan
@@ -953,25 +1001,42 @@ export default {
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {
-                self.$toastr('success', 'The applicant form is updated successfully', 'Update Applicant Form')
+                self.$toastr(
+                  'success',
+                  self.$t('string.theApplicantFormIsUpdatedSuccessfully'),
+                  self.$t('string.updateApplicantForm')
+                )
                 self.$router.back()
               }
               if (response.data.code === 0) {
                 if (response.data.message.length > 0) {
                   let messages = response.data.message
-                  let html = '<ul>';
-                  messages.forEach((message) => {
-                    html += '<li>' + message + '</li>'
-                  })
-                  html += '</ul>'
+                  let html = ''
+                  try {
+                    html = '<ul>';
+                    messages.forEach((message) => {
+                      html += '<li>' + message + '</li>'
+                    })
+                    html += '</ul>'
+                  } catch (e) {
+                    html = messages
+                  }
                   self.$toastr('warning', html, 'Loandisk Integration')
                 } else {
                   self.validations = response.data.message
-                  self.$swal('Verify required fields', 'Please fill all fields are required', 'warning')
+                  self.$swal({
+                    title: self.$t('string.verifyRequiredFields'),
+                    text: self.$t('string.pleaseFillAllFieldsAreRequired'),
+                    type: 'warning',
+                    confirmButtonText: self.$t('button.ok'),
+                  })
                 }
               }
             })
-            .finally((response) => {
+            .catch((error) => {
+              this.onResponseError(error)
+            })
+            .finally(() => {
               this.$isLoading(false)
             })
         }
@@ -992,7 +1057,7 @@ export default {
           this.borrow.province = province.name_latin
           this.$store.commit('location/setProvince', province)
         }
-      }).finally((response) => {
+      }).finally(() => {
         this.getDistricts();
       })
     },
@@ -1014,7 +1079,7 @@ export default {
           this.borrow.district = district.name_latin
           this.$store.commit('location/setDistrict', district)
         }
-      }).finally((response) => {
+      }).finally(() => {
         this.getCommunes()
       })
     },
@@ -1039,7 +1104,7 @@ export default {
     }
   },
   mounted() {
-    let self = this
+    const self = this
     $(function () {
       if (self.$route.name === "BorrowerShow") {
         self.disabled = true

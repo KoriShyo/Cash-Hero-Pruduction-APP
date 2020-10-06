@@ -113,7 +113,7 @@
                     <template v-if="client.type === 'Pawn'">
                       <tr>
                         <th>{{ $t('string.typeOfCollateral') }}</th>
-                        <td class="text-muted">: {{ client.type_of_collacteral || 'N/A' }}</td>
+                        <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
                         <th></th>
                         <td class="text-muted"></td>
                       </tr>
@@ -197,19 +197,19 @@ export default {
       if (this.client && this.client.borrower_photo) {
         return `${this.baseUrl}/${this.client.borrower_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     },
     borrower_national_id_photo() {
       if (this.client && this.client.borrower_national_id_photo) {
         return `${this.baseUrl}/${this.client.borrower_national_id_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     },
     borrower_employment_card_photo() {
       if (this.client && this.client.borrower_employment_card_photo) {
         return `${this.baseUrl}/${this.client.borrower_employment_card_photo}`
       }
-      return `/img/avatar.jpg`
+      return `/img/tmp_avatar.jpg`
     }
   },
   watch: {
@@ -228,7 +228,7 @@ export default {
   },
   methods: {
     dataTable() {
-      let self = this
+      const self = this
       return $('#client-table').DataTable({
         stateSave: true,
         processing: true,
@@ -352,7 +352,7 @@ export default {
         '.btn-delete-loan',
         '.btn-cancel-loan',
       ])
-      let self = this
+      const self = this
       $(document).on('click', '.btn-delete-loan', function (e) {
         self.onDeleteLoan($(this).attr('data-loan-id'))
       })

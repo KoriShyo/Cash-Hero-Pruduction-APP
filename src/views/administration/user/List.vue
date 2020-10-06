@@ -110,7 +110,7 @@
         })
       },
       deleteUser(id) {
-        let self = this
+        const self = this
         this.$swal({
           title: self.$t('string.areYouSure?'),
           text: self.$t('string.youWillNotBeAbleToRevertThis!'),
@@ -136,7 +136,7 @@
         })
       },
       activeUser(id) {
-        let self = this
+        const self = this
         this.$swal({
           title: self.$t('string.areYouSure?'),
           text: self.$t('string.youWillNotBeAbleToRevertThis!'),
@@ -160,7 +160,7 @@
         })
       },
       deactivateUser(id) {
-        let self = this
+        const self = this
         this.$swal({
           title: self.$t('string.areYouSure?'),
           text: self.$t('string.youWillNotBeAbleToRevertThis!'),
@@ -184,7 +184,7 @@
         })
       },
       enabledAction() {
-        let self = this
+        const self = this
         this.clearAllEventListener([
           '.btn-show',
           '.btn-edit',

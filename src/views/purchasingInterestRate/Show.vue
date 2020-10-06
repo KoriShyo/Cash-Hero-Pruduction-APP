@@ -15,12 +15,14 @@
   import PersonalLoanInterestRateForm from "./Form"
 
   export default {
-    name: 'ShowPersonalLoanInterestRate',
+    name: 'Show',
+    metaInfo() {
+      return {
+        title: this.$t('string.showPurchasingLoanInterestRate'),
+        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      }
+    },
     components: {PersonalLoanInterestRateForm},
-    metaInfo: {
-      title: process.env.VUE_APP_NAME,
-      titleTemplate: 'Show Personal Loan Interest Rate | %s'
-    }
   }
 </script>
 

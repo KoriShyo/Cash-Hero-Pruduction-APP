@@ -8,9 +8,9 @@
 </template>
 
 <script>
-  import SubHeader from "../../components/SubHeader";
+  import SubHeader from "../../components/SubHeader"
   export default {
-    name: 'InvestLayout',
+    name: 'Invest',
     components: {SubHeader}
   }
 </script>

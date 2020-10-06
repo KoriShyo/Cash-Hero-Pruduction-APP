@@ -60,14 +60,16 @@
     },
     methods: {
       deleteBackground(uuid) {
+        const self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/background/delete', {
@@ -77,8 +79,8 @@
                 this.oTable.draw(true)
               }
               this.$swal(
-                'Deleted!',
-                'The request have been processed',
+                self.$t('string.deleted!'),
+                self.$t('string.theRequestHaveBeenProcessed'),
                 'success'
               )
             })
@@ -86,14 +88,16 @@
         })
       },
       toggleBackground(uuid) {
+        const self = this
         this.$swal({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, toggle it!'
+          confirmButtonText: self.$t('string.yesToggleIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/background/toggle', {
@@ -102,8 +106,8 @@
               if (response.data.code === 1) {
                 this.oTable.draw(true)
                 this.$swal(
-                  'Toggled!',
-                  'The request have been processed',
+                  self.$t('string.toggled!'),
+                  self.$t('string.theRequestHaveBeenProcessed'),
                   'success'
                 )
               }
@@ -214,7 +218,7 @@
           '.btn-toggle',
           '.btn-delete',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.btn-edit', function () {
           self.$router.push({
             name: 'edit-background',
@@ -232,6 +236,10 @@
     mounted() {
       this.oTable = this.refreshTable()
       this.loadAction()
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

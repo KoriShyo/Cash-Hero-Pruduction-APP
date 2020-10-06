@@ -193,15 +193,16 @@
         this.oTable.draw(true)
       },
       refundOrRevert(id, type) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: `Yes, I delete it!`
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             self.$isLoading(true)
@@ -215,15 +216,15 @@
               }
             })
           }
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       },
       updateUnknownLoanType(uuid, loan_type) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
@@ -242,12 +243,12 @@
               }
             })
           }
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       },
       dataTable() {
-        let self = this
+        const self = this
         return $('#loan-table').DataTable({
           stateSave: true,
           processing: true,
@@ -286,7 +287,7 @@
           '.revert',
           '.view-client',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.refund', function () {
           let id = $(this).attr('data-loan')
           self.refundOrRevert(id, 'refund')
@@ -322,13 +323,17 @@
       }
     },
     mounted() {
-      let self = this
+      const self = this
       this.$nextTick(() => {
         $(function () {
           self.oTable = self.dataTable()
           self.setButtonAction()
         })
       })
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

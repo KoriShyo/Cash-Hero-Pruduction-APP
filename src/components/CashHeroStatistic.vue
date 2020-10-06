@@ -135,7 +135,7 @@
           if (response.data.code === 1) {
             this.counts = response.data.data
           }
-        }).finally((response) => {
+        }).finally(() => {
           this.$isLoading(false)
         })
       }

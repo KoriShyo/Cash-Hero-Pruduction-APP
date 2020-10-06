@@ -121,7 +121,7 @@
                             this.$router.push({name: 'Login'})
                         }
                     })
-                    .finally((response) => {
+                    .finally(() => {
                         this.$isLoading(false)
                     })
             }

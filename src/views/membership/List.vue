@@ -37,7 +37,7 @@
     name: 'List',
     metaInfo() {
       return {
-        title: this.$t('string.listMembership'),
+        title: this.$t('string.membershipList'),
         titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
       }
     },
@@ -60,15 +60,16 @@
         this.oTable.draw(true)
       },
       deleteMembership(uuid) {
-        var self = this
-        this.$swal.fire({
-          title: 'Are you sure?',
-          text: 'You won\'t be able to revert this!',
+        const self = this
+        this.$swal({
+          title: self.$t('string.areYouSure?'),
+          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
           type: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#3085d6',
           cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, delete it!'
+          confirmButtonText: self.$t('string.yesDeleteIt'),
+          cancelButtonText: self.$t('button.cancel')
         }).then((result) => {
           if (result.value) {
             this.$axios.post(process.env.VUE_APP_API + '/api/v1/membership/delete', {
@@ -77,7 +78,7 @@
               if (response.data.code === 1) {
                 this.refreshDataTable()
               }
-              self.$swal.fire(
+              self.$swal(
                 'Deleted!',
                 'The request have been processed',
                 'success'
@@ -87,7 +88,7 @@
         })
       },
       refreshTable() {
-        let self = this
+        const self = this
         return $('#membership-table').DataTable({
           stateSave: true,
           processing: true,
@@ -140,7 +141,7 @@
           '.membership-edit',
           '.membership-delete',
         ])
-        let self = this
+        const self = this
         $(document).on('click', '.membership-show', function () {
           self.$router.push({
             name: 'MembershipShow',
@@ -162,6 +163,10 @@
     mounted() {
       this.oTable = this.refreshTable()
       this.loadAction()
+    },
+    beforeDestroy() {
+      this.oTable.clear()
+      this.oTable.destroy()
     }
   }
 </script>

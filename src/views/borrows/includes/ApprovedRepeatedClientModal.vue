@@ -112,7 +112,7 @@
                             this.current = null
                         }
                     })
-                    .finally((response) => {
+                    .finally(() => {
                         this.isLoading = false
                     })
             },
@@ -129,7 +129,7 @@
                             this.message = response.data.message
                         }
                     })
-                    .finally((response) => {
+                    .finally(() => {
                         this.$isLoading(false)
                     })
             }
