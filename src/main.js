@@ -17,6 +17,7 @@ import cashhero from './plugins/cashhero'
 import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
+import XBackend from 'x-backend'
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -27,6 +28,7 @@ Vue.use(VCharts)
 Vue.use(cashhero)
 Vue.use(HighchartsVue)
 Vue.use(vueNumeralFilterInstaller, {locale: 'en-gb'})
+Vue.use(XBackend)
 
 
 // vue moment js
