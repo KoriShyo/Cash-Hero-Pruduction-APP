@@ -1,5 +1,6 @@
-import Reject from "../../views/borrows/rejects/Index";
-import List from "../../views/borrows/rejects/List";
+import Reject from "@/views/borrows/rejects/Index"
+import List from "@/views/borrows/rejects/List"
+import Show from "@/views/borrows/rejects/Show"
 
 export const rejectRouters = {
   path: 'rejected',
@@ -11,6 +12,11 @@ export const rejectRouters = {
       path: '',
       name: 'list-rejected',
       component: List
+    },
+    {
+      path: 'show/:borrow_id',
+      name: 'show-rejected',
+      component: Show
     }
   ]
 }

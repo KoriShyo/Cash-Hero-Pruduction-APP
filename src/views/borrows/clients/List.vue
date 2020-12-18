@@ -94,14 +94,18 @@
         </div>
       </div>
     </div>
-    <comment-modal/>
+    <comment-modal :route-view-all-comments="{
+      name: 'show-client',
+      params: {
+        borrow_id
+      }
+    }"/>
   </div>
 </template>
 
 <script>
+import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
-
-var oTable = null
 export default {
   name: 'List',
   components: {CommentModal},
@@ -112,6 +116,9 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      borrow_id: state => state.comment.borrow_id
+    }),
     columns() {
       return [
         {
@@ -529,6 +536,7 @@ export default {
         self.newLoan(borrowerId)
       })
       $(document).on('click', '.btn-comment', function () {
+        self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
     },

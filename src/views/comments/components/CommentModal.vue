@@ -23,7 +23,9 @@
                       <comment-item :item="item" :key="key"/>
                     </template>
                   </div>
-                  <button class="btn btn-default btn-sm mt-3">{{ $t('string.viewAllComments') }}</button>
+                  <button class="btn btn-default btn-sm mt-3"
+                          @click="viewAllComments">{{ $t('string.viewAllComments') }}
+                  </button>
                 </template>
                 <div class="empty-comments" v-else>
                   <p class="text-center text-muted">{{ $t('string.emptyComments') }}</p>
@@ -66,6 +68,12 @@ import CommentItem from "@/views/comments/components/CommentItem";
 export default {
   name: "CommentModal",
   components: {CommentItem},
+  props: {
+    routeViewAllComments: {
+      type: Object,
+      required: true
+    }
+  },
   data() {
     return {
       comments: [],
@@ -77,11 +85,12 @@ export default {
   computed: {
     ...mapState({
       borrow_id: state => state.comment.borrow_id,
-      refreshCommentList: state => state.comment.refreshCommentList
+      refreshCommentList: state => state.comment.refreshCommentList,
+      open_comment_modal: state => state.comment.open_comment_modal
     })
   },
   watch: {
-    borrow_id() {
+    open_comment_modal() {
       if (this.borrow_id) {
         this.getCommentList()
       }
@@ -91,6 +100,10 @@ export default {
     }
   },
   methods: {
+    viewAllComments() {
+      this.$refs.close.click()
+      return this.$router.push(this.routeViewAllComments)
+    },
     onResetForm() {
       this.comment = ''
       this.validations = {}

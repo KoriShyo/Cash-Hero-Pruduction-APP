@@ -304,7 +304,7 @@ export default {
           {
             data: 'amount',
             name: 'amount',
-            title: this.$t('table.amount'),
+            title: this.$t('table.amountApproved'),
           },
           {
             data: 'loan_type',

@@ -3,9 +3,9 @@
 </template>
 
 <script>
-  export default {
-    name: "Rejected"
-  }
+export default {
+  name: "Rejected"
+}
 </script>
 
 <style scoped>

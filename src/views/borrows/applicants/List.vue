@@ -103,12 +103,17 @@
     <show-score-description-modal/>
     <approved-repeated-client-modal @refreshDatatable="refreshDatatable"/>
     <applicant-cancel-modal/>
-    <comment-modal/>
+    <comment-modal :route-view-all-comments="{
+      name: 'comments-applicant',
+      params: {
+        borrow_id
+      }
+    }"/>
   </div>
 </template>
 
 <script>
-import {mapGetters} from "vuex"
+import {mapGetters, mapState} from "vuex"
 import CommentModal from "@/views/comments/components/CommentModal"
 import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
 import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
@@ -129,6 +134,9 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      borrow_id: state => state.comment.borrow_id
+    }),
     ...mapGetters({
       reloadOTable: 'applicantCancel/getReloadOTable',
     }),
@@ -147,7 +155,8 @@ export default {
           name: 'marked_at',
           searchable: false,
           titleKey: 'table.createdAt',
-          title: this.$t('table.createdAt'), width: '8%'
+          title: this.$t('table.createdAt'),
+          width: '8%'
         },
         {
           data: 'borrower_id',
@@ -620,6 +629,7 @@ export default {
 
       // comment feature
       $(document).on('click', '.btn-comment', function () {
+        self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
     },

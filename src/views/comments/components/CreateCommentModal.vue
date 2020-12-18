@@ -29,6 +29,19 @@
               :validations="validations"
               :label="$t('string.comment')"
               :placeholder="$t('placeholder.comment')"></x-textarea>
+
+            <div class="form-group" :class="{'has-error' : validations['files']}">
+              <label for="files">
+                <input type="file"
+                       id="files"
+                       multiple
+                       ref="files"
+                       accept="application/pdf,image/*"/>
+                <template v-if="validations['files']">
+                  <span class="help-block">{{ validations['files'][0] }}</span>
+                </template>
+              </label>
+            </div>
           </div>
           <div class="form-group">
             <button
@@ -63,34 +76,50 @@ export default {
       this.comment = ''
       this.validations = {}
       this.$refs.close.click()
+      this.$refs.files.value = null
     },
     onSave() {
+      const params = new FormData()
+      if (this.comment) {
+        params.set('comment', this.comment)
+      }
+      if (this.borrowId) {
+        params.set('borrow_id', this.borrowId)
+      }
+      if (this.$refs.files.files) {
+        const files = this.$refs.files.files
+        Object.keys(files).forEach((key) => {
+          params.set(`files[${key}]`, files[key])
+        })
+      }
       this.validations = {}
       this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/create', {
-        borrow_id: this.borrowId,
-        comment: this.comment
-      }).then(({data}) => {
-        if (data.data) {
-          this.comment = ''
-          this.$store.commit('comment/setRefreshCommentList')
-          this.onResponseSuccess()
-          this.onResetForm()
-        }
-      }).catch((error) => {
-        if (error.response.status === 422) {
-          this.validations = error.response.data.errors
-        } else {
-          this.onResponseError(error)
-        }
-      }).finally(() => {
-        this.$isLoading(false)
-      })
+      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/create', params)
+        .then(({data}) => {
+          if (data.data) {
+            this.comment = ''
+            this.$store.commit('comment/setRefreshCommentList')
+            this.onResponseSuccess()
+            this.onResetForm()
+          }
+        })
+        .catch((error) => {
+          if (error.response.status === 422) {
+            this.validations = error.response.data.errors
+          } else {
+            this.onResponseError(error)
+          }
+        })
+        .finally(() => {
+          this.$isLoading(false)
+        })
     }
   }
 }
 </script>
 
 <style scoped>
-
+ul {
+  padding-left: 15px;
+}
 </style>

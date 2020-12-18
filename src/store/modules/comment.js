@@ -1,7 +1,9 @@
 const state = {
   borrow_id: null,
   refreshCommentList: false,
-  comment_uuid: null
+  comment_uuid: null,
+  open_comment_modal: false,
+  toggle_edit_comment_modal: false
 }
 
 const actions = {}
@@ -15,6 +17,12 @@ const mutations = {
   },
   setCommentUuid(state, uuid) {
     state.comment_uuid = uuid
+  },
+  openCommentModal(state) {
+    state.open_comment_modal = !state.open_comment_modal
+  },
+  toggleEditCommentModal (state) {
+    state.toggle_edit_comment_modal = !state.toggle_edit_comment_modal
   }
 }
 

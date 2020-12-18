@@ -9,6 +9,14 @@
         <p class="text-muted">{{ $moment(item.created_at).format('DD/MM/YYYY hh:mm:ss A') }}</p>
       </div>
       <p>{{ item.comment }}</p>
+      <div>
+        <ul v-if="Array.isArray(item.files)">
+          <li v-for="(file, key) in item.files"
+              :key="key">
+            <a :href="`${$base_api}/${file.src}`" target="_blank">{{ file.filename }}</a>
+          </li>
+        </ul>
+      </div>
       <template v-if="action && user && user.id === item.user_id">
         <div class="d-flex justify-items-end">
           <button class="btn btn-primary btn-xs mr-2"
@@ -47,6 +55,7 @@ export default {
   },
   methods: {
     onEdit() {
+      this.$store.commit('comment/toggleEditCommentModal')
       this.$store.commit('comment/setCommentUuid', this.item.uuid)
     },
     onDelete() {
@@ -99,5 +108,9 @@ export default {
 
 .comment-body {
   overflow-wrap: anywhere;
+}
+
+ul {
+  padding-left: 15px;
 }
 </style>

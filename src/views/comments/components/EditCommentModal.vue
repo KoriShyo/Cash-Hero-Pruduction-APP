@@ -30,6 +30,31 @@
               :label="$t('string.comment')"
               :placeholder="$t('placeholder.comment')"></x-textarea>
           </div>
+
+          <div class="form-group" :class="{'has-error' : validations['files']}">
+            <label for="files">
+              <input type="file"
+                     id="files"
+                     multiple
+                     ref="files"
+                     accept="application/pdf,image/*"/>
+              <template v-if="validations['files']">
+                <span class="help-block">{{ validations['files'][0] }}</span>
+              </template>
+            </label>
+          </div>
+
+          <div class="from-group" v-if="Array.isArray(files) && files.length">
+            <label for="existedFiles">{{ $t('string.existedFiles') }}</label>
+            <ul id="existedFiles">
+              <li v-for="(file, key) in files" :key="key">
+                <a :href="`${$base_api}/${file.src}`" target="_blank">
+                  {{ file.filename || 'N/A' }} -
+                  <span class="text-red" @click="onDeleteFile($event, file)">{{ $t('button.delete') }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
           <div class="form-group">
             <button
               @click="onSave"
@@ -52,49 +77,86 @@ export default {
     return {
       validations: {},
       comment: '',
-      isLoading: false
+      isLoading: false,
+      files: []
     }
   },
   computed: {
     ...mapState({
-      comment_uuid: state => state.comment.comment_uuid
+      comment_uuid: state => state.comment.comment_uuid,
+      toggle_edit_comment_modal: state => state.comment.toggle_edit_comment_modal
     })
   },
   watch: {
-    comment_uuid() {
+    toggle_edit_comment_modal() {
       if (this.comment_uuid) {
         this.getComment()
       }
     }
   },
   methods: {
+    onDeleteFile(e, file) {
+      e.preventDefault()
+      this.onConfirm().then((accept) => {
+        if (accept) {
+          this.$isLoading(true)
+          this.$axios.post(this.$base_api + '/api/v4/backend/comment/delete-file', {
+            file_uuid: file.uuid
+          }).then(() => {
+            this.$store.commit('comment/setRefreshCommentList')
+            this.onDeleted()
+            this.getComment()
+          }).catch((error) => {
+            this.onResponseError(error)
+          }).finally(() => {
+            this.$isLoading(false)
+          })
+        }
+      })
+    },
     onResetForm() {
       this.comment = ''
       this.validations = {}
       this.$refs.close.click()
+      this.$refs.files.value = null
     },
     onSave() {
+      const params = new FormData()
+      if (this.comment) {
+        params.set('comment', this.comment)
+      }
+      if (this.comment_uuid) {
+        params.set('comment_uuid', this.comment_uuid)
+      }
+
+      if (this.$refs.files.files) {
+        const files = this.$refs.files.files
+        Object.keys(files).forEach((key) => {
+          params.set(`files[${key}]`, files[key])
+        })
+      }
+
       this.validations = {}
       this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/update', {
-        comment_uuid: this.comment_uuid,
-        comment: this.comment
-      }).then(({data}) => {
-        if (data.data) {
-          this.comment = ''
-          this.$store.commit('comment/setRefreshCommentList')
-          this.onResponseSuccess()
-          this.onResetForm()
-        }
-      }).catch((error) => {
-        if (error.response.status === 422) {
-          this.validations = error.response.data.errors
-        } else {
-          this.onResponseError(error)
-        }
-      }).finally(() => {
-        this.$isLoading(false)
-      })
+      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/update', params)
+        .then(({data}) => {
+          if (data.data) {
+            this.comment = ''
+            this.$store.commit('comment/setRefreshCommentList')
+            this.onResponseSuccess()
+            this.onResetForm()
+          }
+        })
+        .catch((error) => {
+          if (error.response.status === 422) {
+            this.validations = error.response.data.errors
+          } else {
+            this.onResponseError(error)
+          }
+        })
+        .finally(() => {
+          this.$isLoading(false)
+        })
     },
     getComment() {
       this.isLoading = true
@@ -103,6 +165,11 @@ export default {
       }).then(({data}) => {
         if (data.data) {
           this.comment = data.data.comment
+          if (data.data.files) {
+            this.files = data.data.files
+          } else {
+            this.files = []
+          }
         } else {
           this.comment = ''
         }
@@ -117,5 +184,7 @@ export default {
 </script>
 
 <style scoped>
-
+ul {
+  padding-left: 15px;
+}
 </style>

@@ -1,7 +1,8 @@
-import Applicant from "../../views/borrows/applicants/Index";
-import List from "../../views/borrows/applicants/List";
-import Show from "../../views/borrows/applicants/Show";
-import Edit from "../../views/borrows/applicants/Edit";
+import Applicant from "@/views/borrows/applicants/Index"
+import List from "@/views/borrows/applicants/List"
+import Show from "@/views/borrows/applicants/Show"
+import Edit from "@/views/borrows/applicants/Edit"
+import ShowComment from "@/views/borrows/applicants/ShowComment"
 
 export const applicantRouters = {
   path: 'applicant',
@@ -23,6 +24,11 @@ export const applicantRouters = {
       path: 'edit/:id',
       name: 'edit-applicant',
       component: Edit
+    },
+    {
+      path: 'comments/:borrow_id',
+      name: 'comments-applicant',
+      component: ShowComment
     }
   ]
 }
