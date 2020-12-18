@@ -7,6 +7,7 @@
         "change": "ការផ្លាស់ប្តូរ",
         "changeBorrowerId": "ការផ្លាស់ប្តូរលេខសម្គាល់អ្នកខ្ចី",
         "close": "បិទ",
+        "comment": "ផ្តល់មតិយោបល់",
         "newScore": "បង្កើតពិន្ទុ",
         "ok": "យល់ព្រម",
         "processing": "កំពុងដំណើរការ...",
@@ -14,6 +15,7 @@
         "resetPassword": "កំណត់ពាក្យសម្ងាត់ជាថ្មី",
         "save": "រក្សាទុក",
         "signin": "ចូលប្រព័ន្ធ",
+        "submit": "បញ្ជូន",
         "update": "ធ្វើបច្ចុប្បន្នភាព"
     },
     "buttons": {
@@ -257,6 +259,12 @@
         "status": "ស្ថានភាព",
         "streetNumber": "លេខ​ផ្លូវ",
         "studyMajor": "សិក្សាផ្នែក",
+        "swal": {
+            "desc": "អ្នកនឹងមិនអាចត្រឡប់វាបានទេ!",
+            "no": "ទេ",
+            "title": "តើ​អ្នក​ប្រាកដ​ឬ​អត់?",
+            "yes": "បាទលុបវា!"
+        },
         "to": "ទៅដល់",
         "toBeApplicant": "ផ្លាស់ប្តូរទៅក្នុងបញ្ជីអ្នកស្នើ",
         "toggle": "បិទបើក",
@@ -452,6 +460,9 @@
     "personalLoanInterestRate": {
         "newInterestRate": "បង្កើតអត្រាការប្រាក់"
     },
+    "placeholder": {
+        "comment": "មតិយោបល់"
+    },
     "relative": {
         "brother": "បងប្អូនប្រុស",
         "father": "ឪពុក",
@@ -487,7 +498,9 @@
     "string": {
         "active": "សកម្ម",
         "add": "បន្ថែម",
+        "addComment": "បន្ថែមមតិយោបល់",
         "addNewBackground": "បន្ថែមផ្ទៃខាងក្រោយថ្មី",
+        "addNewComment": "បន្ថែមមតិយោបល់",
         "addNewInterestRate": "Add new interest rate",
         "addNewMembership": "បន្ថែមសមាជិកថ្មី",
         "administration": "រដ្ឋបាល",
@@ -511,6 +524,8 @@
         "chooseMembership": "សូមជ្រើសរើសប័ណ្ឌសមាជិក",
         "choosePermissions": "ជ្រើសសិទ្ធិ",
         "chooseRoles": "ជ្រើសរើសតួនាទី",
+        "comment": "មតិយោបល់",
+        "commentList": "បញ្ជីមតិយោបល់",
         "copyright": "រក្សា​សិទ្ធ​គ្រប់យ៉ាងដោយ",
         "createNewRole": "បង្កើតតួនាទីថ្មី",
         "createNewUser": "បង្កើតអ្នកប្រើថ្មី",
@@ -529,6 +544,7 @@
         "edit": "កែសម្រួល",
         "editBackground": "កែសម្រួលផ្ទៃខាងក្រោយ",
         "editBorrower": "Edit borrower",
+        "editComment": "កែសម្រួលមតិយោបល់",
         "editInterestRate": "Edit interest rate",
         "editInvest": "កែសម្រួលការវិនិយោគ",
         "editLoan": "កែសម្រួលសេវាឥណទាន",
@@ -539,6 +555,7 @@
         "editReferral": "កែសម្រួលការបញ្ជូន",
         "editRole": "កែសម្រួលតួនាទី",
         "empty": "មិនមានទិន្នន័យ",
+        "emptyComments": "មតិយោបល់ទទេ",
         "emptyList": "បញ្ជីទទេ",
         "enterYourReason": "បញ្ចូលហេតុផលរបស់អ្នក",
         "error": "មានបញ្ហា",
@@ -550,6 +567,7 @@
         "investList": "បញ្ជីវិនិយោគ",
         "investListing": "Invest listing",
         "isLoading": "កំពុងផ្ទុក....",
+        "last10Comment": "យោបល់ ១០ ចុងក្រោយ",
         "listCriteria": "បញ្ជីលក្ខណៈវិនិច្ឆ័យ",
         "listInterestRate": "List interest rate",
         "listMembership": "List membership",
@@ -581,6 +599,7 @@
         "reason": "មូលហេតុ",
         "referral": "ការបញ្ជូន",
         "referralList": "បញ្ជីបង្អែក",
+        "refresh": "ទាញឡើងវិញ",
         "register": "Register",
         "rejected": "Rejected",
         "rejectedApplication": "បដិសោធសំណ្នើរ",
@@ -618,7 +637,9 @@
         "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ ",
         "updateApplicantForm": "កែសម្រួលទម្រង់ពាក្យស្នើ",
         "updateBorrowInformation": "កែសម្រួលព័ត៌មានរបស់អ្នកកម្ជី",
+        "updateComment": "កែសម្រួលមតិយោបល់",
         "verifyRequiredFields": "ផ្ទៀងផ្ទាត់ប្រអប់នៃទិន្នន័យដែលទាមទារ",
+        "viewAllComments": "មើលមតិយោបល់ទាំងអស់",
         "welcomeTo": "ស្វាគមន៍​មកកាន់",
         "whyUsImage": "Why Us Image",
         "whyUsSectionImage": "Why Us Section Image",
@@ -633,7 +654,9 @@
         "youWantToRejectThisApplicant?": "តើអ្នកចង់បដិសោធសំន្នើរនេះមែនទេ?",
         "youWillNotBeAbleToRevertThis": "អ្នកនឹងមិនអាចត្រឡប់នេះ!",
         "youWillNotBeAbleToRevertThis!": "អ្នកនឹងមិនអាចត្រឡប់នេះ!",
-        "youWillNotBeRevert": "លោកអ្នកមិនអាចត្រលប់ក្រោយនៅសំណ្នើរនេះបានឡើយ។"
+        "youWillNotBeRevert": "លោកអ្នកមិនអាចត្រលប់ក្រោយនៅសំណ្នើរនេះបានឡើយ។",
+        "yourDataHasBeenDelete!": "ទិន្នន័យរបស់អ្នកត្រូវបានលុបចោលហើយ!",
+        "yourDataHasBeenDeleted!": "ទិន្នន័យរបស់អ្នកត្រូវបានលុបចោលហើយ!"
     },
     "strings": {
         "register": "ចុះឈ្មោះ"

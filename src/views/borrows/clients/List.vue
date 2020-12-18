@@ -5,7 +5,8 @@
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <button class="btn btn-primary btn-sm margin-r-5"
-                  @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}</button>
+                  @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
+          </button>
           <template v-if="can(['export-client'])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
@@ -93,468 +94,476 @@
         </div>
       </div>
     </div>
+    <comment-modal/>
   </div>
 </template>
 
 <script>
-  var oTable = null
-  export default {
-    name: 'List',
-    metaInfo() {
-      return {
-        title: this.$t('menu.borrower'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+import CommentModal from "@/views/comments/components/CommentModal"
+
+var oTable = null
+export default {
+  name: 'List',
+  components: {CommentModal},
+  metaInfo() {
+    return {
+      title: this.$t('menu.borrower'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  computed: {
+    columns() {
+      return [
+        {
+          data: 'action',
+          name: 'action',
+          searchable: false,
+          orderable: false,
+          title: this.$t('table.action'),
+          titleKey: 'table.actions',
+          width: "8%"
+        },
+        {
+          data: 'marked_at',
+          name: 'marked_at',
+          searchable: false,
+          title: this.$t('table.approvedAt'),
+          titleKey: 'table.approvedAt',
+          width: "8%"
+        },
+        {
+          data: 'borrower_id',
+          name: 'borrower_id',
+          title: this.$t('table.borrowerId'),
+          titleKey: 'table.borrowerId',
+          width: "8%"
+        },
+        {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
+        {
+          data: 'gender',
+          name: 'gender',
+          title: this.$t('table.gender'),
+          titleKey: 'table.gender',
+          width: "8%"
+        },
+        {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
+        {data: 'email', name: 'email', title: this.$t('table.email'), titleKey: 'table.email', width: "8%"},
+        {
+          data: 'source_data',
+          name: 'source_data',
+          title: this.$t('table.sourceData'),
+          titleKey: 'table.sourceData',
+          width: "8%"
+        },
+        {
+          data: 'amount',
+          name: 'amount',
+          title: this.$t('table.amount'),
+          titleKey: 'table.amount',
+          width: "8%"
+        },
+        {
+          data: 'duration',
+          name: 'duration',
+          title: this.$t('table.duration'),
+          titleKey: 'table.duration',
+          width: "8%"
+        },
+        {
+          data: 'type',
+          name: 'type',
+          title: this.$t('table.loanTypeId'),
+          titleKey: 'table.loanTypeId',
+          width: "8%"
+        },
+        {
+          data: 'date_of_birth',
+          name: 'date_of_birth',
+          title: this.$t('table.dateOfBirth'),
+          titleKey: 'table.dateOfBirth',
+          width: "8%"
+        },
+        {
+          data: 'address',
+          name: 'address',
+          title: this.$t('table.address'),
+          titleKey: 'table.address',
+          width: "8%"
+        },
+        {
+          data: 'province',
+          name: 'province',
+          title: this.$t('table.province'),
+          titleKey: 'table.province',
+          width: "8%"
+        },
+        {
+          data: 'national_id_number',
+          name: 'national_id_number',
+          title: this.$t('table.nationalIdNumber'),
+          titleKey: 'table.nationalIdNumber',
+          width: "8%"
+        },
+        {
+          data: 'relative_name',
+          name: 'relative_name',
+          title: this.$t('table.relativeName'),
+          titleKey: 'table.relativeName',
+          width: "8%"
+        },
+        {
+          data: 'relative_contact_phone',
+          name: 'relative_contact_phone',
+          title: this.$t('table.relativeContactPhone'),
+          titleKey: 'table.relativeContactPhone',
+          width: "8%"
+        },
+        {
+          data: 'occupation',
+          name: 'occupation',
+          title: this.$t('table.occupation'),
+          titleKey: 'table.occupation',
+          width: "8%"
+        },
+        {
+          data: 'company_name',
+          name: 'company_name',
+          title: this.$t('table.companyName'),
+          titleKey: 'table.companyName',
+          width: "8%"
+        },
+        {
+          data: 'company_contact_phone',
+          name: 'company_contact_phone',
+          title: this.$t('table.companyContactPhone'),
+          titleKey: 'table.companyContactPhone',
+          width: "8%"
+        },
+        {
+          data: 'gross_monthly_income',
+          name: 'gross_monthly_income',
+          title: this.$t('table.grossMonthlyIncome'),
+          titleKey: 'table.grossMonthlyIncome',
+          width: "8%"
+        },
+        {
+          data: 'marital_status',
+          name: 'marital_status',
+          title: this.$t('table.maritalStatus'),
+          titleKey: 'table.maritalStatus',
+          width: "8%"
+        },
+        {
+          data: 'borrow_education.name',
+          name: 'borrowEducation.name',
+          title: this.$t('table.borrowEducationId'),
+          titleKey: 'table.borrowEducationId',
+          width: "8%"
+        },
+        {
+          data: 'loan_type.name',
+          name: 'loanType.name',
+          title: this.$t('table.purposeLoan'),
+          titleKey: 'table.purposeLoan',
+          width: "8%"
+        },
+        {
+          data: 'company_type',
+          name: 'company_type',
+          title: this.$t('table.companyType'),
+          titleKey: 'table.companyType',
+          width: "8%"
+        },
+        {
+          data: 'school_name',
+          name: 'school_name',
+          title: this.$t('table.schoolName'),
+          titleKey: 'table.schoolName',
+          width: "8%"
+        },
+        {
+          data: 'source_of_information',
+          name: 'source_of_information',
+          title: this.$t('table.sourceOfInformation'),
+          titleKey: 'table.sourceOfInformation',
+          width: "8%"
+        },
+        {
+          data: 'bank_name',
+          name: 'bank_name',
+          title: this.$t('table.bankName'),
+          titleKey: 'table.bankName',
+          width: "8%"
+        },
+        {
+          data: 'bank_account_number',
+          name: 'bank_account_number',
+          title: this.$t('table.bankAccountNumber'),
+          titleKey: 'table.bankAccountNumber',
+          width: "8%"
+        },
+        {
+          data: 'facebook_link',
+          name: 'facebook_link',
+          title: this.$t('table.facebookLink'),
+          titleKey: 'table.facebookLink',
+          width: "8%"
+        },
+      ]
+    }
+  },
+  watch: {
+    "$i18n.locale": function () {
+      if (this.oTable !== null) {
+        this.oTable.destroy()
+        this.oTable = this.dataTable()
+        this.oTable.draw(true)
       }
     },
-    computed: {
-      columns() {
-        return [
-          {
-            data: 'action',
-            name: 'action',
-            searchable: false,
-            orderable: false,
-            title: this.$t('table.action'),
-            titleKey: 'table.actions',
-            width: "8%"
-          },
-          {
-            data: 'marked_at',
-            name: 'marked_at',
-            searchable: false,
-            title: this.$t('table.approvedAt'),
-            titleKey: 'table.approvedAt',
-            width: "8%"
-          },
-          {
-            data: 'borrower_id',
-            name: 'borrower_id',
-            title: this.$t('table.borrowerId'),
-            titleKey: 'table.borrowerId',
-            width: "8%"
-          },
-          {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
-          {
-            data: 'gender',
-            name: 'gender',
-            title: this.$t('table.gender'),
-            titleKey: 'table.gender',
-            width: "8%"
-          },
-          {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
-          {data: 'email', name: 'email', title: this.$t('table.email'), titleKey: 'table.email', width: "8%"},
-          {
-            data: 'source_data',
-            name: 'source_data',
-            title: this.$t('table.sourceData'),
-            titleKey: 'table.sourceData',
-            width: "8%"
-          },
-          {
-            data: 'amount',
-            name: 'amount',
-            title: this.$t('table.amount'),
-            titleKey: 'table.amount',
-            width: "8%"
-          },
-          {
-            data: 'duration',
-            name: 'duration',
-            title: this.$t('table.duration'),
-            titleKey: 'table.duration',
-            width: "8%"
-          },
-          {
-            data: 'type',
-            name: 'type',
-            title: this.$t('table.loanTypeId'),
-            titleKey: 'table.loanTypeId',
-            width: "8%"
-          },
-          {
-            data: 'date_of_birth',
-            name: 'date_of_birth',
-            title: this.$t('table.dateOfBirth'),
-            titleKey: 'table.dateOfBirth',
-            width: "8%"
-          },
-          {
-            data: 'address',
-            name: 'address',
-            title: this.$t('table.address'),
-            titleKey: 'table.address',
-            width: "8%"
-          },
-          {
-            data: 'province',
-            name: 'province',
-            title: this.$t('table.province'),
-            titleKey: 'table.province',
-            width: "8%"
-          },
-          {
-            data: 'national_id_number',
-            name: 'national_id_number',
-            title: this.$t('table.nationalIdNumber'),
-            titleKey: 'table.nationalIdNumber',
-            width: "8%"
-          },
-          {
-            data: 'relative_name',
-            name: 'relative_name',
-            title: this.$t('table.relativeName'),
-            titleKey: 'table.relativeName',
-            width: "8%"
-          },
-          {
-            data: 'relative_contact_phone',
-            name: 'relative_contact_phone',
-            title: this.$t('table.relativeContactPhone'),
-            titleKey: 'table.relativeContactPhone',
-            width: "8%"
-          },
-          {
-            data: 'occupation',
-            name: 'occupation',
-            title: this.$t('table.occupation'),
-            titleKey: 'table.occupation',
-            width: "8%"
-          },
-          {
-            data: 'company_name',
-            name: 'company_name',
-            title: this.$t('table.companyName'),
-            titleKey: 'table.companyName',
-            width: "8%"
-          },
-          {
-            data: 'company_contact_phone',
-            name: 'company_contact_phone',
-            title: this.$t('table.companyContactPhone'),
-            titleKey: 'table.companyContactPhone',
-            width: "8%"
-          },
-          {
-            data: 'gross_monthly_income',
-            name: 'gross_monthly_income',
-            title: this.$t('table.grossMonthlyIncome'),
-            titleKey: 'table.grossMonthlyIncome',
-            width: "8%"
-          },
-          {
-            data: 'marital_status',
-            name: 'marital_status',
-            title: this.$t('table.maritalStatus'),
-            titleKey: 'table.maritalStatus',
-            width: "8%"
-          },
-          {
-            data: 'borrow_education.name',
-            name: 'borrowEducation.name',
-            title: this.$t('table.borrowEducationId'),
-            titleKey: 'table.borrowEducationId',
-            width: "8%"
-          },
-          {
-            data: 'loan_type.name',
-            name: 'loanType.name',
-            title: this.$t('table.purposeLoan'),
-            titleKey: 'table.purposeLoan',
-            width: "8%"
-          },
-          {
-            data: 'company_type',
-            name: 'company_type',
-            title: this.$t('table.companyType'),
-            titleKey: 'table.companyType',
-            width: "8%"
-          },
-          {
-            data: 'school_name',
-            name: 'school_name',
-            title: this.$t('table.schoolName'),
-            titleKey: 'table.schoolName',
-            width: "8%"
-          },
-          {
-            data: 'source_of_information',
-            name: 'source_of_information',
-            title: this.$t('table.sourceOfInformation'),
-            titleKey: 'table.sourceOfInformation',
-            width: "8%"
-          },
-          {
-            data: 'bank_name',
-            name: 'bank_name',
-            title: this.$t('table.bankName'),
-            titleKey: 'table.bankName',
-            width: "8%"
-          },
-          {
-            data: 'bank_account_number',
-            name: 'bank_account_number',
-            title: this.$t('table.bankAccountNumber'),
-            titleKey: 'table.bankAccountNumber',
-            width: "8%"
-          },
-          {
-            data: 'facebook_link',
-            name: 'facebook_link',
-            title: this.$t('table.facebookLink'),
-            titleKey: 'table.facebookLink',
-            width: "8%"
-          },
-        ]
-      }
+    'oTable': function () {
+      this.setButtonAction()
+    }
+  },
+  data() {
+    return {
+      baseUrl: process.env.VUE_APP_API,
+      oTable: null,
+    }
+  },
+  methods: {
+    toggleColumn(column) {
+      column = this.oTable.column(column);
+      column.visible(!column.visible());
     },
-    watch: {
-      "$i18n.locale": function () {
-        if (this.oTable !== null) {
-          this.oTable.destroy()
-          this.oTable = this.dataTable()
-          this.oTable.draw(true)
+    onClickDeleteRecord(recordId) {
+      const self = this
+      this.$swal({
+        title: this.$t('string.areYouSure?'),
+        text: this.$t('string.youWillNotBeRevert'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: this.$t('string.yesIDeleteIt!'),
+        cancelButtonText: this.$t('string.cancel')
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
+            .then((response) => {
+              if (response.data.code === 1) {
+                self.oTable.draw(true)
+              }
+              self.$swal(
+                this.$t('string.deleted'),
+                this.$t('string.theRequestHaveBeenProceeded'),
+                'success'
+              )
+            })
+            .catch((error) => {
+              this.onResponseError(error)
+            })
         }
-      },
-      'oTable': function () {
-        this.setButtonAction()
-      }
+      })
     },
-    data() {
-      return {
-        baseUrl: process.env.VUE_APP_API,
-        oTable: null,
-      }
+    onSyncLoans(borrow_id) {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
+        borrow_id: borrow_id
+      }).then((response) => {
+        if (response.data.code === 1) {
+          this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+        } else {
+          this.$toastr('error', response.data.message, this.$t('string.error'))
+        }
+      }).catch((error) => {
+        this.onResponseError(error)
+      }).finally(() => {
+        this.$isLoading(false)
+      })
     },
-    methods: {
-      toggleColumn(column) {
-        column = this.oTable.column(column);
-        column.visible(!column.visible());
-      },
-      onClickDeleteRecord(recordId) {
-        const self = this
-        this.$swal({
-          title: this.$t('string.areYouSure?'),
-          text: this.$t('string.youWillNotBeRevert'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: this.$t('string.yesIDeleteIt!'),
-          cancelButtonText: this.$t('string.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
-              .then((response) => {
-                if (response.data.code === 1) {
-                  self.oTable.draw(true)
-                }
-                self.$swal(
-                  this.$t('string.deleted'),
-                  this.$t('string.theRequestHaveBeenProceeded'),
-                  'success'
-                )
-              })
-              .catch((error) => {
-                this.onResponseError(error)
-              })
-          }
-        })
-      },
-      onSyncLoans(borrow_id) {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
-          borrow_id: borrow_id
-        }).then((response) => {
+    onSyncAllLoans() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
+        .then((response) => {
           if (response.data.code === 1) {
-            this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+            let message = response.data.data
+            this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
           } else {
             this.$toastr('error', response.data.message, this.$t('string.error'))
           }
-        }).catch((error) => {
+        })
+        .catch((error) => {
           this.onResponseError(error)
-        }).finally(() => {
+        })
+        .finally(() => {
           this.$isLoading(false)
         })
-      },
-      onSyncAllLoans() {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
-          .then((response) => {
-            if (response.data.code === 1) {
-              let message = response.data.data
-              this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
-            } else {
-              this.$toastr('error', response.data.message, this.$t('string.error'))
-            }
-          })
-          .catch((error) => {
-            this.onResponseError(error)
-          })
-          .finally(() => {
+    },
+    dataTable() {
+      const self = this
+      return $('#borrow-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        scrollCollapse: true,
+        pageLength: process.env.VUE_APP_PAGE_LENGTH,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/borrows',
+          data: (d) => {
+            d.status = 'Approved'
+            d.labelShow = self.labelShow
+            d.labelEdit = self.labelEdit
+            d.labelAddLoan = self.labelAddLoan
+            d.labelDelete = self.labelDelete
+            d.noPermission = this.$t('string.noPermission')
+          },
+          error: (xhr, error, code) => {
+            this.onAccessDenied(xhr)
+          }
+        },
+        columns: self.columns,
+        order: [
+          [2, 'desc']
+        ],
+        language: {
+          url: `/locale/${this.$i18n.locale}.json`
+        }
+      })
+    },
+    updateToLoandisk(id) {
+      const self = this
+      this.$swal({
+        title: 'Are you sure?',
+        text: 'You want to update client to Loandisk system.',
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, I am sure!'
+      }).then((result) => {
+        if (result.value) {
+          this.$isLoading(true)
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', {id: id})
+            .then((response) => {
+              if (response.data.code === 1) {
+                self.oTable.draw(true)
+                self.$swal(
+                  'Update to Loandisk',
+                  'Uploaded',
+                  'success'
+                )
+              } else {
+                if (response.data.message.length > 0) {
+                  let messages = response.data.message
+                  let html = '<ul>';
+                  messages.forEach((message) => {
+                    html += '<li>' + message + '</li>'
+                  })
+                  html += '</ul>'
+                  self.$toastr('warning', html, 'Loandisk Integration')
+                } else {
+                  self.$toastr('warning', response.data.message, 'Loandisk Integration')
+                }
+              }
+            }).finally(() => {
             this.$isLoading(false)
           })
-      },
-      dataTable() {
-        const self = this
-        return $('#borrow-table').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          scrollCollapse: true,
-          pageLength: process.env.VUE_APP_PAGE_LENGTH,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/borrows',
-            data: (d) => {
-              d.status = 'Approved'
-              d.labelShow = self.labelShow
-              d.labelEdit = self.labelEdit
-              d.labelAddLoan = self.labelAddLoan
-              d.labelDelete = self.labelDelete
-              d.noPermission = this.$t('string.noPermission')
-            },
-            error: (xhr, error, code) => {
-              this.onAccessDenied(xhr)
-            }
-          },
-          columns: self.columns,
-          order: [
-            [2, 'desc']
-          ],
-          language: {
-            url: `/locale/${this.$i18n.locale}.json`
-          }
-        })
-      },
-      updateToLoandisk(id) {
-        const self = this
-        this.$swal({
-          title: 'Are you sure?',
-          text: 'You want to update client to Loandisk system.',
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: 'Yes, I am sure!'
-        }).then((result) => {
-          if (result.value) {
-            this.$isLoading(true)
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', {id: id})
-              .then((response) => {
-                if (response.data.code === 1) {
-                  self.oTable.draw(true)
-                  self.$swal(
-                    'Update to Loandisk',
-                    'Uploaded',
-                    'success'
-                  )
-                } else {
-                  if (response.data.message.length > 0) {
-                    let messages = response.data.message
-                    let html = '<ul>';
-                    messages.forEach((message) => {
-                      html += '<li>' + message + '</li>'
-                    })
-                    html += '</ul>'
-                    self.$toastr('warning', html, 'Loandisk Integration')
-                  } else {
-                    self.$toastr('warning', response.data.message, 'Loandisk Integration')
-                  }
-                }
-              }).finally(() => {
-              this.$isLoading(false)
-            })
-          }
-        }).cache((error) => {
-          this.onResponseError(error)
-        })
-      },
-      setButtonAction() {
-        this.clearEventHandlers([
-          '.borrow-delete',
-          '.borrow-show',
-          '.borrow-edit',
-          '.borrow-new-loan',
-          '.borrow-update-to-loandisk',
-          '.borrow-sync-loans',
-          '.borrow-change-id'
-        ])
-        const self = this
-        $(document).on('click', '.borrow-change-id', function (e) {
-          self.$router.push({
-            name: 'change-borrower-id',
-            params: {
-              borrow_id: $(this).attr('data-borrow')
-            }
-          })
-        })
-        $(document).on('click', '.borrow-update-to-loandisk', function (e) {
-          self.updateToLoandisk($(this).attr('data-borrow'))
-        })
-        $(document).on('click', '.borrow-sync-loans', function (e) {
-          self.onSyncLoans($(this).attr('data-borrow'))
-        })
-        $(document).on('click', '.borrow-delete', function (e) {
-          e.preventDefault()
-          self.onClickDeleteRecord($(this).attr('data-borrow'))
-        })
-        $(document).on('click', '.borrow-show', function (e) {
-          e.preventDefault()
-          self.$router.push({
-            name: 'show-client',
-            params: {
-              borrow_id: $(this).attr('data-borrow')
-            }
-          })
-        })
-        $(document).on('click', '.borrow-edit', function (e) {
-          e.preventDefault()
-          self.$router.push({
-            name: 'edit-client',
-            params: {
-              borrow_id: $(this).attr('data-borrow')
-            }
-          })
-        })
-        $(document).on('click', '.borrow-new-loan', function (e) {
-          e.preventDefault()
-          let borrowerId = $(this).attr('data-borrow')
-          self.newLoan(borrowerId)
-        })
-      },
-      newLoan(borrowerId) {
-        const self = this
-        this.$swal({
-          title: 'Are you sure?',
-          text: 'You need to add new loan for this client?',
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: `Yes, I want it!`
-        }).then((result) => {
-          if (result.value) {
-            self.$router.push({
-              name: 'create-loan',
-              params: {
-                borrowerId: borrowerId
-              }
-            })
-          }
-        })
-      }
+        }
+      }).cache((error) => {
+        this.onResponseError(error)
+      })
     },
-    mounted() {
+    setButtonAction() {
+      this.clearEventHandlers([
+        '.borrow-delete',
+        '.borrow-show',
+        '.borrow-edit',
+        '.borrow-new-loan',
+        '.borrow-update-to-loandisk',
+        '.borrow-sync-loans',
+        '.borrow-change-id',
+        '.btn-comment',
+      ])
       const self = this
-      this.$nextTick(() => {
-        $(function () {
-          $.fn.DataTable.ext.pager.numbers_length = 4
-          self.oTable = self.dataTable()
+      $(document).on('click', '.borrow-change-id', function (e) {
+        self.$router.push({
+          name: 'change-borrower-id',
+          params: {
+            borrow_id: $(this).attr('data-borrow')
+          }
         })
       })
+      $(document).on('click', '.borrow-update-to-loandisk', function (e) {
+        self.updateToLoandisk($(this).attr('data-borrow'))
+      })
+      $(document).on('click', '.borrow-sync-loans', function (e) {
+        self.onSyncLoans($(this).attr('data-borrow'))
+      })
+      $(document).on('click', '.borrow-delete', function (e) {
+        e.preventDefault()
+        self.onClickDeleteRecord($(this).attr('data-borrow'))
+      })
+      $(document).on('click', '.borrow-show', function (e) {
+        e.preventDefault()
+        self.$router.push({
+          name: 'show-client',
+          params: {
+            borrow_id: $(this).attr('data-borrow')
+          }
+        })
+      })
+      $(document).on('click', '.borrow-edit', function (e) {
+        e.preventDefault()
+        self.$router.push({
+          name: 'edit-client',
+          params: {
+            borrow_id: $(this).attr('data-borrow')
+          }
+        })
+      })
+      $(document).on('click', '.borrow-new-loan', function (e) {
+        e.preventDefault()
+        let borrowerId = $(this).attr('data-borrow')
+        self.newLoan(borrowerId)
+      })
+      $(document).on('click', '.btn-comment', function () {
+        self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
+      })
+    },
+    newLoan(borrowerId) {
+      const self = this
+      this.$swal({
+        title: 'Are you sure?',
+        text: 'You need to add new loan for this client?',
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: `Yes, I want it!`
+      }).then((result) => {
+        if (result.value) {
+          self.$router.push({
+            name: 'create-loan',
+            params: {
+              borrowerId: borrowerId
+            }
+          })
+        }
+      })
     }
+  },
+  mounted() {
+    const self = this
+    this.$nextTick(() => {
+      $(function () {
+        $.fn.DataTable.ext.pager.numbers_length = 4
+        self.oTable = self.dataTable()
+      })
+    })
   }
+}
 </script>
 
 <style scoped>

@@ -38,6 +38,39 @@ export default {
         }
       },
       methods: {
+        onConfirm (options) {
+          const self = this
+          return new Promise((resolve, reject) => {
+            this.$swal.fire(Object.assign({
+              title: self.$t('label.swal.title'),
+              text: self.$t('label.swal.desc'),
+              type: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#3085d6',
+              cancelButtonColor: '#d33',
+              cancelButtonText: self.$t('label.swal.no'),
+              confirmButtonText: self.$t('label.swal.yes')
+            }, options)).then((result) => {
+              if (result.value) {
+                resolve({
+                  accept: true
+                })
+              } else {
+                // eslint-disable-next-line prefer-promise-reject-errors
+                reject({
+                  accept: false
+                })
+              }
+            })
+          })
+        },
+        onDeleted () {
+          this.$swal.fire(
+            this.$t('string.deleted'),
+            this.$t('string.yourDataHasBeenDeleted!'),
+            'success'
+          )
+        },
         clearEventHandlers(classNames) {
           if (classNames.length > 0) {
             classNames.map((className) => {

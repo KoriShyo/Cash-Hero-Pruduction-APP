@@ -1,4 +1,5 @@
 {
+    "": "hello",
     "button": {
         "add": "Add New",
         "back": "Back",
@@ -7,6 +8,7 @@
         "change": "Change",
         "changeBorrowerId": "Change borrower ID",
         "close": "Close",
+        "comment": "Comment",
         "newScore": "New score",
         "ok": "Ok",
         "processing": "Processing...",
@@ -14,6 +16,7 @@
         "resetPassword": "Reset password",
         "save": "Save",
         "signin": "Sign in",
+        "submit": "Submit",
         "update": "Update"
     },
     "buttons": {
@@ -257,6 +260,12 @@
         "status": "Status",
         "streetNumber": "Street number",
         "studyMajor": "Study major",
+        "swal": {
+            "desc": "You won't be able to revert this!",
+            "no": "No",
+            "title": "Are you sure?",
+            "yes": "Yes deleted it!"
+        },
         "to": "To",
         "toBeApplicant": "Move to Application List",
         "toggle": "Toggle",
@@ -452,6 +461,9 @@
     "personalLoanInterestRate": {
         "newInterestRate": "New interest rate"
     },
+    "placeholder": {
+        "comment": "Comment"
+    },
     "relative": {
         "brother": "Brother",
         "father": "Father",
@@ -487,7 +499,9 @@
     "string": {
         "active": "Active",
         "add": "Add",
+        "addComment": "Add comment",
         "addNewBackground": "Add new background",
+        "addNewComment": "Add New Comment",
         "addNewInterestRate": "Add new interest rate",
         "addNewMembership": "Add new membership",
         "administration": "Administration",
@@ -511,6 +525,8 @@
         "chooseMembership": "Choose membership",
         "choosePermissions": "Choose permissions",
         "chooseRoles": "Select Roles",
+        "comment": "Comment",
+        "commentList": "Comment List",
         "copyright": "All rights reserved",
         "createNewRole": "Create new role",
         "createNewUser": "Create new user",
@@ -529,6 +545,7 @@
         "edit": "Edit",
         "editBackground": "Edit background",
         "editBorrower": "Edit borrower",
+        "editComment": "Edit comment",
         "editInterestRate": "Edit interest rate",
         "editInvest": "Edit invest",
         "editLoan": "Edit Loan",
@@ -539,6 +556,7 @@
         "editReferral": "Edit referral",
         "editRole": "Edit role",
         "empty": "Empty",
+        "emptyComments": "Empty comments",
         "emptyList": "Empty List",
         "enterYourReason": "Enter your reason",
         "error": "Error",
@@ -549,7 +567,8 @@
         "invest": "Invest",
         "investList": "Invest List",
         "investListing": "Invest listing",
-        "isLoading": "Loading....",
+        "isLoading": "Loading...",
+        "last10Comment": "Last 10 comments",
         "listCriteria": "Criteria List",
         "listInterestRate": "List interest rate",
         "listMembership": "List membership",
@@ -581,6 +600,7 @@
         "reason": "Reason",
         "referral": "Referral",
         "referralList": "Referral List",
+        "refresh": "Refresh",
         "register": "Register",
         "rejected": "Rejected",
         "rejectedApplication": "Rejected application",
@@ -618,7 +638,9 @@
         "typeOfCollateral": "Type of collateral",
         "updateApplicantForm": "Update applicant form",
         "updateBorrowInformation": "Update borrower information",
+        "updateComment": "Update comment",
         "verifyRequiredFields": "Verify required fields",
+        "viewAllComments": "View All Comments",
         "welcomeTo": "Welcome to",
         "whyUsImage": "Why Us Image",
         "whyUsSectionImage": "Why Us Section Image",
@@ -633,7 +655,9 @@
         "youWantToRejectThisApplicant?": "You want to reject this applicant?",
         "youWillNotBeAbleToRevertThis": "You will not be able to revert this!",
         "youWillNotBeAbleToRevertThis!": "You will not be able to revert this!",
-        "youWillNotBeRevert": "You will not be able to revert"
+        "youWillNotBeRevert": "You will not be able to revert",
+        "yourDataHasBeenDelete!": "Your data has been deleted!",
+        "yourDataHasBeenDeleted!": "Your data has been deleted!"
     },
     "strings": {
         "register": "Register"

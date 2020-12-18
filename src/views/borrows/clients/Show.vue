@@ -161,21 +161,51 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-12">
+              <x-box :title="$t('string.commentList')" tool>
+                <template slot="box-tools">
+                  <button class="btn btn-default btn-sm mr-2"
+                          @click="onRefreshCommentList">
+                    <i class="fa fa-refresh"></i> {{ $t('string.refresh') }}
+                  </button>
+                  <button class="btn btn-primary btn-sm"
+                          data-toggle="modal"
+                          @click="onAddNewComment"
+                          data-target="#createCommentModal">
+                    {{ $t('string.addComment') }}
+                  </button>
+                </template>
+                <comment-list
+                  ref="commentList"
+                  :borrow-id="parseInt($route.params.borrow_id)"/>
+              </x-box>
+            </div>
           </div>
         </div>
       </div>
     </div>
     <loan-cancel-modal/>
+    <create-comment-modal
+      :borrow-id="parseInt($route.params.borrow_id)"/>
+    <edit-comment-modal/>
   </div>
 </template>
 
 <script>
 import {mapGetters} from 'vuex'
 import LoanCancelModal from "@/views/borrows/_components/LoanCancelModal"
+import CommentList from "@/views/comments/components/CommentList"
+import CreateCommentModal from "@/views/comments/components/CreateCommentModal"
+import EditCommentModal from "@/views/comments/components/EditCommentModal"
 
 export default {
   name: 'Show',
-  components: {LoanCancelModal},
+  components: {
+    EditCommentModal,
+    CreateCommentModal,
+    CommentList,
+    LoanCancelModal
+  },
   metaInfo() {
     return {
       title: this.$t('string.showBorrower'),
@@ -227,6 +257,13 @@ export default {
     }
   },
   methods: {
+    onRefreshCommentList() {
+      this.$store.commit('comment/setBorrowId', parseInt(this.$route.params.borrow_id))
+      this.$store.commit('comment/setRefreshCommentList')
+    },
+    onAddNewComment() {
+      this.$store.commit('comment/setBorrowId', parseInt(this.$route.params.borrow_id))
+    },
     dataTable() {
       const self = this
       return $('#client-table').DataTable({

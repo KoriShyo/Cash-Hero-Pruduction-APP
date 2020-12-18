@@ -80,6 +80,8 @@ if (token != null) {
 // register globally
 Vue.component('multiselect', Multiselect)
 
+Vue.prototype.$base_api = process.env.VUE_APP_API
+
 new Vue({
   router,
   store,
