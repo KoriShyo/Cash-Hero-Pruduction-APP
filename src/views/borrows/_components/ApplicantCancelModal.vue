@@ -93,6 +93,7 @@ export default {
           this.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', null)
           this.$store.commit('applicantCancel/SET_RELOAD_OTABLE', true)
           this.$refs.close.click()
+          this.$emit('refreshList')
         }
       }).catch((error) => {
         this.onResponseError(error)

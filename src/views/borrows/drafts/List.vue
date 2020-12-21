@@ -65,6 +65,7 @@
       }
     }"/>
     <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <applicant-cancel-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
@@ -72,10 +73,11 @@
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
 import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal";
 
 export default {
   name: 'List',
-  components: {AssignLoanOfficerModal, CommentModal},
+  components: {ApplicantCancelModal, AssignLoanOfficerModal, CommentModal},
   metaInfo() {
     return {
       title: this.$t('menu.draft'),
@@ -450,7 +452,8 @@ export default {
         '.borrow-delete',
         '.borrow-to-be-applicant',
         '.borrow-edit',
-        '.btn-assign-loan-officer'
+        '.btn-assign-loan-officer',
+        '.borrow-cancel',
       ])
 
       const self = this
@@ -487,6 +490,10 @@ export default {
       $(document).on('click', '.btn-assign-loan-officer', function () {
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // cancel
+      $(document).on('click', '.borrow-cancel', function () {
+        self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
       })
     }
   },
