@@ -13,6 +13,7 @@
               </button>
               <button class="btn btn-primary btn-sm"
                       data-toggle="modal"
+                      v-if="can(['create-comment'])"
                       @click="onAddNewComment"
                       data-target="#createCommentModal">
                 {{ $t('string.addComment') }}

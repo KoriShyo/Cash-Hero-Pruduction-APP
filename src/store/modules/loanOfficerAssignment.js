@@ -1,6 +1,8 @@
 const state = {
   loan_officer_assignment_id: null,
-  toggle_edit_modal: false
+  toggle_edit_modal: false,
+  toggle_assign_loan_officer_modal: false,
+  borrow_id: null
 }
 
 const getters = {}
@@ -11,6 +13,12 @@ const mutations = {
   },
   toggleEditModal(state) {
     state.toggle_edit_modal = !state.toggle_edit_modal
+  },
+  setBorrowId(state, borrow_id) {
+    state.borrow_id = borrow_id
+  },
+  toggleAssignLoanOfficerModal(state) {
+    state.toggle_assign_loan_officer_modal = !state.toggle_assign_loan_officer_modal
   }
 }
 

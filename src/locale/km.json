@@ -469,7 +469,8 @@
         "newInterestRate": "បង្កើតអត្រាការប្រាក់"
     },
     "placeholder": {
-        "comment": "មតិយោបល់"
+        "comment": "មតិយោបល់",
+        "selectLoanOfficer": "សូមជ្រើសរើសមន្រ្តីឥណទាន"
     },
     "product": {
         "pawn": "កម្ជីបញ្ជាំ",
@@ -526,7 +527,7 @@
         "approvalRate": "ភាគរយយល់ព្រម",
         "approvalRateDisplayBy:": "ភាគរយយល់ព្រមបង្ហាញតាម:",
         "areYouSure?": "តើលោកអ្នកប្រាកដទេ?",
-        "assignLoanOfficer": "ចាត់តាំងមន្រ្តីប្រាក់កម្ចី",
+        "assignLoanOfficer": "ចាត់តាំងមន្រ្តីឥណទាន",
         "backgroundListing": "បញ្ជីផ្ទៃខាងក្រោយ",
         "borrower": "Borrower",
         "calculated": "បានគណនារួចរាល់ហើយ",

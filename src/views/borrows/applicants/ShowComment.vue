@@ -12,6 +12,7 @@
                 <i class="fa fa-refresh"></i> {{ $t('string.refresh') }}
               </button>
               <button class="btn btn-primary btn-sm"
+                      v-if="can(['create-comment'])"
                       data-toggle="modal"
                       @click="onAddNewComment"
                       data-target="#createCommentModal">

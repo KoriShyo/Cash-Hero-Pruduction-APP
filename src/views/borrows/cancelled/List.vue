@@ -63,16 +63,18 @@
         borrow_id: borrow_id
       }
     }"/>
+    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal";
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
 
 export default {
   name: 'List',
-  components: {CommentModal},
+  components: {AssignLoanOfficerModal, CommentModal},
   metaInfo() {
     return {
       title: this.$t('menu.cancelled'),
@@ -106,6 +108,19 @@ export default {
           title: this.$t('table.cancelledAt'),
           titleKey: 'table.cancelledAt',
           width: "8%"
+        },
+        {
+          data: 'loan_officer.name',
+          name: 'loanOfficer.name',
+          title: this.$t('table.loan_officer'),
+          titleKey: 'table.loan_officer',
+          width: "8%",
+          render: (data, type, row) => {
+            if (data) {
+              return data
+            }
+            return 'NULL'
+          }
         },
         {
           data: 'national_id_number',
@@ -181,6 +196,8 @@ export default {
           url: process.env.VUE_APP_API + '/api/v1/borrows',
           data: (d) => {
             d.status = 'Cancelled'
+            d.commentLabel = this.$t('string.comment')
+            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -200,10 +217,17 @@ export default {
       this.clearEventHandlers([
         '.btn-comment',
       ])
+
+      // comment
       $(document).on('click', '.btn-comment', function (e) {
         e.preventDefault()
         self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // assign loan officer
+      $(document).on('click', '.btn-assign-loan-officer', function () {
+        self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
+        self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     }
   },

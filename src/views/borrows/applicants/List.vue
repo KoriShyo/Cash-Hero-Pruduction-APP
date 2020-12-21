@@ -55,6 +55,7 @@
                 <tr>
                   <th>{{ $t('table.actions') }}</th>
                   <th>{{ $t('table.createdAt') }}</th>
+                  <th>{{ $t('table.loan_officer') }}</th>
                   <th>{{ $t('table.borrowerId') }}</th>
                   <th>{{ $t('table.name') }}</th>
                   <th>{{ $t('table.score') }}</th>
@@ -109,6 +110,7 @@
         borrow_id
       }
     }"/>
+    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
@@ -118,10 +120,12 @@ import CommentModal from "@/views/comments/components/CommentModal"
 import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
 import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
 import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
 
 export default {
   name: 'List',
   components: {
+    AssignLoanOfficerModal,
     CommentModal,
     ApplicantCancelModal,
     ApprovedRepeatedClientModal,
@@ -157,6 +161,19 @@ export default {
           titleKey: 'table.createdAt',
           title: this.$t('table.createdAt'),
           width: '8%'
+        },
+        {
+          data: 'loan_officer.name',
+          name: 'loanOfficer.name',
+          title: this.$t('table.loan_officer'),
+          titleKey: 'table.loan_officer',
+          width: "8%",
+          render: (data, type, row) => {
+            if (data) {
+              return data
+            }
+            return 'NULL'
+          }
         },
         {
           data: 'borrower_id',
@@ -556,7 +573,8 @@ export default {
             d.labelRejected = self.labelRejected
             d.labelDelete = self.labelDelete
             d.noPermission = this.$t('string.noPermission')
-            d.commentLabel = self.$t('string.comment')
+            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
+            d.commentLabel = this.$t('string.comment')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -583,6 +601,7 @@ export default {
         '.btn-approved-repeated-client',
         '.borrow-cancel',
         '.btn-comment',
+        '.btn-assign-loan-officer',
       ])
 
       $(document).on('click', '.show-score-description', function (e) {
@@ -631,6 +650,11 @@ export default {
       $(document).on('click', '.btn-comment', function () {
         self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // assign loan officer
+      $(document).on('click', '.btn-assign-loan-officer', function () {
+        self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
+        self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     },
   },

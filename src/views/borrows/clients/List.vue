@@ -51,41 +51,8 @@
           </div>
           <div class="col-md-12">
             <div>
-              <table id="borrow-table" class="table table-hover table-striped table-bordered">
-                <thead>
-                <tr>
-                  <th>{{ $t('table.actions') }}</th>
-                  <th>{{ $t('table.createdAt') }}</th>
-                  <th>{{ $t('table.borrowerId') }}</th>
-                  <th>{{ $t('table.name') }}</th>
-                  <th>{{ $t('table.gender') }}</th>
-                  <th>{{ $t('table.phone') }}</th>
-                  <th>{{ $t('table.email') }}</th>
-                  <th>{{ $t('table.sourceData') }}</th>
-                  <th>{{ $t('table.amount') }}</th>
-                  <th>{{ $t('table.duration') }}</th>
-                  <th>{{ $t('table.purposeLoan') }}</th>
-                  <th>{{ $t('table.dateOfBirth') }}</th>
-                  <th>{{ $t('table.address') }}</th>
-                  <th>{{ $t('table.province') }}</th>
-                  <th>{{ $t('table.nationalIdNumber') }}</th>
-                  <th>{{ $t('table.relativeName') }}</th>
-                  <th>{{ $t('table.relativeContactPhone') }}</th>
-                  <th>{{ $t('table.occupation') }}</th>
-                  <th>{{ $t('table.companyName') }}</th>
-                  <th>{{ $t('table.companyContactPhone') }}</th>
-                  <th>{{ $t('table.grossMonthlyIncome') }}</th>
-                  <th>{{ $t('table.maritalStatus') }}</th>
-                  <th>{{ $t('table.borrowEducationId') }}</th>
-                  <th>{{ $t('table.loanType') }}</th>
-                  <th>{{ $t('table.companyType') }}</th>
-                  <th>{{ $t('table.schoolName') }}</th>
-                  <th>{{ $t('table.sourceOfInformation') }}</th>
-                  <th>{{ $t('table.bankName') }}</th>
-                  <th>{{ $t('table.bankAccountNumber') }}</th>
-                  <th>{{ $t('table.facebookLink') }}</th>
-                </tr>
-                </thead>
+              <table id="borrow-table"
+                     class="table table-hover table-striped table-bordered">
                 <tbody>
                 </tbody>
               </table>
@@ -100,15 +67,18 @@
         borrow_id
       }
     }"/>
+    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+
 export default {
   name: 'List',
-  components: {CommentModal},
+  components: {AssignLoanOfficerModal, CommentModal},
   metaInfo() {
     return {
       title: this.$t('menu.borrower'),
@@ -137,6 +107,19 @@ export default {
           title: this.$t('table.approvedAt'),
           titleKey: 'table.approvedAt',
           width: "8%"
+        },
+        {
+          data: 'loan_officer.name',
+          name: 'loanOfficer.name',
+          title: this.$t('table.loan_officer'),
+          titleKey: 'table.loan_officer',
+          width: "8%",
+          render: (data, type, row) => {
+            if (data) {
+              return data
+            }
+            return 'NULL'
+          }
         },
         {
           data: 'borrower_id',
@@ -425,6 +408,8 @@ export default {
             d.labelAddLoan = self.labelAddLoan
             d.labelDelete = self.labelDelete
             d.noPermission = this.$t('string.noPermission')
+            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
+            d.commentLabel = this.$t('string.comment')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -492,6 +477,7 @@ export default {
         '.borrow-sync-loans',
         '.borrow-change-id',
         '.btn-comment',
+        '.btn-assign-loan-officer'
       ])
       const self = this
       $(document).on('click', '.borrow-change-id', function (e) {
@@ -535,9 +521,16 @@ export default {
         let borrowerId = $(this).attr('data-borrow')
         self.newLoan(borrowerId)
       })
+
+      // comment
       $(document).on('click', '.btn-comment', function () {
         self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // assign loan officer
+      $(document).on('click', '.btn-assign-loan-officer', function () {
+        self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
+        self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     },
     newLoan(borrowerId) {

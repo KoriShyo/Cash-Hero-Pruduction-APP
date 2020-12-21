@@ -470,7 +470,8 @@
         "newInterestRate": "New interest rate"
     },
     "placeholder": {
-        "comment": "Comment"
+        "comment": "Comment",
+        "selectLoanOfficer": "Please select loan officer"
     },
     "product": {
         "pawn": "Pawn",

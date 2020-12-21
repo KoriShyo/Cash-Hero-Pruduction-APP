@@ -63,16 +63,18 @@
         borrow_id
       }
     }"/>
+    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
 
 export default {
   name: 'List',
-  components: {CommentModal},
+  components: {AssignLoanOfficerModal, CommentModal},
   metaInfo() {
     return {
       title: this.$t('menu.trash'),
@@ -106,6 +108,19 @@ export default {
           titleKey: 'table.deletedAt',
           title: this.$t('table.deletedAt'),
           width: '8%'
+        },
+        {
+          data: 'loan_officer.name',
+          name: 'loanOfficer.name',
+          title: this.$t('table.loan_officer'),
+          titleKey: 'table.loan_officer',
+          width: "8%",
+          render: (data, type, row) => {
+            if (data) {
+              return data
+            }
+            return 'NULL'
+          }
         },
         {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
         {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
@@ -347,6 +362,8 @@ export default {
             d.labelRejected = self.labelRejected
             d.labelDelete = self.labelDelete
             d.noPermission = this.$t('string.noPermission')
+            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
+            d.commentLabel = this.$t('string.comment')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -366,10 +383,16 @@ export default {
         '.btn-comment',
       ])
       const self = this
+      // comment
       $(document).on('click', '.btn-comment', function (e) {
         e.preventDefault()
         self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // assign loan officer
+      $(document).on('click', '.btn-assign-loan-officer', function () {
+        self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
+        self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     }
   },
