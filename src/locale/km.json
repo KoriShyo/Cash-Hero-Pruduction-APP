@@ -378,6 +378,8 @@
     "menu": {
         "applicant": "បញ្ជីឈ្មោះអ្នកស្នើសុំខ្ចី",
         "approvedRate": "ភាគរយយល់ព្រម",
+        "assignLoanOfficer": "ចាត់តាំងមន្រ្តីប្រាក់កម្ចី",
+        "assignLoanOfficerList": "ចាត់តាំងមន្រ្តីប្រាក់កម្ចី",
         "background": "បញ្ជីផ្ទៃខាងក្រោយ",
         "borrower": "បញ្ជីឈ្មោះអ្នកបានខ្ចី",
         "cancelled": "បញ្ជីឈ្មោះអ្នកខ្ជីសុំបោះបង់",
@@ -469,6 +471,12 @@
     "placeholder": {
         "comment": "មតិយោបល់"
     },
+    "product": {
+        "pawn": "កម្ជីបញ្ជាំ",
+        "payday": "កម្ជីប្រចាំថ្ងៃ",
+        "personal": "កម្ជីប្រចាំខែ",
+        "purchasing": "កម្ជីទិញទំនិញ"
+    },
     "relative": {
         "brother": "បងប្អូនប្រុស",
         "father": "ឪពុក",
@@ -518,6 +526,7 @@
         "approvalRate": "ភាគរយយល់ព្រម",
         "approvalRateDisplayBy:": "ភាគរយយល់ព្រមបង្ហាញតាម:",
         "areYouSure?": "តើលោកអ្នកប្រាកដទេ?",
+        "assignLoanOfficer": "ចាត់តាំងមន្រ្តីប្រាក់កម្ចី",
         "backgroundListing": "បញ្ជីផ្ទៃខាងក្រោយ",
         "borrower": "Borrower",
         "calculated": "បានគណនារួចរាល់ហើយ",
@@ -581,6 +590,7 @@
         "listReferral": "List referral",
         "loan": "Loan",
         "loanCancelled": "ប្រាក់កម្ចីត្រូវបានបោះបង់",
+        "loanOfficer": "មន្ត្រីឥណទាន",
         "loanType": "ព័ត៌មានអំពីប្រភេទកម្ជី",
         "loandiskIntegration": "មានបញ្ហាជាមួយ​ Loandisk",
         "login": "បន្តដើម្បីចូលប្រើប្រាស់ប្រព័ន្ធ",
@@ -602,6 +612,7 @@
         "personal": "ខែ",
         "personalLoanInterestRate": "អត្រាការប្រាក់កម្ចីផ្ទាល់ខ្លួន",
         "pleaseFillAllFieldsAreRequired": "សូមបំពេញប្រអប់ទិន្នន័យទាំងអស់ត្រូវបានទាមទារ",
+        "product": "ផលិតផល",
         "profile": "Profile",
         "reason": "មូលហេតុ",
         "referral": "ការបញ្ជូន",
@@ -678,6 +689,7 @@
         "amount": "ចំនួនប្រាក់ខ្ចី",
         "amountApproved": "ចំនួនទឹកប្រាក់ដែលបានអនុម័ត",
         "approvedAt": "អនុញ្ញាតថ្ងៃ",
+        "assigned_by": "ចាត់តាំងដោយ",
         "bankAccountNumber": "លេខគណនីធនាគារ",
         "bankName": "ឈ្មោះធនាគារ",
         "borrowEducationId": "កម្រិតវប្បធម៌",
@@ -723,6 +735,7 @@
         "loanNumber": "ចំនួនប្រាក់កម្ចី",
         "loanType": "បំណងនៃកម្ចី",
         "loanTypeId": "ប្រភេទកម្ចី",
+        "loan_officer": "មន្ត្រីឥណទាន",
         "maritalStatus": "ស្ថានភាពគ្រួសារ",
         "moneySent": "ប្រាក់ត្រូវបានផ្ញើ",
         "monthYearPayback": "សងរំលោះប្រចាំខែ",
@@ -735,6 +748,7 @@
         "percentage": "ភាគរយ",
         "phone": "លេខទូរស័ព្ទ",
         "principal": "មូលដ្ឋានគ្រឹះ",
+        "product": "ផលិតផល",
         "provideCollateral": "ផ្តល់វត្ថុបញ្ចាំ",
         "province": "ខេត្ត/ក្រុង",
         "purposeLoan": "កម្ចីប្រាក់ក្នុងគោលបំណងដើម្បី",

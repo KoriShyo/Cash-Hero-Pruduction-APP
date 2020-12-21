@@ -13,6 +13,7 @@ import {backgroundRouters} from "./background"
 import {administrationRouters} from "./administration"
 import {pawnInterestRateRouters} from "./pawInterestRate"
 import {purchasingInterestRateRouters} from "./purchasingInterestRate"
+import {assignLoanOfficerRouters} from "@/routers/assignLoanOfficer"
 
 export const pagesRouter = {
   path: '/admin',
@@ -34,5 +35,6 @@ export const pagesRouter = {
     administrationRouters,
     pawnInterestRateRouters,
     purchasingInterestRateRouters,
+    assignLoanOfficerRouters,
   ]
 }

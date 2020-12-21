@@ -154,6 +154,13 @@
             </router-link>
           </li>
         </template>
+        <template v-if="can(['list-assign-loan-officer'])">
+          <li :class="$route.path.includes('assign-loan-officer') ? 'active' : ''">
+            <router-link to="/admin/assign-loan-officer">
+              <i class="fa fa-user-secret" aria-hidden="true"></i> <span>{{ $t('menu.assignLoanOfficer') }}</span>
+            </router-link>
+          </li>
+        </template>
         <li class="header" v-if="showAdministrationHeader">{{ $t('string.administration') }}</li>
         <template v-if="can(['list-user'])">
           <li :class="$route.path.includes('user') ? 'active' : ''">

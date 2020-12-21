@@ -379,6 +379,8 @@
     "menu": {
         "applicant": "Applicant",
         "approvedRate": "Approval rate",
+        "assignLoanOfficer": "Assign loan officer",
+        "assignLoanOfficerList": "Assign loan officer list",
         "background": "Background",
         "borrower": "Client",
         "cancelled": "Cancelled",
@@ -470,6 +472,12 @@
     "placeholder": {
         "comment": "Comment"
     },
+    "product": {
+        "pawn": "Pawn",
+        "payday": "Payday",
+        "personal": "Personal",
+        "purchasing": "Purchasing"
+    },
     "relative": {
         "brother": "Brother",
         "father": "Father",
@@ -519,6 +527,7 @@
         "approvalRate": "Approval rate",
         "approvalRateDisplayBy:": "Approval rate display by:",
         "areYouSure?": "Are you sure?",
+        "assignLoanOfficer": "Assign loan officer",
         "backgroundListing": "Background List",
         "borrower": "Borrower",
         "calculated": "Calculated",
@@ -582,6 +591,7 @@
         "listReferral": "List referral",
         "loan": "Loan",
         "loanCancelled": "Loan canceled",
+        "loanOfficer": "Loan Officer",
         "loanType": "Loan Type",
         "loandiskIntegration": "Loandisk integration",
         "login": "Log in to continue to:",
@@ -603,6 +613,7 @@
         "personal": "months",
         "personalLoanInterestRate": "Personal loan interest rate",
         "pleaseFillAllFieldsAreRequired": "Please fill all fields are required",
+        "product": "Product",
         "profile": "Profile",
         "reason": "Reason",
         "referral": "Referral",
@@ -679,6 +690,7 @@
         "amount": "Amount Requested",
         "amountApproved": "Amount Approved",
         "approvedAt": "Approved at",
+        "assigned_by": "Assigned by",
         "bankAccountNumber": "Bank account number",
         "bankName": "Bank name",
         "borrowEducationId": "Education Level",
@@ -724,6 +736,7 @@
         "loanNumber": "Loan number",
         "loanType": "Loan type",
         "loanTypeId": "Reason for Loan",
+        "loan_officer": "Loan Officer",
         "maritalStatus": "Marital Status",
         "moneySent": "Money sent",
         "monthYearPayback": "Month year payback",
@@ -736,6 +749,7 @@
         "percentage": "Percentage",
         "phone": "Phone",
         "principal": "Principal",
+        "product": "Product",
         "provideCollateral": "Provide collateral",
         "province": "Province",
         "purposeLoan": "Purpose loan",
