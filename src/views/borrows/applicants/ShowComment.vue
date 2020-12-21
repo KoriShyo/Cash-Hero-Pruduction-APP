@@ -38,7 +38,7 @@ export default {
   name: "Show",
   metaInfo() {
     return {
-      title: this.$t('menu.showCancelled'),
+      title: this.$t('menu.showApplicant'),
       titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
     }
   },

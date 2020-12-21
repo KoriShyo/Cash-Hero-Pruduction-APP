@@ -48,9 +48,11 @@
               </div>
               <div class="form-group">
                 <button
+                  :disabled="isSaveWaiting"
                   @click="onSave"
                   type="button"
-                  class="btn btn-primary btn-sm margin-right-5">{{ $t('string.addComment') }}
+                  class="btn btn-primary btn-sm margin-right-5">
+                  <i class="fa fa-spinner fa-spin" v-if="isSaveWaiting"></i> {{ $t('string.addComment') }}
                 </button>
               </div>
             </div>
@@ -79,7 +81,8 @@ export default {
       comments: [],
       validations: {},
       comment: '',
-      isLoading: false
+      isLoading: false,
+      isSaveWaiting: false
     }
   },
   computed: {
@@ -111,7 +114,7 @@ export default {
     },
     onSave() {
       this.validations = {}
-      this.$isLoading(true)
+      this.isSaveWaiting = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/create', {
         borrow_id: this.borrow_id,
         comment: this.comment
@@ -129,7 +132,7 @@ export default {
           this.onResponseError(error)
         }
       }).finally(() => {
-        this.$isLoading(false)
+        this.isSaveWaiting = false
       })
     },
     getCommentList() {

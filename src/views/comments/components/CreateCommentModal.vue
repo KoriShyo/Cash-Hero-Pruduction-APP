@@ -47,7 +47,9 @@
             <button
               @click="onSave"
               type="button"
-              class="btn btn-primary btn-sm margin-right-5">{{ $t('button.submit') }}
+              :disabled="isSaveWaiting"
+              class="btn btn-primary btn-sm margin-right-5">
+              <i class="fa fa-spinner fa-spin" v-if="isSaveWaiting"></i> {{ $t('button.submit') }}
             </button>
           </div>
         </div>
@@ -68,7 +70,8 @@ export default {
   data() {
     return {
       validations: {},
-      comment: ''
+      comment: '',
+      isSaveWaiting: false
     }
   },
   methods: {
@@ -93,7 +96,7 @@ export default {
         })
       }
       this.validations = {}
-      this.$isLoading(true)
+      this.isSaveWaiting = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/create', params)
         .then(({data}) => {
           if (data.data) {
@@ -111,7 +114,7 @@ export default {
           }
         })
         .finally(() => {
-          this.$isLoading(false)
+          this.isSaveWaiting = false
         })
     }
   }

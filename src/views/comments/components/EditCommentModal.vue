@@ -78,7 +78,8 @@ export default {
       validations: {},
       comment: '',
       isLoading: false,
-      files: []
+      files: [],
+      isSaveWaiting: false
     }
   },
   computed: {
@@ -137,7 +138,7 @@ export default {
       }
 
       this.validations = {}
-      this.$isLoading(true)
+      this.isSaveWaiting = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/update', params)
         .then(({data}) => {
           if (data.data) {
@@ -155,7 +156,7 @@ export default {
           }
         })
         .finally(() => {
-          this.$isLoading(false)
+          this.isSaveWaiting = false
         })
     },
     getComment() {
