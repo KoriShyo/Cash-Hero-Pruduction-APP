@@ -36,7 +36,7 @@
                        id="files"
                        multiple
                        ref="files"
-                       accept="image/png,image/jpeg,image/png,.doc,.docx,.pdf"/>
+                       accept="image/png,image/jpeg,image/jpg,.doc,.docx,.pdf"/>
                 <template v-if="validations['files']">
                   <span class="help-block">{{ validations['files'][0] }}</span>
                 </template>
