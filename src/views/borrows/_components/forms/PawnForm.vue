@@ -25,7 +25,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('amount')}">
                 <label class="required">{{ $t('fields.amount') }}</label>
                 <input type="number"
-                       :disabled="disabled ? true : loan.status!=='Pending'"
+                       :disabled="disabledInputLoanSection"
                        v-model="loan.amount"
                        :placeholder="$t('fields.amount')"
                        class="form-control"/>
@@ -38,7 +38,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('duration')}">
                 <label class="required">{{ $t('fields.duration') }}</label>
                 <input type="number"
-                       :disabled="disabled ? true : loan.status!=='Pending'"
+                       :disabled="disabledInputLoanSection"
                        v-model="loan.duration"
                        :placeholder="$t('fields.duration')"
                        class="form-control"/>
@@ -76,7 +76,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('loan_type')}">
                 <label class="required">{{ $t('fields.loanPurpose') }}</label>
                 <select class="form-control"
-                        :disabled="disabled ? true : loan.status!=='Pending'"
+                        :disabled="disabledInputLoanSection"
                         v-model="loan.purpose_loan">
                   <optgroup v-if="loanTypes !== null"
                             :label="loanType.name"
@@ -889,6 +889,16 @@ export default {
       districts: state => state.location.districts,
       communes: state => state.location.communes,
     }),
+    disabledInputLoanSection () {
+      if (this.disabled) {
+        return true
+      }
+      else {
+        if (this.loan) {
+          return !(this.loan.status === 'Pending' || this.loan.status === 'Cancelled');
+        }
+      }
+    }
   },
   watch: {
     '$i18n.locale'() {
@@ -1174,12 +1184,10 @@ export default {
     }
   },
   mounted() {
-    const self = this
-    $(function () {
-      if (self.$route.name === "BorrowerShow") {
-        self.disabled = true
-      }
-    })
+    if (this.$route.name === "show-applicant") {
+      this.disabled = true
+    }
+
     this.$nextTick(() => {
       this.getBorrow()
       this.getLoanTypes()

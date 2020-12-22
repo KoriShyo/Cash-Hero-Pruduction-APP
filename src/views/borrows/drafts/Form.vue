@@ -37,25 +37,25 @@ export default {
     return {
       borrow: null,
     }
+  },
+  methods: {
+    getBorrow() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
+        id: this.$route.params.borrow_id
+      }).then((response) => {
+        if (response.data && response.data.data) {
+          this.borrow = response.data.data
+        }
+      }).finally(() => {
+        this.$isLoading(false)
+      })
     },
-    methods: {
-      getBorrow() {
-        this.$isLoading(true)
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
-          id: this.$route.params.borrow_id
-        }).then((response) => {
-          if (response.data && response.data.data) {
-            this.borrow = response.data.data
-          }
-        }).finally(() => {
-          this.$isLoading(false)
-        })
-      },
-    },
-    mounted() {
-      this.getBorrow()
-    }
+  },
+  mounted() {
+    this.getBorrow()
   }
+}
 </script>
 
 <style scoped>

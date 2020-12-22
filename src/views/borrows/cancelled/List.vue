@@ -198,6 +198,8 @@ export default {
             d.status = 'Cancelled'
             d.commentLabel = this.$t('string.comment')
             d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
+            d.labelEdit = self.labelEdit
+            d.labelToBeApplicant = self.labelToBeApplicant
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -216,6 +218,9 @@ export default {
       const self = this
       this.clearEventHandlers([
         '.btn-comment',
+        '.btn-assign-loan-officer',
+        '.borrow-to-be-applicant',
+        '.borrow-edit'
       ])
 
       // comment
@@ -229,7 +234,55 @@ export default {
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
-    }
+      // move to applicant list
+      $(document).on('click', '.borrow-to-be-applicant', function () {
+        self.revertToApplicant($(this).attr('data-borrow'))
+      })
+      // edit
+      $(document).on('click', '.borrow-edit', function () {
+        self.$router.push({
+          name: 'edit-cancelled',
+          params: {
+            borrow_id: $(this).attr('data-borrow')
+          }
+        })
+      })
+    },
+    revertToApplicant(recordId) {
+      const self = this
+      this.$swal({
+        title: self.$t("string.moveAsApplication"),
+        text: self.$t('string.youWantToMoveTheClient?'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: self.$t('string.yesIWantIt'),
+        cancelButtonText: self.$t('button.cancel'),
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
+            .then((response) => {
+              if (response.data.code === 1) {
+                this.oTable.draw(true)
+                this.$swal(
+                  self.$t('string.moved'),
+                  self.$t('string.theRequestHaveBeenProceeded'),
+                  'success'
+                )
+              }
+              if (response.data.code === 0) {
+                if (response.data.code === 0) {
+                  this.$toastr('error', response.data.message, self.$t('string.moveApplicant'))
+                }
+              }
+            })
+            .catch((error) => {
+              this.onResponseError(error)
+            })
+        }
+      })
+    },
   },
   mounted() {
     this.oTable = this.dataTable()

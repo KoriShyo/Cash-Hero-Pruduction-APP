@@ -8,7 +8,7 @@ export const assignLoanOfficerRouters = {
   children: [
     {
       path: '',
-      name: 'InterestRate',
+      name: 'assign-loan-officer-list',
       component: List
     }
   ]

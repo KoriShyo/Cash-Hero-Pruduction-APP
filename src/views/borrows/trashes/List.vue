@@ -381,6 +381,7 @@ export default {
     enabledAction() {
       this.clearEventHandlers([
         '.btn-comment',
+        '.btn-assign-loan-officer',
       ])
       const self = this
       // comment

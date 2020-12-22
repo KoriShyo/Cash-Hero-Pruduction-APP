@@ -41,11 +41,13 @@ export default {
     async getBorrow() {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
-        id: this.$route.params.id
+        id: this.$route.params.borrow_id
       }).then((response) => {
         if (response.data && response.data.data) {
           this.borrow = response.data.data
         }
+      }).catch((error) => {
+        this.onResponseError(error)
       }).finally(() => {
         this.$isLoading(false)
       })
