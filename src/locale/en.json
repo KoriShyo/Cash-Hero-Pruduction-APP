@@ -695,6 +695,7 @@
         "age": "Age",
         "amount": "Amount Requested",
         "amountApproved": "Amount Approved",
+        "amount_applies": "Amount Applies",
         "approvedAt": "Approved at",
         "assigned_by": "Assigned by",
         "bankAccountNumber": "Bank account number",

@@ -61,6 +61,7 @@
                   <th>{{ $t('table.score') }}</th>
                   <th>{{ $t('table.nationalIdNumber') }}</th>
                   <th>{{ $t('table.phone') }}</th>
+                  <th>{{ $t('table.amount_applies') }}</th>
                   <th>{{ $t('table.email') }}</th>
                   <th>{{ $t('table.amount') }}</th>
                   <th>{{ $t('table.duration') }}</th>
@@ -185,6 +186,7 @@ export default {
         {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
         {data: 'score', name: 'score', titleKey: 'table.score', title: this.$t('table.score'), width: '8%'},
         {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
+        {data: 'amount_applies', name: 'amount_applies', titleKey: 'table.amount_applies', title: this.$t('table.amount_applies'), width: '8%'},
         {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
         {
           data: 'amount',

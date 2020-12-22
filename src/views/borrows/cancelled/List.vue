@@ -141,6 +141,7 @@ export default {
         },
         {data: 'type', name: 'type', title: this.$t('table.type'), titleKey: 'table.type', width: "8%"},
         {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
+        {data: 'amount_applies', name: 'amount_applies', title: this.$t('table.amount_applies'), titleKey: 'table.amount_applies', width: "8%"},
       ]
     }
   },
