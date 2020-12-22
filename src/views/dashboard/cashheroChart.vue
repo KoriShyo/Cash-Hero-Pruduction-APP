@@ -22,6 +22,13 @@
           </template>
         </div>
         <div class="col-md-6">
+          <template v-if="can(['view-draft-chart'])">
+            <cash-hero-draft-chart :first-label="$t('label.$Requested')"
+                                   :second-label="$t('label.applicant')"
+                                   :title="$t('label.draft')"/>
+          </template>
+        </div>
+        <div class="col-md-6">
           <template v-if="can(['view-new-client-chart'])">
             <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
                                         :second-label="$t('label.newClient')"
@@ -54,15 +61,15 @@
             <cash-hero-approval-rate-chart/>
           </template>
         </div>
-        <div class="col-md-12">
-          <applicant-loan-cancel-box-chart/>
-        </div>
-        <div class="col-md-12">
+        <div class="col-md-6">
           <template v-if="can(['view-invest-chart'])">
             <cash-hero-invest-chart :first-label="$t('label.$Invested')"
                                     :second-label="$t('label.invest')"
                                     :title="$t('label.invest')"/>
           </template>
+        </div>
+        <div class="col-md-12">
+          <applicant-loan-cancel-box-chart/>
         </div>
       </div>
     </div>
@@ -70,75 +77,77 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
-    import CashHeroBlockRate from "./cashHeroBlockRate"
-    import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction"
-    import CashHeroChartItem from "./cashHeroChartItem"
-    import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate"
-    import CashHeroApplicantChart from "./charts/CashHeroApplicantChart"
-    import CashHeroClientChart from "./charts/CashHeroClientChart"
-    import CashHeroRejectedChart from "./charts/CashHeroRejectedChart"
-    import CashHeroInvestChart from "./charts/CashHeroInvestChart"
-    import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart"
-    import CashHeroLoanChart from "./charts/CashHeroLoanChart"
-    import CashHeroNewClientChart from "./charts/CashHeroNewClientChart"
-    import CashHeroOldClientChart from "./charts/CashHeroOldClientChart"
-    import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/ApplicantLoanCancelBoxChart"
+import {mapState} from 'vuex'
+import CashHeroBlockRate from "./cashHeroBlockRate"
+import CashHeroBoxToolsAction from "../../components/CashHeroBoxToolsAction"
+import CashHeroChartItem from "./cashHeroChartItem"
+import CashHeroChartItemApprovalRate from "./cashHeroChartItemApprovalRate"
+import CashHeroApplicantChart from "./charts/CashHeroApplicantChart"
+import CashHeroClientChart from "./charts/CashHeroClientChart"
+import CashHeroRejectedChart from "./charts/CashHeroRejectedChart"
+import CashHeroInvestChart from "./charts/CashHeroInvestChart"
+import CashHeroApprovalRateChart from "./charts/CashHeroApprovalRateChart"
+import CashHeroLoanChart from "./charts/CashHeroLoanChart"
+import CashHeroNewClientChart from "./charts/CashHeroNewClientChart"
+import CashHeroOldClientChart from "./charts/CashHeroOldClientChart"
+import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/ApplicantLoanCancelBoxChart"
+import CashHeroDraftChart from "@/views/dashboard/charts/CashHeroDraftChart"
 
-    export default {
-        name: "CashHeroChart",
-        components: {
-          ApplicantLoanCancelBoxChart,
-            CashHeroOldClientChart,
-            CashHeroNewClientChart,
-            CashHeroLoanChart,
-            CashHeroApprovalRateChart,
-            CashHeroInvestChart,
-            CashHeroRejectedChart,
-            CashHeroClientChart,
-            CashHeroApplicantChart,
-            CashHeroChartItemApprovalRate,
-            CashHeroChartItem,
-            CashHeroBoxToolsAction,
-            CashHeroBlockRate
-        },
-        computed: {
-            ...mapState({
-                filters: state => state.dashboard.filters,
-                selectedFilter: state => state.dashboard.buttonGroupActive
-            })
-        },
-        watch: {
-            "$i18n.locale": function () {
-                this.$store.commit('dashboard/setFilters', [
-                    {label: this.$t('filter.day'), value: 'day', active: true},
-                    {label: this.$t('filter.week'), value: 'week', active: false},
-                    {label: this.$t('filter.month'), value: 'month', active: false},
-                    {label: this.$t('filter.year'), value: 'year', active: false},
-                    {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
-                ])
-            }
-        },
-        methods: {
-            onFilterData(filter) {
-                this.$store.commit('dashboard/changeButtonGroupActive', filter)
-            }
-        },
-        mounted() {
-            this.$store.dispatch('dashboard/setButtonGroupActive', {
-                label: this.$t('filter.day'),
-                value: 'day',
-                active: true
-            })
-            this.$store.commit('dashboard/setFilters', [
-                {label: this.$t('filter.day'), value: 'day', active: true},
-                {label: this.$t('filter.week'), value: 'week', active: false},
-                {label: this.$t('filter.month'), value: 'month', active: false},
-                {label: this.$t('filter.year'), value: 'year', active: false},
-                {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
-            ])
-        }
+export default {
+  name: "CashHeroChart",
+  components: {
+    CashHeroDraftChart,
+    ApplicantLoanCancelBoxChart,
+    CashHeroOldClientChart,
+    CashHeroNewClientChart,
+    CashHeroLoanChart,
+    CashHeroApprovalRateChart,
+    CashHeroInvestChart,
+    CashHeroRejectedChart,
+    CashHeroClientChart,
+    CashHeroApplicantChart,
+    CashHeroChartItemApprovalRate,
+    CashHeroChartItem,
+    CashHeroBoxToolsAction,
+    CashHeroBlockRate
+  },
+  computed: {
+    ...mapState({
+      filters: state => state.dashboard.filters,
+      selectedFilter: state => state.dashboard.buttonGroupActive
+    })
+  },
+  watch: {
+    "$i18n.locale": function () {
+      this.$store.commit('dashboard/setFilters', [
+        {label: this.$t('filter.day'), value: 'day', active: true},
+        {label: this.$t('filter.week'), value: 'week', active: false},
+        {label: this.$t('filter.month'), value: 'month', active: false},
+        {label: this.$t('filter.year'), value: 'year', active: false},
+        {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
+      ])
     }
+  },
+  methods: {
+    onFilterData(filter) {
+      this.$store.commit('dashboard/changeButtonGroupActive', filter)
+    }
+  },
+  mounted() {
+    this.$store.dispatch('dashboard/setButtonGroupActive', {
+      label: this.$t('filter.day'),
+      value: 'day',
+      active: true
+    })
+    this.$store.commit('dashboard/setFilters', [
+      {label: this.$t('filter.day'), value: 'day', active: true},
+      {label: this.$t('filter.week'), value: 'week', active: false},
+      {label: this.$t('filter.month'), value: 'month', active: false},
+      {label: this.$t('filter.year'), value: 'year', active: false},
+      {label: this.$t('filter.lifetime'), value: 'life_time', active: false},
+    ])
+  }
+}
 </script>
 
 <style scoped></style>
