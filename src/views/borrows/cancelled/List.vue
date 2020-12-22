@@ -64,6 +64,7 @@
       }
     }"/>
     <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <reason-cancelled-list-modal/>
   </div>
 </template>
 
@@ -71,10 +72,11 @@
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal";
 import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+import ReasonCancelledListModal from "@/views/borrows/_components/ReasonCancelledListModal";
 
 export default {
   name: 'List',
-  components: {AssignLoanOfficerModal, CommentModal},
+  components: {ReasonCancelledListModal, AssignLoanOfficerModal, CommentModal},
   metaInfo() {
     return {
       title: this.$t('menu.cancelled'),
@@ -200,6 +202,7 @@ export default {
             d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
             d.labelEdit = self.labelEdit
             d.labelToBeApplicant = self.labelToBeApplicant
+            d.reasonCancellation = this.$t('string.reasonCancel')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -220,7 +223,8 @@ export default {
         '.btn-comment',
         '.btn-assign-loan-officer',
         '.borrow-to-be-applicant',
-        '.borrow-edit'
+        '.borrow-edit',
+        '.btn-reason-list',
       ])
 
       // comment
@@ -246,6 +250,11 @@ export default {
             borrow_id: $(this).attr('data-borrow')
           }
         })
+      })
+      // open cancel history list modal
+      $(document).on('click', '.btn-reason-list', function () {
+        self.$store.commit('applicantCancel/toggleReasonCancelListModal')
+        self.$store.commit('applicantCancel/setApplicableId', $(this).attr('data-borrow'))
       })
     },
     revertToApplicant(recordId) {

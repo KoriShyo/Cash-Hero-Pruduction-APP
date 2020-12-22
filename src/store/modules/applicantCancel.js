@@ -3,6 +3,10 @@ const state = {
   reloadLoanTable: false,
   applicantSelected: null,
   reloadOTable: false,
+
+  // reason cancel list
+  toggle_reason_cancel_list_modal: false,
+  applicable_id: null
 }
 
 const getters = {
@@ -34,6 +38,12 @@ const mutations = {
   },
   SET_RELOAD_LOAN_TABLE(state, value) {
     state.reloadLoanTable = value
+  },
+  toggleReasonCancelListModal(state) {
+    state.toggle_reason_cancel_list_modal = !state.toggle_reason_cancel_list_modal
+  },
+  setApplicableId(state, id) {
+    state.applicable_id = id
   }
 }
 
