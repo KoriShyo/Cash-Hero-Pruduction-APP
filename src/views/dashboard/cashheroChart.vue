@@ -6,7 +6,7 @@
           <div class="filter-options">
             <div>
               <date-picker
-                v-model="daterange"
+                v-model="date"
                 :placeholder="$t('placeholder.chooseDateRage')"
                 format="DD/MM/YYYY"
                 range
@@ -127,7 +127,7 @@ export default {
   },
   data () {
     return {
-      daterange: null
+      date: null
     }
   },
   computed: {
@@ -159,7 +159,7 @@ export default {
       this.$store.commit('dashboard/changeButtonGroupActive', filter)
     },
     fetchReport () {
-      this.$store.commit('dashboard/setDateRange', this.daterange)
+      this.$store.commit('dashboard/setDateRange', this.date)
     }
   },
   mounted() {
