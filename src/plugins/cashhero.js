@@ -1,8 +1,10 @@
 import {lengthMenu} from "@/plugins/lengthMenu"
+import {datePickerLocale} from "@/plugins/datePickerLocale"
 
 export default {
   install(Vue, options) {
     Vue.prototype.$lengthMenu = lengthMenu
+    Vue.prototype.$datepickerlocale = datePickerLocale
     Vue.mixin({
       data() {
         return {

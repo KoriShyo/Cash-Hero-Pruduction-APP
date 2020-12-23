@@ -8,7 +8,7 @@
         </div>
         <div class="box-body">
           <div class="row">
-            <template v-if="preventRate !== null && currentRate !== null">
+            <template v-if="preventRate && currentRate">
               <div class="col-xs-12">
                 <div class="table-responsive">
                   <table class="table table-hover table-bordered">
@@ -34,7 +34,7 @@
                           <span class="description-percentage text-green">
                             <i class="fa fa-caret-up"></i>
                             <template v-if="preventRate > 0">
-                              {{(((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                              {{ (((currentRate - preventRate) / preventRate) * 100).toFixed(2) }}%
                             </template>
                             <template v-else>
                               {{ currentRate * 100 }}%
@@ -50,7 +50,7 @@
                           <span class="description-percentage text-red">
                             <i class="fa fa-caret-down"></i>
                             <template v-if="preventRate > 0">
-                              {{((-1) * ((currentRate-preventRate)/preventRate) * 100).toFixed(2) }}%
+                              {{ ((-1) * ((currentRate - preventRate) / preventRate) * 100).toFixed(2) }}%
                             </template>
                             <template v-else>
                               {{ currentRate * 100 }}%
@@ -75,98 +75,115 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
-    import CashHeroBlockRate from "./../cashHeroBlockRate"
-    import CashHeroBoxToolsAction from "../../../components/CashHeroBoxToolsAction"
-    import CashHeroTableWithChart from "./CashHeroTableWithChart"
+import {mapState} from 'vuex'
+import CashHeroBlockRate from "./../cashHeroBlockRate"
+import CashHeroBoxToolsAction from "../../../components/CashHeroBoxToolsAction"
+import CashHeroTableWithChart from "./CashHeroTableWithChart"
 
-    export default {
-        name: "CashHeroApprovalRateChart",
-        components: {CashHeroTableWithChart, CashHeroBoxToolsAction, CashHeroBlockRate},
-        data() {
-            return {
-                preventRate: null,
-                currentRate: null,
-                chartOptions: {
-                    title: {
-                        text: this.$t('string.approvalRate')
-                    },
-                    subtitle: {
-                        text: null,
-                    },
-                    colors: ['blue'],
-                    xAxis: {
-                        categories: [],
-                        title: {
-                            enabled: false
-                        }
-                    },
-                    yAxis: {
-                        title: {
-                            text: this.$t('string.percentage')
-                        },
-                        labels: {
-                            formatter: function () {
-                                return this.value;
-                            }
-                        }
-                    },
-                    tooltip: {
-                        split: true,
-                        valueSuffix: ' %'
-                    },
-                    series: [
-                        {
-                            type: 'spline',
-                            name: this.$t('string.approvalRate'),
-                            data: []
-                        }
-                    ]
-                }
-            }
+export default {
+  name: "CashHeroApprovalRateChart",
+  components: {CashHeroTableWithChart, CashHeroBoxToolsAction, CashHeroBlockRate},
+  data() {
+    return {
+      preventRate: null,
+      currentRate: null,
+      chartOptions: {
+        title: {
+          text: this.$t('string.approvalRate')
         },
-        computed: {
-            ...mapState({
-                type: state => state.dashboard.buttonGroupActive
-            })
+        subtitle: {
+          text: null,
         },
-        watch: {
-            "$i18n.locale"() {
-                this.getApprovalRateChart()
-                this.chartOptions.title.text = this.$t('string.approvalRate')
-                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
-                this.chartOptions.yAxis.title = this.$t('string.percentage')
-                this.chartOptions.series[0].name = this.$t('string.approvalRate')
-            },
-            type() {
-                this.getApprovalRateChart()
-                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
-            }
+        colors: ['blue'],
+        xAxis: {
+          categories: [],
+          title: {
+            enabled: false
+          }
         },
-        methods: {
-            getApprovalRateChart() {
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-approval-rate-chart', {
-                    type: this.type.value.toUpperCase(),
-                }).then((response) => {
-                    if (response.data.code === 1) {
-                        let rates = response.data.data['rates']
-                        if (rates.length >= 2) {
-                            this.chartOptions.series[0].data = rates
-                            this.chartOptions.xAxis.categories = response.data.data['categories']
-                            this.preventRate = rates[rates.length - 2]
-                            this.currentRate = rates[rates.length - 1]
-                        }
-                    }
-                })
+        yAxis: {
+          title: {
+            text: this.$t('string.percentage')
+          },
+          labels: {
+            formatter: function () {
+              return this.value;
             }
+          }
         },
-        mounted() {
-            if (this.type !== null) {
-                this.getApprovalRateChart()
-                this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
-            }
-        }
+        tooltip: {
+          split: true,
+          valueSuffix: ' %'
+        },
+        series: [
+          {
+            type: 'spline',
+            name: this.$t('string.approvalRate'),
+            data: []
+          }
+        ]
+      }
     }
+  },
+  computed: {
+    ...mapState({
+      type: state => state.dashboard.buttonGroupActive,
+      daterange: state => state.dashboard.daterange
+    })
+  },
+  watch: {
+    "$i18n.locale"() {
+      this.getApprovalRateChart()
+      this.chartOptions.title.text = this.$t('string.approvalRate')
+      this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
+      this.chartOptions.yAxis.title = this.$t('string.percentage')
+      this.chartOptions.series[0].name = this.$t('string.approvalRate')
+    },
+    type() {
+      this.getApprovalRateChart()
+      this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
+    },
+    daterange() {
+      this.getApprovalRateChart()
+      this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
+    }
+  },
+  methods: {
+    getApprovalRateChart() {
+      let params = {}
+      if (this.daterange && this.daterange[0] !== null && this.daterange[1] !== null) {
+        params = {
+          type: 'daterange',
+          start_date: this.$moment(this.daterange[0]).locale('en').format('YYYY-MM-DD'),
+          end_date: this.$moment(this.daterange[1]).locale('en').format('YYYY-MM-DD'),
+        }
+      } else {
+        params = {
+          type: this.type.value.toUpperCase()
+        }
+      }
+
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-approval-rate-chart', params)
+        .then((response) => {
+          if (response.data.code === 1) {
+            let rates = response.data.data['rates']
+            if (rates.length >= 2) {
+              this.chartOptions.series[0].data = rates
+              this.chartOptions.xAxis.categories = response.data.data['categories']
+              this.preventRate = rates[rates.length - 2]
+              this.currentRate = rates[rates.length - 1]
+            }
+          }
+        })
+    }
+  },
+  mounted() {
+    if (this.type) {
+      this.getApprovalRateChart()
+      this.chartOptions.subtitle.text = `${this.$t('string.approvalRateDisplayBy:')} ${this.type.label}`
+    }
+  }
+}
 </script>
 
 <style scoped>

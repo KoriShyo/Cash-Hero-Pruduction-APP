@@ -3,13 +3,25 @@
     <div class="col-md-12">
       <div class="row">
         <div class="col-md-12">
-          <div class="btn-group pull-right margin-bottom" role="group">
-            <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
-                    :key="key"
-                    @click="onFilterData(eachFilter)"
-                    v-for="(eachFilter, key) in filters">
-              {{ eachFilter.label }}
-            </button>
+          <div class="filter-options">
+            <div>
+              <date-picker
+                v-model="daterange"
+                :placeholder="$t('placeholder.chooseDateRage')"
+                format="DD/MM/YYYY"
+                range
+                @input="fetchReport"
+                :lang="$datepickerlocale[$i18n.locale]['lang']"></date-picker>
+            </div>
+            <div class="btn-group pull-right margin-bottom" role="group">
+              <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
+                      :key="key"
+                      :disabled="disabledGroupButton"
+                      @click="onFilterData(eachFilter)"
+                      v-for="(eachFilter, key) in filters">
+                {{ eachFilter.label }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -92,10 +104,12 @@ import CashHeroNewClientChart from "./charts/CashHeroNewClientChart"
 import CashHeroOldClientChart from "./charts/CashHeroOldClientChart"
 import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/ApplicantLoanCancelBoxChart"
 import CashHeroDraftChart from "@/views/dashboard/charts/CashHeroDraftChart"
-
+import DatePicker from 'vue2-datepicker'
+import 'vue2-datepicker/index.css'
 export default {
   name: "CashHeroChart",
   components: {
+    DatePicker,
     CashHeroDraftChart,
     ApplicantLoanCancelBoxChart,
     CashHeroOldClientChart,
@@ -111,11 +125,23 @@ export default {
     CashHeroBoxToolsAction,
     CashHeroBlockRate
   },
+  data () {
+    return {
+      daterange: null
+    }
+  },
   computed: {
     ...mapState({
       filters: state => state.dashboard.filters,
-      selectedFilter: state => state.dashboard.buttonGroupActive
-    })
+      selectedFilter: state => state.dashboard.buttonGroupActive,
+      daterange: state => state.dashboard.daterange
+    }),
+    disabledGroupButton () {
+      if (this.daterange && this.daterange[0] && this.daterange[1]) {
+        return true
+      }
+      return false
+    }
   },
   watch: {
     "$i18n.locale": function () {
@@ -131,6 +157,9 @@ export default {
   methods: {
     onFilterData(filter) {
       this.$store.commit('dashboard/changeButtonGroupActive', filter)
+    },
+    fetchReport () {
+      this.$store.commit('dashboard/setDateRange', this.daterange)
     }
   },
   mounted() {
@@ -150,4 +179,9 @@ export default {
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.filter-options {
+  display: flex;
+  justify-content: space-between;
+}
+</style>
