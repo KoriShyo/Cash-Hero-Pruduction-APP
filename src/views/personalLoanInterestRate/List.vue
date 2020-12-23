@@ -153,6 +153,7 @@
           serverSide: true,
           scrollX: true,
           scrollCollapse: true,
+          lengthMenu: this.$lengthMenu,
           ajax: {
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan',

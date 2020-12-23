@@ -398,6 +398,7 @@ export default {
         scrollX: true,
         scrollCollapse: true,
         pageLength: process.env.VUE_APP_PAGE_LENGTH,
+        lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/borrows',

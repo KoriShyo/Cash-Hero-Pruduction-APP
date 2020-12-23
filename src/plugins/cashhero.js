@@ -1,5 +1,8 @@
+import {lengthMenu} from "@/plugins/lengthMenu"
+
 export default {
   install(Vue, options) {
+    Vue.prototype.$lengthMenu = lengthMenu
     Vue.mixin({
       data() {
         return {
@@ -38,7 +41,7 @@ export default {
         }
       },
       methods: {
-        onConfirm (options) {
+        onConfirm(options) {
           const self = this
           return new Promise((resolve, reject) => {
             this.$swal.fire(Object.assign({
@@ -64,7 +67,7 @@ export default {
             })
           })
         },
-        onDeleted () {
+        onDeleted() {
           this.$swal.fire(
             this.$t('string.deleted'),
             this.$t('string.yourDataHasBeenDeleted!'),
