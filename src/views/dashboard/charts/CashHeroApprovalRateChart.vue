@@ -166,12 +166,18 @@ export default {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-approval-rate-chart', params)
         .then((response) => {
           if (response.data.code === 1) {
-            let rates = response.data.data['rates']
-            if (rates.length >= 2) {
-              this.chartOptions.series[0].data = rates
-              this.chartOptions.xAxis.categories = response.data.data['categories']
-              this.preventRate = rates[rates.length - 2]
-              this.currentRate = rates[rates.length - 1]
+            const rates = response.data.data['rates']
+            this.chartOptions.series[0].data = rates
+            this.chartOptions.xAxis.categories = response.data.data['categories']
+
+            if (Array.isArray(rates)) {
+              if (rates.length >= 2) {
+                this.preventRate = rates[rates.length - 2]
+                this.currentRate = rates[rates.length - 1]
+              } else {
+                this.preventRate = 0
+                this.currentRate = rates[0]
+              }
             }
           }
         })

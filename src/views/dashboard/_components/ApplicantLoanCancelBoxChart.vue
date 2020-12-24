@@ -10,10 +10,10 @@
           <div class="row">
             <div class="col-xs-12" v-if="borrowAmount && borrowAmount">
               <cash-hero-table-with-chart :title-primary="$t('string.amountApplicantCancelled')"
-                                          :current-amount="borrowAmount[borrowAmount.length - 1]"
-                                          :previous-amount="borrowAmount[borrowAmount.length - 2]"
-                                          :current-total="borrowTotal[borrowTotal.length - 1]"
-                                          :previous-total="borrowTotal[borrowTotal.length - 2]"
+                                          :current-amount="borrowCurrentAmount"
+                                          :previous-amount="borrowPreviousAmount"
+                                          :current-total="borrowCurrentTotal"
+                                          :previous-total="borrowPreviousTotal"
                                           :title-secondary="$t('string.totalApplicantCancelled')"/>
             </div>
             <div class="col-xs-12">
@@ -33,10 +33,10 @@
           <div class="row">
             <div class="col-xs-12" v-if="loanAmount && loanTotal">
               <cash-hero-table-with-chart :title-primary="$t('string.amountLoanCancelled')"
-                                          :current-amount="loanAmount[loanAmount.length - 1]"
-                                          :previous-amount="loanAmount[loanAmount.length - 2]"
-                                          :current-total="loanTotal[loanTotal.length - 1]"
-                                          :previous-total="loanTotal[loanTotal.length - 2]"
+                                          :current-amount="loanCurrentAmount"
+                                          :previous-amount="loanPreviousAmount"
+                                          :current-total="loanCurrentTotal"
+                                          :previous-total="loanPreviousTotal"
                                           :title-secondary="$t('string.totalLoanCancelled')"/>
             </div>
             <div class="col-xs-12">
