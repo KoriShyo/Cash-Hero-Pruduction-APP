@@ -5,7 +5,7 @@
         <h3 class="box-title">{{ $t('menu.draft') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <template v-if="can(['export-draft'])">
-            <a :href="`${baseUrl}/export/draft`" class="btn btn-info btn-sm">
+            <a :href="`${baseUrl}/export/applicant/draft`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>
           </template>

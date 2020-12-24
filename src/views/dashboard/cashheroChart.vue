@@ -30,7 +30,7 @@
           <template v-if="can(['view-applicant-chart'])">
             <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
                                        :second-label="$t('label.applicant')"
-                                       :title="$t('label.applicant')"/>
+                                       :title="$t('label.pending')"/>
           </template>
         </div>
         <div class="col-md-6">
