@@ -356,7 +356,7 @@ export default {
         lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/borrows',
+          url: process.env.VUE_APP_API + '/api/v4/backend/trashed/datatable',
           data: (d) => {
             d.status = 'Trash'
             d.labelShow = self.labelShow
@@ -366,6 +366,7 @@ export default {
             d.noPermission = this.$t('string.noPermission')
             d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
             d.commentLabel = this.$t('string.comment')
+            d.na = this.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

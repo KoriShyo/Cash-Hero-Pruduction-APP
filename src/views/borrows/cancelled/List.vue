@@ -104,33 +104,27 @@ export default {
           titleKey: 'table.action', width: "1%"
         },
         {
-          data: 'marked_at',
-          name: 'marked_at',
+          data: 'cancelled_at',
+          name: 'cancelled_at',
           searchable: false,
           title: this.$t('table.cancelledAt'),
           titleKey: 'table.cancelledAt',
           width: "8%"
         },
         {
-          data: 'loan_officer.name',
-          name: 'loanOfficer.name',
+          data: 'loan_officer',
+          name: 'loan_officer',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%",
-          render: (data, type, row) => {
-            if (data) {
-              return data
-            }
-            return 'NULL'
-          }
+          width: "8%"
         },
         {
-          data: 'national_id_number',
-          name: 'national_id_number',
+          data: 'borrow.national_id_number',
+          name: 'borrow.national_id_number',
           title: this.$t('table.nationalIdNumber'),
           titleKey: 'table.nationalIdNumber', width: "10%"
         },
-        {data: 'name', name: 'name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
+        {data: 'borrow.name', name: 'borrow.name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
         {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount', width: "8%"},
         {
           data: 'duration',
@@ -139,9 +133,27 @@ export default {
           titleKey: 'table.duration',
           width: "8%"
         },
-        {data: 'type', name: 'type', title: this.$t('table.type'), titleKey: 'table.type', width: "8%"},
-        {data: 'phone', name: 'phone', title: this.$t('table.phone'), titleKey: 'table.phone', width: "8%"},
-        {data: 'amount_applies', name: 'amount_applies', title: this.$t('table.amount_applies'), titleKey: 'table.amount_applies', width: "8%"},
+        {
+          data: 'purpose_loan',
+          name: 'purpose_loan',
+          title: this.$t('table.type'),
+          titleKey: 'table.type',
+          width: "8%"
+        },
+        {
+          data: 'borrow.phone',
+          name: 'borrow.phone',
+          title: this.$t('table.phone'),
+          titleKey: 'table.phone',
+          width: "8%"
+        },
+        {
+          data: 'borrow.amount_applies',
+          name: 'borrow.amount_applies',
+          title: this.$t('table.amount_applies'),
+          titleKey: 'table.amount_applies',
+          width: "8%"
+        },
       ]
     }
   },
@@ -160,31 +172,6 @@ export default {
       column = this.oTable.column(column);
       column.visible(!column.visible());
     },
-    onClickDeleteRecord(recordId) {
-      const self = this
-      this.$swal({
-        title: this.$t('string.areYouSure?'),
-        text: this.$t('string.youWillNotBeRevert'),
-        type: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: this.$t('string.yesIDeleteIt!'),
-        cancelButtonText: this.$t('string.cancel')
-      }).then((result) => {
-        if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
-            .then((response) => {
-              if (response.data.code === 1) {
-                self.oTable.draw(true)
-                self.$swal(this.$t('string.deleted'), this.$t('string.theRequestHaveBeenProceeded'), 'success')
-              } else {
-                this.$toastr('success', response.data.message, this.$t('string.error'))
-              }
-            })
-        }
-      })
-    },
     dataTable() {
       const self = this
       return $('#rejected-table').DataTable({
@@ -197,7 +184,7 @@ export default {
         lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/borrows',
+          url: process.env.VUE_APP_API + '/api/v4/backend/cancelled/datatable',
           data: (d) => {
             d.status = 'Cancelled'
             d.commentLabel = this.$t('string.comment')
@@ -205,6 +192,7 @@ export default {
             d.labelEdit = self.labelEdit
             d.labelToBeApplicant = self.labelToBeApplicant
             d.reasonCancellation = this.$t('string.reasonCancel')
+            d.na = this.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

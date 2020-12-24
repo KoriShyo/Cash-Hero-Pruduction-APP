@@ -156,25 +156,19 @@ export default {
           title: this.$t('table.actions'), width: '8%'
         },
         {
-          data: 'marked_at',
-          name: 'marked_at',
+          data: 'pending_at',
+          name: 'pending_at',
           searchable: false,
           titleKey: 'table.createdAt',
           title: this.$t('table.createdAt'),
           width: '8%'
         },
         {
-          data: 'loan_officer.name',
-          name: 'loanOfficer.name',
+          data: 'loan_officer',
+          name: 'loan_officer',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%",
-          render: (data, type, row) => {
-            if (data) {
-              return data
-            }
-            return 'NULL'
-          }
+          width: "8%"
         },
         {
           data: 'borrower_id',
@@ -183,11 +177,35 @@ export default {
           titleKey: 'table.borrowerId',
           width: "8%"
         },
-        {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
-        {data: 'score', name: 'score', titleKey: 'table.score', title: this.$t('table.score'), width: '8%'},
-        {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
-        {data: 'amount_applies', name: 'amount_applies', titleKey: 'table.amount_applies', title: this.$t('table.amount_applies'), width: '8%'},
-        {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
+        {
+          data: 'borrow.name',
+          name: 'borrow.name',
+          titleKey: 'table.name',
+          title: this.$t('table.name'),
+          width: '8%'
+        },
+        {
+          data: 'borrow.score',
+          name: 'borrow.score',
+          titleKey: 'table.score',
+          title: this.$t('table.score'),
+          width: '8%'
+        },
+        {
+          data: 'borrow.phone',
+          name: 'borrow.phone',
+          titleKey: 'table.phone',
+          title: this.$t('table.phone'),
+          width: '8%'
+        },
+        {
+          data: 'borrow.amount_applies',
+          name: 'borrow.amount_applies',
+          titleKey: 'table.amount_applies',
+          title: this.$t('table.amount_applies'),
+          width: '8%'
+        },
+        {data: 'borrow.type', name: 'borrow.type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
         {
           data: 'amount',
           name: 'amount',
@@ -203,15 +221,15 @@ export default {
           width: '8%'
         },
         {
-          data: 'gross_monthly_income',
-          name: 'gross_monthly_income',
+          data: 'borrow.gross_monthly_income',
+          name: 'borrow.gross_monthly_income',
           titleKey: 'table.grossMonthlyIncome',
           title: this.$t('table.grossMonthlyIncome'),
           width: '8%'
         },
         {
-          data: 'gender',
-          name: 'gender',
+          data: 'borrow.gender',
+          name: 'borrow.gender',
           titleKey: 'table.gender',
           title: this.$t('table.gender'),
           width: '8%'
@@ -220,90 +238,91 @@ export default {
           data: 'date_of_birth',
           name: 'date_of_birth',
           titleKey: 'table.dateOfBirth',
-          title: this.$t('table.dateOfBirth'), width: '8%'
+          title: this.$t('table.dateOfBirth'),
+          width: '8%'
         },
         {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age'), width: '8%'},
         {
-          data: 'marital_status',
-          name: 'marital_status',
+          data: 'borrow.marital_status',
+          name: 'borrow.marital_status',
           titleKey: 'table.maritalStatus',
           title: this.$t('table.maritalStatus'), width: '8%'
         },
         {
-          data: 'loanTypeName',
-          name: 'loanTypeName',
+          data: 'purpose_loan',
+          name: 'purpose_loan',
           titleKey: 'table.purposeLoan',
           title: this.$t('table.purposeLoan'), width: '8%'
         },
         {
-          data: 'occupation',
-          name: 'occupation',
+          data: 'borrow.occupation',
+          name: 'borrow.occupation',
           titleKey: 'table.occupation',
           title: this.$t('table.occupation'),
           width: '8%'
         },
         {
-          data: 'company_type',
-          name: 'company_type',
+          data: 'borrow.company_type',
+          name: 'borrow.company_type',
           titleKey: 'table.companyType',
           title: this.$t('table.companyType'), width: '8%'
         },
         {
-          data: 'company_name',
-          name: 'company_name',
+          data: 'borrow.company_name',
+          name: 'borrow.company_name',
           titleKey: 'table.companyName',
           title: this.$t('table.companyName'), width: '8%'
         },
         {
-          data: 'company_contact_name',
-          name: 'company_contact_name',
+          data: 'borrow.company_contact_name',
+          name: 'borrow.company_contact_name',
           titleKey: 'table.companyContactName',
           title: this.$t('table.companyContactName'),
           width: '8%'
         },
         {
-          data: 'company_contact_phone',
-          name: 'company_contact_phone',
+          data: 'borrow.company_contact_phone',
+          name: 'borrow.company_contact_phone',
           titleKey: 'table.companyContactPhone',
           title: this.$t('table.companyContactPhone'),
           width: '8%'
         },
         {
-          data: 'relative_type',
-          name: 'relative_type',
+          data: 'borrow.relative_type',
+          name: 'borrow.relative_type',
           titleKey: 'table.relativeType',
           title: this.$t('table.relativeType'), width: '8%'
         },
         {
-          data: 'relative_name',
-          name: 'relative_name',
+          data: 'borrow.relative_name',
+          name: 'borrow.relative_name',
           titleKey: 'table.relativeName',
           title: this.$t('table.relativeName'), width: '8%'
         },
         {
-          data: 'relative_contact_phone',
-          name: 'relative_contact_phone',
+          data: 'borrow.relative_contact_phone',
+          name: 'borrow.relative_contact_phone',
           titleKey: 'table.relativeContactPhone',
           title: this.$t('table.relativeContactPhone'),
           width: '8%'
         },
         {
-          data: 'province',
-          name: 'province',
+          data: 'borrow.province',
+          name: 'borrow.province',
           titleKey: 'table.province',
           title: this.$t('table.province'),
           width: '8%'
         },
         {
-          data: 'district',
-          name: 'district',
+          data: 'borrow.district',
+          name: 'borrow.district',
           titleKey: 'table.district',
           title: this.$t('table.district'),
           width: '8%'
         },
         {
-          data: 'commune',
-          name: 'commune',
+          data: 'borrow.commune',
+          name: 'borrow.commune',
           titleKey: 'table.commune',
           title: this.$t('table.commune'),
           width: '8%'
@@ -315,55 +334,55 @@ export default {
           title: this.$t('table.borrowEducationId'), width: '8%'
         },
         {
-          data: 'school_name',
-          name: 'school_name',
+          data: 'borrow.school_name',
+          name: 'borrow.school_name',
           titleKey: 'table.schoolName',
           title: this.$t('table.schoolName'),
           width: '8%'
         },
         {
-          data: 'study_major',
-          name: 'study_major',
+          data: 'borrow.study_major',
+          name: 'borrow.study_major',
           titleKey: 'table.studyMajor',
           title: this.$t('table.studyMajor'),
           width: '8%'
         },
         {
-          data: 'graduate_year',
-          name: 'graduate_year',
+          data: 'borrow.graduate_year',
+          name: 'borrow.graduate_year',
           titleKey: 'table.graduateYear',
           title: this.$t('table.graduateYear'), width: '8%'
         },
         // hidden
-        {data: 'email', name: 'email', titleKey: 'table.email', title: this.$t('table.email')},
-        {data: 'address', name: 'address', titleKey: 'table.address', title: this.$t('table.address')},
+        {data: 'borrow.email', name: 'borrow.email', titleKey: 'table.email', title: this.$t('table.email')},
+        {data: 'borrow.address', name: 'borrow.address', titleKey: 'table.address', title: this.$t('table.address')},
         {
-          data: 'national_id_number',
-          name: 'national_id_number',
+          data: 'borrow.national_id_number',
+          name: 'borrow.national_id_number',
           titleKey: 'table.nationalIdNumber',
           title: this.$t('table.nationalIdNumber')
         },
         {
-          data: 'how_long_have_been_living_there',
-          name: 'how_long_have_been_living_there',
+          data: 'borrow.how_long_have_been_living_there',
+          name: 'borrow.how_long_have_been_living_there',
           titleKey: 'table.howLongHaveBeenLivingThere',
           title: this.$t('table.howLongHaveBeenLivingThere')
         },
         {
-          data: 'bank_name',
-          name: 'bank_name',
+          data: 'borrow.bank_name',
+          name: 'borrow.bank_name',
           titleKey: 'table.bankName',
           title: this.$t('table.bankName')
         },
         {
-          data: 'bank_account_number',
-          name: 'bank_account_number',
+          data: 'borrow.bank_account_number',
+          name: 'borrow.bank_account_number',
           titleKey: 'table.bankAccountNumber',
           title: this.$t('table.bankAccountNumber')
         },
         {
-          data: 'facebook_name',
-          name: 'facebook_name',
+          data: 'borrow.facebook_name',
+          name: 'borrow.facebook_name',
           titleKey: 'table.facebookName',
           title: this.$t('table.facebookName')
         },
@@ -567,7 +586,7 @@ export default {
         lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/borrows',
+          url: process.env.VUE_APP_API + '/api/v4/backend/applicant/datatable',
           data: (d) => {
             d.status = 'Pending'
             d.labelShow = self.labelShow
@@ -578,6 +597,7 @@ export default {
             d.noPermission = this.$t('string.noPermission')
             d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
             d.commentLabel = this.$t('string.comment')
+            d.na = this.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
