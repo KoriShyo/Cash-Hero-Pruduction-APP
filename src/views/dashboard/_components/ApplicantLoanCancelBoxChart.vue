@@ -268,7 +268,7 @@ export default {
               this.borrowCurrentAmount = this.borrowAmount[this.borrowAmount.length - 1]
               this.borrowPreviousAmount = this.borrowAmount[this.borrowAmount.length - 2]
             } else {
-              this.borrowCurrentAmount = 0
+              this.borrowCurrentAmount = this.borrowAmount[0]
               this.borrowPreviousAmount = 0
             }
 
@@ -276,7 +276,7 @@ export default {
               this.borrowCurrentTotal = this.borrowTotal[this.borrowTotal.length - 1]
               this.borrowPreviousTotal = this.borrowTotal[this.borrowTotal.length - 2]
             } else {
-              this.borrowCurrentTotal = 0
+              this.borrowCurrentTotal = this.borrowTotal[0]
               this.borrowPreviousTotal = 0
             }
 
@@ -292,7 +292,7 @@ export default {
               this.loanCurrentAmount = this.loanAmount[this.loanAmount.length - 1]
               this.loanPreviousAmount = this.loanAmount[this.loanAmount.length - 2]
             } else {
-              this.loanCurrentAmount = 0
+              this.loanCurrentAmount = this.loanAmount[0]
               this.loanPreviousAmount = 0
             }
 
@@ -300,7 +300,7 @@ export default {
               this.loanCurrentTotal = this.loanTotal[this.loanTotal.length - 1]
               this.loanPreviousTotal = this.loanTotal[this.loanTotal.length - 2]
             } else {
-              this.loanCurrentTotal = 0
+              this.loanCurrentTotal = this.loanTotal[0]
               this.loanPreviousTotal = 0
             }
           }

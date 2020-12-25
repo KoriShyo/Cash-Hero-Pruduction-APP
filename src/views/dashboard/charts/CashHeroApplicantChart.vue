@@ -185,6 +185,9 @@ export default {
             }
           }
         })
+        .catch((error) => {
+          this.onResponseError(error)
+        })
     }
   },
   mounted() {
