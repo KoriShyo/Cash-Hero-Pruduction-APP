@@ -396,7 +396,7 @@
                 </span>
             </div>
             <div class="col-md-6 form-group" :class="{'has-error' : validations['school_name']}">
-              <label class="required" for="school_name">{{ $t('fields.schoolName') }}</label>
+              <label class="" for="school_name">{{ $t('fields.schoolName') }}</label>
               <input type="text"
                      id="school_name"
                      :disabled="disabled"
@@ -794,7 +794,8 @@ export default {
         return true
       } else {
         if (this.loan) {
-          return !(this.loan.status === 'Pending' || this.loan.status === 'Cancelled');
+          const statuses = ['Draft', 'Pending', 'Cancelled']
+          return !(statuses.includes(this.loan.status));
         }
       }
     }

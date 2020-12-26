@@ -628,6 +628,7 @@ export default {
       ])
 
       $(document).on('click', '.show-score-description', function (e) {
+        e.preventDefault()
         self.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/show-score-description', {
           borrow_uuid: $(this).attr('data-uuid')
         }).then((response) => {
@@ -635,21 +636,26 @@ export default {
         })
       })
       $(document).on('click', '.btn-approved-repeated-client', function (e) {
+        e.preventDefault()
         self.$store.commit('approvedRepeatedClient/setApprovedRepeatedData', {
           previous_id: $(this).attr('data-previous-id'),
           current_id: $(this).attr('data-current-id'),
         })
       })
       $(document).on('click', '.borrow-approved', function (e) {
+        e.preventDefault()
         self.onApproved($(this).attr('data-borrow'))
       })
       $(document).on('click', '.borrow-rejected', function (e) {
+        e.preventDefault()
         self.onRejected($(this).attr('data-borrow'))
       })
       $(document).on('click', '.borrow-delete', function (e) {
+        e.preventDefault()
         self.onClickDeleteRecord($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-edit', function () {
+      $(document).on('click', '.borrow-edit', function (e) {
+        e.preventDefault()
         self.$router.push({
           name: 'edit-applicant',
           params: {
@@ -657,7 +663,8 @@ export default {
           }
         })
       })
-      $(document).on('click', '.borrow-show', function () {
+      $(document).on('click', '.borrow-show', function (e) {
+        e.preventDefault()
         self.$router.push({
           name: 'show-applicant',
           params: {
@@ -665,17 +672,20 @@ export default {
           }
         })
       })
-      $(document).on('click', '.borrow-cancel', function () {
+      $(document).on('click', '.borrow-cancel', function (e) {
+        e.preventDefault()
         self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
       })
 
       // comment feature
-      $(document).on('click', '.btn-comment', function () {
+      $(document).on('click', '.btn-comment', function (e) {
+        e.preventDefault()
         self.$store.commit('comment/openCommentModal')
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
       // assign loan officer
-      $(document).on('click', '.btn-assign-loan-officer', function () {
+      $(document).on('click', '.btn-assign-loan-officer', function (e) {
+        e.preventDefault()
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })

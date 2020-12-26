@@ -472,10 +472,12 @@ export default {
       ])
 
       const self = this
-      $(document).on('click', '.borrow-delete', function () {
+      $(document).on('click', '.borrow-delete', function (e) {
+        e.preventDefault()
         self.onClickDeleteRecord($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-show', function () {
+      $(document).on('click', '.borrow-show', function (e) {
+        e.preventDefault()
         self.$router.push({
           name: 'BorrowerShow',
           params: {
@@ -483,10 +485,12 @@ export default {
           }
         })
       })
-      $(document).on('click', '.borrow-to-be-applicant', function () {
+      $(document).on('click', '.borrow-to-be-applicant', function (e) {
+        e.preventDefault()
         self.revertToApplicant($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-edit', function () {
+      $(document).on('click', '.borrow-edit', function (e) {
+        e.preventDefault()
         self.$router.push({
           name: 'edit-draft',
           params: {
@@ -502,12 +506,14 @@ export default {
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
       // assign loan officer
-      $(document).on('click', '.btn-assign-loan-officer', function () {
+      $(document).on('click', '.btn-assign-loan-officer', function (e) {
+        e.preventDefault()
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
       // cancel
-      $(document).on('click', '.borrow-cancel', function () {
+      $(document).on('click', '.borrow-cancel', function (e) {
+        e.preventDefault()
         self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
       })
     }

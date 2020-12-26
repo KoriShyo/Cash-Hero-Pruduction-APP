@@ -224,16 +224,19 @@ export default {
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
       // assign loan officer
-      $(document).on('click', '.btn-assign-loan-officer', function () {
+      $(document).on('click', '.btn-assign-loan-officer', function (e) {
+        e.preventDefault()
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
       // move to applicant list
-      $(document).on('click', '.borrow-to-be-applicant', function () {
+      $(document).on('click', '.borrow-to-be-applicant', function (e) {
+        e.preventDefault()
         self.revertToApplicant($(this).attr('data-borrow'))
       })
       // edit
-      $(document).on('click', '.borrow-edit', function () {
+      $(document).on('click', '.borrow-edit', function (e) {
+        e.preventDefault()
         self.$router.push({
           name: 'edit-cancelled',
           params: {
@@ -242,7 +245,8 @@ export default {
         })
       })
       // open cancel history list modal
-      $(document).on('click', '.btn-reason-list', function () {
+      $(document).on('click', '.btn-reason-list', function (e) {
+        e.preventDefault()
         self.$store.commit('applicantCancel/toggleReasonCancelListModal')
         self.$store.commit('applicantCancel/setApplicableId', $(this).attr('data-borrow'))
       })

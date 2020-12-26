@@ -469,7 +469,7 @@
             </div>
             <div class="col-md-6 form-group"
                  :class="{'has-error' : validations.hasOwnProperty('school_name')}">
-              <label class="required">{{ $t('fields.schoolName') }}</label>
+              <label class="">{{ $t('fields.schoolName') }}</label>
               <input type="text"
                      :disabled="disabled"
                      v-model="borrow.school_name"
@@ -898,7 +898,8 @@ export default {
       }
       else {
         if (this.loan) {
-          return !(this.loan.status === 'Pending' || this.loan.status === 'Cancelled');
+          const statuses = ['Draft', 'Pending', 'Cancelled']
+          return !(statuses.includes(this.loan.status));
         }
       }
     }
@@ -1039,7 +1040,7 @@ export default {
         cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
-          self.validations = null
+          self.validations = {}
           self.$isLoading(true)
 
           // loan

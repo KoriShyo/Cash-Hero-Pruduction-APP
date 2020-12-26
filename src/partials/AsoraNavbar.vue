@@ -21,7 +21,9 @@
         <template v-if="can(['list-applicant'])">
           <li :class="$route.path.includes('applicant') ? 'active' : ''">
             <router-link :to="{name: 'list-applicant'}">
-              <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}</span>
+              <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}
+              <small class="label pull-right bg-green">Pending</small>
+            </span>
             </router-link>
           </li>
         </template>

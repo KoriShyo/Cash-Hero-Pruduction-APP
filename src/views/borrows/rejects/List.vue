@@ -206,7 +206,8 @@ export default {
         self.$store.commit('comment/setBorrowId', $(this).attr('data-borrow'))
       })
       // assign loan officer
-      $(document).on('click', '.btn-assign-loan-officer', function () {
+      $(document).on('click', '.btn-assign-loan-officer', function (e) {
+        e.preventDefault()
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
