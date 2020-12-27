@@ -8,7 +8,7 @@ const state = {
     createdAt: new Date(),
     updatedAt: new Date(),
     token: null,
-    address: 'ផ្សារ​ធំ​ថ្មី, Calmette St. (53), Phnom Penh',
+    address: 'ផ្សារធំថ្មី, Calmette St. (53), Phnom Penh',
     location: 'Phnom Penh, Cambodia',
     avatar: 'img/avatar.png',
     state: {

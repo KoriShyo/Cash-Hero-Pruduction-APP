@@ -145,3 +145,14 @@ div.dataTables_paginate {
 .justify-items-end {
   justify-content: flex-end;
 }
+
+.label-danger-custom {
+  background-color: #de7f7340 !important;
+  color: #dd4b39 !important;
+  border-radius: 0.4rem;
+  text-transform: lowercase !important;
+}
+
+.label-danger-custom i {
+  font-size: 6px;
+}

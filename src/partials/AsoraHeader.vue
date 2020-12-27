@@ -5,7 +5,7 @@
       <!-- mini logo for sidebar mini 50x50 pixels -->
       <span class="logo-mini"><b>CH </b>Hero</span>
       <!-- logo for regular state and mobile devices -->
-      <span class="logo-lg"><b>{{  appName }} </b></span>
+      <span class="logo-lg"><b>{{ appName }} </b></span>
     </router-link>
 
     <!-- Header Navbar: style can be found in header.less -->
@@ -70,61 +70,67 @@
 </template>
 
 <script>
-    import {mapActions, mapGetters} from 'vuex'
+import {mapActions, mapGetters} from 'vuex'
 
-    export default {
-        name: 'AsoradevHeader',
-        data() {
-            return {
-                appName: process.env.VUE_APP_NAME,
-                locale: this.$i18n.locale,
-                apiUrl: process.env.VUE_APP_API
-            }
-        },
-        computed: {
-            ...mapGetters([
-                'unreadMessagesCount',
-                'unreadNotificationsCount',
-                'remainTasksCount',
-                'currentUser'
-            ])
-        },
-        methods: {
-            ...mapActions([
-                'setToken'
-            ]),
-            onChangeLocale() {
-                if (this.locale === 'en') {
-                    this.locale = 'km'
-                } else {
-                    this.locale = 'en'
-                }
-                if (this.locale === 'km') {
-                    this.$i18n.locale = 'km'
-                    this.locale = 'km'
-                } else {
-                    this.$i18n.locale = 'en'
-                    this.locale = 'en'
-                }
-                localStorage.setItem('locale', this.$i18n.locale)
-                this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
-            },
-            signOut() {
-                this.$isLoading(true)
-                this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
-                    .then((response) => {
-                        this.$isLoading(false)
-                        if (response.data.code === 1) {
-                            this.setToken(null)
-                            localStorage.removeItem('user')
-                            localStorage.removeItem('token')
-                            this.$router.push({name: 'Login'})
-                        }
-                    })
-                    .finally(() => {
-                        this.$isLoading(false)
-                    })
-            }
-        }
+export default {
+  name: 'AsoradevHeader',
+  data() {
+    return {
+      appName: process.env.VUE_APP_NAME,
+      locale: this.$i18n.locale,
+      apiUrl: process.env.VUE_APP_API
     }
+  },
+  computed: {
+    ...mapGetters([
+      'unreadMessagesCount',
+      'unreadNotificationsCount',
+      'remainTasksCount',
+      'currentUser'
+    ])
+  },
+  methods: {
+    ...mapActions([
+      'setToken'
+    ]),
+    onChangeLocale() {
+      if (this.locale === 'en') {
+        this.locale = 'km'
+      } else {
+        this.locale = 'en'
+      }
+      if (this.locale === 'km') {
+        this.$i18n.locale = 'km'
+        this.locale = 'km'
+      } else {
+        this.$i18n.locale = 'en'
+        this.locale = 'en'
+      }
+      localStorage.setItem('locale', this.$i18n.locale)
+      this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+    },
+    signOut() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
+        .then((response) => {
+          this.$isLoading(false)
+          if (response.data.code === 1) {
+            this.setToken(null)
+            localStorage.removeItem('user')
+            localStorage.removeItem('token')
+            this.$router.push({name: 'Login'})
+          }
+        })
+        .catch((error) => {
+          this.setToken(null)
+          localStorage.removeItem('user')
+          localStorage.removeItem('token')
+          this.$router.push({name: 'Login'})
+        })
+        .finally(() => {
+          this.$isLoading(false)
+        })
+    }
+  }
+}
 </script>

@@ -58,15 +58,15 @@ axios.interceptors.response.use(function (response) {
   return response
 }, function (error) {
   // Do something with response error
-  if (error.response.status === 401) {
+  if (error.response && error.response.status && error.response.status === 401) {
     localStorage.clear()
-    router.push({path: ''})
     store.commit('auth/setExpiredSession', true)
+    router.push({path: ''})
   }
   return Promise.reject(error)
 })
 
-let token = localStorage.getItem('token')
+const token = localStorage.getItem('token')
 if (token != null) {
   axios.defaults.headers.common['Authorization'] = token
   axios.defaults.headers.common['Accept'] = 'application/json'

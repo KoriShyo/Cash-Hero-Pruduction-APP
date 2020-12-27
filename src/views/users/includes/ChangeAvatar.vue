@@ -21,81 +21,89 @@
 </template>
 
 <script>
-  import 'babel-polyfill'
-  import myUpload from 'vue-image-crop-upload'
-  import {mapGetters, mapActions} from 'vuex'
+import 'babel-polyfill'
+import myUpload from 'vue-image-crop-upload'
+import {mapGetters, mapActions} from 'vuex'
 
-  export default {
-    name: 'ChangeAvatar',
-    components: {
-      'my-upload': myUpload
-    },
-    data () {
-      return {
-        apiUrl: process.env.VUE_APP_API,
-        show: false,
-        params: {
-          user_id: null,
-          name: 'avatar'
-        },
-        headers: null,
-        imgDataUrl: '' // the base64 url of created image
-      }
-    },
-    computed: {
-      ...mapGetters([
-        'currentUser'
-      ])
-    },
-    methods: {
-      ...mapActions([
-        'setUser'
-      ]),
-      toggleShow () {
-        this.show = !this.show
+export default {
+  name: 'ChangeAvatar',
+  components: {
+    'my-upload': myUpload
+  },
+  data() {
+    return {
+      apiUrl: process.env.VUE_APP_API,
+      show: false,
+      params: {
+        user_id: null,
+        name: 'avatar'
       },
-      /**
-       * crop success
-       *
-       * [param] imgDataUrl
-       * [param] field
-       */
-      cropSuccess (imgDataUrl, field) {
-      },
-      /**
-       * upload success
-       *
-       * [param] jsonData  server api return data, already json encode
-       * [param] field
-       */
-      cropUploadSuccess (jsonData, field) {
-        this.setUser(jsonData.data)
-        this.imgDataUrl = this.apiUrl + '/' + jsonData.data.avatar
-      },
-      /**
-       * upload fail
-       *
-       * [param] status    server api return error status, like 500
-       * [param] field
-       */
-      cropUploadFail (status, field) {
-      }
+      headers: null,
+      imgDataUrl: '' // the base64 url of created image
+    }
+  },
+  computed: {
+    ...mapGetters([
+      'currentUser'
+    ])
+  },
+  methods: {
+    ...mapActions([
+      'setUser'
+    ]),
+    toggleShow() {
+      this.show = !this.show
     },
-    mounted () {
-      this.headers = {
-        'Authorization': this.currentUser.token,
-        'Accept': 'application/json'
-      }
+    /**
+     * crop success
+     *
+     * [param] imgDataUrl
+     * [param] field
+     */
+    cropSuccess(imgDataUrl, field) {
+    },
+    /**
+     * upload success
+     *
+     * [param] jsonData  server api return data, already json encode
+     * [param] field
+     */
+    cropUploadSuccess(jsonData, field) {
+      const user = jsonData.data.user
+      this.setUser(user)
+      localStorage.setItem('user', JSON.stringify(user))
+      this.imgDataUrl = this.apiUrl + '/' + user.avatar
+    },
+    /**
+     * upload fail
+     *
+     * [param] status    server api return error status, like 500
+     * [param] field
+     */
+    cropUploadFail(status, field) {
+    }
+  },
+  mounted() {
+    const token = localStorage.getItem('token')
+    this.headers = {
+      'Authorization': token,
+      'Accept': 'application/json'
+    }
+    const user = JSON.parse(localStorage.getItem('user'))
+    if (user) {
+      this.imgDataUrl = this.apiUrl + '/' + user.avatar
+    } else {
       this.imgDataUrl = this.apiUrl + '/' + this.currentUser.avatar
     }
   }
+}
 </script>
 
 <style scoped>
-  .change-avatar {
-    align-content: center;
-    text-align: center;
-    padding-top: 10vh;
-    padding-bottom: 10vh;
-  }
+.change-avatar {
+  align-content: center;
+  text-align: center;
+  padding-top: 10vh;
+  padding-bottom: 10vh;
+}
 </style>
