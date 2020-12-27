@@ -63,11 +63,6 @@ axios.interceptors.response.use(function (response) {
     router.push({path: ''})
     store.commit('auth/setExpiredSession', true)
   }
-  if (error.response.status === 403) {
-    router.push({
-      name: 'Dashboard',
-    })
-  }
   return Promise.reject(error)
 })
 

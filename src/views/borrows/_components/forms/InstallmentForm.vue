@@ -1120,6 +1120,9 @@ export default {
                 }
               }
             })
+            .catch((error) => {
+              this.onResponseError(error)
+            })
             .finally(() => {
               this.$isLoading(false)
             })

@@ -101,7 +101,10 @@
                 <label class="required">{{ $t('string.typeOfCollateral') }}</label>
                 <select class="form-control" v-model="borrow.type_of_collateral">
                   <template v-for="(typeOfCollateral, key) in typeOfCollaterals">
-                    <option :value="typeOfCollateral.value" :key="key">{{ typeOfCollateral['label_' + $i18n.locale] }}</option>
+                    <option :value="typeOfCollateral.value" :key="key">{{
+                        typeOfCollateral['label_' + $i18n.locale]
+                      }}
+                    </option>
                   </template>
                 </select>
                 <template v-if="validations.hasOwnProperty('type_of_collateral')">
@@ -194,7 +197,10 @@
                   <label class="required">{{ $t('string.typeOfCollateral') }}</label>
                   <select class="form-control" v-model="borrow.type_of_collateral">
                     <template v-for="(typeOfCollateral, key) in typeOfCollaterals">
-                      <option :value="typeOfCollateral.value" :key="key">{{ typeOfCollateral['label_' + $i18n.locale] }}</option>
+                      <option :value="typeOfCollateral.value" :key="key">{{
+                          typeOfCollateral['label_' + $i18n.locale]
+                        }}
+                      </option>
                     </template>
                   </select>
                   <template v-if="validations.hasOwnProperty('type_of_collateral')">
@@ -889,11 +895,10 @@ export default {
       districts: state => state.location.districts,
       communes: state => state.location.communes,
     }),
-    disabledInputLoanSection () {
+    disabledInputLoanSection() {
       if (this.disabled) {
         return true
-      }
-      else {
+      } else {
         if (this.loan) {
           const statuses = ['Draft', 'Pending', 'Cancelled']
           return !(statuses.includes(this.loan.status));
@@ -916,7 +921,7 @@ export default {
     }
   },
   methods: {
-    changeBorrowType () {
+    changeBorrowType() {
       this.$store.commit('changeBorrowType/SET_DATA', {
         id: this.$route.params.id || this.$route.params.borrow_id,
         type: this.borrow.type,
@@ -1116,6 +1121,9 @@ export default {
                   })
                 }
               }
+            })
+            .catch((error) => {
+              this.onResponseError(error)
             })
             .finally(() => {
               this.$isLoading(false)

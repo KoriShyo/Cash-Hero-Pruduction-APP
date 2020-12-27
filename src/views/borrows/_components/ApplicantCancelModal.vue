@@ -96,9 +96,9 @@ export default {
           this.$emit('refreshList')
         }
       }).catch((error) => {
+        this.$refs.close.click()
         this.onResponseError(error)
-      })
-      .finally(() => {
+      }).finally(() => {
         this.isLoading = false
       })
     }

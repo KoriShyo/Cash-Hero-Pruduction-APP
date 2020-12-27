@@ -88,6 +88,7 @@ export default {
             let status = error.response.status
             if (status === 403) {
               this.showAccessDenied()
+              this.$router.push({name: 'Dashboard'})
             } else {
               let message = error.response.data.message
               if (message && message.hasOwnProperty('message_en')) {
