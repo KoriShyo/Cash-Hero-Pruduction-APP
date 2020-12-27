@@ -431,7 +431,7 @@ export default {
       column = this.oTable.column(column);
       column.visible(!column.visible());
     },
-    onApproved(borrowId) {
+    onApproved(borrowId, loanUuid) {
       this.$swal({
         title: this.$t('string.approvalApplication'),
         text: this.$t('string.doYouWantToApproveThisApplicant?'),
@@ -446,12 +446,12 @@ export default {
           this.$isLoading(true)
           this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/approved', {
             id: borrowId,
-            status: 'Approved'
+            status: 'Approved',
+            loan_uuid: loanUuid
           }).then((response) => {
             if (response.data.code === 1) {
               this.oTable.draw(true)
               this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-              this.$router.push({name: 'applicant'})
             } else {
               if (response.data.code === 0) {
                 if (typeof response.data.message === 'string') {
@@ -640,11 +640,14 @@ export default {
         self.$store.commit('approvedRepeatedClient/setApprovedRepeatedData', {
           previous_id: $(this).attr('data-previous-id'),
           current_id: $(this).attr('data-current-id'),
+          loan_uuid: $(this).attr('data-loan-uuid'),
         })
       })
       $(document).on('click', '.borrow-approved', function (e) {
         e.preventDefault()
-        self.onApproved($(this).attr('data-borrow'))
+        const borrow_id = $(this).attr('data-borrow')
+        const loan_uuid = $(this).attr('data-loan-uuid')
+        self.onApproved(borrow_id, loan_uuid)
       })
       $(document).on('click', '.borrow-rejected', function (e) {
         e.preventDefault()
