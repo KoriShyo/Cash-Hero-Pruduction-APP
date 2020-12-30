@@ -21,7 +21,7 @@ const mutations = {
   openCommentModal(state) {
     state.open_comment_modal = !state.open_comment_modal
   },
-  toggleEditCommentModal (state) {
+  toggleEditCommentModal(state) {
     state.toggle_edit_comment_modal = !state.toggle_edit_comment_modal
   }
 }

@@ -132,7 +132,7 @@
 
               localStorage.setItem('roles', JSON.stringify(result.roles.map(role => role.name)))
               this.$router.push({
-                path: localStorage.getItem('fromRoutePath')
+                path: localStorage.getItem('fromRoutePath') || '/admin/dashboard'
               })
             }
             if (response.data.code === 0) {

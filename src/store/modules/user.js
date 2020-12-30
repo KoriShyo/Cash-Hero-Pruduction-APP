@@ -29,7 +29,7 @@ const mutations = {
     state.roles = roles
   },
   setUserPermissions (state, permissions) {
-    state.roles = permissions
+    state.permissions = permissions
   },
   setToken(state, payload) {
     state.main.token = payload

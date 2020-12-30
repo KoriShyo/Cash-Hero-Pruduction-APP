@@ -42,7 +42,7 @@
             </router-link>
           </li>
         </template>
-        <template v-if="can(['list-reject'])">
+        <template v-if="can(['list-cancelled'])">
           <li :class="$route.path.includes('cancelled') ? 'active' : ''">
             <router-link :to="{name: 'list-cancelled'}">
               <i class="fa fa-ban"></i> <span>{{ $t('menu.cancelled') }}</span>

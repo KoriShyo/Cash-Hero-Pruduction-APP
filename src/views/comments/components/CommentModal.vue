@@ -137,7 +137,7 @@ export default {
     },
     getCommentList() {
       this.isLoading = true
-      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/list', {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/last-comment-list', {
         borrow_id: this.borrow_id,
       }).then(({data}) => {
         if (data.data) {

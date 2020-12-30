@@ -437,34 +437,19 @@ export default {
         },
 
       ]
-    },
-    trackWindowSize() {
-      this.windowSize <= 722 ? this.showPaging = false : this.showPaging = true
-      if (this.oTable) {
-        this.oTable.draw(true)
-      }
-
     }
   },
   data() {
     return {
       baseUrl: process.env.VUE_APP_API,
-      oTable: null,
-      windowSize: 0,
-      showPaging: true,
+      oTable: null
     }
   },
   watch: {
-    "$i18n.locale": function () {
-      if (this.oTable !== null) {
-        this.oTable.clear()
-        this.oTable.destroy()
-        this.oTable = this.dataTable()
-        this.oTable.draw(true)
-      }
-    },
-    'oTable': function () {
-      this.setButtonAction()
+    "$i18n.locale"() {
+      this.oTable.destroy()
+      this.oTable = this.dataTable()
+      this.oTable.draw(true)
     },
     reloadOTable() {
       if (this.reloadOTable) {
@@ -643,10 +628,10 @@ export default {
             d.labelApproved = self.labelApproved
             d.labelRejected = self.labelRejected
             d.labelDelete = self.labelDelete
-            d.noPermission = this.$t('string.noPermission')
-            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
-            d.commentLabel = this.$t('string.comment')
-            d.na = this.$t('string.na')
+            d.noPermission = self.$t('string.noPermission')
+            d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.commentLabel = self.$t('string.comment')
+            d.na = self.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)
@@ -744,13 +729,8 @@ export default {
     },
   },
   mounted() {
-    const self = this
-    this.$nextTick(() => {
-      $(function () {
-        $.fn.DataTable.ext.pager.numbers_length = 4
-        self.oTable = self.dataTable()
-      })
-    })
+    this.oTable = this.dataTable()
+    this.setButtonAction()
   },
   beforeDestroy() {
     this.oTable.clear()

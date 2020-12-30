@@ -29,7 +29,7 @@
                          @search-change="getPermissions"
                          :multiple="true"
                          :placeholder="$t('string.choosePermissions')"
-                         :options="permissions"
+                         :options="permissionList"
                          track-by="name">
               <template slot="noOptions">{{ $t('string.emptyList') }}</template>
             </multiselect>
@@ -69,7 +69,7 @@
     data() {
       return {
         role: {},
-        permissions: [],
+        permissionList: [],
         validations: null,
       }
     },
@@ -126,9 +126,9 @@
           query_text: query_text
         }).then((res) => {
           if (res.data.data) {
-            this.permissions = res.data.data
+            this.permissionList = res.data.data
           } else {
-            this.permissions = []
+            this.permissionList = []
           }
         }).catch((error) => {
           this.onResponseError(error)

@@ -72,8 +72,8 @@
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
-import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal";
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
+import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
 
 export default {
   name: 'List',
@@ -515,6 +515,7 @@ export default {
         '.borrow-edit',
         '.btn-assign-loan-officer',
         '.borrow-cancel',
+        '.btn-comment',
       ])
 
       const self = this

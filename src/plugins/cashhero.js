@@ -11,8 +11,6 @@ export default {
     Vue.mixin({
       data() {
         return {
-          roles: [],
-          permissions: [],
           superAdmins: ['admin', 'administrator']
         }
       },
@@ -45,7 +43,9 @@ export default {
           return this.$t('label.notPaid')
         },
         ...mapState({
-          userLogged: state => state.user.userData
+          userLogged: state => state.user.userData,
+          roles: state => state.user.roles || [],
+          permissions: state => state.user.permissions || [],
         }),
         userAvatar () {
           if (this.userLogged && this.userLogged.avatar) {
@@ -178,18 +178,6 @@ export default {
           if (xhr.status === 403) {
             this.$router.push({name: 'Dashboard'})
           }
-        }
-      },
-      mounted() {
-        if (localStorage.hasOwnProperty('roles')) {
-          this.roles = JSON.parse(localStorage.getItem('roles'))
-        } else {
-          this.roles = []
-        }
-        if (localStorage.hasOwnProperty('permissions')) {
-          this.permissions = JSON.parse(localStorage.getItem('permissions'))
-        } else {
-          this.permissions = []
         }
       }
     })
