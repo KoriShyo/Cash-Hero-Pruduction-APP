@@ -23,7 +23,7 @@
 <script>
 import 'babel-polyfill'
 import myUpload from 'vue-image-crop-upload'
-import {mapGetters, mapActions} from 'vuex'
+import {mapActions, mapGetters} from 'vuex'
 
 export default {
   name: 'ChangeAvatar',
@@ -47,6 +47,13 @@ export default {
       'currentUser'
     ])
   },
+  watch: {
+    userAvatar () {
+      if (this.userAvatar) {
+        this.imgDataUrl = this.userAvatar
+      }
+    }
+  },
   methods: {
     ...mapActions([
       'setUser'
@@ -54,47 +61,31 @@ export default {
     toggleShow() {
       this.show = !this.show
     },
-    /**
-     * crop success
-     *
-     * [param] imgDataUrl
-     * [param] field
-     */
     cropSuccess(imgDataUrl, field) {
     },
-    /**
-     * upload success
-     *
-     * [param] jsonData  server api return data, already json encode
-     * [param] field
-     */
-    cropUploadSuccess(jsonData, field) {
-      const user = jsonData.data.user
-      this.setUser(user)
-      localStorage.setItem('user', JSON.stringify(user))
-      this.imgDataUrl = this.apiUrl + '/' + user.avatar
+    cropUploadSuccess(data, field) {
+      if (data.data) {
+        const result = data.data
+        this.$store.commit('setUserData', result.user)
+        this.$store.commit('setUserRoles', result.roles)
+        this.$store.commit('setUserPermissions', result.permissions)
+
+        this.setUser(result.user)
+        localStorage.setItem('user', JSON.stringify(result.user))
+      }
     },
-    /**
-     * upload fail
-     *
-     * [param] status    server api return error status, like 500
-     * [param] field
-     */
     cropUploadFail(status, field) {
     }
   },
   mounted() {
     const token = localStorage.getItem('token')
+
     this.headers = {
       'Authorization': token,
       'Accept': 'application/json'
     }
-    const user = JSON.parse(localStorage.getItem('user'))
-    if (user) {
-      this.imgDataUrl = this.apiUrl + '/' + user.avatar
-    } else {
-      this.imgDataUrl = this.apiUrl + '/' + this.currentUser.avatar
-    }
+
+    this.imgDataUrl = this.userAvatar
   }
 }
 </script>

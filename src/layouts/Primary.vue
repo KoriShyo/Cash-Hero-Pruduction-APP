@@ -10,18 +10,18 @@
 </template>
 
 <script>
-  import AsoradevNavbar from "../partials/AsoraNavbar"
-  import AsoradevHeader from "../partials/AsoraHeader"
-  import AsoradevFooter from "../partials/AsoraFooter"
+import AsoradevNavbar from "../partials/AsoraNavbar"
+import AsoradevHeader from "../partials/AsoraHeader"
+import AsoradevFooter from "../partials/AsoraFooter"
 
-  export default {
-    name: "Primary",
-    components: {
-      AsoradevFooter,
-      AsoradevHeader,
-      AsoradevNavbar,
-    }
+export default {
+  name: "Primary",
+  components: {
+    AsoradevFooter,
+    AsoradevHeader,
+    AsoradevNavbar,
   }
+}
 </script>
 
 <style scoped>

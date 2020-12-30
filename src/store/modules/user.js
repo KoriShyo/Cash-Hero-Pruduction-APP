@@ -15,10 +15,22 @@ const state = {
       color: 'green',
       name: 'Online'
     },
-  }
+  },
+  userData: null,
+  roles: [],
+  permissions: []
 }
 
 const mutations = {
+  setUserData (state, payload) {
+    state.userData = payload
+  },
+  setUserRoles (state, roles) {
+    state.roles = roles
+  },
+  setUserPermissions (state, permissions) {
+    state.roles = permissions
+  },
   setToken(state, payload) {
     state.main.token = payload
   },

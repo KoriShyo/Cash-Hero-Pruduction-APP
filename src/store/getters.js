@@ -1,1 +1,1 @@
-export const currentUser = state => state.user.main
+export const currentUser = state => state.user.userData

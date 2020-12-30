@@ -97,140 +97,140 @@
 </template>
 
 <script>
-  import AsoraBackButton from "../../../components/AsoraBackButton"
-  import {debounce} from 'debounce'
+import AsoraBackButton from "../../../components/AsoraBackButton"
+import {debounce} from 'debounce'
 
-  export default {
-    name: "Create",
-    metaInfo() {
-    	return {
-    		title: this.$t('string.createNewUser'),
-    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-    	}
-    },
-    components: {AsoraBackButton},
-    data() {
-      return {
-        user: {},
-        permissions: [],
-        roles: [],
-        validations: null,
+export default {
+  name: "Create",
+  metaInfo() {
+    return {
+      title: this.$t('string.createNewUser'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  components: {AsoraBackButton},
+  data() {
+    return {
+      user: {},
+      permissions: [],
+      roles: [],
+      validations: null,
+    }
+  },
+  methods: {
+    createUser() {
+      let roles = []
+      if (this.user.roles && this.user.roles.length > 0) {
+        roles = this.user.roles.map(role => role.name)
       }
+
+      let permissions = []
+      if (this.user.permissions && this.user.permissions.length > 0) {
+        permissions = this.user.permissions.map(permission => permission.name)
+      }
+
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/create', {
+        name: this.user.name,
+        email: this.user.email,
+        password: this.user.password,
+        permissions: permissions,
+        roles: roles,
+      }).then((res) => {
+        this.onResponseSuccess()
+        this.$router.push({name: 'list-user'})
+      }).catch((error) => {
+        if (error.response.status === 422) {
+          this.validations = error.response.data.errors
+        } else {
+          this.validations = null
+          this.onResponseError(error)
+        }
+      })
     },
-    methods: {
-      createUser() {
-        let roles = []
-        if (this.user.roles && this.user.roles.length > 0) {
-          roles = this.user.roles.map(role => role.name)
-        }
-
-        let permissions = []
-        if (this.user.permissions && this.user.permissions.length > 0) {
-          permissions = this.user.permissions.map(permission => permission.name)
-        }
-
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/create', {
-          name: this.user.name,
-          email: this.user.email,
-          password: this.user.password,
-          permissions: permissions,
-          roles: roles,
-        }).then((res) => {
-          this.onResponseSuccess()
-          this.$router.push({name: 'list-user'})
-        }).catch((error) => {
-          if (error.response.status === 422) {
-            this.validations = error.response.data.errors
+    getRoles() {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/get-option')
+        .then((res) => {
+          if (res.data.data) {
+            this.roles = res.data.data
           } else {
-            this.validations = null
-            this.onResponseError(error)
+            this.roles = []
           }
         })
-      },
-      getRoles() {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/get-option')
-          .then((res) => {
-            if (res.data.data) {
-              this.roles = res.data.data
-            } else {
-              this.roles = []
-            }
-          })
-          .catch((error) => {
-            this.onResponseError(error)
-            this.$router.push({name: 'list-user'})
-          })
-      },
-      getPermissions: debounce(function (query_text = null) {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/permission/remote-option', {
-          query_text: query_text
-        }).then((res) => {
-          if (res.data.data) {
-            this.permissions = res.data.data
-          } else {
-            this.permissions = []
-          }
-        }).catch((error) => {
+        .catch((error) => {
           this.onResponseError(error)
           this.$router.push({name: 'list-user'})
         })
-      }, 200),
     },
-    created() {
-      this.getRoles()
-      this.getPermissions()
-    },
-    computed: {
-      nameRequired() {
-        if (this.validations !== null && this.validations.hasOwnProperty('name')) {
-          return {
-            required: true,
-            message: this.validations['name'][0]
-          }
+    getPermissions: debounce(function (query_text = null) {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/permission/remote-option', {
+        query_text: query_text
+      }).then((res) => {
+        if (res.data.data) {
+          this.permissions = res.data.data
+        } else {
+          this.permissions = []
         }
+      }).catch((error) => {
+        this.onResponseError(error)
+        this.$router.push({name: 'list-user'})
+      })
+    }, 200),
+  },
+  created() {
+    this.getRoles()
+    this.getPermissions()
+  },
+  computed: {
+    nameRequired() {
+      if (this.validations !== null && this.validations.hasOwnProperty('name')) {
         return {
-          required: false,
-          message: null
-        }
-      },
-      emailRequired() {
-        if (this.validations !== null && this.validations.hasOwnProperty('email')) {
-          return {
-            required: true,
-            message: this.validations['email'][0]
-          }
-        }
-        return {
-          required: false,
-          message: null
-        }
-      },
-      passwordRequired() {
-        if (this.validations !== null && this.validations.hasOwnProperty('password')) {
-          return {
-            required: true,
-            message: this.validations['password'][0]
-          }
-        }
-        return {
-          required: false,
-          message: null
-        }
-      },
-      rolesRequired() {
-        if (this.validations !== null && this.validations.hasOwnProperty('roles')) {
-          return {
-            required: true,
-            message: this.validations['roles'][0]
-          }
-        }
-        return {
-          required: false,
-          message: null
+          required: true,
+          message: this.validations['name'][0]
         }
       }
+      return {
+        required: false,
+        message: null
+      }
     },
-  }
+    emailRequired() {
+      if (this.validations !== null && this.validations.hasOwnProperty('email')) {
+        return {
+          required: true,
+          message: this.validations['email'][0]
+        }
+      }
+      return {
+        required: false,
+        message: null
+      }
+    },
+    passwordRequired() {
+      if (this.validations !== null && this.validations.hasOwnProperty('password')) {
+        return {
+          required: true,
+          message: this.validations['password'][0]
+        }
+      }
+      return {
+        required: false,
+        message: null
+      }
+    },
+    rolesRequired() {
+      if (this.validations !== null && this.validations.hasOwnProperty('roles')) {
+        return {
+          required: true,
+          message: this.validations['roles'][0]
+        }
+      }
+      return {
+        required: false,
+        message: null
+      }
+    }
+  },
+}
 </script>
 
 <style scoped>

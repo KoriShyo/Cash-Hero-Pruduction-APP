@@ -11,37 +11,33 @@
           <div class="active tab-pane" id="profile">
             <profile/>
           </div>
-          <!-- /.tab-pane -->
           <div class="tab-pane" id="resetPassword">
             <reset-password/>
           </div>
-          <!-- /.tab-pane -->
           <div class="tab-pane" id="changeAvatar">
             <change-avatar/>
           </div>
-          <!-- /.tab-pane -->
         </div>
-        <!-- /.tab-content -->
       </div>
     </div>
   </div>
 </template>
 
 <script>
-  import ResetPassword from './includes/ResetPassword'
-  import ChangeAvatar from './includes/ChangeAvatar'
-  import Profile from './includes/Profile'
+import ResetPassword from './includes/ResetPassword'
+import ChangeAvatar from './includes/ChangeAvatar'
+import Profile from './includes/Profile'
 
-  export default {
-    name: 'ProfileWrapper',
-    components: {Profile, ChangeAvatar, ResetPassword},
-    metaInfo() {
-      return {
-        title: this.$t('string.profile'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      }
-    },
-  }
+export default {
+  name: 'ProfileWrapper',
+  components: {Profile, ChangeAvatar, ResetPassword},
+  metaInfo() {
+    return {
+      title: this.$t('string.profile'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+}
 </script>
 
 <style scoped>

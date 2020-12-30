@@ -80,7 +80,8 @@
                                     :title="$t('label.invest')"/>
           </template>
         </div>
-        <div class="col-md-12">
+        <div class="col-md-12"
+             v-if="can(['view-applicant-cancelled', 'view-loan-cancelled'])">
           <applicant-loan-cancel-box-chart/>
         </div>
       </div>

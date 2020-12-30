@@ -1,53 +1,41 @@
 <template>
   <header class="main-header">
-    <!-- Logo -->
     <router-link :to="{name: 'Dashboard'}" class="logo">
-      <!-- mini logo for sidebar mini 50x50 pixels -->
       <span class="logo-mini"><b>CH </b>Hero</span>
-      <!-- logo for regular state and mobile devices -->
       <span class="logo-lg"><b>{{ appName }} </b></span>
     </router-link>
 
-    <!-- Header Navbar: style can be found in header.less -->
     <nav class="navbar navbar-static-top">
-      <!-- Sidebar toggle button-->
       <a href="javascript:void(0)"
          class="sidebar-toggle"
          data-toggle="push-menu"
          role="button">
         <span class="sr-only">Toggle navigation</span>
       </a>
-      <!-- Navbar Right Menu -->
       <div class="navbar-custom-menu">
         <ul class="nav navbar-nav">
-          <!-- Tasks: style can be found in dropdown.less -->
           <li class="dropdown tasks-menu">
             <a href="javascript:void(0)"
                class="dropdown-toggle"
                @click="onChangeLocale"
                data-toggle="dropdown">
-              <template v-if="locale == 'en'">
-                <img src="../assets/flags/kh.png" style="height: 16px;"/>
-              </template>
-              <template v-else>
-                <img src="../assets/flags/en.png" style="height: 16px;"/>
-              </template>
+              <img :src="`/img/flags/${flag}.png`" style="height: 16px;"/>
             </a>
           </li>
-          <!-- User Account: style can be found in dropdown.less -->
-          <li class="dropdown user user-menu">
+
+          <li class="dropdown user user-menu" v-if="currentUser">
             <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">
-              <img :src="`${apiUrl}/${currentUser.avatar}`" class="user-image" alt="User Image">
+              <img :src="userAvatar" class="user-image" alt="User Image">
               <span class="hidden-xs">{{ currentUser.name }}</span>
             </a>
             <ul class="dropdown-menu">
               <!-- User image -->
               <li class="user-header">
-                <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
+                <img :src="userAvatar" class="img-circle" alt="User Image">
 
                 <p>
-                  {{ currentUser.name }} - {{ currentUser.position }}
-                  <small>{{ currentUser.createdAt }}</small>
+                  {{ currentUser.name }} - {{ currentUser.position || $t('string.na') }}
+                  <small>{{ currentUser.created_at }}</small>
                 </p>
               </li>
               <li class="user-footer">
@@ -87,27 +75,23 @@ export default {
       'unreadNotificationsCount',
       'remainTasksCount',
       'currentUser'
-    ])
+    ]),
+    flag() {
+      return this.$i18n.locale === 'en' ? 'km' : 'en'
+    }
   },
   methods: {
     ...mapActions([
       'setToken'
     ]),
     onChangeLocale() {
-      if (this.locale === 'en') {
-        this.locale = 'km'
-      } else {
-        this.locale = 'en'
+      let locale = 'en'
+      if (this.$i18n.locale === 'en') {
+        locale = 'km'
       }
-      if (this.locale === 'km') {
-        this.$i18n.locale = 'km'
-        this.locale = 'km'
-      } else {
-        this.$i18n.locale = 'en'
-        this.locale = 'en'
-      }
-      localStorage.setItem('locale', this.$i18n.locale)
-      this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+      this.$i18n.locale = locale
+      this.$axios.defaults.headers.common['X-localization'] = locale
+      localStorage.setItem('locale', locale)
     },
     signOut() {
       this.$isLoading(true)
@@ -121,7 +105,7 @@ export default {
             this.$router.push({name: 'Login'})
           }
         })
-        .catch((error) => {
+        .catch(() => {
           this.setToken(null)
           localStorage.removeItem('user')
           localStorage.removeItem('token')

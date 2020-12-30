@@ -10,6 +10,8 @@
         'view-rejected-chart',
         'view-approved-rate-chart',
         'view-invest-chart',
+        'view-applicant-cancelled',
+        'view-loan-cancelled',
       ])">
         <cash-hero-chart/>
       </template>
@@ -44,44 +46,44 @@
 </template>
 
 <script>
-  import SubHeader from "../components/SubHeader"
-  import CashHeroChart from "./dashboard/cashheroChart"
-  import CashHeroCompare from "./dashboard/cashheroCompare"
-  import CashHeroBoxCountRecords from "./dashboard/cashHeroBoxCountRecords"
+import SubHeader from "../components/SubHeader"
+import CashHeroChart from "./dashboard/cashheroChart"
+import CashHeroCompare from "./dashboard/cashheroCompare"
+import CashHeroBoxCountRecords from "./dashboard/cashHeroBoxCountRecords"
 
-  export default {
-    name: 'Dashboard',
-    components: {
-      CashHeroBoxCountRecords,
-      CashHeroCompare,
-      CashHeroChart,
-      SubHeader
-    },
-    metaInfo() {
-      return {
-        title: this.$t('string.dashboard'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+export default {
+  name: 'Dashboard',
+  components: {
+    CashHeroBoxCountRecords,
+    CashHeroCompare,
+    CashHeroChart,
+    SubHeader
+  },
+  metaInfo() {
+    return {
+      title: this.$t('string.dashboard'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  computed: {
+    show() {
+      let permissions = [
+        'view-applicant-chart',
+        'view-new-client-chart',
+        'view-old-client-chart',
+        'view-loan-chart',
+        'view-rejected-chart',
+        'view-approved-rate-chart',
+        'view-invest-chart',
+        'view-compare-table',
+      ]
+      if (!this.can(permissions)) {
+        return true
       }
-    },
-    computed: {
-      show () {
-        let permissions = [
-          'view-applicant-chart',
-          'view-new-client-chart',
-          'view-old-client-chart',
-          'view-loan-chart',
-          'view-rejected-chart',
-          'view-approved-rate-chart',
-          'view-invest-chart',
-          'view-compare-table',
-        ]
-        if (!this.can(permissions)) {
-          return true
-        }
-        return false
-      }
+      return false
     }
   }
+}
 </script>
 
 <style scoped></style>

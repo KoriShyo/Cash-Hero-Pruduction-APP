@@ -1,14 +1,15 @@
 <template>
   <aside id="slider" class="main-sidebar">
-    <section class="sidebar">
+    <section class="sidebar" v-if="currentUser">
       <div class="user-panel">
         <div class="pull-left image">
-          <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
+          <img :src="userAvatar" class="img-circle" alt="User Image">
         </div>
         <div class="pull-left info">
           <p>{{ currentUser.name }}</p>
-          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{
-            currentUser.state.name }}</a>
+          <a href="javascript:void(0)">
+            <i class="fa fa-circle"
+               :style="`color:green`"></i> Online</a>
         </div>
       </div>
       <ul class="sidebar-menu tree" data-widget="tree">
@@ -122,14 +123,16 @@
           </li>
         </template>
         <template v-if="can(['list-pawn-interest-rate'])">
-          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('pawn-interest-rate') ? 'active' : ''">
+          <li
+            :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('pawn-interest-rate') ? 'active' : ''">
             <router-link :to="{name: 'list-pawn-interest-rate'}">
               <i class="fa fa-money"></i> <span>{{ $t('menu.pawnInterestRate') }}</span>
             </router-link>
           </li>
         </template>
         <template v-if="can(['list-purchasing-interest-rate'])">
-          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('purchasing-interest-rate') ? 'active' : ''">
+          <li
+            :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('purchasing-interest-rate') ? 'active' : ''">
             <router-link :to="{name: 'list-purchasing-interest-rate'}">
               <i class="fa fa-money"></i> <span>{{ $t('menu.purchasingInterestRate') }}</span>
             </router-link>
@@ -191,51 +194,51 @@
 </template>
 
 <script>
-  import {mapGetters} from 'vuex'
+import {mapGetters} from 'vuex'
 
-  export default {
-    name: 'AsoradevNavbar',
-    data() {
-      return {
-        apiUrl: process.env.VUE_APP_API
-      }
+export default {
+  name: 'AsoradevNavbar',
+  data() {
+    return {
+      apiUrl: process.env.VUE_APP_API
+    }
+  },
+  computed: {
+    ...mapGetters([
+      'currentUser'
+    ]),
+    showLoanHeader() {
+      let permissions = [
+        'list-payday-loan',
+        'list-personal-loan',
+      ]
+      return this.can(permissions)
     },
-    computed: {
-      ...mapGetters([
-        'currentUser'
-      ]),
-      showLoanHeader() {
-        let permissions = [
-          'list-payday-loan',
-          'list-personal-loan',
-        ]
-        return this.can(permissions)
-      },
-      showInvestReferralHeader() {
-        let permissions = [
-          'list-invest',
-          'list-referral',
-        ]
-        return this.can(permissions)
-      },
-      showInterestRateHeader() {
-        let permissions = [
-          'list-payday-rate',
-          'list-personal-rate',
-          'list-background',
-          'list-membership',
-          'list-profile-scoring',
-        ]
-        return this.can(permissions)
-      },
-      showAdministrationHeader() {
-        let permissions = [
-          'list-user',
-          'list-role',
-          'list-permission',
-        ]
-        return this.can(permissions)
-      }
+    showInvestReferralHeader() {
+      let permissions = [
+        'list-invest',
+        'list-referral',
+      ]
+      return this.can(permissions)
+    },
+    showInterestRateHeader() {
+      let permissions = [
+        'list-payday-rate',
+        'list-personal-rate',
+        'list-background',
+        'list-membership',
+        'list-profile-scoring',
+      ]
+      return this.can(permissions)
+    },
+    showAdministrationHeader() {
+      let permissions = [
+        'list-user',
+        'list-role',
+        'list-permission',
+      ]
+      return this.can(permissions)
     }
   }
+}
 </script>

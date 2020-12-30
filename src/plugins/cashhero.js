@@ -1,12 +1,13 @@
 import {lengthMenu} from "@/plugins/lengthMenu"
 import {datePickerLocale} from "@/plugins/datePickerLocale"
-import store from "@/store/store";
-import router from "@/router";
+import store from "@/store/store"
+import {mapState} from 'vuex'
 
 export default {
   install(Vue, options) {
     Vue.prototype.$lengthMenu = lengthMenu
     Vue.prototype.$datepickerlocale = datePickerLocale
+
     Vue.mixin({
       data() {
         return {
@@ -42,6 +43,15 @@ export default {
         },
         labelNotPaid() {
           return this.$t('label.notPaid')
+        },
+        ...mapState({
+          userLogged: state => state.user.userData
+        }),
+        userAvatar () {
+          if (this.userLogged && this.userLogged.avatar) {
+            return `${process.env.VUE_APP_API}/${this.userLogged.avatar}`
+          }
+          return '/img/avatar.jpg'
         }
       },
       methods: {

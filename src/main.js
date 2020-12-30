@@ -62,7 +62,7 @@ axios.interceptors.response.use(function (response) {
     localStorage.removeItem('permissions')
     localStorage.removeItem('roles')
     localStorage.removeItem('user')
-    localStorage.removeItem('token')
+    // localStorage.removeItem('token')
     store.commit('auth/setExpiredSession', true)
     router.push({path: ''})
   }
