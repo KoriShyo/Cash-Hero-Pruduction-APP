@@ -116,36 +116,55 @@ export default {
           name: 'loan_officer',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.national_id_number',
           name: 'borrow.national_id_number',
           title: this.$t('table.nationalIdNumber'),
-          titleKey: 'table.nationalIdNumber', width: "10%"
+          titleKey: 'table.nationalIdNumber',
+          width: "10%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
-        {data: 'borrow.name', name: 'borrow.name', title: this.$t('table.name'), titleKey: 'table.name', width: "8%"},
-        {data: 'amount', name: 'amount', title: this.$t('table.amount'), titleKey: 'table.amount', width: "8%"},
+        {
+          data: 'borrow.name',
+          name: 'borrow.name',
+          title: this.$t('table.name'),
+          titleKey: 'table.name',
+          width: "8%"
+        },
+        {
+          data: 'amount',
+          name: 'amount',
+          title: this.$t('table.amount'),
+          titleKey: 'table.amount',
+          width: "8%",
+          render: (data, type, row) => `${this.currentFormat(data)}` || this.$t('string.na')
+        },
         {
           data: 'duration',
           name: 'duration',
           title: this.$t('table.duration'),
           titleKey: 'table.duration',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => row['loan_type'] === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
         },
         {
           data: 'purpose_loan',
           name: 'purpose_loan',
           title: this.$t('table.type'),
           titleKey: 'table.type',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.phone',
           name: 'borrow.phone',
           title: this.$t('table.phone'),
           titleKey: 'table.phone',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.amount_applies',

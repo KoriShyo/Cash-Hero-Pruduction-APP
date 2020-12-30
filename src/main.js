@@ -59,7 +59,10 @@ axios.interceptors.response.use(function (response) {
 }, function (error) {
   // Do something with response error
   if (error.response && error.response.status && error.response.status === 401) {
-    localStorage.clear()
+    localStorage.removeItem('permissions')
+    localStorage.removeItem('roles')
+    localStorage.removeItem('user')
+    localStorage.removeItem('token')
     store.commit('auth/setExpiredSession', true)
     router.push({path: ''})
   }

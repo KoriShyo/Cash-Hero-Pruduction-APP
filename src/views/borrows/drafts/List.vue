@@ -118,15 +118,24 @@ export default {
           name: 'loan_officer',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
-        {data: 'borrow.name', name: 'borrow.name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
+        {
+          data: 'borrow.name',
+          name: 'borrow.name',
+          titleKey: 'table.name',
+          title: this.$t('table.name'),
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
+        },
         {
           data: 'borrow.phone',
           name: 'borrow.phone',
           titleKey: 'table.phone',
           title: this.$t('table.phone'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.amount_applies',
@@ -135,41 +144,53 @@ export default {
           title: this.$t('table.amount_applies'),
           width: '8%'
         },
-        {data: 'loan_type', name: 'loan_type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
+        {
+          data: 'loan_type',
+          name: 'loan_type',
+          titleKey: 'table.type',
+          title: this.$t('table.type'),
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
+        },
         {
           data: 'amount',
           name: 'amount',
           titleKey: 'table.amount',
           title: this.$t('table.amount'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => `${this.currentFormat(data)}`
         },
         {
           data: 'duration',
           name: 'duration',
           titleKey: 'table.duration',
           title: this.$t('table.duration'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => row['loan_type'] === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
         },
         {
           data: 'borrow.gross_monthly_income',
           name: 'borrow.gross_monthly_income',
           titleKey: 'table.grossMonthlyIncome',
           title: this.$t('table.grossMonthlyIncome'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.gender',
           name: 'borrow.gender',
           titleKey: 'table.gender',
           title: this.$t('table.gender'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.date_of_birth',
           name: 'borrow.date_of_birth',
           titleKey: 'table.dateOfBirth',
           title: this.$t('table.dateOfBirth'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age'), width: '8%'},
         {
@@ -177,119 +198,136 @@ export default {
           name: 'borrow.marital_status',
           titleKey: 'table.maritalStatus',
           title: this.$t('table.maritalStatus'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'purpose_loan',
           name: 'purpose_loan',
           titleKey: 'table.purposeLoan',
           title: this.$t('table.purposeLoan'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.occupation',
           name: 'borrow.occupation',
           titleKey: 'table.occupation',
           title: this.$t('table.occupation'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.company_type',
           name: 'borrow.company_type',
           titleKey: 'table.companyType',
           title: this.$t('table.companyType'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.company_name',
           name: 'borrow.company_name',
           titleKey: 'table.companyName',
           title: this.$t('table.companyName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.company_contact_name',
           name: 'borrow.company_contact_name',
           titleKey: 'table.companyContactName',
           title: this.$t('table.companyContactName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.company_contact_phone',
           name: 'borrow.company_contact_phone',
           titleKey: 'table.companyContactPhone',
           title: this.$t('table.companyContactPhone'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.relative_type',
           name: 'borrow.relative_type',
           titleKey: 'table.relativeType',
           title: this.$t('table.relativeType'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.relative_name',
           name: 'borrow.relative_name',
           titleKey: 'table.relativeName',
           title: this.$t('table.relativeName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.relative_contact_phone',
           name: 'borrow.relative_contact_phone',
           titleKey: 'table.relativeContactPhone',
           title: this.$t('table.relativeContactPhone'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.province',
           name: 'borrow.province',
           titleKey: 'table.province',
           title: this.$t('table.province'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.district',
           name: 'borrow.district',
           titleKey: 'table.district',
           title: this.$t('table.district'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.commune',
           name: 'borrow.commune',
           titleKey: 'table.commune',
           title: this.$t('table.commune'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrowEducationName',
           name: 'borrowEducationName',
           titleKey: 'table.borrowEducationId',
           title: this.$t('table.borrowEducationId'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.school_name',
           name: 'borrow.school_name',
           titleKey: 'table.schoolName',
           title: this.$t('table.schoolName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.study_major',
           name: 'borrow.study_major',
           titleKey: 'table.studyMajor',
           title: this.$t('table.studyMajor'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.graduate_year',
           name: 'borrow.graduate_year',
           titleKey: 'table.graduateYear',
           title: this.$t('table.graduateYear'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         // hidden
         {
@@ -297,56 +335,64 @@ export default {
           name: 'borrow.email',
           titleKey: 'table.email',
           title: this.$t('table.email'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.address',
           name: 'borrow.address',
           titleKey: 'table.address',
           title: this.$t('table.address'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.national_id_number',
           name: 'borrow.national_id_number',
           titleKey: 'table.nationalIdNumber',
           title: this.$t('table.nationalIdNumber'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.how_long_have_been_living_there',
           name: 'borrow.how_long_have_been_living_there',
           titleKey: 'table.howLongHaveBeenLivingThere',
           title: this.$t('table.howLongHaveBeenLivingThere'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.source_of_information',
           name: 'borrow.source_of_information',
           title: this.$t('table.sourceOfInformation'),
           titleKey: 'table.sourceOfInformation',
-          width: "8%"
+          width: "8%",
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.bank_name',
           name: 'borrow.bank_name',
           titleKey: 'table.bankName',
           title: this.$t('table.bankName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.bank_account_number',
           name: 'borrow.bank_account_number',
           titleKey: 'table.bankAccountNumber',
           title: this.$t('table.bankAccountNumber'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
         {
           data: 'borrow.facebook_name',
           name: 'borrow.facebook_name',
           titleKey: 'table.facebookName',
           title: this.$t('table.facebookName'),
-          width: '8%'
+          width: '8%',
+          render: (data, type, row) => data || this.$t('string.na')
         },
       ]
     }
@@ -521,6 +567,10 @@ export default {
   mounted() {
     this.oTable = this.dataTable()
     this.enabledAction()
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
 }
 </script>

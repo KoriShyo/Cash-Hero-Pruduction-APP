@@ -1,5 +1,7 @@
 import {lengthMenu} from "@/plugins/lengthMenu"
 import {datePickerLocale} from "@/plugins/datePickerLocale"
+import store from "@/store/store";
+import router from "@/router";
 
 export default {
   install(Vue, options) {
@@ -43,6 +45,15 @@ export default {
         }
       },
       methods: {
+        currentFormat(amount, currency = 'USD') {
+          if (amount) {
+            return (parseFloat(amount)).toLocaleString('en-US', {
+              style: 'currency',
+              currency: currency
+            })
+          }
+          return '$0.00'
+        },
         onConfirm(options) {
           const self = this
           return new Promise((resolve, reject) => {
@@ -90,11 +101,23 @@ export default {
               this.showAccessDenied()
               this.$router.push({name: 'Dashboard'})
             } else {
-              let message = error.response.data.message
-              if (message && message.hasOwnProperty('message_en')) {
-                this.$toastr('error', message['message_' + this.$i18n.locale], this.$t('string.error'))
+              if (status === 401) {
+                localStorage.removeItem('permissions')
+                localStorage.removeItem('roles')
+                localStorage.removeItem('user')
+                localStorage.removeItem('token')
+                localStorage.removeItem('fromRoutePath')
+                store.commit('auth/setExpiredSession', true)
+                try {
+                  this.$router.push({name: 'Login'})
+                } catch (e) {}
               } else {
-                this.$toastr('error', message, this.$t('string.error'))
+                let message = error.response.data.message
+                if (message && message.hasOwnProperty('message_en')) {
+                  this.$toastr('error', message['message_' + this.$i18n.locale], this.$t('string.error'))
+                } else {
+                  this.$toastr('error', message, this.$t('string.error'))
+                }
               }
             }
           } else {

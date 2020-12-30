@@ -418,7 +418,7 @@ export default {
         },
         columns: self.columns,
         order: [
-          [2, 'desc']
+          [3, 'desc']
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`
@@ -564,6 +564,10 @@ export default {
         self.oTable = self.dataTable()
       })
     })
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
 }
 </script>

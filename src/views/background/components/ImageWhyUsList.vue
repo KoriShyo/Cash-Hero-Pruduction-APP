@@ -56,7 +56,7 @@
                   <tooltip-info>
                     <p>Background image size: </p>
                     <ul style="margin: 15px;padding: 0;">
-                      <li>Dimension 1920x1080 Pixels</li>
+                      <li>Dimension 570x495 Pixels</li>
                       <li>Aspect ratio 1:1</li>
                     </ul>
                   </tooltip-info>

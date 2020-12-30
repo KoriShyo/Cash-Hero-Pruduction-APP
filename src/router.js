@@ -17,21 +17,21 @@ const router = new Router({
 })
 
 router.beforeEach((to, from, next) => {
-  var _token = localStorage.getItem('token')
-  var fromRoutePath = from.path
+  const _token = localStorage.getItem('token')
+  const fromRoutePath = from.path
 
-  if (_token === null || _token === undefined) {
+  if (_token) {
+    if (to.name === 'Login') {
+      router.push({name: 'Dashboard'})
+    } else {
+      next()
+    }
+  } else {
     localStorage.setItem('fromRoutePath', fromRoutePath === '/' || fromRoutePath === '/register' ? '/admin/dashboard' : fromRoutePath)
     if (to.name === 'Login' || to.name === 'Register') {
       next()
     } else {
       router.push({name: 'Login'})
-    }
-  } else {
-    if (to.name === 'Login') {
-      router.push({name: 'Dashboard'})
-    } else {
-      next()
     }
   }
 })
