@@ -287,11 +287,12 @@ export default {
             .then((response) => {
               if (response.data.code === 1) {
                 this.oTable.draw(true)
-                this.$swal(
-                  self.$t('string.moved'),
-                  self.$t('string.theRequestHaveBeenProceeded'),
-                  'success'
-                )
+                this.$swal({
+                  title: self.$t('string.moved'),
+                  text: self.$t('string.theRequestHaveBeenProceeded'),
+                  type:'success',
+                  confirmButtonText: self.$t('button.ok')
+                })
               }
               if (response.data.code === 0) {
                 if (response.data.code === 0) {
