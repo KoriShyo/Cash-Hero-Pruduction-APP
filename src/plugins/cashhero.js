@@ -47,7 +47,7 @@ export default {
           roles: state => state.user.roles || [],
           permissions: state => state.user.permissions || [],
         }),
-        userAvatar () {
+        userAvatar() {
           if (this.userLogged && this.userLogged.avatar) {
             return `${process.env.VUE_APP_API}/${this.userLogged.avatar}`
           }
@@ -112,15 +112,10 @@ export default {
               this.$router.push({name: 'Dashboard'})
             } else {
               if (status === 401) {
-                localStorage.removeItem('permissions')
-                localStorage.removeItem('roles')
-                localStorage.removeItem('user')
                 localStorage.removeItem('token')
                 localStorage.removeItem('fromRoutePath')
                 store.commit('auth/setExpiredSession', true)
-                try {
-                  this.$router.push({name: 'Login'})
-                } catch (e) {}
+                this.$router.push({name: 'Login'})
               } else {
                 let message = error.response.data.message
                 if (message && message.hasOwnProperty('message_en')) {

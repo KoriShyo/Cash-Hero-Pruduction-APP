@@ -23,25 +23,24 @@
             </a>
           </li>
 
-          <li class="dropdown user user-menu" v-if="currentUser">
+          <li class="dropdown user user-menu">
             <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">
               <img :src="userAvatar" class="user-image" alt="User Image">
-              <span class="hidden-xs">{{ currentUser.name }}</span>
+              <span class="hidden-xs" v-if="currentUser">{{ currentUser.name }}</span>
             </a>
             <ul class="dropdown-menu">
-              <!-- User image -->
-              <li class="user-header">
+              <li class="user-header" v-if="currentUser">
                 <img :src="userAvatar" class="img-circle" alt="User Image">
-
                 <p>
-                  {{ currentUser.name }} - {{ currentUser.position || $t('string.na') }}
+                  {{ currentUser.name || 'Unknown' }} - {{ currentUser.position || $t('string.na') }}
                   <small>{{ currentUser.created_at }}</small>
                 </p>
               </li>
               <li class="user-footer">
                 <div class="pull-left">
-                  <router-link :to="{name: 'Profile'}" class="btn btn-default btn-flat">{{ $t('user.profile') }}
-                  </router-link>
+                  <router-link
+                    :to="{name: 'Profile'}"
+                    class="btn btn-default btn-flat">{{ $t('user.profile') }}</router-link>
                 </div>
                 <div class="pull-right">
                   <a href="javascript:void(0)"

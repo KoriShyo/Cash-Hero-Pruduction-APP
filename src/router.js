@@ -1,12 +1,14 @@
 import Vue from 'vue'
+import axios from "axios"
 import Router from 'vue-router'
+import store from './store/store'
+import cashhero from './plugins/cashhero'
+import {errorsRouter} from "./routers/errors"
 import {pagesRouter} from "./routers/primaryPagesRouter"
 import {secondaryPagesRouter} from "./routers/secondaryPagesRouter"
-import {errorsRouter} from "./routers/errors"
-import store from './store/store'
-import axios from "axios"
 
 Vue.use(Router)
+Vue.use(cashhero)
 
 const router = new Router({
   mode: 'history',
@@ -32,12 +34,17 @@ const setNewRoleAndUserPermission = (_token) => {
           store.commit('setUserRoles', result.roles)
           store.commit('setUserPermissions', result.permissions)
         }
-      }).catch((error) => {
-      if (error.response.status === 422) {
-        this.validations = error.response.data.errors
-      }
-      this.onResponseError(error)
-    })
+      })
+      .catch((error) => {
+          if (error.response.status === 422) {
+            this.validations = error.response.data.errors
+          } else if (error.response.status === 401) {
+            router.push({name: 'Login'})
+          } else {
+            this.onResponseError(error)
+          }
+        }
+      )
   }
 }
 

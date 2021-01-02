@@ -45,24 +45,17 @@ Vue.use(VueToastr, {
 
 // Add a request interceptor
 axios.interceptors.request.use(function (config) {
-  // Do something before request is sent
   return config
 }, function (error) {
-  // Do something with request error
   return Promise.reject(error)
 })
 
 // Add a response interceptor
 axios.interceptors.response.use(function (response) {
-  // Do something with response data
   return response
 }, function (error) {
-  // Do something with response error
   if (error.response && error.response.status && error.response.status === 401) {
-    localStorage.removeItem('permissions')
-    localStorage.removeItem('roles')
-    localStorage.removeItem('user')
-    // localStorage.removeItem('token')
+    localStorage.removeItem('token')
     store.commit('auth/setExpiredSession', true)
     router.push({path: ''})
   }
