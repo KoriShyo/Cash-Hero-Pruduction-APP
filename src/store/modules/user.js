@@ -18,7 +18,8 @@ const state = {
   },
   userData: null,
   roles: [],
-  permissions: []
+  permissions: [],
+  isLoadingUserData: false
 }
 
 const mutations = {
@@ -30,6 +31,9 @@ const mutations = {
   },
   setUserPermissions (state, permissions) {
     state.permissions = permissions
+  },
+  toggleIsLoadingUserData(state, payload) {
+    state.isLoadingUserData = payload
   },
   setToken(state, payload) {
     state.main.token = payload

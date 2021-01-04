@@ -26,6 +26,7 @@ const setNewRoleAndUserPermission = (_token) => {
   axios.defaults.headers.common['Accept'] = 'application/json'
 
   if (!user.userData) {
+    store.commit('toggleIsLoadingUserData', true)
     axios.post(process.env.VUE_APP_API + '/api/v1/user/get-roles-and-permissions')
       .then(({data}) => {
         if (data.data) {
@@ -45,6 +46,9 @@ const setNewRoleAndUserPermission = (_token) => {
           }
         }
       )
+      .finally(() => {
+        store.commit('toggleIsLoadingUserData', false)
+      })
   }
 }
 
