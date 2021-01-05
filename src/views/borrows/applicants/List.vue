@@ -171,8 +171,8 @@ export default {
           width: "8%"
         },
         {
-          data: 'borrower_id',
-          name: 'borrower_id',
+          data: 'borrow.search_borrower_id',
+          name: 'borrow.search_borrower_id',
           title: this.$t('table.borrowerId'),
           titleKey: 'table.borrowerId',
           width: "8%"

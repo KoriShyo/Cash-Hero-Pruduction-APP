@@ -299,8 +299,8 @@ export default {
             title: this.$t('table.approvedAt'),
           },
           {
-            data: 'loan_id',
-            name: 'loan_id',
+            data: 'search_loan_id',
+            name: 'search_loan_id',
             title: this.$t('table.loanNumber'),
           },
           {
