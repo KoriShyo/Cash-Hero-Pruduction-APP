@@ -4,6 +4,10 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.applicant') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
+          <router-link :to="{name: 'switch-table-column-applicant'}"
+                       class="btn btn-default btn-sm margin-right-5">
+            <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
+          </router-link>
           <template v-if="can(['export-applicant'])">
             <a :href="`${baseUrl}/export/applicant/pending`" class="btn btn-info btn-sm margin-right-5">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
@@ -51,49 +55,6 @@
             <div>
               <table id="applicant-table"
                      class="table table-hover table-striped table-bordered">
-                <thead>
-                <tr>
-                  <th>{{ $t('table.actions') }}</th>
-                  <th>{{ $t('table.createdAt') }}</th>
-                  <th>{{ $t('table.loan_officer') }}</th>
-                  <th>{{ $t('table.borrowerId') }}</th>
-                  <th>{{ $t('table.name') }}</th>
-                  <th>{{ $t('table.score') }}</th>
-                  <th>{{ $t('table.nationalIdNumber') }}</th>
-                  <th>{{ $t('table.phone') }}</th>
-                  <th>{{ $t('table.amount_applies') }}</th>
-                  <th>{{ $t('table.email') }}</th>
-                  <th>{{ $t('table.amount') }}</th>
-                  <th>{{ $t('table.duration') }}</th>
-                  <th>{{ $t('table.type') }}</th>
-                  <th>{{ $t('table.gender') }}</th>
-                  <th>{{ $t('table.dateOfBirth') }}</th>
-                  <th>{{ $t('table.age') }}</th>
-                  <th>{{ $t('table.maritalStatus') }}</th>
-                  <th>{{ $t('table.address') }}</th>
-                  <th>{{ $t('table.commune') }}</th>
-                  <th>{{ $t('table.district') }}</th>
-                  <th>{{ $t('table.province') }}</th>
-                  <th>{{ $t('table.howLongHaveBeenLivingThere') }}</th>
-                  <th>{{ $t('table.borrowEducationId') }}</th>
-                  <th>{{ $t('table.schoolName') }}</th>
-                  <th>{{ $t('table.graduateYear') }}</th>
-                  <th>{{ $t('table.studyMajor') }}</th>
-                  <th>{{ $t('table.purposeLoan') }}</th>
-                  <th>{{ $t('table.companyName') }}</th>
-                  <th>{{ $t('table.companyType') }}</th>
-                  <th>{{ $t('table.occupation') }}</th>
-                  <th>{{ $t('table.grossMonthlyIncome') }}</th>
-                  <th>{{ $t('table.companyContactName') }}</th>
-                  <th>{{ $t('table.companyContactPhone') }}</th>
-                  <th>{{ $t('table.relativeName') }}</th>
-                  <th>{{ $t('table.relativeContactPhone') }}</th>
-                  <th>{{ $t('table.relativeType') }}</th>
-                  <th>{{ $t('table.bankName') }}</th>
-                  <th>{{ $t('table.bankAccountNumber') }}</th>
-                  <th>{{ $t('table.facebookName') }}</th>
-                </tr>
-                </thead>
                 <tbody>
                 </tbody>
               </table>
@@ -146,7 +107,7 @@ export default {
       reloadOTable: 'applicantCancel/getReloadOTable',
     }),
     columns() {
-      return [
+      const tst = [
         {
           data: 'action',
           name: 'action',
@@ -437,12 +398,20 @@ export default {
         },
 
       ]
+      if (this.filterColumns.length) {
+        return this.filterColumns.map((filterColumn) => {
+          const column = JSON.parse(filterColumn.option)
+          this.$set(column, 'title', this.$t(column.titleKey))
+          return column
+        })
+      }
     }
   },
   data() {
     return {
       baseUrl: process.env.VUE_APP_API,
-      oTable: null
+      oTable: null,
+      filterColumns: []
     }
   },
   watch: {
@@ -727,10 +696,22 @@ export default {
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     },
+    async getColumns() {
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
+        model_type: 'loan'
+      }).then(({data}) => {
+        if (data.data) {
+          this.filterColumns = data.data
+        }
+      })
+    }
   },
-  mounted() {
-    this.oTable = this.dataTable()
-    this.setButtonAction()
+  async mounted() {
+    await this.getColumns()
+    .then(() => {
+      this.oTable = this.dataTable()
+      this.setButtonAction()
+    })
   },
   beforeDestroy() {
     this.oTable.clear()
