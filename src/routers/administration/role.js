@@ -1,33 +1,99 @@
-import Permission from '../../views/administration/role/Index'
-import List from '../../views/administration/role/List'
-import Create from '../../views/administration/role/Create'
-import Edit from '../../views/administration/role/Edit'
-import Show from '../../views/administration/role/Show'
+import Permissions from "../../permissions"
 
 export const roleRouters = {
   path: 'role',
-  component: Permission,
-  redirect: '',
+  component: () => import('@/views/administration/role/Index'),
+  redirect: 'role',
+  meta: {
+    permissions: [Permissions.backend.setting.role.manage]
+  },
   children: [
     {
       path: '',
       name: 'list-role',
-      component: List,
+      component: () => import('@/views/administration/role/List'),
+      meta: {
+        permissions: [Permissions.backend.setting.role.list],
+        breadcrumb: [
+          {
+            name_en: 'Settings',
+            name_km: 'ការកំណត់'
+          },
+          {
+            name_en: 'Role List',
+            name_km: 'បញ្ជីតួនាទី'
+          }
+        ]
+      }
     },
     {
       path: 'create',
       name: 'create-role',
-      component: Create,
+      component: () => import('@/views/administration/role/Create'),
+      meta: {
+        permissions: [Permissions.backend.setting.role.store],
+        breadcrumb: [
+          {
+            name_en: 'Settings',
+            name_km: 'ការកំណត់'
+          },
+          {
+            name_en: 'Role List',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Create Role',
+            name_km: 'បង្កើតតួនាទី'
+          }
+        ]
+      }
     },
     {
-      path: 'edit/:role_id',
-      name: 'edit-role',
-      component: Edit,
-    },
-    {
-      path: 'show/:role_id',
+      path: 'show/:id',
       name: 'show-role',
-      component: Show,
+      component: () => import('@/views/administration/role/Create'),
+      meta: {
+        permissions: [Permissions.backend.setting.role.show],
+        breadcrumb: [
+          {
+            name_en: 'Settings',
+            name_km: 'ការកំណត់'
+          },
+          {
+            name_en: 'Role List',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Role Detail',
+            name_km: 'លម្អីតព័ត៌មានតួនាទី'
+          }
+        ]
+      }
     },
+    {
+      path: 'edit/:id',
+      name: 'edit-role',
+      component: () => import('@/views/administration/role/Edit'),
+      meta: {
+        permissions: [Permissions.backend.setting.role.edit],
+        breadcrumb: [
+          {
+            name_en: 'Settings',
+            name_km: 'ការកំណត់'
+          },
+          {
+            name_en: 'Role List',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Edit Role',
+            name_km: 'កែប្រែព័ត៌មានតួនាទី'
+          }
+        ]
+      }
+    }
   ]
 }

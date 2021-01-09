@@ -8,11 +8,8 @@
 </template>
 
 <script>
-  import SubHeader from "../../components/SubHeader"
-
   export default {
-    name: 'Administration',
-    components: {SubHeader}
+    name: "Administration"
   }
 </script>
 

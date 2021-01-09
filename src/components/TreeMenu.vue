@@ -1,0 +1,49 @@
+<template>
+  <li class="treeview" :class="{'menu-open': opened}">
+    <a href="javascript:void(0)">
+      <i :class="menu.icon"></i> <span>{{ menu.label }}</span>
+      <span class="pull-right-container">
+        <i class="fa fa-angle-left pull-right"></i>
+      </span>
+    </a>
+    <ul class="treeview-menu" :style="opened ? 'display: block' : 'display: none'">
+      <template v-for="(child, childKey) in menu.children">
+        <template v-if="can(child.permissions) && hasRoles(child.roles)">
+          <li :class="{active: $route.name === child.route.name}"
+              :key="childKey">
+            <router-link :to="child.route">{{ child.label }}</router-link>
+          </li>
+        </template>
+      </template>
+    </ul>
+  </li>
+</template>
+
+<script>
+export default {
+  name: "TreeMenu",
+  props: {
+    menu: {
+      label: String,
+      route: String,
+      icon: String,
+      permissions: Array,
+      children: Array
+    },
+  },
+  computed: {
+    opened() {
+      return this.menu.children.some(child => child.route.name === this.$route.name)
+    }
+  },
+  mounted() {
+    this.$nextTick(() => {
+      $(document.body).tree({selector: ".sidebar-menu"})
+    })
+  }
+}
+</script>
+
+<style scoped>
+
+</style>

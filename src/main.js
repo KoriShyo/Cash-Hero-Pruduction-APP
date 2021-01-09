@@ -2,11 +2,10 @@ import './libraries/stylesheets'
 import './libraries/scripts'
 
 import Vue from 'vue'
-import axios from 'axios'
+import axios from './axios'
 import App from './App.vue'
 import router from './router'
 import store from './store/store'
-// import './registerServiceWorker'
 import Meta from 'vue-meta'
 import {i18n} from './locale'
 import loading from 'vuejs-loading-screen'
@@ -18,9 +17,14 @@ import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
 import XBackend from 'x-backend'
+import Permissions from "./permissions"
 
 Vue.config.productionTip = false
+
 Vue.prototype.$axios = axios
+Vue.prototype.$base_api = process.env.VUE_APP_API
+Vue.prototype.$Permissions = Permissions
+
 Vue.use(Meta)
 Vue.use(loading)
 Vue.use(VueSweetalert2)
@@ -37,41 +41,15 @@ require('moment/locale/en-au')
 Vue.use(require('vue-moment'), {
   moment
 })
+
 Vue.use(VueToastr, {
   defaultPosition: 'toast-top-right',
   defaultType: 'info',
   defaultTimeout: 6000
 })
 
-// Add a request interceptor
-axios.interceptors.request.use(function (config) {
-  return config
-}, function (error) {
-  return Promise.reject(error)
-})
-
-// Add a response interceptor
-axios.interceptors.response.use(function (response) {
-  return response
-}, function (error) {
-  if (error.response && error.response.status && error.response.status === 401) {
-    localStorage.removeItem('token')
-    store.commit('auth/setExpiredSession', true)
-    router.push({path: ''})
-  }
-  return Promise.reject(error)
-})
-
-const token = localStorage.getItem('token')
-if (token != null) {
-  axios.defaults.headers.common['Authorization'] = token
-  axios.defaults.headers.common['Accept'] = 'application/json'
-}
-
 // register globally
 Vue.component('multiselect', Multiselect)
-
-Vue.prototype.$base_api = process.env.VUE_APP_API
 
 new Vue({
   router,

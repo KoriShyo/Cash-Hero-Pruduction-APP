@@ -13,7 +13,7 @@
                :width="300"
                lang-type="en"
                :height="300"
-               :url="`${apiUrl}/api/auth/change-avatar`"
+               :url="`${apiUrl}/api/auth/backend/change-avatar`"
                :params="params"
                :headers="headers"
                img-format="png"/>

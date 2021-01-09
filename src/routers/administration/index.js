@@ -1,16 +1,19 @@
-import Administration from '../../views/administration/Index'
-import {permissionRouters} from "./permission"
-import {roleRouters} from "./role"
 import {userRouters} from "./user"
+import {roleRouters} from "./role"
+import {permissionRouters} from "./permission"
+import Permissions from "../../permissions"
 
 export const administrationRouters = {
   path: 'administration',
   name: 'administration',
-  component: Administration,
-  redirect: 'user-list',
+  component: () => import('@/views/administration/Index'),
+  redirect: 'user',
+  meta: {
+    permissions: [Permissions.backend.setting.manage]
+  },
   children: [
     userRouters,
     roleRouters,
-    permissionRouters,
+    permissionRouters
   ]
 }

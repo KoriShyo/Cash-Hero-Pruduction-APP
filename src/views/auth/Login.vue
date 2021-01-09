@@ -19,27 +19,24 @@
           {{ $t('stings.yourSessionHaveBeenExpired!') }}
         </div>
         <form action="javascript:void(0)" method="post">
-          <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('username') ? 'has-error' : '')">
+          <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('username')}">
             <input type="text"
                    v-model="credentials.username"
                    class="form-control"
                    :placeholder="$t('label.username')">
-            <span class="label-error"
-                  v-if="validations !== null && validations.hasOwnProperty('username')">
-            {{ validations['username'][0] }}
-          </span>
+            <span class="label-error" v-if="validations.hasOwnProperty('username')">
+              {{ validations['username'][0] }}
+            </span>
           </div>
-          <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
+          <div class="form-group"
+            :class="{'has-error' : validations.hasOwnProperty('password')}">
             <input type="password"
                    class="form-control"
                    v-model="credentials.password"
                    :placeholder="$t('label.password')">
-            <span class="label-error"
-                  v-if="validations !== null && validations.hasOwnProperty('password')">
-            {{ validations['password'][0] }}
-          </span>
+            <span class="label-error" v-if="validations.hasOwnProperty('password')">
+              {{ validations['password'][0] }}
+            </span>
           </div>
           <div class="row">
             <div class="col-xs-12">
@@ -81,13 +78,10 @@ export default {
     return {
       appName: process.env.VUE_APP_NAME,
       credentials: {
-        grant_type: 'password',
         username: '',
         password: '',
-        client_id: process.env.VUE_APP_CLIENT_ID,
-        client_secret: process.env.VUE_APP_CLIENT_SECRET
       },
-      validations: null,
+      validations: {},
       isLoginFail: false,
       messageLoginFail: this.$t('stings.usernameOrPasswordIsIncorrect!')
     }
@@ -103,9 +97,9 @@ export default {
       e.preventDefault()
       this.$store.commit('auth/setExpiredSession', false)
       this.$isLoading(true)
-      this.validations = null
+      this.validations = {}
       this.isLoginFail = false
-      this.$axios.post(process.env.VUE_APP_API + '/api/auth/login', this.credentials)
+      this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/login', this.credentials)
         .then((response) => {
           this.$isLoading(false)
           if (response.data.code === 1) {
@@ -147,8 +141,12 @@ export default {
           }
         })
         .catch((error) => {
-          if (error.response.status === 401) {
+          if (error.response.status === 422) {
+            self.validations = error.response.data.errors
+          } else {
             this.isLoginFail = true
+            let message = error.response.data.message
+            this.messageLoginFail = message['message_' + this.$i18n.locale]
           }
         })
         .finally(() => {
