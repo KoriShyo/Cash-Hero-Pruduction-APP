@@ -1,11 +1,9 @@
 <template>
-  <div>
-    <div class="wrapper">
-      <asoradev-navbar/>
-      <asoradev-header/>
-      <router-view/>
-      <asoradev-footer/>
-    </div>
+  <div class="wrapper">
+    <asoradev-navbar/>
+    <asoradev-header/>
+    <router-view/>
+    <asoradev-footer/>
   </div>
 </template>
 

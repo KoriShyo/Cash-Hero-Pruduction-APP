@@ -8,11 +8,12 @@
 </template>
 
 <script>
-  import SubHeader from "../../components/SubHeader";
-  export default {
-    name: 'ReferralLayout',
-    components: {SubHeader}
-  }
+import SubHeader from "@/components/SubHeader"
+
+export default {
+  name: 'Referral',
+  components: {SubHeader},
+}
 </script>
 
 <style scoped>

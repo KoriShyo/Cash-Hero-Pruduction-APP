@@ -78,61 +78,61 @@ export default {
           route: {name: 'list-applicant'},
           icon: 'fa fa-file-text-o',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.applicant.manage]
         },
         {
           label: this.$t('menu.draft'),
           route: {name: 'list-draft'},
           icon: 'fa fa-pencil-square-o',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.draft.manage]
         },
         {
           label: this.$t('menu.borrower'),
           route: {name: 'list-client'},
           icon: 'fa fa-user',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.client.manage]
         },
         {
           label: this.$t('menu.cancelled'),
           route: {name: 'list-cancelled'},
           icon: 'fa fa-ban',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.cancelled.manage]
         },
         {
           label: this.$t('menu.trash'),
           route: {name: 'list-trashed'},
           icon: 'fa fa-trash',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.trashed.manage]
         },
         {
           label: this.$t('label.loan'),
           route: null,
           icon: 'fa fa-balance-scale',
-          permissions: [this.$Permissions.backend.administration.manage],
+          permissions: [this.$Permissions.backend.loan.manage],
           children: [
             {
               label: this.$t('menu.payDayLoan'),
               route: {name: 'PayDayLoanList'},
-              permissions: [this.$Permissions.backend.administration.user.list]
+              permissions: [this.$Permissions.backend.loan.payDay.list]
             },
             {
               label: this.$t('menu.personalLoan'),
               route: {name: 'PersonalLoanList'},
-              permissions: [this.$Permissions.backend.administration.role.list]
+              permissions: [this.$Permissions.backend.loan.personal.list]
             },
             {
               label: this.$t('menu.pawnLoan'),
               route: {name: 'list-pawn-loan'},
-              permissions: [this.$Permissions.backend.administration.permission.list]
+              permissions: [this.$Permissions.backend.loan.pawn.list]
             },
             {
               label: this.$t('menu.purchasingLoan'),
               route: {name: 'list-purchasing-loan'},
-              permissions: [this.$Permissions.backend.administration.permission.list]
+              permissions: [this.$Permissions.backend.loan.purchasing.list]
             }
           ]
         },
@@ -140,27 +140,27 @@ export default {
           label: this.$t('label.interestRate'),
           route: null,
           icon: 'fa fa-money',
-          permissions: [this.$Permissions.backend.administration.manage],
+          permissions: [this.$Permissions.backend.interestRate.manage],
           children: [
             {
               label: this.$t('menu.payDayLoanRate'),
-              route: {name: 'InterestRate'},
-              permissions: [this.$Permissions.backend.administration.user.list]
+              route: {name: 'InterestRate', groups: 'payday-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.payDay.list]
             },
             {
               label: this.$t('menu.personalLoanRate'),
-              route: {name: 'PersonalLoanInterestRateList'},
-              permissions: [this.$Permissions.backend.administration.role.list]
+              route: {name: 'PersonalLoanInterestRateList', groups: 'personal-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.personal.list]
             },
             {
               label: this.$t('menu.pawnInterestRate'),
-              route: {name: 'list-pawn-interest-rate'},
-              permissions: [this.$Permissions.backend.administration.permission.list]
+              route: {name: 'list-pawn-interest-rate', groups: 'pawn-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.pawn.list]
             },
             {
               label: this.$t('menu.purchasingInterestRate'),
-              route: {name: 'list-purchasing-interest-rate'},
-              permissions: [this.$Permissions.backend.administration.permission.list]
+              route: {name: 'list-purchasing-interest-rate', groups: 'purchasing-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.purchasing.list]
             }
           ]
         },
@@ -169,21 +169,24 @@ export default {
           route: null,
           icon: null,
           children: null,
-          permissions: [this.$Permissions.backend.administration.manage]
+          permissions: [
+            this.$Permissions.backend.invest.manage,
+            this.$Permissions.backend.referral.manage,
+          ]
         },
         {
           label: this.$t('menu.invest'),
-          route: {name: 'Invest'},
+          route: {name: 'Invest', groups: 'invest'},
           icon: 'fa fa-bank',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.invest.list]
         },
         {
           label: this.$t('menu.referral'),
-          route: {name: 'Referral'},
+          route: {name: 'Referral', groups: 'referral'},
           icon: 'fa fa-paper-plane',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.referral.list]
         },
         {
           label: this.$t('menu.system'),
@@ -196,27 +199,32 @@ export default {
           label: this.$t('menu.settings'),
           route: null,
           icon: 'fa fa-cog',
-          permissions: [this.$Permissions.backend.administration.manage],
+          permissions: [
+            this.$Permissions.backend.setting.manage
+          ],
           children: [
             {
               label: this.$t('menu.membership'),
-              route: {name: 'Membership'},
-              permissions: [this.$Permissions.backend.administration.user.list]
+              route: {name: 'Membership', groups: 'membership'},
+              permissions: [this.$Permissions.backend.setting.membership.list]
             },
             {
               label: this.$t('menu.background'),
-              route: {name: 'list-background'},
-              permissions: [this.$Permissions.backend.administration.user.list]
+              route: {name: 'list-background', groups: 'background'},
+              permissions: [
+                this.$Permissions.backend.setting.background.list,
+                this.$Permissions.backend.setting.whyUsImage.list,
+              ]
             },
             {
               label: this.$t('menu.profileScoring'),
-              route: {name: 'list-criteria'},
-              permissions: [this.$Permissions.backend.administration.role.list]
+              route: {name: 'list-criteria', groups: 'profileScoring'},
+              permissions: [this.$Permissions.backend.setting.profileScoring.list]
             },
             {
               label: this.$t('menu.assignLoanOfficer'),
-              route: {name: 'assign-loan-officer-list'},
-              permissions: [this.$Permissions.backend.administration.permission.list]
+              route: {name: 'assign-loan-officer-list', groups: 'assignLoanOfficer'},
+              permissions: [this.$Permissions.backend.setting.assignLoanOfficer.list]
             }
           ]
         },

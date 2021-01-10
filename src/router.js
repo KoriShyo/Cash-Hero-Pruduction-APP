@@ -3,9 +3,9 @@ import axios from "axios"
 import Router from 'vue-router'
 import store from './store/store'
 import cashhero from './plugins/cashhero'
-import {errorsRouter} from "./routers/errors"
-import {pagesRouter} from "./routers/primaryPagesRouter"
-import {secondaryPagesRouter} from "./routers/secondaryPagesRouter"
+import {errorsRouters} from "./routers/errors"
+import {primaryRouters} from "./routers/primary"
+import {secondaryRouters} from "./routers/secondary"
 
 Vue.use(Router)
 Vue.use(cashhero)
@@ -14,9 +14,9 @@ const router = new Router({
   mode: 'history',
   base: process.env.BASE_URL,
   routes: [
-    pagesRouter,
-    secondaryPagesRouter,
-    errorsRouter,
+    primaryRouters,
+    secondaryRouters,
+    errorsRouters,
   ]
 })
 
