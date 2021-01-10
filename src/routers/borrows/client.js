@@ -4,27 +4,74 @@ import Show from "../../views/borrows/clients/Show";
 import Edit from "../../views/borrows/clients/Edit";
 import NewLoan from "../../views/borrows/clients/NewLoan";
 import ChangeBorrowerId from "../../views/borrows/clients/ChangeBorrowerId";
+import Permissions from "@/permissions";
 
 export const clientRouters = {
   path: 'client',
   name: 'client',
   component: Client,
   redirect: 'client',
+  meta: {
+    permissions: [Permissions.backend.client.manage],
+    groups: 'client'
+  },
   children: [
     {
       path: '',
       name: 'list-client',
-      component: List
+      component: List,
+      meta: {
+        permissions: [Permissions.backend.client.list],
+        groups: 'client',
+        breadcrumb: [
+          {
+            name_en: 'Client',
+            name_km: 'អតិថិជន'
+          },
+          {
+            name_en: 'List',
+            name_km: 'បញ្ជី'
+          }
+        ]
+      }
     },
     {
       path: 'show/:borrow_id',
       name: 'show-client',
-      component: Show
+      component: Show,
+      meta: {
+        permissions: [Permissions.backend.client.show],
+        groups: 'client',
+        breadcrumb: [
+          {
+            name_en: 'Client',
+            name_km: 'អតិថិជន'
+          },
+          {
+            name_en: 'Show',
+            name_km: 'មើល'
+          }
+        ]
+      }
     },
     {
       path: 'edit/:borrow_id',
       name: 'edit-client',
-      component: Edit
+      component: Edit,
+      meta: {
+        permissions: [Permissions.backend.client.edit],
+        groups: 'client',
+        breadcrumb: [
+          {
+            name_en: 'Client',
+            name_km: 'អតិថិជន'
+          },
+          {
+            name_en: 'Edit',
+            name_km: 'កែសម្រួល'
+          }
+        ]
+      }
     },
     {
       path: 'create-loan/:borrowerId',
@@ -34,7 +81,21 @@ export const clientRouters = {
     {
       path: 'change-borrower-id/:borrow_id',
       name: 'change-borrower-id',
-      component: ChangeBorrowerId
+      component: ChangeBorrowerId,
+      meta: {
+        permissions: [Permissions.backend.client.changeBorrowerId],
+        groups: 'client',
+        breadcrumb: [
+          {
+            name_en: 'Client',
+            name_km: 'អតិថិជន'
+          },
+          {
+            name_en: 'Change Borrower ID',
+            name_km: 'កែសម្រួលលេខសម្គាល់អតិថិជន'
+          }
+        ]
+      }
     },
   ]
 }

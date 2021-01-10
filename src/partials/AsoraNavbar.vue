@@ -68,42 +68,49 @@ export default {
         },
         {
           label: this.$t('menu.dashboard'),
-          route: {name: 'Dashboard'},
+          route: {name: 'Dashboard', groups: 'dashboard'},
           icon: 'fa fa-home',
           children: null,
           permissions: [this.$Permissions.backend.manage]
         },
         {
           label: this.$t('menu.applicant'),
-          route: {name: 'list-applicant'},
+          route: {name: 'list-applicant', groups: 'applicant'},
           icon: 'fa fa-file-text-o',
           children: null,
           permissions: [this.$Permissions.backend.applicant.manage]
         },
         {
           label: this.$t('menu.draft'),
-          route: {name: 'list-draft'},
+          route: {name: 'list-draft', groups: 'draft'},
           icon: 'fa fa-pencil-square-o',
           children: null,
           permissions: [this.$Permissions.backend.draft.manage]
         },
         {
           label: this.$t('menu.borrower'),
-          route: {name: 'list-client'},
+          route: {name: 'list-client', groups: 'client'},
           icon: 'fa fa-user',
           children: null,
           permissions: [this.$Permissions.backend.client.manage]
         },
         {
           label: this.$t('menu.cancelled'),
-          route: {name: 'list-cancelled'},
+          route: {name: 'list-cancelled', groups: 'cancelled'},
           icon: 'fa fa-ban',
           children: null,
           permissions: [this.$Permissions.backend.cancelled.manage]
         },
         {
+          label: this.$t('menu.rejected'),
+          route: {name: 'list-rejected', groups: 'rejected'},
+          icon: 'fa fa-times-circle-o',
+          children: null,
+          permissions: [this.$Permissions.backend.cancelled.manage]
+        },
+        {
           label: this.$t('menu.trash'),
-          route: {name: 'list-trashed'},
+          route: {name: 'list-trashed', groups: 'trashed'},
           icon: 'fa fa-trash',
           children: null,
           permissions: [this.$Permissions.backend.trashed.manage]
@@ -116,22 +123,22 @@ export default {
           children: [
             {
               label: this.$t('menu.payDayLoan'),
-              route: {name: 'PayDayLoanList'},
+              route: {name: 'PayDayLoanList', groups: 'payday'},
               permissions: [this.$Permissions.backend.loan.payDay.list]
             },
             {
               label: this.$t('menu.personalLoan'),
-              route: {name: 'PersonalLoanList'},
+              route: {name: 'PersonalLoanList', groups: 'personal'},
               permissions: [this.$Permissions.backend.loan.personal.list]
             },
             {
               label: this.$t('menu.pawnLoan'),
-              route: {name: 'list-pawn-loan'},
+              route: {name: 'list-pawn-loan', groups: 'pawn'},
               permissions: [this.$Permissions.backend.loan.pawn.list]
             },
             {
               label: this.$t('menu.purchasingLoan'),
-              route: {name: 'list-purchasing-loan'},
+              route: {name: 'list-purchasing-loan', groups: 'purchasing'},
               permissions: [this.$Permissions.backend.loan.purchasing.list]
             }
           ]

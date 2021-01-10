@@ -85,6 +85,19 @@ const Permissions = {
       listReason: 'list-reason-cancelled',
       edit: 'edit-cancelled',
       move: 'move-cancelled',
+      show: 'show-cancelled',
+    },
+    rejected: {
+      name: {
+        en: 'Rejected',
+        km: 'សំន្នើសុំដែលបានបដិសេធ'
+      },
+      manage: 'manage-rejected',
+      list: 'list-rejected',
+      export: 'export-rejected',
+      comment: 'comment-rejected',
+      show: 'show-rejected',
+      assignLoanOfficer: 'assign-loan-officer-rejected',
     },
     trashed: {
       name: {
@@ -93,6 +106,7 @@ const Permissions = {
       },
       manage: 'manage-trashed',
       list: 'list-trashed',
+      show: 'show-trashed',
       export: 'export-trashed',
     },
     referral: {
@@ -131,8 +145,8 @@ const Permissions = {
         manage: 'manage-payday-loan',
         list: 'list-payday-loan',
         show: 'show-payday-loan',
-        store: 'store-payday-loan',
         edit: 'edit-payday-loan',
+        refund: 'refund-payday-loan',
       },
       personal: {
         name: {
@@ -142,9 +156,8 @@ const Permissions = {
         manage: 'manage-personal-loan',
         list: 'list-personal-loan',
         show: 'show-personal-loan',
-        store: 'store-personal-loan',
         edit: 'edit-personal-loan',
-        delete: 'delete-personal-loan',
+        refund: 'refund-personal-loan',
       },
       pawn: {
         name: {
@@ -154,9 +167,8 @@ const Permissions = {
         manage: 'manage-pawn-loan',
         list: 'list-pawn-loan',
         show: 'show-pawn-loan',
-        store: 'store-pawn-loan',
         edit: 'edit-pawn-loan',
-        delete: 'delete-pawn-loan',
+        refund: 'refund-pawn-loan',
       },
       purchasing: {
         name: {
@@ -166,9 +178,8 @@ const Permissions = {
         manage: 'manage-purchasing-loan',
         list: 'list-purchasing-loan',
         show: 'show-purchasing-loan',
-        store: 'store-purchasing-loan',
         edit: 'edit-purchasing-loan',
-        delete: 'delete-purchasing-loan',
+        refund: 'refund-purchasing-loan',
       },
     },
     interestRate: {
@@ -515,6 +526,10 @@ export const naming = {
   approve: {
     en: 'Approve $$',
     km: 'អនុម័តសំន្នើ $$',
+  },
+  refund: {
+    en: 'Refund',
+    km: 'សងត្រលប់វិញ',
   }
 }
 
