@@ -21,7 +21,7 @@
           </template>
           <template v-else-if="menu.route !== null && menu.children === null">
             <template v-if="can(menu.permissions) && hasRoles(menu.roles)">
-              <li :class="{active: $route.name === menu.route.name}" :key="key">
+              <li :class="{active: $route.meta.groups === menu.route.groups}" :key="key">
                 <router-link :to="menu.route">
                   <i :class="menu.icon"></i> <span>{{ menu.label }}</span>
                 </router-link>
@@ -103,7 +103,7 @@ export default {
         },
         {
           label: this.$t('menu.trash'),
-          route: {name: 'list-trash'},
+          route: {name: 'list-trashed'},
           icon: 'fa fa-trash',
           children: null,
           permissions: [this.$Permissions.backend.manage]
@@ -112,27 +112,27 @@ export default {
           label: this.$t('label.loan'),
           route: null,
           icon: 'fa fa-balance-scale',
-          permissions: [this.$Permissions.backend.setting.manage],
+          permissions: [this.$Permissions.backend.administration.manage],
           children: [
             {
               label: this.$t('menu.payDayLoan'),
               route: {name: 'PayDayLoanList'},
-              permissions: [this.$Permissions.backend.setting.user.list]
+              permissions: [this.$Permissions.backend.administration.user.list]
             },
             {
               label: this.$t('menu.personalLoan'),
               route: {name: 'PersonalLoanList'},
-              permissions: [this.$Permissions.backend.setting.role.list]
+              permissions: [this.$Permissions.backend.administration.role.list]
             },
             {
               label: this.$t('menu.pawnLoan'),
               route: {name: 'list-pawn-loan'},
-              permissions: [this.$Permissions.backend.setting.permission.list]
+              permissions: [this.$Permissions.backend.administration.permission.list]
             },
             {
               label: this.$t('menu.purchasingLoan'),
               route: {name: 'list-purchasing-loan'},
-              permissions: [this.$Permissions.backend.setting.gender.list]
+              permissions: [this.$Permissions.backend.administration.permission.list]
             }
           ]
         },
@@ -140,27 +140,27 @@ export default {
           label: this.$t('label.interestRate'),
           route: null,
           icon: 'fa fa-money',
-          permissions: [this.$Permissions.backend.setting.manage],
+          permissions: [this.$Permissions.backend.administration.manage],
           children: [
             {
               label: this.$t('menu.payDayLoanRate'),
               route: {name: 'InterestRate'},
-              permissions: [this.$Permissions.backend.setting.user.list]
+              permissions: [this.$Permissions.backend.administration.user.list]
             },
             {
               label: this.$t('menu.personalLoanRate'),
               route: {name: 'PersonalLoanInterestRateList'},
-              permissions: [this.$Permissions.backend.setting.role.list]
+              permissions: [this.$Permissions.backend.administration.role.list]
             },
             {
               label: this.$t('menu.pawnInterestRate'),
               route: {name: 'list-pawn-interest-rate'},
-              permissions: [this.$Permissions.backend.setting.permission.list]
+              permissions: [this.$Permissions.backend.administration.permission.list]
             },
             {
               label: this.$t('menu.purchasingInterestRate'),
               route: {name: 'list-purchasing-interest-rate'},
-              permissions: [this.$Permissions.backend.setting.gender.list]
+              permissions: [this.$Permissions.backend.administration.permission.list]
             }
           ]
         },
@@ -169,7 +169,7 @@ export default {
           route: null,
           icon: null,
           children: null,
-          permissions: [this.$Permissions.backend.setting.manage]
+          permissions: [this.$Permissions.backend.administration.manage]
         },
         {
           label: this.$t('menu.invest'),
@@ -190,56 +190,56 @@ export default {
           route: null,
           icon: null,
           children: null,
-          permissions: [this.$Permissions.backend.setting.manage]
+          permissions: [this.$Permissions.backend.administration.manage]
         },
         {
           label: this.$t('menu.settings'),
           route: null,
           icon: 'fa fa-cog',
-          permissions: [this.$Permissions.backend.setting.manage],
+          permissions: [this.$Permissions.backend.administration.manage],
           children: [
             {
               label: this.$t('menu.membership'),
-              route: {name: 'list-background'},
-              permissions: [this.$Permissions.backend.setting.user.list]
+              route: {name: 'Membership'},
+              permissions: [this.$Permissions.backend.administration.user.list]
             },
             {
               label: this.$t('menu.background'),
               route: {name: 'list-background'},
-              permissions: [this.$Permissions.backend.setting.user.list]
+              permissions: [this.$Permissions.backend.administration.user.list]
             },
             {
               label: this.$t('menu.profileScoring'),
-              route: {name: 'list-role'},
-              permissions: [this.$Permissions.backend.setting.role.list]
+              route: {name: 'list-criteria'},
+              permissions: [this.$Permissions.backend.administration.role.list]
             },
             {
               label: this.$t('menu.assignLoanOfficer'),
-              route: {name: 'list-permission'},
-              permissions: [this.$Permissions.backend.setting.permission.list]
+              route: {name: 'assign-loan-officer-list'},
+              permissions: [this.$Permissions.backend.administration.permission.list]
             }
           ]
         },
         {
-          label: this.$t('menu.administrator'),
+          label: this.$t('menu.administration'),
           route: null,
           icon: 'fa fa-code',
-          permissions: [this.$Permissions.backend.setting.manage],
+          permissions: [this.$Permissions.backend.administration.manage],
           children: [
             {
               label: this.$t('menu.userList'),
-              route: {name: 'list-user'},
-              permissions: [this.$Permissions.backend.setting.user.list]
+              route: {name: 'list-user', groups: 'user'},
+              permissions: [this.$Permissions.backend.administration.user.list]
             },
             {
               label: this.$t('menu.roleList'),
-              route: {name: 'list-role'},
-              permissions: [this.$Permissions.backend.setting.role.list]
+              route: {name: 'list-role', groups: 'role'},
+              permissions: [this.$Permissions.backend.administration.role.list]
             },
             {
               label: this.$t('menu.permissionList'),
-              route: {name: 'list-permission'},
-              permissions: [this.$Permissions.backend.setting.permission.list]
+              route: {name: 'list-permission', groups: 'permission'},
+              permissions: [this.$Permissions.backend.administration.permission.list]
             }
           ]
         }

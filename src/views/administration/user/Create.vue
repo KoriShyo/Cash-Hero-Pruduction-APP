@@ -1,7 +1,7 @@
 <template>
-  <user-form @submit="onSubmit"
+  <user-form :title="$t('label.newUser')"
              :validations="validations"
-             :title="$t('label.newUser')"></user-form>
+             @submit="onSubmit"></user-form>
 </template>
 
 <script>

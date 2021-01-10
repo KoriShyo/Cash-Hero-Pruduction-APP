@@ -9,7 +9,7 @@ export const administrationRouters = {
   component: () => import('@/views/administration/Index'),
   redirect: 'user',
   meta: {
-    permissions: [Permissions.backend.setting.manage]
+    permissions: [Permissions.backend.administration.manage]
   },
   children: [
     userRouters,

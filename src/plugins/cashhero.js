@@ -55,6 +55,18 @@ export default {
         }
       },
       methods: {
+        getName(object) {
+          if (object) {
+            if (object.hasOwnProperty('name_' + this.$i18n.locale)) {
+              return object['name_' + this.$i18n.locale]
+            } else if (object.hasOwnProperty('name')) {
+              return object.name
+            } else if (object.hasOwnProperty('title')) {
+              return object.title
+            }
+          }
+          return this.$t('string.na')
+        },
         getDateFormat(date, format = process.env.VUE_APP_DATE_FORMAT) {
           if (this.$moment(date).isValid()) {
             return this.$moment(date).format(format)

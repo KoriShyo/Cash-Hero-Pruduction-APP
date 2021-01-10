@@ -9,10 +9,16 @@
     <ul class="treeview-menu" :style="opened ? 'display: block' : 'display: none'">
       <template v-for="(child, childKey) in menu.children">
         <template v-if="can(child.permissions) && hasRoles(child.roles)">
-          <li :class="{active: $route.name === child.route.name}"
-              :key="childKey">
-            <router-link :to="child.route">{{ child.label }}</router-link>
-          </li>
+          <template v-if="child.route.hasOwnProperty('groups') && $route.meta.hasOwnProperty('groups')">
+            <li :class="{active: $route.meta.groups === child.route.groups}" :key="childKey">
+              <router-link :to="child.route">{{ child.label }}</router-link>
+            </li>
+          </template>
+          <template v-else>
+            <li :class="{active: $route.name === child.route.name}" :key="childKey">
+              <router-link :to="child.route">{{ child.label }}</router-link>
+            </li>
+          </template>
         </template>
       </template>
     </ul>
@@ -32,8 +38,12 @@ export default {
     },
   },
   computed: {
-    opened() {
-      return this.menu.children.some(child => child.route.name === this.$route.name)
+    opened () {
+      try {
+        return this.menu.children.some(child => child.route.groups === this.$route.meta.group)
+      } catch (e) {
+        return this.menu.children.some(child => child.route.name === this.$route.name)
+      }
     }
   },
   mounted() {

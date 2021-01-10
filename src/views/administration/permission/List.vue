@@ -14,18 +14,18 @@
 </template>
 
 <script>
-  import PermissionTree from "@/components/PermissionTree"
+import PermissionTree from "@/components/PermissionTree"
 
-  export default {
-    name: 'List',
-    metaInfo() {
-      return {
-        title: this.$t('string.permissionList'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      }
-    },
-    components: {PermissionTree}
-  }
+export default {
+  name: 'List',
+  metaInfo() {
+    return {
+      title: this.$t('menu.permissionList'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  components: {PermissionTree}
+}
 </script>
 
 <style scoped>

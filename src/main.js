@@ -17,7 +17,7 @@ import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
 import XBackend from 'x-backend'
-import Permissions from "./permissions"
+import Permissions, { copyPermission } from "./permissions"
 
 Vue.config.productionTip = false
 
@@ -50,6 +50,10 @@ Vue.use(VueToastr, {
 
 // register globally
 Vue.component('multiselect', Multiselect)
+
+Object.defineProperty(window, 'permission', {
+  get: copyPermission
+})
 
 new Vue({
   router,

@@ -5,16 +5,302 @@ const Permissions = {
       km: 'ផ្ទាំងក្រោយ'
     },
     manage: 'manage-backend',
+    dashboard: {
+      name: {
+        en: 'Dashboard',
+        km: 'ទំព័រដើម'
+      },
+      manage: 'manage-dashboard',
+      show: 'show-dashboard',
+      viewApplicantChart: 'view-applicant-chart',
+      viewDraftChart: 'view-draft-chart',
+      viewNewClientChart: 'view-new-client-chart',
+      viewOldClientChart: 'view-old-client-chart',
+      viewLoanChart: 'view-loan-chart',
+      viewRejectChart: 'view-reject-chart',
+      viewApprovalRateChart: 'view-approval-rate-chart',
+      viewInvestorChart: 'view-investor-chart',
+      viewApplicantCancellationChart: 'view-applicant-cancellation-chart',
+      viewLoanCancellationChart: 'view-loan-cancellation-chart',
+      viewCompareTable: 'view-compare-table',
+    },
+    applicant: {
+      name: {
+        en: 'Applicant',
+        km: 'អ្នកស្នើសុំដែលរង់ចាំពិនិត្យ'
+      },
+      manage: 'manage-applicant',
+      list: 'list-applicant',
+      export: 'export-applicant',
+      comment: 'comment-applicant',
+      assignLoanOfficer: 'assign-loan-officer-client',
+      edit: 'edit-applicant',
+      show: 'show-applicant',
+      approve: 'approve-applicant',
+      cancelLoan: 'cancel-loan-applicant',
+      rejectLoan: 'reject-loan-applicant',
+      delete: 'delete-applicant',
+    },
+    draft: {
+      name: {
+        en: 'Draft',
+        km: 'អ្នកស្នើសុំដែលព្រាង'
+      },
+      manage: 'manage-draft',
+      list: 'list-draft',
+      export: 'export-draft',
+      comment: 'comment-draft',
+      assignLoanOfficer: 'assign-loan-officer-draft',
+      edit: 'edit-draft',
+      show: 'move-draft',
+      cancelLoan: 'cancel-loan-draft',
+      move: 'move-draft',
+      delete: 'delete-draft',
+    },
+    client: {
+      name: {
+        en: 'Client',
+        km: 'អ្នកកម្ចី'
+      },
+      manage: 'manage-client',
+      list: 'list-client',
+      export: 'export-client',
+      comment: 'comment-client',
+      assignLoanOfficer: 'assign-loan-officer-client',
+      edit: 'edit-client',
+      show: 'move-client',
+      syncAllLoan: 'sync-all-loan',
+      changeBorrowerId: 'change-borrower-id',
+    },
+    cancelled: {
+      name: {
+        en: 'Cancelled',
+        km: 'សំន្នើសុំដែលបោះបង់'
+      },
+      manage: 'manage-cancelled',
+      list: 'list-cancelled',
+      export: 'export-cancelled',
+      comment: 'comment-cancelled',
+      assignLoanOfficer: 'assign-loan-officer-cancelled',
+      listReason: 'list-reason-cancelled',
+      edit: 'edit-cancelled',
+      move: 'move-cancelled',
+    },
+    trashed: {
+      name: {
+        en: 'Trashed',
+        km: 'សំន្នើសុំដែលបានលុប'
+      },
+      manage: 'manage-trashed',
+      list: 'list-trashed',
+      export: 'export-trashed',
+    },
+    referral: {
+      name: {
+        en: 'Referral',
+        km: 'ណែនាំ'
+      },
+      manage: 'manage-referral',
+      list: 'list-referral',
+      show: 'show-referral',
+      store: 'store-referral',
+      edit: 'edit-referral',
+    },
+    invest: {
+      name: {
+        en: 'Invest',
+        km: 'វិនិយោគ'
+      },
+      manage: 'manage-invest',
+      list: 'list-invest',
+      show: 'show-invest',
+      store: 'store-invest',
+      edit: 'edit-invest',
+    },
+    loan: {
+      name: {
+        en: 'Loan',
+        km: 'កម្ចី'
+      },
+      manage: 'manage-loan',
+      payDay: {
+        name: {
+          en: 'Payday Loan',
+          km: 'កម្ចីគិតជាថ្ងៃ'
+        },
+        manage: 'manage-payday-loan',
+        list: 'list-payday-loan',
+        show: 'show-payday-loan',
+        store: 'store-payday-loan',
+        edit: 'edit-payday-loan',
+      },
+      personal: {
+        name: {
+          en: 'Personal Loan',
+          km: 'កម្ចីគិតជាខែ'
+        },
+        manage: 'manage-personal-loan',
+        list: 'list-personal-loan',
+        show: 'show-personal-loan',
+        store: 'store-personal-loan',
+        edit: 'edit-personal-loan',
+        delete: 'delete-personal-loan',
+      },
+      pawn: {
+        name: {
+          en: 'Pawn Loan',
+          km: 'កម្ចីបញ្ជាំ'
+        },
+        manage: 'manage-pawn-loan',
+        list: 'list-pawn-loan',
+        show: 'show-pawn-loan',
+        store: 'store-pawn-loan',
+        edit: 'edit-pawn-loan',
+        delete: 'delete-pawn-loan',
+      },
+      purchasing: {
+        name: {
+          en: 'Purchasing Loan',
+          km: 'កម្ចីបង់រលោះ'
+        },
+        manage: 'manage-purchasing-loan',
+        list: 'list-purchasing-loan',
+        show: 'show-purchasing-loan',
+        store: 'store-purchasing-loan',
+        edit: 'edit-purchasing-loan',
+        delete: 'delete-purchasing-loan',
+      },
+    },
+    interestRate: {
+      name: {
+        en: 'Interest Rate',
+        km: 'អត្រាការប្រាក់'
+      },
+      manage: 'manage-interest-rate',
+      payDay: {
+        name: {
+          en: 'Payday Interest Rate',
+          km: 'អាត្រាការប្រាក់គិតជាថ្ងៃ'
+        },
+        manage: 'manage-payday-interest-rate',
+        list: 'list-payday-interest-rate',
+        show: 'show-payday-interest-rate',
+        store: 'store-payday-interest-rate',
+        edit: 'edit-payday-interest-rate',
+        delete: 'delete-payday-interest-rate',
+      },
+      personal: {
+        name: {
+          en: 'Personal Interest Rate',
+          km: 'អាត្រាកាប្រាក់គិតជាខែ'
+        },
+        manage: 'manage-personal-interest-rate',
+        list: 'list-personal-interest-rate',
+        show: 'show-personal-interest-rate',
+        store: 'store-personal-interest-rate',
+        edit: 'edit-personal-interest-rate',
+        delete: 'delete-personal-interest-rate',
+      },
+      pawn: {
+        name: {
+          en: 'Pawn Interest Rate',
+          km: 'បញ្ជីអត្រាការប្រាក់បញ្ចាំ'
+        },
+        manage: 'manage-pawn-interest-rate',
+        list: 'list-pawn-interest-rate',
+        show: 'show-pawn-interest-rate',
+        store: 'store-pawn-interest-rate',
+        edit: 'edit-pawn-interest-rate',
+        delete: 'delete-pawn-interest-rate',
+      },
+      purchasing: {
+        name: {
+          en: 'Purchasing Interest Rate',
+          km: 'បញ្ជីអត្រាការប្រាក់ទិញទំនិញ'
+        },
+        manage: 'manage-purchasing-interest-rate',
+        list: 'list-purchasing-interest-rate',
+        show: 'show-purchasing-interest-rate',
+        store: 'store-purchasing-interest-rate',
+        edit: 'edit-purchasing-interest-rate',
+        delete: 'delete-purchasing-interest-rate',
+      },
+    },
     setting: {
       name: {
-        en: 'Settings',
+        en: 'Setting',
         km: 'ការកំណត់'
       },
       manage: 'manage-setting',
+      membership: {
+        name: {
+          en: 'Membership',
+          km: 'សមាជិក'
+        },
+        manage: 'manage-membership',
+        list: 'list-membership',
+        show: 'show-membership',
+        store: 'store-membership',
+        edit: 'edit-membership',
+        delete: 'delete-membership',
+      },
+      background: {
+        name: {
+          en: 'Background',
+          km: 'ផ្ទាំងក្រោយ'
+        },
+        manage: 'manage-background',
+        list: 'list-background',
+        show: 'show-background',
+        store: 'store-background',
+        edit: 'edit-background',
+        delete: 'delete-background',
+      },
+      whyUsImage: {
+        name: {
+          en: 'Why Us Image',
+          km: 'ផ្ទាំងរូបភាព Why Us'
+        },
+        manage: 'manage-why-us-image',
+        list: 'list-why-us-image',
+        show: 'show-why-us-image',
+        store: 'store-why-us-image',
+        edit: 'edit-why-us-image',
+        delete: 'delete-why-us-image',
+      },
+      profileScoring: {
+        name: {
+          en: 'Profile Scoring',
+          km: 'វាយតម្លៃពិន្ទុ'
+        },
+        manage: 'manage-profile-scoring',
+        list: 'list-profile-scoring',
+        edit: 'edit-profile-scoring',
+        calculate: 'calculate-profile-scoring',
+        store: 'store-profile-scoring',
+      },
+      assignLoanOfficer: {
+        name: {
+          en: 'Assign Loan Officer',
+          km: 'ចាត់តាំងមន្រ្តីប្រាក់កម្ជី'
+        },
+        manage: 'manage-assign-loan-officer',
+        list: 'list-assign-loan-officer',
+        edit: 'edit-assign-loan-officer',
+        calculate: 'calculate-assign-loan-officer',
+        store: 'store-assign-loan-officer',
+      }
+    },
+    administration: {
+      name: {
+        en: 'Administration',
+        km: 'រដ្ឋបាល'
+      },
+      manage: 'manage-administration',
       user: {
         name: {
           en: 'User',
-          km: 'អ្នកប្រើប្រាស់',
+          km: 'អ្នកប្រើប្រាស់'
         },
         manage: 'manage-user',
         list: 'list-user',
@@ -42,40 +328,6 @@ const Permissions = {
         },
         manage: 'manage-permission',
         list: 'list-permission'
-      },
-      gender: {
-        name: {
-          en: 'Gender',
-          km: 'ភេទ'
-        },
-        manage: 'manage-gender',
-        list: 'list-gender'
-      },
-      privacyPolicy: {
-        name: {
-          en: 'Privacy Policy',
-          km: 'គោលការណ៍ឯកជនភាព'
-        },
-        manage: 'manage-privacy-policy',
-        list: 'list-privacy-policy',
-        store: 'store-privacy-policy',
-        edit: 'edit-privacy-policy',
-        delete: 'delete-privacy-policy',
-        show: 'show-privacy-policy',
-        toggle: 'toggle-privacy-policy'
-      },
-      termsAndConditions: {
-        name: {
-          en: 'Terms and Conditions',
-          km: 'កិច្ចព្រមព្រៀង និង លក្ខខណ្ឌ'
-        },
-        manage: 'manage-term-and-condition',
-        list: 'list-term-and-condition',
-        store: 'store-term-and-condition',
-        edit: 'edit-term-and-condition',
-        delete: 'delete-term-and-condition',
-        show: 'show-term-and-condition',
-        toggle: 'toggle-term-and-condition'
       }
     }
   }
@@ -175,6 +427,94 @@ export const naming = {
   process: {
     en: 'Process $$',
     km: 'ដំណើរការ$$'
+  },
+  viewApplicantChart: {
+    en: 'View applicant chart',
+    km: 'មើលក្រាហ្វិចអ្នកស្នើខ្ចី',
+  },
+  viewDraftChart: {
+    en: 'Show draft chart',
+    km: 'មើលក្រាហ្វិចអ្នកស្នើសុំព្រាង',
+  },
+  viewNewClientChart: {
+    en: 'View new client chart',
+    km: 'មើលក្រាហ្វិចអតិថិជនថ្មី',
+  },
+  viewOldClientChart: {
+    en: 'View old client chart',
+    km: 'មើលក្រាហ្វិចអតិថិជនចាស់',
+  },
+  viewLoanChart: {
+    en: 'View loan chart',
+    km: 'មើលក្រាហ្វិចកម្ចី',
+  },
+  viewRejectChart: {
+    en: 'View reject chart',
+    km: 'មើលក្រាហ្វិចបដិសេធ',
+  },
+  viewApprovalRateChart: {
+    en: 'View approval rate chart',
+    km: 'មើលក្រាហ្វិចភាគរយយល់ព្រម',
+  },
+  viewInvestorChart: {
+    en: 'View investor chart',
+    km: 'មើលក្រាហ្វិចវិនិយោគ',
+  },
+  viewApplicantCancellationChart: {
+    en: 'View applicant cancellation chart',
+    km: 'មើលក្រាហ្វិចបោះបង់អ្នកស្នើសុំ',
+  },
+  viewLoanCancellationChart: {
+    en: 'View loan cancellation chart',
+    km: 'មើលក្រាហ្វិចបោះបង់កម្ជី',
+  },
+  viewCompareTable: {
+    en: 'View compare table chart',
+    km: 'មើលតារាងប្រៀបធៀប',
+  },
+  calculate: {
+    en: 'Calculate $$',
+    km: 'គណនា$$',
+  },
+  export: {
+    en: 'Export $$',
+    km: 'ទាញយកទិន្នន័យ$$',
+  },
+  comment: {
+    en: 'Comment $$',
+    km: 'ផ្តល់មតិ្តយោលបល់$$',
+  },
+  assignLoanOfficer: {
+    en: 'Assign Loan Officer',
+    km: 'ចាត់មន្ត្រីឥណទាន',
+  },
+  listReason: {
+    en: 'List Reason',
+    km: 'មើលបញ្ជីហេតុផល',
+  },
+  move: {
+    en: 'Move applicant',
+    km: 'ផ្លាស់ប្តូរទៅក្នុងបញ្ជីអ្នកស្នើ',
+  },
+  syncAllLoan: {
+    en: 'Sync All Loan',
+    km: 'Sync All Loan',
+  },
+  changeBorrowerId: {
+    en: 'Change Borrower ID',
+    km: 'ផ្លាស់ប្តូរអត្តលេខអតិថិជន',
+  },
+  cancelLoan: {
+    en: 'Cancel Loan',
+    km: 'បោះបង់ការស្នើសុំកម្ចី',
+  },
+  rejectLoan: {
+    en: 'Reject Loan',
+    km: 'បដិសេធការស្នើសុំកម្ចី',
+  },
+  approve: {
+    en: 'Approve $$',
+    km: 'អនុម័តសំន្នើ $$',
   }
 }
 
@@ -205,8 +545,12 @@ export const generatePhpArray = () => {
         obj = permission[key]
         php += tabs(tab) + '[\n'
         php += tabs(tab + 1) + `'name' => '${permission[key].manage}',\n`
-        php += tabs(tab + 1) + `'display_name_en' => '${naming.manage.en.replace("$$", permission[key].name.en).replace('\'', '\\\'')}',\n`
-        php += tabs(tab + 1) + `'display_name_km' => '${naming.manage.km.replace("$$", permission[key].name.km).replace('\'', '\\\'')}',\n`
+        try {
+          php += tabs(tab + 1) + `'display_name_en' => '${naming.manage.en.replace("$$", permission[key].name.en).replace('\'', '\\\'')}',\n`
+          php += tabs(tab + 1) + `'display_name_km' => '${naming.manage.km.replace("$$", permission[key].name.km).replace('\'', '\\\'')}',\n`
+        } catch (error) {
+          console.log(naming)
+        }
         php += tabs(tab + 1) + `'children' => [\n`
         recurse(permission[key], tab + 2)
         php += tabs(tab + 1) + `],\n`
@@ -221,8 +565,12 @@ export const generatePhpArray = () => {
       } else if (!['manage', 'name'].includes(key)) {
         php += tabs(tab) + '[\n'
         php += tabs(tab + 1) + `'name' => '${obj[key]}',\n`
-        php += tabs(tab + 1) + `'display_name_en' => '${naming[key].en.replace('$$', obj.name.en).replace('\'', '\\\'')}',\n`
-        php += tabs(tab + 1) + `'display_name_km' => '${naming[key].km.replace('$$', obj.name.km).replace('\'', '\\\'')}',\n`
+        try {
+          php += tabs(tab + 1) + `'display_name_en' => '${naming[key].en.replace('$$', obj.name.en).replace('\'', '\\\'')}',\n`
+          php += tabs(tab + 1) + `'display_name_km' => '${naming[key].km.replace('$$', obj.name.km).replace('\'', '\\\'')}',\n`
+        } catch (error) {
+          console.log(key)
+        }
         php += tabs(tab + 1) + `'children' => [],\n`
         if (dependencies[obj[key]]) {
           php += tabs(tab + 1) + `'dependencies' => [\n`
