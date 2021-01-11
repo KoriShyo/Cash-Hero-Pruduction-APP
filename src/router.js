@@ -1,72 +1,124 @@
 import Vue from 'vue'
 import axios from "axios"
 import Router from 'vue-router'
-import store from './store/store'
-import cashhero from './plugins/cashhero'
-import {errorsRouters} from "./routers/errors"
-import {primaryRouters} from "./routers/primary"
-import {secondaryRouters} from "./routers/secondary"
+import cashhero from '@/plugins/cashhero'
+import {errorsRouters} from "@/routers/errors"
+import {primaryRouters} from "@/routers/primary"
+import {secondaryRouters} from "@/routers/secondary"
 
 Vue.use(Router)
 Vue.use(cashhero)
 
-const router = new Router({
-  mode: 'history',
-  base: process.env.BASE_URL,
-  routes: [
-    primaryRouters,
-    secondaryRouters,
-    errorsRouters,
-  ]
-})
+const getRouter = (store) => {
 
-const setNewRoleAndUserPermission = (_token) => {
-  const user = store.state.user
-  axios.defaults.headers.common['Authorization'] = _token
-  axios.defaults.headers.common['Accept'] = 'application/json'
+  const router = new Router({
+    mode: 'history',
+    base: process.env.BASE_URL,
+    routes: [
+      primaryRouters,
+      secondaryRouters,
+      errorsRouters
+    ]
+  })
 
-  if (!user.userData) {
-    axios.post(process.env.VUE_APP_API + '/api/v1/user/get-roles-and-permissions')
-      .then(({data}) => {
-        if (data.data) {
-          const result = data.data
-          store.commit('setUserData', result.user)
-          store.commit('setUserRoles', result.roles)
-          store.commit('setUserPermissions', result.permissions)
-        }
-      })
-      .catch((error) => {
-          if (error.response.status === 422) {
-            this.validations = error.response.data.errors
-          } else if (error.response.status === 401) {
-            router.push({name: 'Login'})
+  const handleUserData = (to, from, next, callback) => {
+    /**
+     * If no user data, we need to fetch it first
+     */
+    if (!store.state.user.data) {
+      let _token = localStorage.getItem(process.env.VUE_APP_TOKEN)
+      /**
+       * Token must be defined in localstorage in order to fetch user data,
+       * Otherwise, it will redirect to login page
+       */
+      if (_token) {
+        axios.post(process.env.VUE_APP_API + '/api/v1/user/get-roles-and-permissions')
+          .then((response) => {
+            const result = response.data.data
+            store.dispatch('user/setUser', {user: result.user})
+            // store roles
+            store.dispatch('user/setRoles', result.roles)
+            // store permission
+            store.dispatch('user/setPermissions', result.permissions)
+            // callback
+            callback()
+          }).catch((error) => {
+          console.log(error)
+          if (error.response && error.response.status === 401) {
+            localStorage.clear()
+            store.dispatch('user/clearUser')
+            next({name: 'login'})
           } else {
-            this.onResponseError(error)
+            next()
+          }
+        })
+      } else {
+        localStorage.clear()
+        store.dispatch('user/clearUser')
+        next({name: 'login'})
+      }
+    } else {
+      callback()
+    }
+  }
+
+  router.beforeEach((to, from, next) => {
+    if (document.querySelector('.wrapper')) {
+      document.querySelector('.wrapper').scrollTo(0, 0)
+    }
+    /**
+     * User should go to login page when already login
+     */
+    if (to.name === 'login' && localStorage.getItem(process.env.VUE_APP_TOKEN)) {
+      next({name: 'dashboard', replace: true})
+      return
+    }
+
+    /**
+     * Need to defined noAuth meta on unprotected route
+     * Any unprotected route, no need to check, just proceed
+     */
+    if (to.meta.noAuth) {
+      next()
+      return
+    }
+
+    handleUserData(to, from, next, () => {
+      const userRoles = store.state.user.data.roles || []
+      let rolesQualified = true
+      if (!store.getters['user/isAdmin']) {
+        for (let route of to.matched) {
+          const qualifiedAtRoute = route.meta.roles ? userRoles.some(role => route.meta.roles.includes(role)) : true
+          if (!qualifiedAtRoute) {
+            rolesQualified = false
+            break
           }
         }
-      )
-  }
+      }
+
+      let permissionsQualified = true
+      if (rolesQualified) {
+        const userPermissions = store.state.user.data.permissions || []
+        if (!store.getters['user/isAdmin']) {
+          for (let route of to.matched) {
+            const qualifiedAtRoute = route.meta.permissions ? userPermissions.some(permission => route.meta.permissions.includes(permission)) : true
+            if (!qualifiedAtRoute) {
+              permissionsQualified = false
+              break
+            }
+          }
+        }
+      }
+
+      if (rolesQualified && permissionsQualified) {
+        next()
+      } else {
+        next({name: 'unauthorized'})
+      }
+    })
+  })
+  return router
 }
 
-router.beforeEach((to, from, next) => {
-  const _token = localStorage.getItem('token')
-  const fromRoutePath = from.path
 
-  if (_token) {
-    setNewRoleAndUserPermission(_token)
-    if (to.name === 'Login') {
-      router.push({name: 'Dashboard'})
-    } else {
-      next()
-    }
-  } else {
-    localStorage.setItem('fromRoutePath', fromRoutePath === '/' || fromRoutePath === '/register' ? '/admin/dashboard' : fromRoutePath)
-    if (to.name === 'Login' || to.name === 'Register') {
-      next()
-    } else {
-      router.push({name: 'Login'})
-    }
-  }
-})
-
-export default router
+export default getRouter;

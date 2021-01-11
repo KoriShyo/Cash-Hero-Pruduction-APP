@@ -7,34 +7,47 @@
         </p>
       </div>
       <div class="login-box-body">
-        <p class="login-box-msg">{{ $t('string.login') }} <br><b>CashHero</b></p>
-        <div v-if="isLoginFail" class="alert alert-danger alert-dismissible" role="alert">
-          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
-            aria-hidden="true">&times;</span></button>
+        <p class="login-box-msg">
+          {{ $t('string.login') }} <br><b>CashHero</b>
+        </p>
+        <div v-if="isLoginFail"
+             class="alert alert-danger alert-dismissible"
+             role="alert">
+          <button type="button"
+                  class="close"
+                  data-dismiss="alert"
+                  aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
           {{ messageLoginFail }}
         </div>
-        <div v-if="expiredSession" class="alert alert-info alert-dismissible" role="alert">
-          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
-            aria-hidden="true">&times;</span></button>
+        <div v-if="expiredSession"
+             class="alert alert-info alert-dismissible"
+             role="alert">
+          <button type="button"
+                  class="close"
+                  data-dismiss="alert"
+                  aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
           {{ $t('stings.yourSessionHaveBeenExpired!') }}
         </div>
         <form action="javascript:void(0)" method="post">
-          <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('username')}">
+          <div class="form-group" :class="{'has-error' : validations['username']}">
             <input type="text"
                    v-model="credentials.username"
                    class="form-control"
                    :placeholder="$t('label.username')">
-            <span class="label-error" v-if="validations.hasOwnProperty('username')">
+            <span class="label-error" v-if="validations['username']">
               {{ validations['username'][0] }}
             </span>
           </div>
-          <div class="form-group"
-            :class="{'has-error' : validations.hasOwnProperty('password')}">
+          <div class="form-group" :class="{'has-error' : validations['password']}">
             <input type="password"
                    class="form-control"
                    v-model="credentials.password"
                    :placeholder="$t('label.password')">
-            <span class="label-error" v-if="validations.hasOwnProperty('password')">
+            <span class="label-error" v-if="validations['password']">
               {{ validations['password'][0] }}
             </span>
           </div>
@@ -58,7 +71,7 @@
 </template>
 
 <script>
-import {mapActions, mapState} from 'vuex'
+import {mapState} from 'vuex'
 
 export default {
   name: 'Login',
@@ -87,61 +100,49 @@ export default {
     }
   },
   methods: {
-    ...mapActions([
-      'setToken',
-      'setUser',
-      'setUserName',
-      'setUserAvatar'
-    ]),
     onClickLogin(e) {
       e.preventDefault()
       this.$store.commit('auth/setExpiredSession', false)
-      this.$isLoading(true)
       this.validations = {}
       this.isLoginFail = false
+      this.$isLoading(true)
+      const self = this
       this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/login', this.credentials)
         .then((response) => {
-          this.$isLoading(false)
-          if (response.data.code === 1) {
+          if (response.data && response.data.data) {
             window.removeEventListener('keyup', this.onPressEnter)
 
             const result = response.data.data
-            const token = `${result.token_type} ${result.access_token}`
-            const permissions = result.permissions.map(permission => permission.name)
-            const roles = result.roles.map(role => role.name)
+            const token = result.access_token
+            const refresh = result.refresh_token
 
-            this.$axios.defaults.headers.common['Authorization'] = token
-            this.$axios.defaults.headers.common['Accept'] = 'application/json'
-            this.$axios.defaults.headers.common['X-localization'] = this.$i18n.locale
+            localStorage.setItem(this.$token, token)
+            localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, refresh)
 
-            this.setToken(token)
-            this.setUserName(result.user.name)
-            this.setUser(result.user)
+            self.$axios.defaults.headers.common['Authorization'] = 'Bearer ' + token
+            self.$axios.defaults.headers.common['Accept'] = 'application/json'
 
-            localStorage.setItem('permissions', JSON.stringify(permissions))
-            localStorage.setItem('roles', JSON.stringify(roles))
-            localStorage.setItem('token', token)
-            localStorage.setItem('user', JSON.stringify(result.user))
+            // store user data
+            self.$store.dispatch('user/setUser', {user: result.user})
 
-            this.$store.commit('setUserData', result.user)
-            this.$store.commit('setUserRoles', roles)
-            this.$store.commit('setUserPermissions', permissions)
+            // store roles
+            self.$store.dispatch('user/setRoles', result.roles)
+
+            // store permission
+            self.$store.commit('user/setPermissions', result.permissions)
 
             this.$router.push({
               path: localStorage.getItem('fromRoutePath') || '/admin/dashboard'
             })
           }
-          if (response.data.code === 0) {
-            if (!(typeof (response.data.message) === 'string')) {
-              this.validations = response.data.message
-            } else {
-              this.isLoginFail = true
-              this.messageLoginFail = response.data.message
-            }
-          }
         })
         .catch((error) => {
-          if (error.response.status === 422) {
+          console.log(error)
+          if (
+            error.response &&
+            error.response.status &&
+            error.response.status === 422
+          ) {
             self.validations = error.response.data.errors
           } else {
             this.isLoginFail = true
@@ -170,7 +171,6 @@ export default {
 .login-box {
   width: 420px !important;
   border: 1px solid #f1f1f1;
-  /*box-shadow: 0px 10px 30px 5px #ddd;*/
 }
 
 .login-logo {

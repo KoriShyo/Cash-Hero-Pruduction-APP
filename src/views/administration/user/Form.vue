@@ -33,32 +33,17 @@
                 </div>
               </div>
               <div
-                :class="'form-group ' + (validations !== null && validations.hasOwnProperty('first_name') ? 'has-error' : '')">
-                <label class="required col-sm-3 control-label">{{ $t('label.firstName') }}</label>
+                :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
+                <label class="required col-sm-3 control-label">{{ $t('label.name') }}</label>
                 <div class="col-sm-9">
-                  <input v-model="user.first_name"
-                         :placeholder="$t('label.firstName')"
+                  <input v-model="user.name"
+                         :placeholder="$t('label.name')"
                          autofocus
                          class="form-control"
                          type="text"/>
-                  <span v-if="validations !== null && validations.hasOwnProperty('first_name')"
+                  <span v-if="validations !== null && validations.hasOwnProperty('name')"
                         class="label-error">
-                {{ validations['first_name'][0] }}
-              </span>
-                </div>
-              </div>
-              <div
-                :class="'form-group ' + (validations !== null && validations.hasOwnProperty('last_name') ? 'has-error' : '')">
-                <label class="required col-sm-3 control-label">{{ $t('label.lastName') }}</label>
-                <div class="col-sm-9">
-                  <input v-model="user.last_name"
-                         :placeholder="$t('label.lastName')"
-                         autofocus
-                         class="form-control"
-                         type="text"/>
-                  <span v-if="validations !== null && validations.hasOwnProperty('last_name')"
-                        class="label-error">
-                {{ validations['last_name'][0] }}
+                {{ validations['name'][0] }}
               </span>
                 </div>
               </div>

@@ -4,7 +4,7 @@ import './libraries/scripts'
 import Vue from 'vue'
 import axios from './axios'
 import App from './App.vue'
-import router from './router'
+import getRouter from './router'
 import store from './store/store'
 import Meta from 'vue-meta'
 import {i18n} from './locale'
@@ -17,13 +17,13 @@ import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
 import XBackend from 'x-backend'
-import Permissions, { copyPermission } from "./permissions"
+import Permissions, {copyPermission} from "./permissions"
 
 Vue.config.productionTip = false
-
 Vue.prototype.$axios = axios
 Vue.prototype.$base_api = process.env.VUE_APP_API
 Vue.prototype.$Permissions = Permissions
+Vue.prototype.$token = process.env.VUE_APP_TOKEN
 
 Vue.use(Meta)
 Vue.use(loading)
@@ -56,7 +56,7 @@ Object.defineProperty(window, 'permission', {
 })
 
 new Vue({
-  router,
+  router: getRouter(store),
   store,
   i18n,
   render: function (h) {

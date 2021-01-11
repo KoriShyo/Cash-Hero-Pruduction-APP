@@ -4,7 +4,8 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('label.list.user') }}</h3>
         <div class="pull-right box-tools">
-          <router-link v-if="can($Permissions.backend.administration.user.store)" :to="{name: 'create-user'}"
+          <router-link v-if="can([$Permissions.backend.administration.user.store])"
+                       :to="{name: 'create-user'}"
                        class="btn btn-primary btn-sm">
             <i class="fa fa-plus-circle"></i> {{ $t('button.newUser') }}
           </router-link>
@@ -60,7 +61,12 @@ export default {
       return [
         {data: 'name', name: 'name', title: this.$t('table.name')},
         {data: 'email', name: 'email', title: this.$t('table.email')},
-        {data: 'gender', name: 'gender', title: this.$t('table.gender')},
+        {
+          data: 'gender.name_en',
+          name: 'gender.name_en',
+          title: this.$t('table.gender'),
+          render: (data, type, row) => data || this.$t('string.na')
+        },
         {data: 'confirmed', name: 'confirmed', title: this.$t('table.confirmed'), searchable: false},
         {data: 'role', name: 'role', title: this.$t('table.role'), searchable: true, orderable: false},
         {
@@ -217,6 +223,10 @@ export default {
   mounted() {
     this.oTable = this.refreshTable()
     this.loadAction()
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
 }
 </script>

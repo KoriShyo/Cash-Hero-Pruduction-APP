@@ -68,7 +68,7 @@ export default {
         },
         {
           label: this.$t('menu.dashboard'),
-          route: {name: 'Dashboard', groups: 'dashboard'},
+          route: {name: 'dashboard', groups: 'dashboard'},
           icon: 'fa fa-home',
           children: null,
           permissions: [this.$Permissions.backend.manage]
@@ -106,7 +106,7 @@ export default {
           route: {name: 'list-rejected', groups: 'rejected'},
           icon: 'fa fa-times-circle-o',
           children: null,
-          permissions: [this.$Permissions.backend.cancelled.manage]
+          permissions: [this.$Permissions.backend.rejected.manage]
         },
         {
           label: this.$t('menu.trash'),

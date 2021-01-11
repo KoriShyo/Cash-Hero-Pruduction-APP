@@ -1,6 +1,7 @@
 // Add a request interceptor
-import axios from "axios";
-import router from "./router";
+import axios from "axios"
+import router from "./router"
+
 /**
  * config
  * @type {{"X-Requested-With": string, Accept: string, "Access-Control-Allow-Origin": string, "X-CSRF-TOKEN": string, "Access-Control-Allow-Methods": string, "Content-Type": string}}

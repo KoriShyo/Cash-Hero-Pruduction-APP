@@ -6,7 +6,7 @@
     </h1>
     <ol v-if="$route.meta.breadcrumb" class="breadcrumb">
       <li>
-        <router-link :to="{name: 'admin'}">
+        <router-link :to="{name: 'dashboard'}">
           <i class="fas fa-tachometer-alt"></i> {{ $t('menu.dashboard') }}
         </router-link>
       </li>

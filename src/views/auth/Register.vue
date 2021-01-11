@@ -54,7 +54,7 @@
             <button type="submit"
                     @click="onClickRegister"
                     class="btn btn-primary btn-block btn-flat margin-bottom">{{ $t('button.register') }}</button>
-            <router-link :to="{name: 'Login'}">{{ $t('label.back') }}</router-link>
+            <router-link :to="{name: 'login'}">{{ $t('label.back') }}</router-link>
           </div>
         </div>
       </form>
@@ -91,7 +91,7 @@
         this.$axios.post(process.env.VUE_APP_API + '/api/auth/register', this.credentials)
           .then((response) => {
             if (response.data.code === 1) {
-              this.$router.push({name: 'Login'})
+              this.$router.push({name: 'login'})
             }
             if (response.data.code === 402) {
               this.validations = response.data.messages

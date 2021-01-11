@@ -1,6 +1,5 @@
 <template>
-  <div v-if="user !== null"
-       class="user">
+  <div v-if="user" class="user">
     <div class="box box-primary">
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('label.showUser') }}</h3>
@@ -34,16 +33,17 @@
                     <tr>
                       <td>{{ $t('label.avatar') }}</td>
                       <td>
-                        <img alt="User Avatar" src="/img/avatar.png"/>
+                        <template v-if="user.avatar">
+                          <img alt="User Avatar" :src="`${$base_api}/${user.avatar}`"/>
+                        </template>
+                        <template v-else>
+                          <img alt="User Avatar" src="/img/avatar.png"/>
+                        </template>
                       </td>
                     </tr>
                     <tr>
-                      <td>{{ $t('label.firstName') }}</td>
-                      <td>: {{ user.first_name }}</td>
-                    </tr>
-                    <tr>
-                      <td>{{ $t('label.lastName') }}</td>
-                      <td>: {{ user.last_name }}</td>
+                      <td>{{ $t('label.name') }}</td>
+                      <td>: {{ user.name }}</td>
                     </tr>
                     <tr>
                       <td>{{ $t('label.gender') }}</td>
@@ -56,21 +56,31 @@
                     <tr>
                       <td>{{ $t('label.role') }}</td>
                       <td>
-                        <ul>
-                          <li v-for="role in user.roles">{{ role['display_name_' + $i18n.locale] || role.name }}</li>
-                        </ul>
+                        <template v-if="user.roles && Array.isArray(user.roles) && user.roles.length">
+                          <ul>
+                            <li v-for="role in user.roles">
+                              {{ role['display_name_' + $i18n.locale] || role.name }}
+                            </li>
+                          </ul>
+                        </template>
+                        <template v-else>
+                          {{ $t('string.na') }}
+                        </template>
                       </td>
                     </tr>
                     <tr>
                       <td>{{ $t('label.additionalPermissions') }}</td>
                       <td>
-                        <ul>
-                          <li v-for="permission in user.permissions">{{
-                              permission['display_name_' + $i18n.locale] ||
-                              role.name
-                            }}
-                          </li>
-                        </ul>
+                        <template v-if="user.permissions && Array.isArray(user.permissions) && user.permissions.length">
+                          <ul>
+                            <li v-for="permission in user.permissions">
+                              {{ permission['display_name_' + $i18n.locale] || role.name }}
+                            </li>
+                          </ul>
+                        </template>
+                        <template v-else>
+                          {{ $t('string.na') }}
+                        </template>
                       </td>
                     </tr>
                     </tbody>

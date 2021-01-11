@@ -8,6 +8,7 @@ import {dashboardRouters} from "./dashboard"
 import {administrationRouters} from "./administration"
 import {settingRouters} from "@/routers/setting"
 import {interestRateRouters} from "@/routers/interestRate"
+import {unauthorizedRouters} from "@/routers/unauthorized"
 
 export const primaryRouters = {
   path: '/admin',
@@ -23,6 +24,7 @@ export const primaryRouters = {
     accountRouters,
     interestRateRouters,
     settingRouters,
-    administrationRouters
+    administrationRouters,
+    unauthorizedRouters
   ]
 }

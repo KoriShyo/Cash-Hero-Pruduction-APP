@@ -488,13 +488,13 @@ export default {
           url: process.env.VUE_APP_API + '/api/v4/backend/draft/datatable',
           data: (d) => {
             d.status = 'Draft'
-            d.labelDelete = self.labelDelete
-            d.labelEdit = self.labelEdit
-            d.labelToBeApplicant = self.labelToBeApplicant
-            d.noPermission = this.$t('string.noPermission')
-            d.commentLabel = this.$t('string.comment')
-            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
-            d.na = this.$t('string.na')
+            d.labelDelete = self.$t('label.delete')
+            d.labelEdit = self.$t('label.edit')
+            d.labelToBeApplicant = self.$t('label.toBeApplicant')
+            d.noPermission = self.$t('string.noPermission')
+            d.commentLabel = self.$t('string.comment')
+            d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.na = self.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

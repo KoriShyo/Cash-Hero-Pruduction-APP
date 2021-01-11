@@ -1,7 +1,7 @@
 <template>
   <div class="row">
     <div class="col-md-12">
-      <div class="row">
+      <div class="row" v-if="havePermission">
         <div class="col-md-12">
           <div class="filter-options">
             <div>
@@ -55,33 +55,33 @@
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-loan-client-chart'])">
+          <template v-if="can(['view-loan-chart'])">
             <cash-hero-loan-chart :first-label="$t('label.$Loan')"
                                   :second-label="$t('label.loan')"
                                   :title="$t('label.loan')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-rejected-chart'])">
+          <template v-if="can(['view-reject-chart'])">
             <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
                                       :second-label="$t('label.rejected')"
                                       :title="$t('label.rejected')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-approved-chart'])">
+          <template v-if="can(['view-approval-rate-chart'])">
             <cash-hero-approval-rate-chart/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-invest-chart'])">
+          <template v-if="can(['view-investor-chart'])">
             <cash-hero-invest-chart :first-label="$t('label.$Invested')"
                                     :second-label="$t('label.invest')"
                                     :title="$t('label.invest')"/>
           </template>
         </div>
         <div class="col-md-12"
-             v-if="can(['view-applicant-cancelled', 'view-loan-cancelled'])">
+             v-if="can(['view-applicant-cancellation-chart', 'view-loan-cancellation-chart'])">
           <applicant-loan-cancel-box-chart/>
         </div>
       </div>
@@ -107,6 +107,7 @@ import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/Applicant
 import CashHeroDraftChart from "@/views/dashboard/charts/CashHeroDraftChart"
 import DatePicker from 'vue2-datepicker'
 import 'vue2-datepicker/index.css'
+
 export default {
   name: "CashHeroChart",
   components: {
@@ -142,6 +143,22 @@ export default {
         return true
       }
       return false
+    },
+    havePermission() {
+      let permissions = [
+        'view-applicant-chart',
+        'view-draft-chart',
+        'view-new-client-chart',
+        'view-old-client-chart',
+        'view-loan-chart',
+        'view-reject-chart',
+        'view-approval-rate-chart',
+        'view-investor-chart',
+        'view-applicant-cancellation-chart',
+        'view-loan-cancellation-chart',
+        'view-compare-table',
+      ]
+      return this.can(permissions)
     }
   },
   watch: {

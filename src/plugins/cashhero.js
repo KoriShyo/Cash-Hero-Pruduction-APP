@@ -11,41 +11,17 @@ export default {
     Vue.mixin({
       data() {
         return {
-          superAdmins: ['admin', 'administrator']
+          administrators: [
+            process.env.VUE_APP_ROLE_ADMIN,
+            'admin'
+          ]
         }
       },
       computed: {
-        labelEdit() {
-          return this.$t('label.edit')
-        },
-        labelDelete() {
-          return this.$t('label.delete')
-        },
-        labelShow() {
-          return this.$t('label.show')
-        },
-        labelAddLoan() {
-          return this.$t('label.addLoan')
-        },
-        labelToBeApplicant() {
-          return this.$t('label.toBeApplicant')
-        },
-        labelApproved() {
-          return this.$t('label.approved')
-        },
-        labelRejected() {
-          return this.$t('label.rejected')
-        },
-        labelRefund() {
-          return this.$t('label.refund')
-        },
-        labelNotPaid() {
-          return this.$t('label.notPaid')
-        },
         ...mapState({
-          userLogged: state => state.user.userData,
-          roles: state => state.user.roles || [],
-          permissions: state => state.user.permissions || [],
+          userLogged: state => state.user.data,
+          userRoles: state => state.user.data ? state.user.data.roles : null,
+          userPermissions: state => state.user.data ? state.user.data.permissions : null
         }),
         userAvatar() {
           if (this.userLogged && this.userLogged.avatar) {
@@ -55,6 +31,13 @@ export default {
         }
       },
       methods: {
+        showToastr() {
+          this.$toastr(
+            'success',
+            this.$t('string.theRequestHaveBeenProcessed'),
+            this.$t('string.success')
+          )
+        },
         getName(object) {
           if (object) {
             if (object.hasOwnProperty('name_' + this.$i18n.locale)) {
@@ -132,13 +115,13 @@ export default {
             let status = error.response.status
             if (status === 403) {
               this.showAccessDenied()
-              this.$router.push({name: 'Dashboard'})
+              this.$router.push({name: 'dashboard'})
             } else {
               if (status === 401) {
                 localStorage.removeItem('token')
                 localStorage.removeItem('fromRoutePath')
                 store.commit('auth/setExpiredSession', true)
-                this.$router.push({name: 'Login'})
+                this.$router.push({name: 'login'})
               } else {
                 let message = error.response.data.message
                 if (message && message.hasOwnProperty('message_en')) {
@@ -163,31 +146,51 @@ export default {
         clearAllEventListener(classes) {
           classes.map(className => $(document).off('click', className))
         },
+        getUserInfo() {
+          let self = this
+          this.$axios.post(this.$base_api + '/api/v1/user/get-roles-and-permissions')
+            .then((response) => {
+              let result = response.data.data
+              self.$store.dispatch('user/setUser', {user: result.user})
+              // store roles
+              self.$store.commit('user/setRoles', result.roles)
+
+              // store permission
+              self.$store.commit('user/setPermissions', result.permissions)
+            }).catch(error => {
+            self.onResponseError(error)
+          })
+        },
         can(permissions) {
-          return true
-          if (this.roles.some(role => this.superAdmins.includes(role))) {
+          if (!permissions || permissions.length === 0 || this.$store.getters['user/isAdmin']) {
             return true
           }
-          if (permissions.some(p => this.permissions.includes(p))) {
-            return true
+
+          if (!this.userPermissions) {
+            return false
           }
-          return false
+
+          return this.userPermissions.some(permission => permissions.includes(permission))
         },
         hasRoles(roles) {
-          return true
-          if (this.roles.some(role => this.superAdmins.includes(role))) {
-            return true
-          }
-          if (roles.some(role => this.roles.includes(role))) {
-            return true
-          }
-          return false
+          return this.$store.getters['user/isAdmin'] || this.onlyHasRoles(roles)
         },
-        onRefreshLocalStorage() {
-          localStorage.clear()
-          this.$router.push({
-            name: 'Login'
-          })
+        onlyHasRoles(roles) {
+          if (!roles || roles.length === 0) {
+            return true
+          }
+
+          if (!this.userRoles) {
+            return false
+          }
+
+          return this.userRoles.some(role => roles.includes(role))
+        },
+        isAdmin() {
+          if (!this.userRoles) {
+            return false
+          }
+          return this.userRoles.some(role => this.administrators.includes(role))
         },
         showAccessDenied() {
           this.$toastr('error', 'You have no right to access.', 'Access Denied!')
@@ -195,8 +198,9 @@ export default {
         onAccessDenied(xhr) {
           let message = (JSON.parse(xhr.responseText))['message']
           this.$toastr('error', message, 'Error')
-          if (xhr.status === 403) {
-            this.$router.push({name: 'Dashboard'})
+
+          if (xhr.status === 401) {
+            this.$router.push({name: 'unauthorized'})
           }
         }
       }

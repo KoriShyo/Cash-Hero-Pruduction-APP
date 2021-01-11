@@ -404,13 +404,13 @@ export default {
           url: process.env.VUE_APP_API + '/api/v1/borrows',
           data: (d) => {
             d.status = 'Approved'
-            d.labelShow = self.labelShow
-            d.labelEdit = self.labelEdit
-            d.labelAddLoan = self.labelAddLoan
-            d.labelDelete = self.labelDelete
-            d.noPermission = this.$t('string.noPermission')
-            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
-            d.commentLabel = this.$t('string.comment')
+            d.labelShow = self.$t('label.show')
+            d.labelEdit = self.$t('label.edit')
+            d.labelAddLoan = self.$t('label.addLoan')
+            d.labelDelete = self.$t('label.delete')
+            d.noPermission = self.$t('string.noPermission')
+            d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.commentLabel = self.$t('string.comment')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

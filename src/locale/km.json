@@ -151,6 +151,9 @@
         "801-1500 USD": "801-1500  ដុល្លា",
         "lessThan200": "តិចជាង 200"
     },
+    "http": {
+        "401": "401 - Unauthorized"
+    },
     "interestRate": {
         "newInterestRate": "បង្កើតអត្រាការប្រាក់ថ្មី"
     },
@@ -267,6 +270,7 @@
         "resetPassword": "កំណាត់ពាក្យសម្ងាត់ជាថ្មី",
         "result": "លទ្ធផល",
         "role": "តួនាទី",
+        "roleCreated": "តួនាទីត្រូវបានបង្កើតឡើង",
         "roleList": "បញ្ជីតួនាទី",
         "roleName": "ឈ្មោះតួនាទី",
         "roleUpdated": "តួនាទីត្រូវបានធ្វើឱ្យទាន់សម័យ",
@@ -544,6 +548,7 @@
         "yourSessionHaveBeenExpired!": "សិទ្ធិក្នុងប្រព័ន្ធរបស់អ្នកត្រូវអស់សុពលភាព"
     },
     "string": {
+        "404": "Page not found",
         "active": "សកម្ម",
         "add": "បន្ថែម",
         "addComment": "បន្ថែមមតិយោបល់",
@@ -611,6 +616,7 @@
         "emptyList": "បញ្ជីទទេ",
         "enterYourReason": "បញ្ចូលហេតុផលរបស់អ្នក",
         "error": "មានបញ្ហា",
+        "error_title": "រកមិនឃើញទំព័រ",
         "existedFiles": "ឯកសារមានស្រាប់",
         "inactive": "អសកម្ម",
         "installmentInfo": "ព័ត៌មានបន្ថែម",
@@ -694,6 +700,7 @@
         "totallApplicantCancelled": "ចំនួនទឺកប្រាក់",
         "trash": "បញ្ជីបានលុប",
         "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ ",
+        "unauthorized": "401 - Unauthorized",
         "updateApplicantForm": "កែសម្រួលទម្រង់ពាក្យស្នើ",
         "updateBorrowInformation": "កែសម្រួលព័ត៌មានរបស់អ្នកកម្ជី",
         "updateComment": "កែសម្រួលមតិយោបល់",

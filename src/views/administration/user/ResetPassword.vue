@@ -79,14 +79,15 @@ export default {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/reset-password', {
         ...this.user
-      }).then((response) => {
+      }).then(() => {
         this.showToastr()
         this.$router.push({name: 'list-user'})
       }).catch((error) => {
-        if (error.response.status === 422) {
+        if (error.response && error.response.status && error.response.status === 422) {
           this.validations = error.response.data.errors
+        } else {
+          this.onResponseError(error)
         }
-        this.onResponseError(error)
       }).finally((response) => {
         this.$isLoading(false)
       })

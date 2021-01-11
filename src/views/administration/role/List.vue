@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('label.list.role') }}</h3>
         <div class="box-tools pull-right">
-          <router-link v-if="can($Permissions.backend.administration.role.store)"
+          <router-link v-if="can([$Permissions.backend.administration.role.store])"
                        :to="{name: 'create-role'}"
                        class="btn btn-primary btn-sm"
                        type="button">

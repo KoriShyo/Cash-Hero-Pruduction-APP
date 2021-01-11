@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.trash') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can(['export-trash'])">
+          <template v-if="can(['export-trashed'])">
             <a :href="`${baseUrl}/export/trash`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>
@@ -389,14 +389,14 @@ export default {
           url: process.env.VUE_APP_API + '/api/v4/backend/trashed/datatable',
           data: (d) => {
             d.status = 'Trash'
-            d.labelShow = self.labelShow
-            d.labelApproved = self.labelApproved
-            d.labelRejected = self.labelRejected
-            d.labelDelete = self.labelDelete
-            d.noPermission = this.$t('string.noPermission')
-            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
-            d.commentLabel = this.$t('string.comment')
-            d.na = this.$t('string.na')
+            d.labelShow = self.$t('label.show')
+            d.labelApproved = self.$t('label.approved')
+            d.labelRejected = self.$t('label.rejected')
+            d.labelDelete = self.$t('label.delete')
+            d.noPermission = self.$t('string.noPermission')
+            d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.commentLabel = self.$t('string.comment')
+            d.na = self.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

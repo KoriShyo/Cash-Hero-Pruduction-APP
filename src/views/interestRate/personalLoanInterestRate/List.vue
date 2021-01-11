@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.personalLoanInterestRate') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['create-personal-rate'])">
+          <template v-if="can(['store-personal-interest-rate'])">
             <router-link :to="{name: 'PersonalLoanInterestRateCreate'}"
                          class="btn btn-primary btn-sm"
                          data-widget="remove">
@@ -158,9 +158,9 @@
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan',
             data: (d) => {
-              d.labelEdit = self.labelEdit
-              d.labelDelete = self.labelDelete
-              d.noPermission = this.$t('string.noPermission')
+              d.labelEdit = self.$t('label.edit')
+              d.labelDelete = self.$t('label.delete')
+              d.noPermission = self.$t('string.noPermission')
             },
             error: (xhr, error, code) => {
               this.onAccessDenied(xhr)

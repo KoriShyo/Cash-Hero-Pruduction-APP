@@ -106,7 +106,7 @@ export default {
             const token = response.data.token_type + ' ' + response.data.access_token
             this.setToken(token)
             this.$axios.defaults.headers.common['Authorization'] = token
-            this.$router.push({name: 'Dashboard'})
+            this.$router.push({name: 'dashboard'})
           } else {
             this.validations = response.data.message
           }

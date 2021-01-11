@@ -2,19 +2,19 @@
   <div>
     <div class="profile-scroing">
       <div class="row">
-        <div class="col-md-3">
+        <div class="col-md-3" v-if="can(['list-profile-scoring'])">
           <div class="box box-primary">
             <div class="box-header with-border">
               <h3 class="box-title">{{ $t('list.criteria') }}</h3>
               <div class="box-tools">
-                <template v-if="can(['edit-criteria'])">
+                <template v-if="can(['edit-profile-scoring'])">
                   <button class="btn btn-primary btn-xs margin-right-5"
                           data-toggle="modal"
                           data-target="#criteriaModal">
                     <i class="fa fa-edit"></i>
                   </button>
                 </template>
-                <template v-if="can(['calculate-score'])">
+                <template v-if="can(['calculate-profile-scoring'])">
                   <button class="btn btn-success btn-xs" @click="calculateScore">
                     <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
                   </button>
@@ -39,16 +39,15 @@
         </div>
         <div class="col-md-9">
           <div class="row">
-            <div class="col-md-12"
-                 v-if="can(['view-statistic'])">
+            <div class="col-md-12" v-if="can(['view-statistic-profile-scoring'])">
               <cash-hero-statistic/>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="can(['list-criteria-score'])">
               <div class="box box-primary">
                 <div class="box-header with-border">
                   <h3 class="box-title">{{ $t('list.score') }}</h3>
                   <div class="box-tools">
-                    <template v-if="can(['add-score'])">
+                    <template v-if="can(['store-criteria-score'])">
                       <button class="btn btn-primary btn-sm"
                               data-toggle="modal"
                               @click="resetStateScoreModal"
@@ -126,7 +125,9 @@ export default {
       }
     },
     'selectedCriteria'() {
-      this.oTable.draw(true)
+      if (this.can(['list-criteria-score'])) {
+        this.oTable.draw(true)
+      }
     }
   },
   methods: {
@@ -223,10 +224,10 @@ export default {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/profile-scoring/datatable',
           data: (d) => {
-            d.labelEdit = self.labelEdit
-            d.labelDelete = self.labelDelete
+            d.labelEdit = self.$t('label.edit')
+            d.labelDelete = self.$t('label.delete')
             d.criteria_id = self.selectedCriteria !== null ? self.selectedCriteria.id : -1
-            d.noPermission = this.$t('string.noPermission')
+            d.noPermission = self.$t('string.noPermission')
           }
         },
         columns: [

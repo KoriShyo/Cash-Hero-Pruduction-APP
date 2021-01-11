@@ -96,9 +96,9 @@
             url: process.env.VUE_APP_API + '/api/v1/refers',
             data: (d) => {
               d.labelShow = self.labelShow
-              d.labelEdit = self.labelEdit
-              d.labelDelete = self.labelDelete
-              d.noPermission = this.$t('string.noPermission')
+              d.labelEdit = self.$t('label.edit')
+              d.labelDelete = self.$t('label.delete')
+              d.noPermission = self.$t('string.noPermission')
             },
             error: (xhr, error, code) => {
               this.onAccessDenied(xhr)

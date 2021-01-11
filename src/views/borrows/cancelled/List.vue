@@ -206,12 +206,12 @@ export default {
           url: process.env.VUE_APP_API + '/api/v4/backend/cancelled/datatable',
           data: (d) => {
             d.status = 'Cancelled'
-            d.commentLabel = this.$t('string.comment')
-            d.assignLoanOfficerLabel = this.$t('string.assignLoanOfficer')
-            d.labelEdit = self.labelEdit
-            d.labelToBeApplicant = self.labelToBeApplicant
-            d.reasonCancellation = this.$t('string.reasonCancel')
-            d.na = this.$t('string.na')
+            d.commentLabel = self.$t('string.comment')
+            d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.labelEdit = self.$t('label.edit')
+            d.labelToBeApplicant = self.$t('label.toBeApplicant')
+            d.reasonCancellation = self.$t('string.reasonCancel')
+            d.na = self.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

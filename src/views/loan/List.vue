@@ -262,11 +262,11 @@
             url: process.env.VUE_APP_API + '/api/v1/loan',
             data: (d) => {
               d.filter = self.filter
-              d.labelShow = self.labelShow
-              d.labelEdit = self.labelEdit
-              d.labelRefund = self.labelRefund
-              d.labelNotPaid = self.labelNotPaid
-              d.noPermission = this.$t('string.noPermission')
+              d.labelShow = self.$t('label.show')
+              d.labelEdit = self.$t('label.edit')
+              d.labelRefund = self.$t('label.refund')
+              d.labelNotPaid = self.$t('label.notPaid')
+              d.noPermission = self.$t('string.noPermission')
             },
             error: (xhr, error, code) => {
               this.onAccessDenied(xhr)

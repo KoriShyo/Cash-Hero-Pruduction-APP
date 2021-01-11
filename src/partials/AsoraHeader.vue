@@ -1,6 +1,6 @@
 <template>
   <header class="main-header">
-    <router-link :to="{name: 'Dashboard'}" class="logo">
+    <router-link :to="{name: 'dashboard'}" class="logo">
       <span class="logo-mini"><b>CH </b>Hero</span>
       <span class="logo-lg"><b>{{ appName }} </b></span>
     </router-link>
@@ -40,7 +40,8 @@
                 <div class="pull-left">
                   <router-link
                     :to="{name: 'Profile'}"
-                    class="btn btn-default btn-flat">{{ $t('user.profile') }}</router-link>
+                    class="btn btn-default btn-flat">{{ $t('user.profile') }}
+                  </router-link>
                 </div>
                 <div class="pull-right">
                   <a href="javascript:void(0)"
@@ -57,7 +58,7 @@
 </template>
 
 <script>
-import {mapActions, mapGetters} from 'vuex'
+import {mapGetters} from 'vuex'
 
 export default {
   name: 'AsoradevHeader',
@@ -70,9 +71,6 @@ export default {
   },
   computed: {
     ...mapGetters([
-      'unreadMessagesCount',
-      'unreadNotificationsCount',
-      'remainTasksCount',
       'currentUser'
     ]),
     flag() {
@@ -80,9 +78,6 @@ export default {
     }
   },
   methods: {
-    ...mapActions([
-      'setToken'
-    ]),
     onChangeLocale() {
       let locale = 'en'
       if (this.$i18n.locale === 'en') {
@@ -95,23 +90,10 @@ export default {
     signOut() {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
-        .then((response) => {
-          this.$isLoading(false)
-          if (response.data.code === 1) {
-            this.setToken(null)
-            localStorage.removeItem('user')
-            localStorage.removeItem('token')
-            this.$router.push({name: 'Login'})
-          }
-        })
-        .catch(() => {
-          this.setToken(null)
-          localStorage.removeItem('user')
-          localStorage.removeItem('token')
-          this.$router.push({name: 'Login'})
-        })
         .finally(() => {
+          localStorage.clear()
           this.$isLoading(false)
+          this.$router.push({name: 'login'})
         })
     }
   }

@@ -3,6 +3,7 @@
     <x-box :title="$t('string.whyUsSectionImage')" tool>
       <template slot="box-tools">
         <button
+          v-if="can(['store-why-us-image'])"
           class="btn btn-primary btn-sm"
           data-toggle="modal"
           ref="modal"
@@ -304,7 +305,7 @@ export default {
                       title="${this.$t('label.edit')}"
                       data-uuid="${row.uuid}">
                     <i class="fa fa-edit"></i>
-                  </button>`
+                  </button> `
               }
               if (this.can(['toggle-why-us-image'])) {
                 action += `

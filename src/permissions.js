@@ -108,6 +108,21 @@ const Permissions = {
       list: 'list-trashed',
       show: 'show-trashed',
       export: 'export-trashed',
+      comment: 'comment-trashed',
+      assignLoanOfficer: 'assign-loan-officer-trashed',
+    },
+    comment: {
+      name: {
+        en: 'Comment',
+        km: 'ផ្តល់មត្តិយោបល់'
+      },
+      manage: 'manage-comment',
+      list: 'list-comment',
+      show: 'show-comment',
+      store: 'store-comment',
+      edit: 'edit-comment',
+      delete: 'delete-comment',
+      deleteFilesComment: 'delete-files-comment',
     },
     referral: {
       name: {
@@ -266,6 +281,7 @@ const Permissions = {
         store: 'store-background',
         edit: 'edit-background',
         delete: 'delete-background',
+        toggle: 'toggle-background',
       },
       whyUsImage: {
         name: {
@@ -278,6 +294,7 @@ const Permissions = {
         store: 'store-why-us-image',
         edit: 'edit-why-us-image',
         delete: 'delete-why-us-image',
+        toggle: 'toggle-why-us-image',
       },
       profileScoring: {
         name: {
@@ -288,7 +305,18 @@ const Permissions = {
         list: 'list-profile-scoring',
         edit: 'edit-profile-scoring',
         calculate: 'calculate-profile-scoring',
-        store: 'store-profile-scoring',
+        viewStatisticProfileScoring: 'view-statistic-profile-scoring'
+      },
+      criteriaScore: {
+        name: {
+          en: 'Criteria Score',
+          km: 'ពិន្ទុលក្ខណៈវិនិច្ឆ័យ'
+        },
+        manage: 'manage-criteria-score',
+        list: 'list-criteria-score',
+        edit: 'edit-criteria-score',
+        delete: 'delete-criteria-score',
+        store: 'store-criteria-score',
       },
       assignLoanOfficer: {
         name: {
@@ -298,7 +326,6 @@ const Permissions = {
         manage: 'manage-assign-loan-officer',
         list: 'list-assign-loan-officer',
         edit: 'edit-assign-loan-officer',
-        calculate: 'calculate-assign-loan-officer',
         store: 'store-assign-loan-officer',
       }
     },
@@ -530,6 +557,14 @@ export const naming = {
   refund: {
     en: 'Refund',
     km: 'សងត្រលប់វិញ',
+  },
+  viewStatisticProfileScoring: {
+    en: 'View Statistic Profile Scoring',
+    km: 'មើលពិន្ទុប្រវត្តិរូបស្ថិតិ',
+  },
+  deleteFilesComment: {
+    en: 'Delete files comment',
+    km: 'លុបមតិយោបល់ឯកសារ',
   }
 }
 

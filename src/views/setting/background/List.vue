@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.background') }}</h3>
         <div class="box-tools">
-          <template v-if="can(['create-background'])">
+          <template v-if="can(['store-background'])">
             <router-link :to="{name: 'create-background'}"
                          class="btn btn-primary btn-sm">
               <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
@@ -32,7 +32,9 @@
         </div>
       </div>
     </div>
-    <ImageWhyUsList/>
+    <template v-if="can(['list-why-us-image'])">
+      <ImageWhyUsList/>
+    </template>
   </div>
 </template>
 
@@ -150,7 +152,7 @@ export default {
                       title="${this.$t('label.edit')}"
                       data-uuid="${row.uuid}">
                     <i class="fa fa-edit"></i>
-                  </button>`
+                  </button> `
               }
               if (this.can(['toggle-background'])) {
                 action += `

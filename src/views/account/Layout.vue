@@ -10,13 +10,12 @@
                    alt="User profile picture">
               <h3 class="profile-username text-center">{{ currentUser.name }}</h3>
               <p class="text-muted text-center">{{ currentUser.position }}</p>
-              <ul class="list-group list-group-unbordered">
+              <ul class="list-group">
                 <li class="list-group-item">
                   <strong><i class="fa fa-map-marker margin-r-5"></i> {{ $t('label.location') }}</strong>
                   <p class="text-muted">{{ currentUser.location }}</p>
                 </li>
               </ul>
-              <button @click="signOut" class="btn btn-primary btn-block"><b>{{ $t('label.signOut') }}</b></button>
             </div>
           </div>
         </div>
@@ -29,7 +28,7 @@
 </template>
 
 <script>
-import {mapActions, mapGetters} from 'vuex'
+import {mapGetters} from 'vuex'
 
 export default {
   name: 'Layout',
@@ -42,30 +41,6 @@ export default {
     ...mapGetters([
       'currentUser'
     ])
-  },
-  methods: {
-    ...mapActions([
-      'setToken'
-    ]),
-    signOut() {
-      this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
-        .then((response) => {
-          this.$isLoading(false)
-          if (response.data.code === 1) {
-            this.setToken(null)
-            localStorage.removeItem('user')
-            localStorage.removeItem('token')
-            this.$router.push({name: 'Login'})
-          }
-        })
-        .catch(({response}) => {
-          this.$toastr('error', response.data.message, this.$t('string.error'))
-        })
-        .finally(() => {
-          this.$isLoading(false)
-        })
-    }
   }
 }
 </script>

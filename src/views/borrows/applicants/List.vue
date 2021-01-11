@@ -623,11 +623,11 @@ export default {
           url: process.env.VUE_APP_API + '/api/v4/backend/applicant/datatable',
           data: (d) => {
             d.status = 'Pending'
-            d.labelShow = self.labelShow
-            d.labelEdit = self.labelEdit
-            d.labelApproved = self.labelApproved
-            d.labelRejected = self.labelRejected
-            d.labelDelete = self.labelDelete
+            d.labelShow = self.$t('label.show')
+            d.labelEdit = self.$t('label.edit')
+            d.labelApproved = self.$t('label.approved')
+            d.labelRejected = self.$t('label.rejected')
+            d.labelDelete = self.$t('label.delete')
             d.noPermission = self.$t('string.noPermission')
             d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
             d.commentLabel = self.$t('string.comment')

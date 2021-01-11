@@ -2,25 +2,13 @@
   <div class="content-wrapper">
     <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
-      <template v-if="can([
-        'view-applicant-chart',
-        'view-new-client-chart',
-        'view-old-client-chart',
-        'view-loan-chart',
-        'view-rejected-chart',
-        'view-approved-rate-chart',
-        'view-invest-chart',
-        'view-applicant-cancelled',
-        'view-loan-cancelled',
-      ])">
-        <cash-hero-chart/>
-      </template>
-      <template v-if="can([
-        'view-compare-table'
-      ])">
-        <cash-hero-compare/>
-      </template>
       <template v-if="show">
+        <cash-hero-chart/>
+        <template v-if="can(['view-compare-table'])">
+          <cash-hero-compare/>
+        </template>
+      </template>
+      <template v-else>
         <div class="row">
           <div class="col-md-12">
             <div class="box box-primary">
@@ -69,18 +57,18 @@ export default {
     show() {
       let permissions = [
         'view-applicant-chart',
+        'view-draft-chart',
         'view-new-client-chart',
         'view-old-client-chart',
         'view-loan-chart',
-        'view-rejected-chart',
-        'view-approved-rate-chart',
-        'view-invest-chart',
+        'view-reject-chart',
+        'view-approval-rate-chart',
+        'view-investor-chart',
+        'view-applicant-cancellation-chart',
+        'view-loan-cancellation-chart',
         'view-compare-table',
       ]
-      if (!this.can(permissions)) {
-        return true
-      }
-      return false
+      return this.can(permissions)
     }
   }
 }
