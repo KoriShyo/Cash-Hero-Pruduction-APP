@@ -39,7 +39,6 @@ axios.interceptors.response.use(function (response) {
   return response
 }, function (error) {
   // Do something with response error
-
   if (error.response.status !== 401) {
     return Promise.reject(error)
   }
@@ -53,18 +52,20 @@ axios.interceptors.response.use(function (response) {
   return axios.post(process.env.VUE_APP_API + '/api/auth/backend/refresh-token', {
     'rft': localStorage.getItem(process.env.VUE_APP_REFRESH_TOKEN)
   }).then((response) => {
-    let result = response.data.data
-    const config = error.config
-    localStorage.setItem(process.env.VUE_APP_TOKEN, result.access_token)
-    localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, result.refresh_token)
-    config.headers['Authorization'] = `Bearer ${result.access_token}`
-    return new Promise(((resolve, reject) => {
-      axios.request(config).then(response => {
-        resolve(response)
-      }).catch((error) => {
-        reject(error)
-      })
-    }))
+    if (response.data && response.data.data) {
+      let result = response.data.data
+      const config = error.config
+      localStorage.setItem(process.env.VUE_APP_TOKEN, result.access_token)
+      localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, result.refresh_token)
+      config.headers['Authorization'] = `Bearer ${result.access_token}`
+      return new Promise(((resolve, reject) => {
+        axios.request(config).then(response => {
+          resolve(response)
+        }).catch((error) => {
+          reject(error)
+        })
+      }))
+    }
   }).catch((error) => {
     Promise.reject(error)
   })

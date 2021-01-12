@@ -34,24 +34,33 @@ const getRouter = (store) => {
       if (_token) {
         axios.post(process.env.VUE_APP_API + '/api/v1/user/get-roles-and-permissions')
           .then((response) => {
-            const result = response.data.data
-            store.dispatch('user/setUser', {user: result.user})
-            // store roles
-            store.dispatch('user/setRoles', result.roles)
-            // store permission
-            store.dispatch('user/setPermissions', result.permissions)
-            // callback
-            callback()
-          }).catch((error) => {
-          console.log(error)
-          if (error.response && error.response.status === 401) {
-            localStorage.clear()
-            store.dispatch('user/clearUser')
-            next({name: 'login'})
-          } else {
-            next()
-          }
-        })
+            if (response.data && response.data.data) {
+              const result = response.data.data
+              store.dispatch('user/setUser', {user: result.user})
+              // store roles
+              store.dispatch('user/setRoles', result.roles)
+              // store permission
+              store.dispatch('user/setPermissions', result.permissions)
+              // callback
+              callback()
+            }
+          })
+          .catch((error) => {
+            if (error.response && error.response.status) {
+              const statusCode = error.response.status
+              if (statusCode === 401) {
+                localStorage.clear()
+                store.dispatch('user/clearUser')
+                next({name: 'login'})
+              } else {
+                localStorage.clear()
+                store.dispatch('user/clearUser')
+                next({name: 'login'})
+              }
+            } else {
+              next()
+            }
+          })
       } else {
         localStorage.clear()
         store.dispatch('user/clearUser')

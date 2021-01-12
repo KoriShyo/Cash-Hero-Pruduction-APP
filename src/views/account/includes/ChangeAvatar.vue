@@ -48,7 +48,7 @@ export default {
     ])
   },
   watch: {
-    userAvatar () {
+    userAvatar() {
       if (this.userAvatar) {
         this.imgDataUrl = this.userAvatar
       }
@@ -66,9 +66,10 @@ export default {
     cropUploadSuccess(data, field) {
       if (data.data) {
         const result = data.data
-        this.$store.commit('setUserData', result.user)
-        this.$store.commit('setUserRoles', result.roles)
-        this.$store.commit('setUserPermissions', result.permissions)
+        this.$store.dispatch('user/clearUser')
+        this.$store.dispatch('user/setUser', {user: result.user})
+        this.$store.dispatch('user/setRoles', result.roles)
+        this.$store.commit('user/setPermissions', result.permissions)
 
         this.setUser(result.user)
         localStorage.setItem('user', JSON.stringify(result.user))
@@ -78,10 +79,10 @@ export default {
     }
   },
   mounted() {
-    const token = localStorage.getItem('token')
+    const token = localStorage.getItem(process.env.VUE_APP_TOKEN)
 
     this.headers = {
-      'Authorization': token,
+      'Authorization': `Bearer ${token}`,
       'Accept': 'application/json'
     }
 

@@ -49,8 +49,11 @@
             <ul id="existedFiles">
               <li v-for="(file, key) in files" :key="key">
                 <a :href="`${$base_api}/${file.src}`" target="_blank">
-                  {{ file.filename || 'N/A' }} -
-                  <span class="text-red" @click="onDeleteFile($event, file)">{{ $t('button.delete') }}</span>
+                  {{ file.filename || 'N/A' }}
+                  <template v-if="can(['delete-files-comment'])">
+                    -
+                    <span class="text-red" @click="onDeleteFile($event, file)">{{ $t('button.delete') }}</span>
+                  </template>
                 </a>
               </li>
             </ul>

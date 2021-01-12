@@ -23,9 +23,11 @@
                       <comment-item :item="item" :key="key"/>
                     </template>
                   </div>
-                  <button class="btn btn-default btn-sm mt-3"
-                          @click="viewAllComments">{{ $t('string.viewAllComments') }}
-                  </button>
+                  <template v-if="can(['list-comment'])">
+                    <button class="btn btn-default btn-sm mt-3"
+                            @click="viewAllComments">{{ $t('string.viewAllComments') }}
+                    </button>
+                  </template>
                 </template>
                 <div class="empty-comments" v-else>
                   <p class="text-center text-muted">{{ $t('string.emptyComments') }}</p>

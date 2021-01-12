@@ -115,7 +115,7 @@ export default {
             let status = error.response.status
             if (status === 403) {
               this.showAccessDenied()
-              this.$router.push({name: 'dashboard'})
+              this.$router.push({name: 'unauthorized'})
             } else {
               if (status === 401) {
                 localStorage.removeItem('token')
@@ -142,9 +142,6 @@ export default {
         },
         onResponseSuccess() {
           this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-        },
-        clearAllEventListener(classes) {
-          classes.map(className => $(document).off('click', className))
         },
         getUserInfo() {
           let self = this

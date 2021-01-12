@@ -131,6 +131,14 @@ export default {
             // store permission
             self.$store.commit('user/setPermissions', result.permissions)
 
+            // set ajax request headers
+            $.ajaxSetup({
+              headers: {
+                'Accept': 'application/json',
+                'Authorization': "Bearer " + localStorage.getItem(this.$token),
+              }
+            })
+
             this.$router.push({
               path: localStorage.getItem('fromRoutePath') || '/admin/dashboard'
             })

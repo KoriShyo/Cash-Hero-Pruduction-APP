@@ -4,7 +4,7 @@
       name: 'list-cancelled'
     }">
       <div>
-        <div class="col-md-12">
+        <div class="col-md-12" v-if="can(['list-comment'])">
           <x-box :title="$t('string.commentList')" tool>
             <template slot="box-tools">
               <button class="btn btn-default btn-sm mr-2"
@@ -13,7 +13,7 @@
               </button>
               <button class="btn btn-primary btn-sm"
                       data-toggle="modal"
-                      v-if="can(['create-comment'])"
+                      v-if="can(['store-comment'])"
                       @click="onAddNewComment"
                       data-target="#createCommentModal">
                 {{ $t('string.addComment') }}

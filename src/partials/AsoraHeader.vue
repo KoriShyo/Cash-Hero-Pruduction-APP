@@ -89,10 +89,11 @@ export default {
     },
     signOut() {
       this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/auth/logout')
+      this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/logout')
         .finally(() => {
-          localStorage.clear()
           this.$isLoading(false)
+          localStorage.clear()
+          this.$store.dispatch('user/clearUser')
           this.$router.push({name: 'login'})
         })
     }

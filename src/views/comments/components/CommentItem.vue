@@ -21,11 +21,13 @@
         <div class="d-flex justify-items-end">
           <button class="btn btn-primary btn-xs mr-2"
                   @click="onEdit"
+                  v-if="can(['edit-comment'])"
                   data-toggle="modal"
                   data-target="#editCommentModal">
             <i class="fa fa-edit"></i>
           </button>
           <button class="btn btn-danger btn-xs"
+                  v-if="can(['delete-comment'])"
                   @click="onDelete">
             <i class="fa fa-trash-o"></i>
           </button>
@@ -36,6 +38,7 @@
 </template>
 
 <script>
+import {mapState} from 'vuex'
 export default {
   name: "CommentItem",
   props: {
@@ -49,9 +52,9 @@ export default {
     }
   },
   computed: {
-    user() {
-      return localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null
-    }
+    ...mapState({
+      user: state => state.user.data
+    })
   },
   methods: {
     onEdit() {

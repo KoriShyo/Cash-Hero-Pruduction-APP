@@ -5,6 +5,7 @@
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <button class="btn btn-primary btn-sm margin-r-5"
+                  v-if="can(['sync-all-loan'])"
                   @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
           </button>
           <template v-if="can(['export-client'])">
