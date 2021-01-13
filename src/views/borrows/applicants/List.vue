@@ -65,49 +65,6 @@
             <div>
               <table id="applicant-table"
                      class="table table-hover table-striped table-bordered">
-                <thead>
-                <tr>
-                  <th>{{ $t('table.actions') }}</th>
-                  <th>{{ $t('table.createdAt') }}</th>
-                  <th>{{ $t('table.loan_officer') }}</th>
-                  <th>{{ $t('table.borrowerId') }}</th>
-                  <th>{{ $t('table.name') }}</th>
-                  <th>{{ $t('table.score') }}</th>
-                  <th>{{ $t('table.nationalIdNumber') }}</th>
-                  <th>{{ $t('table.phone') }}</th>
-                  <th>{{ $t('table.amount_applies') }}</th>
-                  <th>{{ $t('table.email') }}</th>
-                  <th>{{ $t('table.amount') }}</th>
-                  <th>{{ $t('table.duration') }}</th>
-                  <th>{{ $t('table.type') }}</th>
-                  <th>{{ $t('table.gender') }}</th>
-                  <th>{{ $t('table.dateOfBirth') }}</th>
-                  <th>{{ $t('table.age') }}</th>
-                  <th>{{ $t('table.maritalStatus') }}</th>
-                  <th>{{ $t('table.address') }}</th>
-                  <th>{{ $t('table.commune') }}</th>
-                  <th>{{ $t('table.district') }}</th>
-                  <th>{{ $t('table.province') }}</th>
-                  <th>{{ $t('table.howLongHaveBeenLivingThere') }}</th>
-                  <th>{{ $t('table.borrowEducationId') }}</th>
-                  <th>{{ $t('table.schoolName') }}</th>
-                  <th>{{ $t('table.graduateYear') }}</th>
-                  <th>{{ $t('table.studyMajor') }}</th>
-                  <th>{{ $t('table.purposeLoan') }}</th>
-                  <th>{{ $t('table.companyName') }}</th>
-                  <th>{{ $t('table.companyType') }}</th>
-                  <th>{{ $t('table.occupation') }}</th>
-                  <th>{{ $t('table.grossMonthlyIncome') }}</th>
-                  <th>{{ $t('table.companyContactName') }}</th>
-                  <th>{{ $t('table.companyContactPhone') }}</th>
-                  <th>{{ $t('table.relativeName') }}</th>
-                  <th>{{ $t('table.relativeContactPhone') }}</th>
-                  <th>{{ $t('table.relativeType') }}</th>
-                  <th>{{ $t('table.bankName') }}</th>
-                  <th>{{ $t('table.bankAccountNumber') }}</th>
-                  <th>{{ $t('table.facebookName') }}</th>
-                </tr>
-                </thead>
                 <tbody>
                 </tbody>
               </table>

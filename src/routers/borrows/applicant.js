@@ -3,6 +3,7 @@ import List from "@/views/borrows/applicants/List"
 import Show from "@/views/borrows/applicants/Show"
 import Edit from "@/views/borrows/applicants/Edit"
 import ShowComment from "@/views/borrows/applicants/ShowComment"
+import SwitchTableColumn from "@/views/borrows/applicants/SwitchTableColumn"
 import Permissions from "@/permissions"
 
 export const applicantRouters = {
@@ -76,6 +77,25 @@ export const applicantRouters = {
       path: 'comments/:borrow_id',
       name: 'comments-applicant',
       component: ShowComment,
+      meta: {
+        permissions: [Permissions.backend.applicant.show],
+        groups: 'applicant',
+        breadcrumb: [
+          {
+            name_en: 'Applicant',
+            name_km: 'អ្នកស្នើសុំកម្ចី'
+          },
+          {
+            name_en: 'Show',
+            name_km: 'មើល'
+          }
+        ]
+      }
+    },
+    {
+      path: 'switch-table-column-applicant',
+      name: 'switch-table-column-applicant',
+      component: SwitchTableColumn,
       meta: {
         permissions: [Permissions.backend.applicant.show],
         groups: 'applicant',
