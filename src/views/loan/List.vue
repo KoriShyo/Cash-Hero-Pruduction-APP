@@ -93,10 +93,10 @@
             width: "8%",
             title: this.$t('table.refundDate')
           },
-          {data: 'loan_id', name: 'loan_id', width: "8%", title: this.$t('table.loanId')},
+          {data: 'search_loan_id', name: 'search_loan_id', width: "8%", title: this.$t('table.loanId')},
           {
-            data: 'borrow.borrower_id',
-            name: 'borrow.borrower_id',
+            data: 'borrow.search_borrower_id',
+            name: 'borrow.search_borrower_id',
             width: "8%",
             title: this.$t('table.borrowerId')
           },
