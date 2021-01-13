@@ -16,13 +16,14 @@
           <table id="user-table" class="table table-hover table-full-width table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.action') }}</th>
               <th>{{ $t('table.name') }}</th>
+              <th>{{ $t('table.id_card') }}</th>
               <th>{{ $t('table.email') }}</th>
               <th>{{ $t('table.gender') }}</th>
               <th>{{ $t('table.confirmed') }}</th>
               <th>{{ $t('table.role') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -59,7 +60,16 @@ export default {
   computed: {
     columns() {
       return [
+        {
+          data: 'action',
+          name: 'action',
+          width: '120px',
+          orderable: false,
+          searchable: false,
+          title: this.$t('table.action')
+        },
         {data: 'name', name: 'name', title: this.$t('table.name')},
+        {data: 'id_card', name: 'id_card', title: this.$t('table.id_card')},
         {data: 'email', name: 'email', title: this.$t('table.email')},
         {
           data: 'gender.name_en',
@@ -78,14 +88,6 @@ export default {
           render: (data, type, row) => {
             return this.getDateFormat(data)
           }
-        },
-        {
-          data: 'action',
-          name: 'action',
-          width: '120px',
-          orderable: false,
-          searchable: false,
-          title: this.$t('table.action')
         }
       ]
     }
@@ -121,7 +123,7 @@ export default {
         },
         fixedColumns: true,
         order: [
-          [5, 'desc']
+          [7, 'desc']
         ]
       })
     },

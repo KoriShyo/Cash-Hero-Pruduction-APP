@@ -3,6 +3,10 @@
     <table class="table table-striped table-hover">
       <tbody>
       <tr>
+        <th>{{ $t('fields.id_card') }}</th>
+        <td>{{ currentUser.id_card || $t('string.na') }}</td>
+      </tr>
+      <tr>
         <th>{{ $t('fields.name') }}</th>
         <td>{{ currentUser.name }}</td>
       </tr>

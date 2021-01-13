@@ -17,12 +17,12 @@
           <table id="role-table" class="table table-full-width table-hover table-striped table-bordered">
             <thead>
             <tr>
+              <th>{{ $t('table.action') }}</th>
               <th>{{ $t('table.name') }}</th>
               <th>{{ $t('table.nameInEnglish') }}</th>
               <th>{{ $t('table.nameInKhmer') }}</th>
               <th>{{ $t('table.numberOfUsers') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.action') }}</th>
             </tr>
             </thead>
             <tbody>
@@ -61,6 +61,14 @@ export default {
     columns() {
       let self = this
       return [
+        {
+          data: 'action',
+          name: 'action',
+          searchable: false,
+          orderable: false,
+          width: '70px',
+          title: self.$t('table.action')
+        },
         {
           data: 'name',
           name: 'name',
@@ -104,15 +112,7 @@ export default {
           render: (data, type, row) => {
             return this.getDateFormat(data)
           }
-        },
-        {
-          data: 'action',
-          name: 'action',
-          searchable: false,
-          orderable: false,
-          width: '70px',
-          title: self.$t('table.action')
-        },
+        }
       ]
     }
   },
@@ -174,7 +174,7 @@ export default {
         },
         fixedColumns: true,
         order: [
-          [4, 'desc']
+          [5, 'desc']
         ]
       })
     },

@@ -32,6 +32,16 @@
                              @crop-upload-fail="cropUploadFail"/>
                 </div>
               </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ $t('label.id_card') }}</label>
+                <div class="col-sm-9">
+                  <input v-model="user.id_card"
+                         :placeholder="$t('placeholder.id_card')"
+                         autofocus
+                         class="form-control"
+                         type="text"/>
+                </div>
+              </div>
               <div
                 :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
                 <label class="required col-sm-3 control-label">{{ $t('label.name') }}</label>
@@ -43,8 +53,8 @@
                          type="text"/>
                   <span v-if="validations !== null && validations.hasOwnProperty('name')"
                         class="label-error">
-                {{ validations['name'][0] }}
-              </span>
+                    {{ validations['name'][0] }}
+                  </span>
                 </div>
               </div>
               <div
@@ -205,7 +215,8 @@ export default {
         gender_id: 0,
         active: true,
         roles: [],
-        permissions: []
+        permissions: [],
+        id_card: null,
       })
     }
   },

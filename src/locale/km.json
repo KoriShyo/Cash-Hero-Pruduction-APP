@@ -214,6 +214,7 @@
         "grossMonthlyIncome": "ប្រាក់ចំណូលប្រចាំខែសរុប",
         "here": "ទីនេះ",
         "homeNumber": "ផ្ទះលេខ",
+        "id_card": "អត្តលេខ",
         "information": "ព័ត៌មាន",
         "installment": "បង់រំលោះ",
         "interestRate": "អត្រាការប្រាក់",
@@ -502,6 +503,7 @@
     "placeholder": {
         "chooseDateRage": "ជ្រើសរើសជួរកាលបរិច្ឆេទ",
         "comment": "មតិយោបល់",
+        "id_card": "សូមបញ្ជូលអត្តលេខរបស់អ្នកប្រើប្រាស់ប្រព័ន្ធ",
         "role": {
             "nameEn": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាអង់គ្លេស",
             "nameKm": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាខ្មែរ"
@@ -775,6 +777,7 @@
         "grossMonthlyIncome": "ប្រាក់ចំណូលប្រចាំខែ",
         "guardName": "ប្រភេទ",
         "howLongHaveBeenLivingThere": "រយៈពេលដែលអ្នកបានរស់នៅ",
+        "id_card": "អត្តលេខ",
         "image": "រូបភាព",
         "interestIncome": "ចំណូលការប្រាក់",
         "isRepeatBorrower": "តើអ្នកខ្ចីម្តងទៀត?",

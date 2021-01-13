@@ -32,7 +32,7 @@
               <li class="user-header" v-if="currentUser">
                 <img :src="userAvatar" class="img-circle" alt="User Image">
                 <p>
-                  {{ currentUser.name || 'Unknown' }} - {{ currentUser.position || $t('string.na') }}
+                  {{ currentUser.name || 'Unknown' }} - {{ currentUser.id_card || $t('string.na') }}
                   <small>{{ currentUser.created_at }}</small>
                 </p>
               </li>

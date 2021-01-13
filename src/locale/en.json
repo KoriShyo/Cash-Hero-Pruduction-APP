@@ -215,6 +215,7 @@
         "grossMonthlyIncome": "Gross monthly income",
         "here": "Here",
         "homeNumber": "Home number",
+        "id_card": "ID Card",
         "information": "Information",
         "installment": "Installment",
         "interestRate": "Interest rate",
@@ -503,6 +504,7 @@
     "placeholder": {
         "chooseDateRage": "Choose date range",
         "comment": "Comment",
+        "id_card": "Enter the users' ID Card",
         "role": {
             "nameEn": "Enter the displaying role name in English",
             "nameKm": "Enter the displaying role name in Khmer"
@@ -776,6 +778,7 @@
         "grossMonthlyIncome": "Monthly Salary",
         "guardName": "Type",
         "howLongHaveBeenLivingThere": "How long lived in address",
+        "id_card": "ID Card",
         "image": "Image",
         "interestIncome": "Interest income",
         "isRepeatBorrower": "Is repeat borrower",

@@ -42,6 +42,10 @@
                       </td>
                     </tr>
                     <tr>
+                      <td>{{ $t('label.id_card') }}</td>
+                      <td>: {{ user.id_card || $t('string.na') }}</td>
+                    </tr>
+                    <tr>
                       <td>{{ $t('label.name') }}</td>
                       <td>: {{ user.name }}</td>
                     </tr>
