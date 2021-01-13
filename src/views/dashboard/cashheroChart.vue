@@ -105,13 +105,11 @@ import CashHeroNewClientChart from "./charts/CashHeroNewClientChart"
 import CashHeroOldClientChart from "./charts/CashHeroOldClientChart"
 import ApplicantLoanCancelBoxChart from "@/views/dashboard/_components/ApplicantLoanCancelBoxChart"
 import CashHeroDraftChart from "@/views/dashboard/charts/CashHeroDraftChart"
-import DatePicker from 'vue2-datepicker'
-import 'vue2-datepicker/index.css'
+
 
 export default {
   name: "CashHeroChart",
   components: {
-    DatePicker,
     CashHeroDraftChart,
     ApplicantLoanCancelBoxChart,
     CashHeroOldClientChart,

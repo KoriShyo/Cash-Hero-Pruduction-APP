@@ -624,6 +624,7 @@
         "error": "Error",
         "error_title": "Page not found",
         "existedFiles": "Existing files",
+        "exportExcelFile": "Export Data",
         "inactive": "Inactive",
         "installmentInfo": "Installment information",
         "interestRate": "Interest rate",

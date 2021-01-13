@@ -45,7 +45,7 @@
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
                 <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> Excel
+                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>

@@ -6,6 +6,7 @@ import 'admin-lte/dist/css/skins/skin-blue.min.css'
 import 'datatables-bootstrap3-plugin/example/css/datatables-bootstrap3.css'
 import '@deveodk/vue-toastr/dist/@deveodk/vue-toastr.css'
 import 'vue-multiselect/dist/vue-multiselect.min.css'
+import 'vue2-datepicker/index.css'
 
 import '../assets/css/fonts.css'
 import '../assets/css/app.css'

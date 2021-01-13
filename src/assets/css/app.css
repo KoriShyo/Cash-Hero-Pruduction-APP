@@ -16,7 +16,7 @@ body {
 }
 
 .sidebar-toggle {
-  font-family: "fontAwesome" !important;
+  font-family: "fontAwesome", serif !important;
 }
 
 /*Datatable custome style*/

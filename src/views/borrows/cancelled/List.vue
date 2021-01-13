@@ -15,33 +15,43 @@
         <div class="row">
           <div class="dataTables_row_up">
             <div class="col-xs-8 col-sm-6 margin-bottom">
-              <div class="btn-group">
-                <button class="btn btn-default" type="button">{{ $t('label.showOrHideColumns') }}</button>
-                <button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle"
-                        data-toggle="dropdown" type="button">
-                  <span class="caret"></span>
-                  <span class="sr-only">Toggle Dropdown</span>
-                </button>
-                <ul aria-labelledby="showColumnRow"
-                    class="dropdown-menu">
-                  <template v-for="(column, columnIndex) in columns">
-                    <li :key="columnIndex"
-                        @click="toggleColumn(columnIndex)">
-                      <a :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
-                         href="javascript:void(0)">
-                        <i
-                          :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
-                        {{ $t(column.titleKey) }}
-                      </a>
-                    </li>
-                  </template>
-                </ul>
+              <div class="d-flex">
+                <div class="margin-right-5">
+                  <div class="btn-group mr-2">
+                    <button class="btn btn-default" type="button">{{ $t('label.showOrHideColumns') }}</button>
+                    <button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle"
+                            data-toggle="dropdown" type="button">
+                      <span class="caret"></span>
+                      <span class="sr-only">Toggle Dropdown</span>
+                    </button>
+                    <ul aria-labelledby="showColumnRow"
+                        class="dropdown-menu">
+                      <template v-for="(column, columnIndex) in columns">
+                        <li :key="columnIndex"
+                            @click="toggleColumn(columnIndex)">
+                          <a :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
+                             href="javascript:void(0)">
+                            <i
+                              :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                            {{ $t(column.titleKey) }}
+                          </a>
+                        </li>
+                      </template>
+                    </ul>
+                  </div>
+                  <date-picker
+                    v-model="dateRange"
+                    :placeholder="$t('placeholder.chooseDateRage')"
+                    format="DD/MM/YYYY"
+                    range
+                    :lang="$datepickerlocale[$i18n.locale]['lang']"/>
+                </div>
               </div>
             </div>
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
                 <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> Excel
+                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>
@@ -86,13 +96,24 @@ export default {
   data() {
     return {
       baseUrl: process.env.VUE_APP_API,
-      oTable: null
+      oTable: null,
+      dateRange: null,
     }
   },
   computed: {
     ...mapState({
       borrow_id: state => state.comment.borrow_id
     }),
+    startDate () {
+      if (this.dateRange && this.dateRange[0]) {
+        return this.$moment(this.dateRange[0]).locale('en').format('YYYY-MM-DD')
+      }
+    },
+    endDate () {
+      if (this.dateRange && this.dateRange[1]) {
+        return this.$moment(this.dateRange[1]).locale('en').format('YYYY-MM-DD')
+      }
+    },
     columns() {
       return [
         {
@@ -184,6 +205,9 @@ export default {
     },
     oTable() {
       this.enabledAction()
+    },
+    dateRange () {
+      this.oTable.draw()
     }
   },
   methods: {
@@ -212,6 +236,8 @@ export default {
             d.labelToBeApplicant = self.$t('label.toBeApplicant')
             d.reasonCancellation = self.$t('string.reasonCancel')
             d.na = self.$t('string.na')
+            d.startDate = self.startDate
+            d.endDate = self.endDate
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

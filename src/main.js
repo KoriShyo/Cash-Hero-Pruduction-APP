@@ -18,6 +18,8 @@ import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
 import XBackend from 'x-backend'
 import Permissions, {copyPermission} from "./permissions"
+import DatePicker from 'vue2-datepicker'
+
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -33,6 +35,7 @@ Vue.use(cashhero)
 Vue.use(HighchartsVue)
 Vue.use(vueNumeralFilterInstaller, {locale: 'en-gb'})
 Vue.use(XBackend)
+Vue.use(DatePicker)
 
 
 // vue moment js
