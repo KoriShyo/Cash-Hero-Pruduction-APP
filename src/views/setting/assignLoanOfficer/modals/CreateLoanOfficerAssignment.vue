@@ -28,10 +28,18 @@
           </div>
 
           <div class="form-group" :class="{'has-error' : validations['product']}">
-            <label for="product" class="required">{{ $t('string.product') }}</label>
-            <select class="form-control" v-model="params.product" id="product">
-              <option :value="product.value" :key="key" v-for="(product, key) in products">{{ product.name }}</option>
-            </select>
+            <label for="create_product" class="required">{{ $t('string.product') }}</label>
+            <multiselect
+              v-model="params.product"
+              :options="products"
+              id="create_product"
+              :multiple="true"
+              :close-on-select="false"
+              :clear-on-select="false"
+              :preserve-search="true"
+              :placeholder="$t('string.chooseProduct')"
+              label="name"
+              track-by="value"/>
             <template v-if="validations['product']">
               <span class="help-block">{{ validations['product'][0] }}</span>
             </template>
@@ -70,7 +78,7 @@ export default {
       validations: {},
       params: {
         loan_officer_id: 1,
-        product: 'payday'
+        product: []
       },
       isSaveWaiting: false,
       loanOfficers: []
@@ -81,7 +89,7 @@ export default {
       this.validations = {}
       this.params = {
         loan_officer_id: 1,
-        product: 'payday'
+        product: []
       }
       this.$refs.close.click()
     },

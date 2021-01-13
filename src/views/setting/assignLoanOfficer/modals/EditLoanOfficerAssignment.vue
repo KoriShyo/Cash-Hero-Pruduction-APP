@@ -28,10 +28,18 @@
           </div>
 
           <div class="form-group" :class="{'has-error' : validations['product']}">
-            <label for="product" class="required">{{ $t('string.product') }}</label>
-            <select class="form-control" v-model="params.product" id="product">
-              <option :value="product.value" :key="key" v-for="(product, key) in products">{{ product.name }}</option>
-            </select>
+            <label for="edit_product" class="required">{{ $t('string.product') }}</label>
+            <multiselect
+              v-model="params.product"
+              :options="products"
+              id="edit_product"
+              :multiple="true"
+              :close-on-select="false"
+              :clear-on-select="false"
+              :preserve-search="true"
+              :placeholder="$t('string.chooseProduct')"
+              label="name"
+              track-by="value"/>
             <template v-if="validations['product']">
               <span class="help-block">{{ validations['product'][0] }}</span>
             </template>
@@ -72,7 +80,7 @@ export default {
       validations: {},
       params: {
         loan_officer_id: 1,
-        product: 'payday'
+        product: []
       },
       isSaveWaiting: false,
       loanOfficers: []
@@ -96,7 +104,7 @@ export default {
       this.validations = {}
       this.params = {
         loan_officer_id: 1,
-        product: 'payday'
+        product: []
       }
       this.$refs.close.click()
     },
@@ -137,14 +145,21 @@ export default {
     },
     getLoanOfficerAssignment(id) {
       this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment/show', {
-        loan_officer_assignment_id: id
+        loan_officer_id: id
       }).then(({data}) => {
         if (data.data) {
           const result = data.data
           this.params = {
-            loan_officer_assignment_id: result.id,
-            product: result.product,
-            loan_officer_id: result.loan_officer_id,
+            product: [],
+            loan_officer_id: result.id,
+          }
+          if (result.new_assignments) {
+            const products = result.new_assignments.map(item => item.product)
+            this.products.forEach((product) => {
+              if(products.includes(product.value)) {
+                this.params.product.push(product)
+              }
+            })
           }
         }
       }).catch((error) => {

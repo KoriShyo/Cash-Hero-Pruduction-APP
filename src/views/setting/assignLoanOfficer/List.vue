@@ -75,7 +75,7 @@ export default {
         if (accept) {
           this.$isLoading(true)
           this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment/delete', {
-            loan_officer_assignment_id: id
+            loan_officer_id: id
           }).then(({}) => {
             this.onDeleted()
             this.oTable.draw()
@@ -131,17 +131,24 @@ export default {
             title: this.$t('table.createdAt')
           },
           {
+            data: 'name',
+            name: 'name',
+            width: '8%',
+            title: this.$t('table.loanOfficerName')
+          },
+          {
+            data: 'id_card',
+            name: 'id_card',
+            width: '8%',
+            title: this.$t('table.id_card'),
+            render: (data, type, row) => data || this.$t('string.na')
+          },
+          {
             data: 'product',
             name: 'product',
             width: '8%',
-            title: this.$t('table.product'),
-            render: (data, type, row) => {
-              const key = (data).toString().toLowerCase()
-              return this.$t(`product.${key}`)
-            }
-          },
-          {data: 'loan_officer.name', name: 'loanOfficer.name', width: '8%', title: this.$t('table.loan_officer')},
-          {data: 'assigned_by.name', name: 'assignedBy.name', width: '8%', title: this.$t('table.assigned_by')}
+            title: this.$t('table.product')
+          }
         ],
         order: [[1, 'desc']],
         language: {
