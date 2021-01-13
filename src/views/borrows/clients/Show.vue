@@ -39,6 +39,10 @@
                   <table class="table table-bordered table-striped" v-if="client">
                     <tbody>
                     <tr>
+                      <th>{{ $t('label.clientId') }}</th>
+                      <td class="text-muted" colspan="3">: {{ client.search_borrower_id }}</td>
+                    </tr>
+                    <tr>
                       <th>{{ $t('label.name') }}</th>
                       <td class="text-muted">: {{ client.name }} {{ client.last_name }}</td>
                       <th>{{ $t('label.nationalIdNumber') }}</th>
@@ -58,62 +62,68 @@
                     </tr>
                     <tr>
                       <th>{{ $t('label.streetNumber') }}</th>
-                      <td class="text-muted">: {{ client.street_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.street_number || $t('string.na') }}</td>
                       <th>{{ $t('label.homeNumber') }}</th>
-                      <td class="text-muted">: {{ client.home_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.home_number || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.village') }}</th>
-                      <td class="text-muted">: {{ client.village || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.village || $t('string.na') }}</td>
                       <th>{{ $t('label.commune') }}</th>
-                      <td class="text-muted">: {{ client.commune || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.commune || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.district') }}</th>
-                      <td class="text-muted">: {{ client.district || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.district || $t('string.na') }}</td>
                       <th>{{ $t('label.province') }}</th>
-                      <td class="text-muted">: {{ client.province || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.province || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.bankName') }}</th>
-                      <td class="text-muted">: {{ client.bank_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.bank_name || $t('string.na') }}</td>
                       <th>{{ $t('label.bankAccountNumber') }}</th>
-                      <td class="text-muted">: {{ client.bank_account_number || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.bank_account_number || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.relativeName') }}</th>
-                      <td class="text-muted">: {{ client.relative_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_name || $t('string.na') }}</td>
                       <th>{{ $t('label.relativeContactPhone') }}</th>
-                      <td class="text-muted">: {{ client.relative_contact_phone || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_contact_phone || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.relativeType') }}</th>
-                      <td class="text-muted">: {{ client.relative_type || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.relative_type || $t('string.na') }}</td>
                       <th>{{ $t('label.sourceOfInformation') }}</th>
-                      <td class="text-muted">: {{ client.source_of_information || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.source_of_information || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.companyName') }}</th>
-                      <td class="text-muted">: {{ client.company_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_name || $t('string.na') }}</td>
                       <th>{{ $t('label.companyType') }}</th>
-                      <td class="text-muted">: {{ client.company_type || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_type || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.companyContactName') }}</th>
-                      <td class="text-muted">: {{ client.company_contact_name || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_contact_name || $t('string.na') }}</td>
                       <th>{{ $t('label.companyContactPhone') }}</th>
-                      <td class="text-muted">: {{ client.company_contact_phone || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.company_contact_phone || $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <th>{{ $t('label.grossMonthlyIncome') }}</th>
-                      <td class="text-muted">: {{ client.gross_monthly_income || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.gross_monthly_income || $t('string.na') }}</td>
                       <th>{{ $t('label.studyMajor') }}</th>
-                      <td class="text-muted">: {{ client.study_major || 'N/A' }}</td>
+                      <td class="text-muted">: {{ client.study_major || $t('string.na') }}</td>
+                    </tr>
+                    <tr>
+                      <th>{{ $t('fields.membership') }}</th>
+                      <td class="text-muted">: {{ client.membership ? client.membership.name_en : $t('string.na') }}</td>
+                      <th>{{ $t('fields.borrower_status') }}</th>
+                      <td class="text-muted">: {{ client.borrower_status || $t('string.na') }}</td>
                     </tr>
                     <template v-if="client.type === 'Pawn'">
                       <tr>
                         <th>{{ $t('string.typeOfCollateral') }}</th>
-                        <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
+                        <td class="text-muted">: {{ client.type_of_collateral || $t('string.na') }}</td>
                         <th></th>
                         <td class="text-muted"></td>
                       </tr>
@@ -121,9 +131,9 @@
                     <template v-else-if="client.type === 'Purchasing'">
                       <tr>
                         <th>{{ $t('fields.purchaseItem') }}</th>
-                        <td class="text-muted">: {{ client.purchase_item || 'N/A' }}</td>
+                        <td class="text-muted">: {{ client.purchase_item || $t('string.na') }}</td>
                         <th>{{ $t('fields.purchasePrice') }}</th>
-                        <td class="text-muted">: {{ client.purchase_total_price || 'N/A' }}</td>
+                        <td class="text-muted">: {{ client.purchase_total_price || $t('string.na') }}</td>
                       </tr>
                     </template>
                     </tbody>
@@ -321,7 +331,7 @@ export default {
               if (row['purpose_loan']) {
                 return row['purpose_loan']['name']
               }
-              return 'N/A'
+              return $t('string.na')
             }
           },
         ],

@@ -487,6 +487,26 @@
               </select>
             </div>
           </div>
+          <div class="row">
+            <div class="col-md-6 form-group" :class="{'has-error' : validations['borrower_status']}">
+              <label for="borrower_status" class="required">{{ $t('fields.borrower_status') }}</label>
+              <select class="form-control"
+                      :disabled="disabled"
+                      id="borrower_status"
+                      v-model="borrow.borrower_status">
+                <option value="null" selected disabled>{{ $t('string.chooseBorrowerStatus') }}</option>
+                <template v-if="borrowerStatuses.length">
+                  <option v-for="(item, key) in borrowerStatuses"
+                          :key="key"
+                          :value="item.value">{{ item['name_' + $i18n.locale] }}
+                  </option>
+                </template>
+              </select>
+              <span class="label-error" v-if="validations['borrower_status']">
+                  {{ validations['borrower_status'][0] }}
+                </span>
+            </div>
+          </div>
         </div>
       </div>
       <!--employee information-->
@@ -751,6 +771,7 @@ import UploadPhoto from "../../includes/UploadPhoto"
 import UploadNationalIdCard from "../../includes/UploadNationalIdCard"
 import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
 import ChangeBorrowTypeModal from "@/views/borrows/_components/ChangeBorrowTypeModal"
+import {borrowerStatuses} from '@/plugins/borrowerStatus'
 
 export default {
   name: 'PersonalPayDayForm',
@@ -781,6 +802,7 @@ export default {
       disabled: false,
       memberships: [],
       loan: null,
+      borrowerStatuses
     }
   },
   computed: {
