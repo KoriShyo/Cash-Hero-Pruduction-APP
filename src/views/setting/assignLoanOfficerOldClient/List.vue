@@ -112,12 +112,12 @@ export default {
             width: '2%',
             title: this.$t('table.action'),
             render: (data, type, row) => {
-              let action = this.$t('string.noPermission')
+              let action = ''
               if (this.can(['edit-assign-loan-officer-old-client'])) {
-                action += `<button class="btn btn-primary btn-edit btn-xs" data-toggle="modal" data-target="#editLoanOfficerAssignment" data-id="${row.id}"><i class="fa fa-edit"></i> </button> `
+                action += `<button class="btn btn-primary btn-edit btn-xs" title="${this.$t('label.edit')}" data-toggle="modal" data-target="#editLoanOfficerAssignment" data-id="${row.id}"><i class="fa fa-edit"></i> </button> `
               }
               if (this.can(['delete-assign-loan-officer-old-client'])) {
-                action += `<button class="btn btn-danger btn-delete btn-xs" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
+                action += `<button class="btn btn-danger btn-delete btn-xs" title="${this.$t('label.delete')}" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
               }
 
               return action;

@@ -42,6 +42,16 @@
                          type="text"/>
                 </div>
               </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ $t('label.loan_officer_access_id') }}</label>
+                <div class="col-sm-9">
+                  <input v-model="user.loan_officer_access_id"
+                         :placeholder="$t('placeholder.loan_officer_access_id')"
+                         autofocus
+                         class="form-control"
+                         type="text"/>
+                </div>
+              </div>
               <div
                 :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
                 <label class="required col-sm-3 control-label">{{ $t('label.name') }}</label>
@@ -217,6 +227,7 @@ export default {
         roles: [],
         permissions: [],
         id_card: null,
+        loan_officer_access_id: null,
       })
     }
   },

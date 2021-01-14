@@ -231,6 +231,7 @@
         },
         "loan": "កម្ចី",
         "loanHistory": "ប្រវត្តិប្រាក់កម្ចី",
+        "loan_officer_access_id": "Loan Officer Access ID",
         "location": "ទីតាំង",
         "mainFeatures": "មុខងារសំខាន់ៗ",
         "male": "ប្រុស",
@@ -413,6 +414,7 @@
         "assignLoanOfficer": "មន្រ្តីប្រាក់កម្ចី (អ្នកកម្ចីថ្មី)",
         "assignLoanOfficerExistingClient": "មន្រ្តីប្រាក់កម្ចី (អតិថិជនចាស់)",
         "assignLoanOfficerList": "ចាត់តាំងមន្រ្តីប្រាក់កម្ចី",
+        "assignLoanOfficerOldClient": "មន្រ្តីប្រាក់កម្ចី (អតិថិនជនចាស់)",
         "background": "បញ្ជីផ្ទៃខាងក្រោយ",
         "borrower": "បញ្ជីឈ្មោះអ្នកបានខ្ចី",
         "cancelled": "បញ្ជីឈ្មោះអ្នកខ្ជីសុំបោះបង់",
@@ -507,6 +509,7 @@
         "chooseDateRage": "ជ្រើសរើសជួរកាលបរិច្ឆេទ",
         "comment": "មតិយោបល់",
         "id_card": "សូមបញ្ជូលអត្តលេខរបស់អ្នកប្រើប្រាស់ប្រព័ន្ធ",
+        "loan_officer_access_id": "Enter the Loan Officer Access ID",
         "role": {
             "nameEn": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាអង់គ្លេស",
             "nameKm": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាខ្មែរ"

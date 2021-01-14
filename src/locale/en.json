@@ -232,6 +232,7 @@
         },
         "loan": "Loan",
         "loanHistory": "Loan history",
+        "loan_officer_access_id": "Loan Officer Access ID",
         "location": "Location",
         "mainFeatures": "Main features",
         "male": "Male",
@@ -414,6 +415,7 @@
         "assignLoanOfficer": "Loan Officer (New Applicant)",
         "assignLoanOfficerExistingClient": "Loan Officer (Old Client)",
         "assignLoanOfficerList": "Assign loan officer list",
+        "assignLoanOfficerOldClient": "Loan Officer (Old Client)",
         "background": "Background",
         "borrower": "Client",
         "cancelled": "Cancelled",
@@ -508,6 +510,7 @@
         "chooseDateRage": "Choose date range",
         "comment": "Comment",
         "id_card": "Enter the users' ID Card",
+        "loan_officer_access_id": "Enter the Loan Officer Access ID",
         "role": {
             "nameEn": "Enter the displaying role name in English",
             "nameKm": "Enter the displaying role name in Khmer"
