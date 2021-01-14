@@ -110,17 +110,11 @@ export default {
           width: "8%"
         },
         {
-          data: 'loan_officer.name',
-          name: 'loanOfficer.name',
+          data: 'loan_officers',
+          name: 'loan_officers',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%",
-          render: (data, type, row) => {
-            if (data) {
-              return data
-            }
-            return 'NULL'
-          }
+          width: "8%"
         },
         {
           data: 'search_borrower_id',
@@ -402,7 +396,7 @@ export default {
         lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
-          url: process.env.VUE_APP_API + '/api/v1/borrows',
+          url: process.env.VUE_APP_API + '/api/v1/client/datatable',
           data: (d) => {
             d.status = 'Approved'
             d.labelShow = self.$t('label.show')
@@ -412,6 +406,7 @@ export default {
             d.noPermission = self.$t('string.noPermission')
             d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
             d.commentLabel = self.$t('string.comment')
+            d.na = self.$t('string.na')
           },
           error: (xhr, error, code) => {
             this.onAccessDenied(xhr)

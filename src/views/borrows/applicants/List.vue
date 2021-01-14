@@ -145,8 +145,8 @@ export default {
           width: '8%'
         },
         {
-          data: 'loan_officer',
-          name: 'loan_officer',
+          data: 'loan_officers',
+          name: 'loan_officers',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
           width: "8%"
