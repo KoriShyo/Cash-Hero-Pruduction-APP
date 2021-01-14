@@ -316,13 +316,27 @@ const Permissions = {
       },
       assignLoanOfficer: {
         name: {
-          en: 'Assign Loan Officer',
-          km: 'ចាត់តាំងមន្រ្តីប្រាក់កម្ជី'
+          en: 'Assign Loan Officer (New Applicant)',
+          km: 'ចាត់តាំងមន្រ្តីប្រាក់កម្ចី (អ្នកកម្ចីថ្មី)'
         },
         manage: 'manage-assign-loan-officer',
         list: 'list-assign-loan-officer',
         edit: 'edit-assign-loan-officer',
+        show: 'show-assign-loan-officer',
         store: 'store-assign-loan-officer',
+        delete: 'delete-assign-loan-officer',
+      },
+      assignLoanOfficerOldClient: {
+        name: {
+          en: 'Assign Loan Officer (Old Client)',
+          km: 'ចាត់តាំងមន្រ្តីប្រាក់កម្ចី (អតិថិជនចាស់)'
+        },
+        manage: 'manage-assign-loan-officer-old-client',
+        list: 'list-assign-loan-officer-old-client',
+        edit: 'edit-assign-loan-officer-old-client',
+        store: 'store-assign-loan-officer-old-client',
+        show: 'show-assign-loan-officer-old-client',
+        delete: 'delete-assign-loan-officer-old-client',
       }
     },
     administration: {

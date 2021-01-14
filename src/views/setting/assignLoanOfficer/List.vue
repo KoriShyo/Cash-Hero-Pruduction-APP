@@ -112,7 +112,7 @@ export default {
             width: '2%',
             title: this.$t('table.action'),
             render: (data, type, row) => {
-              let action = ''
+              let action = this.$t('string.noPermission')
               if (this.can(['edit-assign-loan-officer'])) {
                 action += `<button class="btn btn-primary btn-edit btn-xs" data-toggle="modal" data-target="#editLoanOfficerAssignment" data-id="${row.id}"><i class="fa fa-edit"></i> </button> `
               }

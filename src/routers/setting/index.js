@@ -4,6 +4,7 @@ import {membershipRouters} from "@/routers/setting/membership"
 import {backgroundRouters} from "@/routers/setting/background"
 import {profileScoringRouters} from "@/routers/setting/profileScoring"
 import {assignLoanOfficerRouters} from "@/routers/setting/assignLoanOfficer"
+import {assignLoanOfficerOldClientRouters} from "@/routers/setting/assignLoanOfficerOldClient"
 
 export const settingRouters = {
   path: 'settings',
@@ -17,6 +18,7 @@ export const settingRouters = {
     membershipRouters,
     backgroundRouters,
     profileScoringRouters,
-    assignLoanOfficerRouters
+    assignLoanOfficerRouters,
+    assignLoanOfficerOldClientRouters
   ]
 }

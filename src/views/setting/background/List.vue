@@ -144,7 +144,7 @@ export default {
             orderable: false,
             title: this.$t('table.action'),
             render: (data, type, row) => {
-              let action = ''
+              let action = this.$t('string.noPermission')
               if (this.can(['edit-background'])) {
                 action += `
                   <button class="btn btn-primary btn-xs btn-edit"

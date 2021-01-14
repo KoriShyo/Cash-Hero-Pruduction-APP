@@ -34,7 +34,7 @@
               :options="products"
               id="create_product"
               :multiple="true"
-              :close-on-select="false"
+              :close-on-select="true"
               :clear-on-select="false"
               :preserve-search="true"
               :placeholder="$t('string.chooseProduct')"

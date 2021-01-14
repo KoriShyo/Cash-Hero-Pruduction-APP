@@ -18,11 +18,18 @@
         </div>
         <div class="modal-body">
           <div class="form-group" :class="{'has-error' : validations['loan_officer_id']}">
-            <label for="loanOfficer" class="required">{{ $t('string.loanOfficer') }}</label>
-            <select class="form-control" id="loanOfficer" v-model="params.loan_officer_id">
-              <option :value="null" selected disabled>{{ $t('placeholder.selectLoanOfficer') }}</option>
-              <option :value="user.id" :key="key" v-for="(user, key) in loanOfficers">{{ user.name }}</option>
-            </select>
+            <label for="loanOfficers" class="required">{{ $t('string.loanOfficer') }}</label>
+            <multiselect
+              v-model="params.loan_officers"
+              :options="loanOfficers"
+              id="loanOfficers"
+              :multiple="true"
+              :close-on-select="true"
+              :clear-on-select="false"
+              :preserve-search="true"
+              :placeholder="$t('string.chooseLoanOfficers')"
+              label="name"
+              track-by="id"/>
             <template v-if="validations['loan_officer_id']">
               <span class="help-block">{{ validations['loan_officer_id'][0] }}</span>
             </template>
@@ -57,7 +64,7 @@ export default {
       loanOfficers: [],
       validations: {},
       params: {
-        loan_officer_id: null,
+        loan_officers: null,
         borrow_id: null
       },
       isSaveWaiting: false
@@ -73,6 +80,7 @@ export default {
     toggle_assign_loan_officer_modal() {
       if (this.borrow_id) {
         this.params.borrow_id = this.borrow_id
+        this.getLoanOfficersBelongToThisBorrower()
       }
     }
   },
@@ -80,7 +88,7 @@ export default {
     onResetForm() {
       this.validations = {}
       this.params = {
-        loan_officer_id: null,
+        loan_officers: null,
         borrow_id: null
       }
       this.$refs.close.click()
@@ -110,7 +118,12 @@ export default {
       this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment/loan-officer-list')
         .then(({data}) => {
           if (data.data) {
-            this.loanOfficers = data.data
+            this.loanOfficers = data.data.map((user) => {
+              return {
+                id: user.id,
+                name: user.name
+              }
+            })
           }
         })
         .catch((error) => {
@@ -119,7 +132,28 @@ export default {
         .finally(() => {
           this.isSaveWaiting = false
         })
-    }
+    },
+    getLoanOfficersBelongToThisBorrower() {
+      this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment/get-loan-officers-belong-to-this-borrower', {
+        borrow_id: this.params.borrow_id
+      })
+        .then(({data}) => {
+          if (data.data) {
+            this.params.loan_officers = data.data.map((user) => {
+              return {
+                id: user.id,
+                name: user.name
+              }
+            })
+          }
+        })
+        .catch((error) => {
+          this.onResponseError(error)
+        })
+        .finally(() => {
+          this.isSaveWaiting = false
+        })
+    },
   },
   mounted() {
     this.getLoanOfficerList()

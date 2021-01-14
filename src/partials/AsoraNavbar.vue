@@ -71,7 +71,7 @@ export default {
           route: {name: 'dashboard', groups: 'dashboard'},
           icon: 'fa fa-home',
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: []
         },
         {
           label: this.$t('menu.applicant'),
@@ -232,6 +232,11 @@ export default {
               label: this.$t('menu.assignLoanOfficer'),
               route: {name: 'assign-loan-officer-list', groups: 'assignLoanOfficer'},
               permissions: [this.$Permissions.backend.setting.assignLoanOfficer.list]
+            },
+            {
+              label: this.$t('menu.assignLoanOfficerOldClient'),
+              route: {name: 'list-assign-loan-officer-old-client', groups: 'assign-loan-officer-old-client'},
+              permissions: [this.$Permissions.backend.setting.assignLoanOfficerOldClient.list]
             }
           ]
         },
