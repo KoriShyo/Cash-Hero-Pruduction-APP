@@ -74,17 +74,23 @@
       }
     }"/>
     <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <reason-rejected-list-modal/>
   </div>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
+import ReasonRejectedListModal from "@/views/borrows/_components/ReasonRejectedListModal"
 
 export default {
   name: 'List',
-  components: {AssignLoanOfficerModal, CommentModal},
+  components: {
+    ReasonRejectedListModal,
+    AssignLoanOfficerModal,
+    CommentModal
+  },
   metaInfo() {
     return {
       title: this.$t('menu.rejected'),
@@ -253,7 +259,8 @@ export default {
       const self = this
       this.clearEventHandlers([
         '.btn-comment',
-        '.btn-assign-loan-officer'
+        '.btn-assign-loan-officer',
+        '.btn-reason-list',
       ])
 
       // comment
@@ -267,6 +274,12 @@ export default {
         e.preventDefault()
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // the reason list
+      $(document).on('click', '.btn-reason-list', function (e) {
+        e.preventDefault()
+        self.$store.commit('rejectApplicant/toggleReasonRejectionListModal')
+        self.$store.commit('rejectApplicant/setApplicableId', $(this).attr('data-borrow'))
       })
     }
   },

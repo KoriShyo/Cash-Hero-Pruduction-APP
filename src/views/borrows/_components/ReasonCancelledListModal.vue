@@ -38,6 +38,11 @@
                   </td>
                 </tr>
               </template>
+              <template v-else>
+                <tr>
+                  <td colspan="3">{{ $t('string.na') }}</td>
+                </tr>
+              </template>
               </tbody>
             </table>
           </template>

@@ -83,6 +83,7 @@
       }
     }"/>
     <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <applicant-rejection-modal @refreshList="oTable.draw()"/>
   </div>
 </template>
 
@@ -93,10 +94,12 @@ import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
 import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
 import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
 import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
+import ApplicantRejectionModal from "@/views/borrows/_components/ApplicantRejectionModal"
 
 export default {
   name: 'List',
   components: {
+    ApplicantRejectionModal,
     AssignLoanOfficerModal,
     CommentModal,
     ApplicantCancelModal,
@@ -508,37 +511,6 @@ export default {
         }
       })
     },
-    onRejected(borrowId) {
-      this.$swal({
-        title: this.$t('string.rejectedApplication'),
-        text: this.$t('string.youWantToRejectThisApplicant?'),
-        type: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        cancelButtonText: this.$t('string.cancel'),
-        confirmButtonText: this.$t('string.yesRejectIt!')
-      }).then((result) => {
-        if (result.value) {
-          this.$isLoading(true)
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/rejected', {
-            id: borrowId,
-            status: 'Rejected'
-          }).then((response) => {
-            if (response.data.code === 1) {
-              this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-              this.oTable.draw(true)
-            } else {
-              this.$toastr('error', response.data.message, this.$t('string.error'))
-            }
-          }).catch((error) => {
-            this.onResponseError(error)
-          }).finally(() => {
-            this.$isLoading(false)
-          })
-        }
-      })
-    },
     onClickDeleteRecord(recordId) {
       const self = this
       this.$swal({
@@ -568,36 +540,6 @@ export default {
             .catch((error) => {
               this.onResponseError(error)
             })
-        }
-      })
-    },
-    onCancelApplicant(borrowId) {
-      this.$swal({
-        title: this.$t('string.canApplicant'),
-        text: this.$t('string.youWantToCancelThisApplicant?'),
-        type: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        cancelButtonText: this.$t('string.cancel'),
-        confirmButtonText: this.$t('string.yesCancel!')
-      }).then((result) => {
-        if (result.value) {
-          this.$isLoading(true)
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/status-cancel/cancel-applicant', {
-            borrow_id: borrowId,
-          }).then((response) => {
-            if (response.data.code === 1) {
-              this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
-              this.oTable.draw(true)
-            } else {
-              this.$toastr('error', response.data.message, this.$t('string.error'))
-            }
-          }).catch((error) => {
-            this.onResponseError(error)
-          }).finally(() => {
-            this.$isLoading(false)
-          })
         }
       })
     },
@@ -680,7 +622,8 @@ export default {
       })
       $(document).on('click', '.borrow-rejected', function (e) {
         e.preventDefault()
-        self.onRejected($(this).attr('data-borrow'))
+        self.$store.commit('rejectApplicant/setApplicableId', $(this).attr('data-borrow'))
+        self.$store.commit('rejectApplicant/setBorrowProduct', $(this).attr('data-product-type'))
       })
       $(document).on('click', '.borrow-delete', function (e) {
         e.preventDefault()

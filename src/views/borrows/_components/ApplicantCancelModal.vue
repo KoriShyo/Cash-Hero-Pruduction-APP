@@ -112,9 +112,7 @@ export default {
   },
   watch: {
     product() {
-      if (this.product) {
-        this.getReasonOption()
-      }
+      this.getReasonOption()
     }
   },
   methods: {
@@ -148,8 +146,6 @@ export default {
       }).then((response) => {
         if (response.data && response.data.data) {
           this.isLoading = false
-          this.description = ''
-          this.descriptionRequired = false
           this.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', null)
           this.$store.commit('applicantCancel/SET_RELOAD_OTABLE', true)
           this.resetForm()
