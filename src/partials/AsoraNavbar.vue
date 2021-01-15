@@ -237,6 +237,11 @@ export default {
               label: this.$t('menu.assignLoanOfficerOldClient'),
               route: {name: 'list-assign-loan-officer-old-client', groups: 'assign-loan-officer-old-client'},
               permissions: [this.$Permissions.backend.setting.assignLoanOfficerOldClient.list]
+            },
+            {
+              label: this.$t('menu.reason'),
+              route: {name: 'list-reason', groups: 'reason'},
+              permissions: [this.$Permissions.backend.setting.reason.list]
             }
           ]
         },

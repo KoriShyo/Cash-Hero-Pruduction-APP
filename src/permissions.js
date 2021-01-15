@@ -337,6 +337,18 @@ const Permissions = {
         store: 'store-assign-loan-officer-old-client',
         show: 'show-assign-loan-officer-old-client',
         delete: 'delete-assign-loan-officer-old-client',
+      },
+      reason: {
+        name: {
+          en: 'Reason',
+          km: 'ហេតុផល'
+        },
+        manage: 'manage-reason',
+        list: 'list-reason',
+        store: 'store-reason',
+        edit: 'edit-reason',
+        show: 'show-reason',
+        delete: 'delete-reason',
       }
     },
     administration: {

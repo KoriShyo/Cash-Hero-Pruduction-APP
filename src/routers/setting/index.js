@@ -1,5 +1,6 @@
 import Permissions from '@/permissions'
 import Setting from '@/views/setting/Index'
+import {reasonRouters} from "@/routers/setting/reason"
 import {membershipRouters} from "@/routers/setting/membership"
 import {backgroundRouters} from "@/routers/setting/background"
 import {profileScoringRouters} from "@/routers/setting/profileScoring"
@@ -19,6 +20,7 @@ export const settingRouters = {
     backgroundRouters,
     profileScoringRouters,
     assignLoanOfficerRouters,
-    assignLoanOfficerOldClientRouters
+    assignLoanOfficerOldClientRouters,
+    reasonRouters
   ]
 }
