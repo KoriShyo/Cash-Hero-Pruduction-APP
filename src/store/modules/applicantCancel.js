@@ -6,7 +6,8 @@ const state = {
 
   // reason cancel list
   toggle_reason_cancel_list_modal: false,
-  applicable_id: null
+  applicable_id: null,
+  product: null
 }
 
 const getters = {
@@ -44,6 +45,9 @@ const mutations = {
   },
   setApplicableId(state, id) {
     state.applicable_id = id
+  },
+  setBorrowProduct(state, product) {
+    state.product = product
   }
 }
 

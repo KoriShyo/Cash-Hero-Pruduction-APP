@@ -33,39 +33,39 @@
           </div>
           <div class="form-group">
             <label>{{ $t('string.formTypes') }}</label>
-            <p>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_cancellation"> {{ $t('string.forCancellation') }}
               </label>
-            </p>
-            <p>
+            </div>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_rejection"> {{ $t('string.forRejection') }}
               </label>
-            </p>
+            </div>
           </div>
           <div class="form-group">
             <label>{{ $t('string.productTypes') }}</label>
-            <p>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_payday"> {{ $t('string.forPayday') }}
               </label>
-            </p>
-            <p>
+            </div>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_personal"> {{ $t('string.forPersonal') }}
               </label>
-            </p>
-            <p>
+            </div>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_installment"> {{ $t('string.forInstallment') }}
               </label>
-            </p>
-            <p>
+            </div>
+            <div class="checkbox">
               <label>
                 <input type="checkbox" v-model="reason.for_pawn"> {{ $t('string.forPawn') }}
               </label>
-            </p>
+            </div>
           </div>
         </div>
         <div class="modal-footer">

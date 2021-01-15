@@ -80,9 +80,9 @@
 
 <script>
 import {mapState} from 'vuex'
-import CommentModal from "@/views/comments/components/CommentModal";
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
-import ReasonCancelledListModal from "@/views/borrows/_components/ReasonCancelledListModal";
+import CommentModal from "@/views/comments/components/CommentModal"
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
+import ReasonCancelledListModal from "@/views/borrows/_components/ReasonCancelledListModal"
 
 export default {
   name: 'List',

@@ -1,7 +1,7 @@
 <template>
   <div class="modal fade" id="reasonCancelledListModal" tabindex="-1" role="dialog"
        aria-labelledby="reasonCancelledListModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
@@ -16,17 +16,26 @@
             <table class="table table-hover table-striped table-bordered">
               <thead>
               <tr>
-                <th>{{ $t('string.reason') }}</th>
                 <th>{{ $t('string.cancelledBy') }}</th>
                 <th>{{ $t('string.cancelledAt') }}</th>
+                <th>{{ $t('string.reason') }}</th>
               </tr>
               </thead>
               <tbody>
               <template v-if="applicationStatuses.length">
                 <tr v-for="(item, key) in applicationStatuses" :key="key">
-                  <td>{{ item.description }}</td>
-                  <td>{{ item.cancelled_by.name }}</td>
-                  <td>{{ $moment(item.created_at).format('DD/MM/YYYY hh:mm:ss A')}}</td>
+                  <td>{{ item.cancelled_by.name || $t('string.na') }}</td>
+                  <td>{{ $moment(item.created_at).format('DD/MM/YYYY hh:mm:ss A') }}</td>
+                  <td>
+                    <template v-if="item.borrow_cancellation_items.length">
+                      <ul>
+                        <li v-for="(cancellation_item, index) in item.borrow_cancellation_items" :key="index">
+                          {{ cancellation_item.reason }}
+                        </li>
+                      </ul>
+                    </template>
+                    <template v-else>{{ $t('string.na') }}</template>
+                  </td>
                 </tr>
               </template>
               </tbody>

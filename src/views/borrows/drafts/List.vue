@@ -543,6 +543,7 @@ export default {
         '.btn-assign-loan-officer',
         '.borrow-cancel',
         '.btn-comment',
+        '.borrow-cancel',
       ])
 
       const self = this
@@ -589,6 +590,7 @@ export default {
       $(document).on('click', '.borrow-cancel', function (e) {
         e.preventDefault()
         self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
+        self.$store.commit('applicantCancel/setBorrowProduct', $(this).attr('data-product-type'))
       })
     }
   },
