@@ -9,69 +9,72 @@
                 <input type="text" class="form-control"/>
               </div>
               <div class="col-md-12">
-                <select multiple class="form-control" size="20">
-                  <option v-for="(column, key) in visible" :key="key">{{ key+ 1 }} - {{ column['column_name_' + $i18n.locale] }}</option>
-                </select>
+                <draggable
+                  class="list-group"
+                  :list="invisible"
+                  group="column">
+                  <div
+                    class="list-group-item"
+                    v-for="(column, nInvisible) in invisible"
+                    :key="nInvisible"
+                  >
+                    {{ nInvisible + 1 }} - {{ column['column_name_' + $i18n.locale] }}
+                  </div>
+                </draggable>
               </div>
             </div>
           </div>
-          <div class="col-md-2">
-            <div class="switch-block-buttons">
-              <button class="btn btn-default btn-block text-center">
-                <i class="fa fa-chevron-right"></i>
-              </button>
-              <button class="btn btn-default btn-block text-center">
-                <i class="fa fa-chevron-left"></i>
-              </button>
-            </div>
-          </div>
+          <div class="col-md-2"></div>
           <div class="col-md-5">
             <div class="row">
               <div class="col-md-12">
                 <input type="text" class="form-control"/>
               </div>
               <div class="col-md-12">
-                <select multiple class="form-control" size="20">
-                  <option v-for="(column, key) in visible" :key="key">{{ key+ 1 }} - {{ column['column_name_' + $i18n.locale] }}</option>
-                </select>
-              </div>
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-md-6">
-                    <button class="btn btn-default btn-block text-center">
-                      <i class="fa fa-arrow-up"></i>
-                    </button>
+                <draggable
+                  class="list-group"
+                  :list="visible"
+                  group="column">
+                  <div
+                    class="list-group-item"
+                    v-for="(column, nVisible) in visible"
+                    :key="nVisible"
+                  >
+                    {{ nVisible + 1 }} - {{ column['column_name_' + $i18n.locale] }}
                   </div>
-                  <div class="col-md-6">
-                    <button class="btn btn-default btn-block text-center">
-                      <i class="fa fa-arrow-down"></i>
-                    </button>
-                  </div>
-                </div>
+                </draggable>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-md-12"><hr/></div>
+      <div class="col-md-12">
+        <hr/>
+      </div>
       <div class="col-md-12">
         <div class="text-center">
-          <button class="btn btn-default text-center margin-right-5">Reset</button>
-          <button class="btn btn-info text-center">Submit</button>
+          <button class="btn btn-default margin-r-5">Back</button>
+          <button class="btn btn-primary text-center margin-right-5">Reset</button>
+          <button class="btn btn-info text-center" @click="onSubmit">Submit</button>
         </div>
-      </div>
-      <div class="col-md-12"><hr/></div>
-      <div class="col-md-12">
-        <button class="btn btn-default">Back</button>
       </div>
     </div>
   </x-box>
 </template>
 
 <script>
+import draggable from 'vuedraggable'
+
 export default {
   name: "SwitchTableColumn",
-  data () {
+  metaInfo() {
+    return {
+      title: this.$t('string.switchTableColumn'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  components: {draggable},
+  data() {
     return {
       visible: [],
       invisible: []
@@ -88,6 +91,19 @@ export default {
           this.invisible = result.invisible
         }
       })
+    },
+    onSubmit() {
+      this.$isLoading(true)
+      this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/order-list', {
+        model_type: 'loan',
+        visible: this.visible.map(column => column.id)
+      }).then(({data}) => {
+        if (data.data) {
+          this.showToastr()
+        }
+      }).finally(() => {
+        this.$isLoading(false)
+      })
     }
   },
   mounted() {
@@ -97,13 +113,10 @@ export default {
 </script>
 
 <style scoped>
-.switch-block-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 400px;
+.list-group-item {
+  cursor: move;
 }
+
 hr {
   border-top: 1px solid #f7f7f7;
 }
