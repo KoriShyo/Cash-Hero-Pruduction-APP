@@ -97,7 +97,7 @@ export const applicantRouters = {
       name: 'switch-table-column-applicant',
       component: SwitchTableColumn,
       meta: {
-        permissions: [Permissions.backend.applicant.show],
+        permissions: [Permissions.backend.applicant.filterColumnTable],
         groups: 'applicant',
         breadcrumb: [
           {
@@ -105,8 +105,8 @@ export const applicantRouters = {
             name_km: 'អ្នកស្នើសុំកម្ចី'
           },
           {
-            name_en: 'Show',
-            name_km: 'មើល'
+            name_en: 'Switching table columns',
+            name_km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង'
           }
         ]
       }

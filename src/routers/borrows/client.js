@@ -1,10 +1,11 @@
-import Client from "../../views/borrows/clients/Index";
-import List from "../../views/borrows/clients/List";
-import Show from "../../views/borrows/clients/Show";
-import Edit from "../../views/borrows/clients/Edit";
-import NewLoan from "../../views/borrows/clients/NewLoan";
-import ChangeBorrowerId from "../../views/borrows/clients/ChangeBorrowerId";
-import Permissions from "@/permissions";
+import Permissions from "@/permissions"
+import List from "../../views/borrows/clients/List"
+import Show from "../../views/borrows/clients/Show"
+import Edit from "../../views/borrows/clients/Edit"
+import Client from "../../views/borrows/clients/Index"
+import NewLoan from "../../views/borrows/clients/NewLoan"
+import ChangeBorrowerId from "../../views/borrows/clients/ChangeBorrowerId"
+import SwitchTableColumn from "@/views/borrows/clients/SwitchTableColumn"
 
 export const clientRouters = {
   path: 'client',
@@ -97,5 +98,24 @@ export const clientRouters = {
         ]
       }
     },
+    {
+      path: 'switch-table-column-client',
+      name: 'switch-table-column-client',
+      component: SwitchTableColumn,
+      meta: {
+        permissions: [Permissions.backend.client.filterColumnTable],
+        groups: 'client',
+        breadcrumb: [
+          {
+            name_en: 'Client',
+            name_km: 'អតិថិជន'
+          },
+          {
+            name_en: 'Switching table columns',
+            name_km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង'
+          }
+        ]
+      }
+    }
   ]
 }

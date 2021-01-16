@@ -4,11 +4,17 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
+          <template v-if="can([$Permissions.backend.client.filterColumnTable])">
+            <router-link :to="{name: 'switch-table-column-client'}"
+                         class="btn btn-default btn-sm margin-right-5">
+              <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
+            </router-link>
+          </template>
           <button class="btn btn-primary btn-sm margin-r-5"
-                  v-if="can(['sync-all-loan'])"
+                  v-if="can([$Permissions.backend.client.syncAllLoan])"
                   @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
           </button>
-          <template v-if="can(['export-client'])">
+          <template v-if="can([$Permissions.backend.client.export])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>
@@ -91,7 +97,7 @@ export default {
       borrow_id: state => state.comment.borrow_id
     }),
     columns() {
-      return [
+      const tst = [
         {
           data: 'action',
           name: 'action',
@@ -295,6 +301,13 @@ export default {
           width: "8%"
         },
       ]
+      if (this.filterColumns.length) {
+        return this.filterColumns.map((filterColumn) => {
+          const column = JSON.parse(filterColumn.option)
+          this.$set(column, 'title', this.$t(column.titleKey))
+          return column
+        })
+      }
     }
   },
   watch: {
@@ -313,6 +326,7 @@ export default {
     return {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
+      filterColumns: [],
     }
   },
   methods: {
@@ -550,15 +564,20 @@ export default {
           })
         }
       })
+    },
+    async getColumns() {
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
+        model_type: 'Client'
+      }).then(({data}) => {
+        if (data.data) {
+          this.filterColumns = data.data
+        }
+      })
     }
   },
-  mounted() {
-    const self = this
-    this.$nextTick(() => {
-      $(function () {
-        $.fn.DataTable.ext.pager.numbers_length = 4
-        self.oTable = self.dataTable()
-      })
+  async mounted() {
+    await this.getColumns().then(() => {
+      this.oTable = this.dataTable()
     })
   },
   beforeDestroy() {

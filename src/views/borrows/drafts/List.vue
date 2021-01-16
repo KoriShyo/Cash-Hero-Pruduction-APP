@@ -4,7 +4,13 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.draft') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can(['export-draft'])">
+          <template v-if="can([$Permissions.backend.draft.filterColumnTable])">
+            <router-link :to="{name: 'switch-table-column-draft'}"
+                         class="btn btn-default btn-sm margin-right-5">
+              <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
+            </router-link>
+          </template>
+          <template v-if="can([$Permissions.backend.draft.export])">
             <a :href="`${baseUrl}/export/applicant/draft`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>
@@ -99,6 +105,7 @@ export default {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
       dateRange: null,
+      filterColumns: [],
     }
   },
   computed: {
@@ -116,7 +123,7 @@ export default {
       }
     },
     columns() {
-      return [
+      const tst = [
         {
           data: 'action',
           name: 'action',
@@ -416,6 +423,13 @@ export default {
           render: (data, type, row) => data || this.$t('string.na')
         },
       ]
+      if (this.filterColumns.length) {
+        return this.filterColumns.map((filterColumn) => {
+          const column = JSON.parse(filterColumn.option)
+          this.$set(column, 'title', this.$t(column.titleKey))
+          return column
+        })
+      }
     }
   },
   watch: {
@@ -592,11 +606,22 @@ export default {
         self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
         self.$store.commit('applicantCancel/setBorrowProduct', $(this).attr('data-product-type'))
       })
+    },
+    async getColumns() {
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
+        model_type: 'Draft'
+      }).then(({data}) => {
+        if (data.data) {
+          this.filterColumns = data.data
+        }
+      })
     }
   },
-  mounted() {
-    this.oTable = this.dataTable()
-    this.enabledAction()
+  async mounted() {
+    await this.getColumns().then(() => {
+      this.oTable = this.dataTable()
+      this.enabledAction()
+    })
   },
   beforeDestroy() {
     this.oTable.clear()

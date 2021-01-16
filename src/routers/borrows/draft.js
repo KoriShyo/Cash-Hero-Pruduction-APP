@@ -1,8 +1,9 @@
-import Draft from "@/views/borrows/drafts/Index"
+import Permissions from "@/permissions"
 import List from "@/views/borrows/drafts/List"
 import Edit from "@/views/borrows/drafts/Edit"
 import Show from "@/views/borrows/drafts/Show"
-import Permissions from "@/permissions";
+import Draft from "@/views/borrows/drafts/Index"
+import SwitchTableColumn from "@/views/borrows/drafts/SwitchTableColumn"
 
 export const draftRouters = {
   path: 'draft',
@@ -67,6 +68,25 @@ export const draftRouters = {
           {
             name_en: 'Show',
             name_km: 'មើល'
+          }
+        ]
+      }
+    },
+    {
+      path: 'switch-table-column-draft',
+      name: 'switch-table-column-draft',
+      component: SwitchTableColumn,
+      meta: {
+        permissions: [Permissions.backend.draft.filterColumnTable],
+        groups: 'draft',
+        breadcrumb: [
+          {
+            name_en: 'Draft',
+            name_km: 'ការស្នើព្រាង'
+          },
+          {
+            name_en: 'Switching table columns',
+            name_km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង'
           }
         ]
       }

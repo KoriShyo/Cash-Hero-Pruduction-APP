@@ -39,6 +39,7 @@ const Permissions = {
       cancelLoan: 'cancel-loan-applicant',
       rejectApplicant: 'reject-applicant',
       delete: 'delete-applicant',
+      filterColumnTable: 'filter-column-applicant-table',
     },
     draft: {
       name: {
@@ -54,6 +55,7 @@ const Permissions = {
       cancelLoan: 'cancel-loan-draft',
       move: 'move-draft',
       delete: 'delete-draft',
+      filterColumnTable: 'filter-column-draft-table',
     },
     client: {
       name: {
@@ -69,6 +71,7 @@ const Permissions = {
       syncAllLoan: 'sync-all-loan',
       syncLoan: 'sync-loan',
       changeBorrowerId: 'change-borrower-id',
+      filterColumnTable: 'filter-column-client-table',
     },
     cancelled: {
       name: {
@@ -591,6 +594,10 @@ export const naming = {
   deleteFilesComment: {
     en: 'Delete files comment',
     km: 'លុបមតិយោបល់ឯកសារ',
+  },
+  filterColumnTable: {
+    en: 'Filter columns table',
+    km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង',
   }
 }
 
