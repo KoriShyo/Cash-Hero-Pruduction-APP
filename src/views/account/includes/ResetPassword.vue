@@ -77,7 +77,6 @@
 </template>
 
 <script>
-import {mapActions} from 'vuex'
 
 export default {
   name: 'ResetPassword',
@@ -92,24 +91,39 @@ export default {
     }
   },
   methods: {
-    ...mapActions([
-      'setToken'
-    ]),
     resetPassword(e) {
       this.validations = {}
       e.preventDefault()
       this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/auth/reset-password', this.user)
-        .then((response) => {
-          this.$isLoading(false)
-          if (response.data.code === 1) {
-            const token = response.data.token_type + ' ' + response.data.access_token
-            this.setToken(token)
-            this.$axios.defaults.headers.common['Authorization'] = token
+      this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/reset-password ', this.user)
+        .then(({data}) => {
+          if (data.data) {
+            const result = data.data
+            // set access_token and refresh_token into localstorage
+            localStorage.setItem(process.env.VUE_APP_TOKEN, result.access_token)
+            localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, result.refresh_token)
+            // set headers
+            this.$axios.defaults.headers.common['Authorization'] = 'Bearer ' + result.access_token
+            this.$axios.defaults.headers.common['Accept'] = 'application/json'
+            // set ajax request headers
+            $.ajaxSetup({
+              headers: {
+                'Accept': 'application/json',
+                'Authorization': "Bearer " + result.access_token,
+              }
+            })
             this.$router.push({name: 'dashboard'})
-          } else {
-            this.validations = response.data.message
           }
+        })
+        .catch((error) => {
+          if (error.response.status === 422) {
+            this.validations = error.response.data.errors
+          } else {
+            this.onResponseError(error)
+          }
+        })
+        .finally(() => {
+          this.$isLoading(false)
         })
     }
   }

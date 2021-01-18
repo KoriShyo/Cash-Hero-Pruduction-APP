@@ -23,7 +23,7 @@
 <script>
 import 'babel-polyfill'
 import myUpload from 'vue-image-crop-upload'
-import {mapActions, mapGetters} from 'vuex'
+import {mapGetters} from 'vuex'
 
 export default {
   name: 'ChangeAvatar',
@@ -55,9 +55,6 @@ export default {
     }
   },
   methods: {
-    ...mapActions([
-      'setUser'
-    ]),
     toggleShow() {
       this.show = !this.show
     },
@@ -70,9 +67,6 @@ export default {
         this.$store.dispatch('user/setUser', {user: result.user})
         this.$store.dispatch('user/setRoles', result.roles)
         this.$store.commit('user/setPermissions', result.permissions)
-
-        this.setUser(result.user)
-        localStorage.setItem('user', JSON.stringify(result.user))
       }
     },
     cropUploadFail(status, field) {

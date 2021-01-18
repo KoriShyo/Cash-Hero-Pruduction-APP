@@ -145,7 +145,6 @@ export default {
           }
         })
         .catch((error) => {
-          console.log(error)
           if (
             error.response &&
             error.response.status &&
@@ -154,8 +153,13 @@ export default {
             self.validations = error.response.data.errors
           } else {
             this.isLoginFail = true
-            let message = error.response.data.message
-            this.messageLoginFail = message['message_' + this.$i18n.locale]
+            if (error.response && error.response.data && error.response.data.message) {
+              let message = error.response.data.message
+              if (message['message_en'] || message['message_km']) {
+                message = message['message_' + this.$i18n.locale]
+              }
+              this.messageLoginFail = message
+            }
           }
         })
         .finally(() => {
