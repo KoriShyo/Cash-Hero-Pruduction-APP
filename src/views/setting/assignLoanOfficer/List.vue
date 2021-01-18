@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.assignLoanOfficer') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['store-assign-loan-officer'])">
+          <template v-if="can([$Permissions.backend.setting.assignLoanOfficer.store])">
             <button class="btn btn-primary btn-sm"
                     data-toggle="modal"
                     data-target="#createLoanOfficerAssignment">
@@ -113,10 +113,10 @@ export default {
             title: this.$t('table.action'),
             render: (data, type, row) => {
               let action = ''
-              if (this.can(['edit-assign-loan-officer'])) {
+              if (this.can([this.$Permissions.backend.setting.assignLoanOfficer.edit])) {
                 action += `<button class="btn btn-primary btn-edit btn-xs" title="${this.$t('label.edit')}" data-toggle="modal" data-target="#editLoanOfficerAssignment" data-id="${row.id}"><i class="fa fa-edit"></i> </button> `
               }
-              if (this.can(['delete-assign-loan-officer'])) {
+              if (this.can([this.$Permissions.backend.setting.assignLoanOfficer.delete])) {
                 action += `<button class="btn btn-danger btn-delete btn-xs" title="${this.$t('label.delete')}" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
               }
 

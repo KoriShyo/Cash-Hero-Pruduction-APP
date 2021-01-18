@@ -23,7 +23,7 @@
                       <comment-item :item="item" :key="key"/>
                     </template>
                   </div>
-                  <template v-if="can(['list-comment'])">
+                  <template v-if="can([$Permissions.backend.comment.list])">
                     <button class="btn btn-default btn-sm mt-3"
                             @click="viewAllComments">{{ $t('string.viewAllComments') }}
                     </button>

@@ -679,6 +679,7 @@
         "number": "Number",
         "otherReason": "Other reason",
         "payday": "days",
+        "pending": "Pending",
         "percentage": "Percentage",
         "personal": "months",
         "personalLoanInterestRate": "Personal loan interest rate",

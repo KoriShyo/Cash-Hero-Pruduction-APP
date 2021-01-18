@@ -3,7 +3,7 @@
     <x-box :title="$t('string.whyUsSectionImage')" tool>
       <template slot="box-tools">
         <button
-          v-if="can(['store-why-us-image'])"
+          v-if="can([$Permissions.backend.setting.whyUsImage.store])"
           class="btn btn-primary btn-sm"
           data-toggle="modal"
           ref="modal"
@@ -298,7 +298,7 @@ export default {
             title: this.$t('table.action'),
             render: (data, type, row) => {
               let action = ''
-              if (this.can(['edit-why-us-image'])) {
+              if (this.can([this.$Permissions.backend.setting.whyUsImage.edit])) {
                 action += `
                   <button class="btn btn-primary btn-xs btn-why-us-edit"
                       data-toggle="tooltip"
@@ -307,7 +307,7 @@ export default {
                     <i class="fa fa-edit"></i>
                   </button> `
               }
-              if (this.can(['toggle-why-us-image'])) {
+              if (this.can([this.$Permissions.backend.setting.whyUsImage.toggle])) {
                 action += `
                    <button class="btn btn-info btn-xs btn-why-us-toggle"
                         data-toggle="tooltip"
@@ -316,7 +316,7 @@ export default {
                      <i class="fa fa-refresh"></i>
                    </button> `
               }
-              if (this.can(['delete-why-us-image'])) {
+              if (this.can([this.$Permissions.backend.setting.whyUsImage.delete])) {
                 action += `<button class="btn btn-danger btn-xs btn-why-us-delete"
                         data-toggle="tooltip"
                         title="${this.$t('label.delete')}"

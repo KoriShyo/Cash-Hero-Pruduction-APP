@@ -24,6 +24,14 @@
               <li :class="{active: $route.meta.groups === menu.route.groups}" :key="key">
                 <router-link :to="menu.route">
                   <i :class="menu.icon"></i> <span>{{ menu.label }}</span>
+                  <template v-if="menu.badge && Array.isArray(menu.badge)">
+                    <span class="pull-right-container">
+                      <span v-for="(badge, key_badge) in menu.badge"
+                            :key="key_badge"
+                            :class="badge.class">{{ badge.label }}
+                      </span>
+                    </span>
+                  </template>
                 </router-link>
               </li>
             </template>
@@ -64,62 +72,70 @@ export default {
           route: null,
           icon: null,
           children: null,
-          permissions: [this.$Permissions.backend.manage]
+          permissions: [this.$Permissions.backend.manage],
         },
         {
           label: this.$t('menu.dashboard'),
           route: {name: 'dashboard', groups: 'dashboard'},
           icon: 'fa fa-home',
           children: null,
-          permissions: []
+          permissions: [],
+          badge: null,
         },
         {
           label: this.$t('menu.applicant'),
           route: {name: 'list-applicant', groups: 'applicant'},
           icon: 'fa fa-file-text-o',
           children: null,
-          permissions: [this.$Permissions.backend.applicant.manage]
+          permissions: [this.$Permissions.backend.applicant.manage],
+          badge: [{class: 'label pull-right bg-green', label: this.$t('string.pending')}],
         },
         {
           label: this.$t('menu.draft'),
           route: {name: 'list-draft', groups: 'draft'},
           icon: 'fa fa-pencil-square-o',
           children: null,
-          permissions: [this.$Permissions.backend.draft.manage]
+          permissions: [this.$Permissions.backend.draft.manage],
+          badge: null,
         },
         {
           label: this.$t('menu.borrower'),
           route: {name: 'list-client', groups: 'client'},
           icon: 'fa fa-user',
           children: null,
-          permissions: [this.$Permissions.backend.client.manage]
+          permissions: [this.$Permissions.backend.client.manage],
+          badge: null,
         },
         {
           label: this.$t('menu.cancelled'),
           route: {name: 'list-cancelled', groups: 'cancelled'},
           icon: 'fa fa-ban',
           children: null,
-          permissions: [this.$Permissions.backend.cancelled.manage]
+          permissions: [this.$Permissions.backend.cancelled.manage],
+          badge: null,
         },
         {
           label: this.$t('menu.rejected'),
           route: {name: 'list-rejected', groups: 'rejected'},
           icon: 'fa fa-times-circle-o',
           children: null,
-          permissions: [this.$Permissions.backend.rejected.manage]
+          permissions: [this.$Permissions.backend.rejected.manage],
+          badge: null,
         },
         {
           label: this.$t('menu.trash'),
           route: {name: 'list-trashed', groups: 'trashed'},
           icon: 'fa fa-trash',
           children: null,
-          permissions: [this.$Permissions.backend.trashed.manage]
+          permissions: [this.$Permissions.backend.trashed.manage],
+          badge: null,
         },
         {
           label: this.$t('label.loan'),
           route: null,
           icon: 'fa fa-balance-scale',
           permissions: [this.$Permissions.backend.loan.manage],
+          badge: null,
           children: [
             {
               label: this.$t('menu.payDayLoan'),
@@ -148,6 +164,7 @@ export default {
           route: null,
           icon: 'fa fa-money',
           permissions: [this.$Permissions.backend.interestRate.manage],
+          badge: null,
           children: [
             {
               label: this.$t('menu.payDayLoanRate'),
@@ -186,14 +203,16 @@ export default {
           route: {name: 'Invest', groups: 'invest'},
           icon: 'fa fa-bank',
           children: null,
-          permissions: [this.$Permissions.backend.invest.list]
+          permissions: [this.$Permissions.backend.invest.list],
+          badge: null,
         },
         {
           label: this.$t('menu.referral'),
           route: {name: 'Referral', groups: 'referral'},
           icon: 'fa fa-paper-plane',
           children: null,
-          permissions: [this.$Permissions.backend.referral.list]
+          permissions: [this.$Permissions.backend.referral.list],
+          badge: null,
         },
         {
           label: this.$t('menu.system'),
@@ -209,6 +228,7 @@ export default {
           permissions: [
             this.$Permissions.backend.setting.manage
           ],
+          badge: null,
           children: [
             {
               label: this.$t('menu.membership'),
@@ -250,6 +270,7 @@ export default {
           route: null,
           icon: 'fa fa-code',
           permissions: [this.$Permissions.backend.administration.manage],
+          badge: null,
           children: [
             {
               label: this.$t('menu.userList'),

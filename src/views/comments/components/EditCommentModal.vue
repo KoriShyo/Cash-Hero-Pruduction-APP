@@ -50,7 +50,7 @@
               <li v-for="(file, key) in files" :key="key">
                 <a :href="`${$base_api}/${file.src}`" target="_blank">
                   {{ file.filename || 'N/A' }}
-                  <template v-if="can(['delete-files-comment'])">
+                  <template v-if="can([$Permissions.backend.comment.deleteFilesComment])">
                     -
                     <span class="text-red" @click="onDeleteFile($event, file)">{{ $t('button.delete') }}</span>
                   </template>

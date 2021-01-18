@@ -21,13 +21,13 @@
         <div class="d-flex justify-items-end">
           <button class="btn btn-primary btn-xs mr-2"
                   @click="onEdit"
-                  v-if="can(['edit-comment'])"
+                  v-if="can([$Permissions.backend.comment.edit])"
                   data-toggle="modal"
                   data-target="#editCommentModal">
             <i class="fa fa-edit"></i>
           </button>
           <button class="btn btn-danger btn-xs"
-                  v-if="can(['delete-comment'])"
+                  v-if="can([$Permissions.backend.comment.delete])"
                   @click="onDelete">
             <i class="fa fa-trash-o"></i>
           </button>

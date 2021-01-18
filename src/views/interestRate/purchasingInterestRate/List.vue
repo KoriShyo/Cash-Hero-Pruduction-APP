@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.purchasingInterestRate') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['store-purchasing-interest-rate'])">
+          <template v-if="can([$Permissions.backend.interestRate.purchasing.store])">
             <router-link :to="{name: 'create-purchasing-interest-rate'}"
                          class="btn btn-primary btn-sm"
                          data-widget="remove">

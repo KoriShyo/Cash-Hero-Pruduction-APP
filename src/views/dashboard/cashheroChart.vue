@@ -27,61 +27,64 @@
       </div>
       <div class="row">
         <div class="col-md-6">
-          <template v-if="can(['view-applicant-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewApplicantChart])">
             <cash-hero-applicant-chart :first-label="$t('label.$Requested')"
                                        :second-label="$t('label.applicant')"
                                        :title="$t('label.applicant')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-draft-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewDraftChart])">
             <cash-hero-draft-chart :first-label="$t('label.$Requested')"
                                    :second-label="$t('label.applicant')"
                                    :title="$t('label.draft')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-new-client-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewNewClientChart])">
             <cash-hero-new-client-chart :first-label="$t('label.$newClient')"
                                         :second-label="$t('label.newClient')"
                                         :title="$t('label.newClient')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-old-client-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewOldClientChart])">
             <cash-hero-old-client-chart :first-label="$t('label.$oldClient')"
                                         :second-label="$t('label.oldClient')"
                                         :title="$t('label.oldClient')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-loan-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewLoanChart])">
             <cash-hero-loan-chart :first-label="$t('label.$Loan')"
                                   :second-label="$t('label.loan')"
                                   :title="$t('label.loan')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-reject-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewRejectChart])">
             <cash-hero-rejected-chart :first-label="$t('label.$Rejected')"
                                       :second-label="$t('label.rejected')"
                                       :title="$t('label.rejected')"/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-approval-rate-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewApprovalRateChart])">
             <cash-hero-approval-rate-chart/>
           </template>
         </div>
         <div class="col-md-6">
-          <template v-if="can(['view-investor-chart'])">
+          <template v-if="can([$Permissions.backend.dashboard.viewInvestorChart])">
             <cash-hero-invest-chart :first-label="$t('label.$Invested')"
                                     :second-label="$t('label.invest')"
                                     :title="$t('label.invest')"/>
           </template>
         </div>
         <div class="col-md-12"
-             v-if="can(['view-applicant-cancellation-chart', 'view-loan-cancellation-chart'])">
+             v-if="can([
+               $Permissions.backend.dashboard.viewApplicantCancellationChart,
+               $Permissions.backend.dashboard.viewLoanCancellationChart
+             ])">
           <applicant-loan-cancel-box-chart/>
         </div>
       </div>
@@ -125,7 +128,7 @@ export default {
     CashHeroBoxToolsAction,
     CashHeroBlockRate
   },
-  data () {
+  data() {
     return {
       date: null
     }
@@ -136,7 +139,7 @@ export default {
       selectedFilter: state => state.dashboard.buttonGroupActive,
       daterange: state => state.dashboard.daterange
     }),
-    disabledGroupButton () {
+    disabledGroupButton() {
       if (this.daterange && this.daterange[0] && this.daterange[1]) {
         return true
       }
@@ -174,7 +177,7 @@ export default {
     onFilterData(filter) {
       this.$store.commit('dashboard/changeButtonGroupActive', filter)
     },
-    fetchReport () {
+    fetchReport() {
       this.$store.commit('dashboard/setDateRange', this.date)
     }
   },

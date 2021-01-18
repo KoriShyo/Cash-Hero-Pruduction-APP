@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.reason') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['store-reason'])">
+          <template v-if="can([$Permissions.backend.setting.reason.store])">
             <button class="btn btn-primary btn-sm"
                     data-toggle="modal"
                     data-target="#createReason">
@@ -115,10 +115,10 @@ export default {
             title: this.$t('table.action'),
             render: (data, type, row) => {
               let action = ''
-              if (this.can(['edit-reason'])) {
+              if (this.can([this.$Permissions.backend.setting.reason.edit])) {
                 action += `<button class="btn btn-primary btn-edit btn-xs" title="${this.$t('label.edit')}" data-toggle="modal" data-target="#editReason" data-id="${row.id}"><i class="fa fa-edit"></i> </button> `
               }
-              if (this.can(['delete-reason'])) {
+              if (this.can([this.$Permissions.backend.setting.reason.delete])) {
                 action += `<button class="btn btn-danger btn-delete btn-xs" title="${this.$t('label.delete')}" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
               }
 

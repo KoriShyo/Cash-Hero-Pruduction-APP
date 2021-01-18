@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.payDayLoanInterestRate') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['store-payday-interest-rate'])">
+          <template v-if="can([$Permissions.backend.interestRate.payDay.store])">
             <router-link :to="{name: 'InterestRateCreate'}"
                          class="btn btn-primary btn-sm"
                          data-widget="remove">

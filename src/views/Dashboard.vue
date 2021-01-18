@@ -4,7 +4,7 @@
     <section class="content container-fluid">
       <template v-if="show">
         <cash-hero-chart/>
-        <template v-if="can(['view-compare-table'])">
+        <template v-if="can([$Permissions.backend.dashboard.viewCompareTable])">
           <cash-hero-compare/>
         </template>
       </template>

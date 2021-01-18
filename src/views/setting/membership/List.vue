@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.membership') }}</h3>
         <div class="box-tools">
-          <template v-if="can(['store-membership'])">
+          <template v-if="can([$Permissions.backend.setting.membership.store])">
             <router-link :to="{name: 'MembershipCreate'}" class="btn btn-primary btn-sm">
               {{ $t('label.newMembership') }}
             </router-link>

@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.personalLoanInterestRate') }}</h3>
         <div class="box-tools pull-right">
-          <template v-if="can(['store-personal-interest-rate'])">
+          <template v-if="can([$Permissions.backend.interestRate.personal.store])">
             <router-link :to="{name: 'PersonalLoanInterestRateCreate'}"
                          class="btn btn-primary btn-sm"
                          data-widget="remove">

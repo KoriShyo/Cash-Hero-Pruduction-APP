@@ -13,7 +13,7 @@
               </button>
               <button class="btn btn-primary btn-sm"
                       data-toggle="modal"
-                      v-if="can(['create-comment'])"
+                      v-if="can([$Permisisons.backend.comment.store])"
                       @click="onAddNewComment"
                       data-target="#createCommentModal">
                 {{ $t('string.addComment') }}

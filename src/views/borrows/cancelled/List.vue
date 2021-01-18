@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.cancelled') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can(['export-reject'])">
+          <template v-if="can([$Permissions.backend.cancelled.export])">
             <a :href="`${baseUrl}/export/applicant/cancelled`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>

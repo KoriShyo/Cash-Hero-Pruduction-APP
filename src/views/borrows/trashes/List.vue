@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('menu.trash') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can(['export-trashed'])">
+          <template v-if="can([$Permissions.backend.trashed.export])">
             <a :href="`${baseUrl}/export/trash`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
             </a>

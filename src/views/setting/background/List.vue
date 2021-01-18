@@ -4,7 +4,7 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('list.background') }}</h3>
         <div class="box-tools">
-          <template v-if="can(['store-background'])">
+          <template v-if="can([$Permissions.backend.setting.background.store])">
             <router-link :to="{name: 'create-background'}"
                          class="btn btn-primary btn-sm">
               <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
@@ -32,7 +32,7 @@
         </div>
       </div>
     </div>
-    <template v-if="can(['list-why-us-image'])">
+    <template v-if="can([$Permissions.backend.setting.whyUsImage.list])">
       <ImageWhyUsList/>
     </template>
   </div>
@@ -145,7 +145,7 @@ export default {
             title: this.$t('table.action'),
             render: (data, type, row) => {
               let action = ''
-              if (this.can(['edit-background'])) {
+              if (this.can([this.$Permissions.backend.setting.background.edit])) {
                 action += `
                   <button class="btn btn-primary btn-xs btn-edit"
                       data-toggle="tooltip"
@@ -154,7 +154,7 @@ export default {
                     <i class="fa fa-edit"></i>
                   </button> `
               }
-              if (this.can(['toggle-background'])) {
+              if (this.can([this.$Permissions.backend.setting.background.toggle])) {
                 action += `
                    <button class="btn btn-info btn-xs btn-toggle"
                         data-toggle="tooltip"
@@ -163,7 +163,7 @@ export default {
                      <i class="fa fa-refresh"></i>
                    </button> `
               }
-              if (this.can(['delete-background'])) {
+              if (this.can([this.$Permissions.backend.setting.background.delete])) {
                 action += `<button class="btn btn-danger btn-xs btn-delete"
                         data-toggle="tooltip"
                         title="${this.$t('label.delete')}"
