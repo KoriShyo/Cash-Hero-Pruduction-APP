@@ -12,7 +12,7 @@
                 <i class="fa fa-refresh"></i> {{ $t('string.refresh') }}
               </button>
               <button class="btn btn-primary btn-sm"
-                      v-if="can([$Permisisons.backend.comment.store])"
+                      v-if="can([$Permissions.backend.comment.store])"
                       data-toggle="modal"
                       @click="onAddNewComment"
                       data-target="#createCommentModal">
