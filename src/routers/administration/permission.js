@@ -6,7 +6,7 @@ export const permissionRouters = {
   redirect: 'permission',
   meta: {
     permissions: [Permissions.backend.administration.permission.manage],
-    groups: 'role'
+    groups: 'permission'
   },
   children: [
     {
@@ -15,7 +15,7 @@ export const permissionRouters = {
       component: () => import('@/views/administration/permission/List'),
       meta: {
         permissions: [Permissions.backend.administration.permission.list],
-        groups: 'role',
+        groups: 'permission',
         breadcrumb: [
           {
             name_en: 'Administration',
