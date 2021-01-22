@@ -972,7 +972,7 @@ export default {
             }
 
             // occupation
-            let occupation = this.livings.find((item) => {
+            let occupation = this.occupations.find((item) => {
               return item.value === this.borrow.occupation
             })
             if (occupation === undefined) {
@@ -998,7 +998,7 @@ export default {
               this.borrow.study_major = 'other'
             }
 
-            // study_major
+            // relative type
             let relative_type = this.relatives.find((item) => {
               return item.value === this.borrow.relative_type
             })
@@ -1007,7 +1007,7 @@ export default {
               this.borrow.relative_type = 'other'
             }
 
-            // study_major
+            // company type
             let company_type = this.companyTypes.find((item) => {
               return item.value === this.borrow.company_type
             })

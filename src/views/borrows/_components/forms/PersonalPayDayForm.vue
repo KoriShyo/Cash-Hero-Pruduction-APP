@@ -662,7 +662,9 @@
                       id="relativeType"
                       :disabled="disabled"
                       v-model="borrow.relative_type">
-                <option v-for="(relative, key) in relatives" :value="relative.value">{{ relative.label }}</option>
+                <option v-for="(relative, relative_key) in relatives"
+                        :key="relative_key"
+                        :value="relative.value">{{ relative.label }}</option>
               </select>
               <template v-if="borrow.relative_type === 'other'">
                 <div class="margin-bottom"></div>
@@ -866,7 +868,7 @@ export default {
             }
 
             // occupation
-            let occupation = this.livings.find((item) => {
+            let occupation = this.occupations.find((item) => {
               return item.value === this.borrow.occupation
             })
             if (occupation === undefined) {
@@ -892,7 +894,7 @@ export default {
               this.borrow.study_major = 'other'
             }
 
-            // study_major
+            // relative type
             let relative_type = this.relatives.find((item) => {
               return item.value === this.borrow.relative_type
             })
@@ -901,7 +903,7 @@ export default {
               this.borrow.relative_type = 'other'
             }
 
-            // study_major
+            // company type
             let company_type = this.companyTypes.find((item) => {
               return item.value === this.borrow.company_type
             })
