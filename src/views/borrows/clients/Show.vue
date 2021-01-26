@@ -331,7 +331,7 @@ export default {
               if (row['purpose_loan']) {
                 return row['purpose_loan']['name']
               }
-              return $t('string.na')
+              return this.$t('string.na')
             }
           },
         ],
