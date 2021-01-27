@@ -927,6 +927,12 @@ export default {
           return !(statuses.includes(this.loan.status));
         }
       }
+    },
+    apiUrl() {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
     }
   },
   watch: {
@@ -941,12 +947,6 @@ export default {
     },
     'borrow.district'() {
       this.getDistricts()
-    },
-    apiUrl() {
-      if (this.isClientForm) {
-        return '/api/v4/backend/client/update'
-      }
-      return '/api/v1/borrows/update'
     }
   },
   methods: {
