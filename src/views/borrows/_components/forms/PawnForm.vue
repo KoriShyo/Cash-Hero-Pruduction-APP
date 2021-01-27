@@ -896,6 +896,10 @@ export default {
     editable: {
       type: Boolean,
       default: true,
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
@@ -940,6 +944,12 @@ export default {
     },
     'borrow.district'() {
       this.getDistricts()
+    },
+    apiUrl () {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
     }
   },
   methods: {
@@ -1108,7 +1118,7 @@ export default {
             this.borrow.company_type = this.borrow.company_type_other
           }
 
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+          self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {

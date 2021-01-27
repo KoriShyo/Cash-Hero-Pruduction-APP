@@ -387,6 +387,7 @@
                       v-model="borrow.borrow_education">
                 <option v-if="educations !== null"
                         :value="education"
+                        :key="eIndex"
                         v-for="(education, eIndex) in educations">
                   {{ education.name }}
                 </option>
@@ -822,6 +823,12 @@ export default {
           return !(statuses.includes(this.loan.status));
         }
       }
+    },
+    apiUrl () {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
     }
   },
   watch: {
@@ -1004,7 +1011,7 @@ export default {
             this.borrow.company_type = this.borrow.company_type_other
           }
 
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+          self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {

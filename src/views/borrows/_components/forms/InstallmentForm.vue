@@ -893,6 +893,10 @@ export default {
     editable: {
       type: Boolean,
       default: true,
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
@@ -914,11 +918,10 @@ export default {
       districts: state => state.location.districts,
       communes: state => state.location.communes,
     }),
-    disabledInputLoanSection () {
+    disabledInputLoanSection() {
       if (this.disabled) {
         return true
-      }
-      else {
+      } else {
         if (this.loan) {
           const statuses = ['Draft', 'Pending', 'Cancelled']
           return !(statuses.includes(this.loan.status));
@@ -938,10 +941,16 @@ export default {
     },
     'borrow.district'() {
       this.getDistricts()
+    },
+    apiUrl() {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
     }
   },
   methods: {
-    changeBorrowType () {
+    changeBorrowType() {
       this.$store.commit('changeBorrowType/SET_DATA', {
         id: this.$route.params.id || this.$route.params.borrow_id,
         type: this.borrow.type,
@@ -1106,7 +1115,7 @@ export default {
             this.borrow.company_type = this.borrow.company_type_other
           }
 
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+          self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {
