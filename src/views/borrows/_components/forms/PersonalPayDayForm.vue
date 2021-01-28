@@ -40,9 +40,32 @@
                   </span>
               </template>
             </div>
+            <template v-if="!loan">
+              <div
+                class="col-md-6 form-group"
+                :class="{'has-error' : validations['loan_type']}">
+                <label class="required">{{ $t('fields.loanPurpose') }}</label>
+                <select class="form-control"
+                        :disabled="disabledInputLoanSection"
+                        v-model="borrow.loan_type">
+                  <optgroup v-if="loanTypes !== null"
+                            :label="loanType.name"
+                            :key="loanTypeIndex"
+                            v-for="(loanType, loanTypeIndex) in loanTypes">
+                    <template v-for="(cLoanType, cIndex) in loanType.children">
+                      <option :value="cLoanType" :key="cIndex">{{ cLoanType.name }}</option>
+                    </template>
+                  </optgroup>
+                </select>
+                <span class="label-error" v-if="validations['loan_type']">
+                  {{ validations['loan_type'][0] }}
+                </span>
+              </div>
+            </template>
           </div>
         </div>
       </div>
+
       <!--loan information-->
       <div class="box box-primary" v-if="loan">
         <div class="box-header with-border">
