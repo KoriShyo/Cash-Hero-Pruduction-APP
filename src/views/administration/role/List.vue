@@ -137,7 +137,7 @@ export default {
             id: id
           }).then((response) => {
             self.$swal.fire(
-              self.$t('label.swal.deleteLabel'),
+              self.$t('label.swal.deletelabel'),
               self.$t('label.swal.success'),
               'success'
             )

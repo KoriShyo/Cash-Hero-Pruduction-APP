@@ -140,12 +140,12 @@ export default {
         confirmButtonText: self.$t('label.swal.yes')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/backend/user/delete', {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/delete', {
             uuid: uuid
-          }).then((response) => {
-            this.showSwalSuccess()
+          }).then(() => {
+            this.showToastr()
             this.oTable.draw(true)
-          }).then(error => {
+          }).catch(error => {
             this.onResponseError(error)
           })
         }
@@ -153,17 +153,17 @@ export default {
     },
     toggleUserAccess(uuid) {
       this.$swal.fire({
-        title: this.$t('string.areYouSure?'),
-        text: this.$t('string.theActionWillToggleUserAccess'),
+        title: this.$t('string.are_you_sure'),
+        text: this.$t('string.the_action_will_toggle_user_access'),
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
         cancelButtonText: this.$t('button.cancel'),
-        confirmButtonText: this.$t('string.yesIWish!')
+        confirmButtonText: this.$t('string.yes')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/backend/user/toggle', {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/toggle', {
             uuid: uuid
           }).then((response) => {
             this.showToastr()
