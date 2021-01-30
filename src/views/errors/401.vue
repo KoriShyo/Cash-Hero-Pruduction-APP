@@ -34,6 +34,9 @@ export default {
       titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
     }
   },
+  mounted() {
+    this.$isLoading(false)
+  }
 }
 </script>
 

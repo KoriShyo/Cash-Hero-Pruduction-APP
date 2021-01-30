@@ -896,6 +896,10 @@ export default {
     editable: {
       type: Boolean,
       default: true,
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
@@ -926,6 +930,12 @@ export default {
           return !(statuses.includes(this.loan.status));
         }
       }
+    },
+    apiUrl () {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
     }
   },
   watch: {
@@ -972,7 +982,7 @@ export default {
             }
 
             // occupation
-            let occupation = this.livings.find((item) => {
+            let occupation = this.occupations.find((item) => {
               return item.value === this.borrow.occupation
             })
             if (occupation === undefined) {
@@ -998,7 +1008,7 @@ export default {
               this.borrow.study_major = 'other'
             }
 
-            // study_major
+            // relative type
             let relative_type = this.relatives.find((item) => {
               return item.value === this.borrow.relative_type
             })
@@ -1007,7 +1017,7 @@ export default {
               this.borrow.relative_type = 'other'
             }
 
-            // study_major
+            // company type
             let company_type = this.companyTypes.find((item) => {
               return item.value === this.borrow.company_type
             })
@@ -1108,7 +1118,7 @@ export default {
             this.borrow.company_type = this.borrow.company_type_other
           }
 
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+          self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {

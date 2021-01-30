@@ -92,7 +92,8 @@ export default {
       this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/logout')
         .finally(() => {
           this.$isLoading(false)
-          localStorage.clear()
+          localStorage.removeItem(process.env.VUE_APP_TOKEN)
+          localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
           this.$store.dispatch('user/clearUser')
           this.$router.push({name: 'login'})
         })

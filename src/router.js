@@ -49,11 +49,13 @@ const getRouter = (store) => {
             if (error.response && error.response.status) {
               const statusCode = error.response.status
               if (statusCode === 401) {
-                localStorage.clear()
+                localStorage.removeItem(process.env.VUE_APP_TOKEN)
+                localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
                 store.dispatch('user/clearUser')
                 next({name: 'login'})
               } else {
-                localStorage.clear()
+                localStorage.removeItem(process.env.VUE_APP_TOKEN)
+                localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
                 store.dispatch('user/clearUser')
                 next({name: 'login'})
               }
@@ -62,7 +64,8 @@ const getRouter = (store) => {
             }
           })
       } else {
-        localStorage.clear()
+        localStorage.removeItem(process.env.VUE_APP_TOKEN)
+        localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
         store.dispatch('user/clearUser')
         next({name: 'login'})
       }
