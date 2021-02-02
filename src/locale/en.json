@@ -76,7 +76,7 @@
     "gender": "Gender",
     "graduateYear": "Graduate year",
     "grossMonthlyIncome": "Monthly Salary",
-    "homeNumber": "Home number",
+    "homeNumber": "Home Number",
     "howDidYouHearAboutUs?": "How did you hear about us?",
     "howLongHaveBeenLivingThere": "How long lived in address",
     "icon": "Icon",
@@ -130,7 +130,8 @@
     "studyMajor": "Major",
     "typeOfCollateral": "Type of Collateral",
     "type_of_collateral": "Type of collateral",
-    "updatedAt": "Updated at"
+    "updatedAt": "Updated at",
+    "street_number": "Street Number"
   },
   "filter": {
     "day": "Day",

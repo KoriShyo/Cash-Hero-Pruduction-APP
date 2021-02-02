@@ -162,3 +162,25 @@ div.dataTables_paginate {
   border-radius: 0.4rem;
   text-transform: lowercase !important;
 }
+
+@media screen and (max-width: 888px) {
+  .filter-options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mx-datepicker.mx-datepicker-range,
+  .mx-input-wrapper,
+  .mx-input {
+    width: 100% !important;
+  }
+
+  .mx-input {
+    margin-bottom: 10px !important;
+  }
+
+  .group-options {
+    display: flex;
+    justify-content: center;
+  }
+}

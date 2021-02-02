@@ -13,7 +13,7 @@
                 @input="fetchReport"
                 :lang="$datepickerlocale[$i18n.locale]['lang']"></date-picker>
             </div>
-            <div class="btn-group pull-right margin-bottom" role="group">
+            <div class="btn-group pull-right margin-bottom group-options" role="group">
               <button :class="`btn btn-${eachFilter.active ? 'primary' : 'default'}`"
                       :key="key"
                       :disabled="disabledGroupButton"

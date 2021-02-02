@@ -346,7 +346,7 @@
             </div>
             <div class="col-md-6 form-group"
                  :class="{'has-error' : validations.hasOwnProperty('street_number')}">
-              <label class="">{{ $t('fields.streetNumber') }}</label>
+              <label class="">{{ $t('fields.street_number') }}</label>
               <input class="form-control"
                      :disabled="disabled"
                      v-model="borrow.street_number"

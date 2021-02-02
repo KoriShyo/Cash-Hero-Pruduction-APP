@@ -129,7 +129,8 @@
     "studyMajor": "ជំនាញសិក្សា",
     "typeOfCollateral": "ប្រភេទនៃវត្ថុបញ្ចាំ",
     "type_of_collateral": "ប្រភេទនៃវត្ថុបញ្ចាំ",
-    "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ"
+    "updatedAt": "កាលបរិច្ឆទដែលបានកែប្រែ",
+    "street_number": "លេខ​ផ្លូវ\n"
   },
   "filter": {
     "day": "ថ្ងៃ",
