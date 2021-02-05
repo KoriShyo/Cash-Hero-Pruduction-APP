@@ -178,6 +178,17 @@ export default {
       }).then(({data}) => {
         if (data.data) {
           this.showToastr()
+          switch (this.modelType) {
+            case 'Applicant':
+              localStorage.setItem('application_columns', JSON.stringify(data.data))
+              break
+            case 'Draft':
+              localStorage.setItem('draft_columns', JSON.stringify(data.data))
+              break
+            case 'Client':
+              localStorage.setItem('client_columns', JSON.stringify(data.data))
+              break
+          }
         }
       }).finally(() => {
         this.$isLoading(false)

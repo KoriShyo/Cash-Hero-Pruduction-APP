@@ -608,11 +608,16 @@ export default {
       })
     },
     async getColumns() {
+      if (localStorage.hasOwnProperty('draft_columns')) {
+        this.filterColumns = JSON.parse(localStorage.getItem('draft_columns'))
+        return 0
+      }
       await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
         model_type: 'Draft'
       }).then(({data}) => {
         if (data.data) {
           this.filterColumns = data.data
+          localStorage.setItem('draft_columns', JSON.stringify(this.filterColumns))
         }
       })
     }

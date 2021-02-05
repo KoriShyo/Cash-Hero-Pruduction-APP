@@ -121,12 +121,12 @@ export default {
     ...mapGetters({
       reloadOTable: 'applicantCancel/getReloadOTable',
     }),
-    startDate () {
+    startDate() {
       if (this.dateRange && this.dateRange[0]) {
         return this.$moment(this.dateRange[0]).locale('en').format('YYYY-MM-DD')
       }
     },
-    endDate () {
+    endDate() {
       if (this.dateRange && this.dateRange[1]) {
         return this.$moment(this.dateRange[1]).locale('en').format('YYYY-MM-DD')
       }
@@ -451,7 +451,7 @@ export default {
         this.oTable.draw(true)
       }
     },
-    dateRange () {
+    dateRange() {
       this.oTable.draw()
     }
   },
@@ -669,25 +669,33 @@ export default {
       })
     },
     async getColumns() {
+      if (localStorage.hasOwnProperty('application_columns')) {
+        this.filterColumns = JSON.parse(localStorage.getItem('application_columns'))
+        return 0
+      }
+
       await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
         model_type: 'Applicant'
       }).then(({data}) => {
         if (data.data) {
           this.filterColumns = data.data
+          localStorage.setItem('application_columns', JSON.stringify(this.filterColumns))
         }
       })
     }
   },
   async mounted() {
     await this.getColumns()
-    .then(() => {
-      this.oTable = this.dataTable()
-      this.setButtonAction()
-    })
+      .then(() => {
+        this.oTable = this.dataTable()
+        this.setButtonAction()
+      })
   },
   beforeDestroy() {
-    this.oTable.clear()
-    this.oTable.destroy()
+    if (this.oTable !== null) {
+      this.oTable.clear()
+      this.oTable.destroy()
+    }
   }
 }
 </script>
