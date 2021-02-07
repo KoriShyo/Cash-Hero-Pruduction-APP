@@ -150,8 +150,8 @@
                         <td class="text-muted">: {{ client.facebook_name || $t('string.na') }}</td>
                         <th>{{ $t('fields.facebookLink') }}</th>
                         <td class="text-muted">:
-                          <template v-if="client.facebook_url">
-                            <a :href="client.facebook_url" target="_blank">{{ client.facebook_url }}</a>
+                          <template v-if="client.facebook_link">
+                            <a :href="client.facebook_link" target="_blank">{{ client.facebook_link }}</a>
                           </template>
                           <template v-else>{{ $t('string.na') }}</template>
                         </td>
