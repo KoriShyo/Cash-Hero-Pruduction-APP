@@ -17,7 +17,7 @@
             <thead>
             <tr>
               <th>{{ $t('table.action') }}</th>
-              <th>{{ $t('table.name') }}</th>
+              <th>Code</th>
               <th>{{ $t('table.id_card') }}</th>
               <th>{{ $t('table.email') }}</th>
               <th>{{ $t('table.gender') }}</th>
@@ -68,7 +68,7 @@ export default {
           searchable: false,
           title: this.$t('table.action')
         },
-        {data: 'name', name: 'name', title: this.$t('table.name')},
+        {data: 'name', name: 'name', title: 'Code'},
         {data: 'id_card', name: 'id_card', title: this.$t('table.id_card')},
         {data: 'email', name: 'email', title: this.$t('table.email')},
         {
