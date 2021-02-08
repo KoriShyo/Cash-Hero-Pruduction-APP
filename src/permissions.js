@@ -68,6 +68,7 @@ const Permissions = {
       assignLoanOfficer: 'assign-loan-officer-client',
       edit: 'edit-client',
       show: 'show-client',
+      delete: 'delete-client',
       syncAllLoan: 'sync-all-loan',
       syncLoan: 'sync-loan',
       changeBorrowerId: 'change-borrower-id',

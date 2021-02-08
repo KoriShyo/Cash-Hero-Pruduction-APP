@@ -130,7 +130,7 @@ export default {
       column = this.oTable.column(column);
       column.visible(!column.visible());
     },
-    onClickDeleteRecord(recordId) {
+    onDeleteClient(borrow_id) {
       const self = this
       this.$swal({
         title: this.$t('string.areYouSure?'),
@@ -143,11 +143,9 @@ export default {
         cancelButtonText: this.$t('string.cancel')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
-            .then((response) => {
-              if (response.data.code === 1) {
-                self.oTable.draw(true)
-              }
+          this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/client/delete', {client_id: borrow_id})
+            .then(() => {
+              self.oTable.draw(true)
               self.$swal(
                 this.$t('string.deleted'),
                 this.$t('string.theRequestHaveBeenProceeded'),
@@ -276,7 +274,7 @@ export default {
     },
     setButtonAction() {
       this.clearEventHandlers([
-        '.borrow-delete',
+        '.btn-delete',
         '.borrow-show',
         '.borrow-edit',
         '.borrow-new-loan',
@@ -301,9 +299,9 @@ export default {
       $(document).on('click', '.borrow-sync-loans', function (e) {
         self.onSyncLoans($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-delete', function (e) {
+      $(document).on('click', '.btn-delete', function (e) {
         e.preventDefault()
-        self.onClickDeleteRecord($(this).attr('data-borrow'))
+        self.onDeleteClient($(this).attr('data-borrow'))
       })
       $(document).on('click', '.borrow-show', function (e) {
         e.preventDefault()
