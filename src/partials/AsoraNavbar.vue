@@ -189,6 +189,14 @@ export default {
           ]
         },
         {
+          label: this.$t('menu.profileScoring'),
+          route: {name: 'list-criteria', groups: 'profileScoring'},
+          permissions: [this.$Permissions.backend.profileScoring.list],
+          icon: 'fa fa-adjust',
+          children: null,
+          badge: null,
+        },
+        {
           label: this.$t('label.investAndReferral'),
           route: null,
           icon: null,
@@ -242,11 +250,6 @@ export default {
                 this.$Permissions.backend.setting.background.list,
                 this.$Permissions.backend.setting.whyUsImage.list,
               ]
-            },
-            {
-              label: this.$t('menu.profileScoring'),
-              route: {name: 'list-criteria', groups: 'profileScoring'},
-              permissions: [this.$Permissions.backend.setting.profileScoring.list]
             },
             {
               label: this.$t('menu.assignLoanOfficer'),

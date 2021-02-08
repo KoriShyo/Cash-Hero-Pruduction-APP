@@ -111,6 +111,28 @@ const Permissions = {
       comment: 'comment-trashed',
       assignLoanOfficer: 'assign-loan-officer-trashed',
     },
+    profileScoring: {
+      name: {
+        en: 'Profile Scoring',
+        km: 'វាយតម្លៃពិន្ទុ'
+      },
+      manage: 'manage-profile-scoring',
+      list: 'list-profile-scoring',
+      edit: 'edit-profile-scoring',
+      calculate: 'calculate-profile-scoring',
+      viewStatisticProfileScoring: 'view-statistic-profile-scoring'
+    },
+    criteriaScore: {
+      name: {
+        en: 'Criteria Score',
+        km: 'ពិន្ទុលក្ខណៈវិនិច្ឆ័យ'
+      },
+      manage: 'manage-criteria-score',
+      list: 'list-criteria-score',
+      edit: 'edit-criteria-score',
+      delete: 'delete-criteria-score',
+      store: 'store-criteria-score',
+    },
     comment: {
       name: {
         en: 'Comment',
@@ -295,28 +317,6 @@ const Permissions = {
         edit: 'edit-why-us-image',
         delete: 'delete-why-us-image',
         toggle: 'toggle-why-us-image',
-      },
-      profileScoring: {
-        name: {
-          en: 'Profile Scoring',
-          km: 'វាយតម្លៃពិន្ទុ'
-        },
-        manage: 'manage-profile-scoring',
-        list: 'list-profile-scoring',
-        edit: 'edit-profile-scoring',
-        calculate: 'calculate-profile-scoring',
-        viewStatisticProfileScoring: 'view-statistic-profile-scoring'
-      },
-      criteriaScore: {
-        name: {
-          en: 'Criteria Score',
-          km: 'ពិន្ទុលក្ខណៈវិនិច្ឆ័យ'
-        },
-        manage: 'manage-criteria-score',
-        list: 'list-criteria-score',
-        edit: 'edit-criteria-score',
-        delete: 'delete-criteria-score',
-        store: 'store-criteria-score',
       },
       assignLoanOfficer: {
         name: {

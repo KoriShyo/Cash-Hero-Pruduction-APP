@@ -50,6 +50,8 @@
                     v-model="dateRange"
                     :placeholder="$t('placeholder.chooseDateRage')"
                     format="DD/MM/YYYY"
+                    :shortcuts="false"
+                    :disabled-date="notBeforeToday"
                     range
                     :lang="$datepickerlocale[$i18n.locale]['lang']"/>
                 </div>
@@ -456,6 +458,9 @@ export default {
     }
   },
   methods: {
+    notBeforeToday(date) {
+      return date > new Date(new Date().setHours(0, 0, 0, 0));
+    },
     refreshDatatable() {
       this.oTable.draw(true)
     },

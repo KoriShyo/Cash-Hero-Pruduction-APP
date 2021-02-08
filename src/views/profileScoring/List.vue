@@ -2,19 +2,19 @@
   <div>
     <div class="profile-scroing">
       <div class="row">
-        <div class="col-md-3" v-if="can([$Permissions.backend.setting.profileScoring.list])">
+        <div class="col-md-3" v-if="can([$Permissions.backend.profileScoring.list])">
           <div class="box box-primary">
             <div class="box-header with-border">
               <h3 class="box-title">{{ $t('list.criteria') }}</h3>
               <div class="box-tools">
-                <template v-if="can([$Permissions.backend.setting.profileScoring.edit])">
+                <template v-if="can([$Permissions.backend.profileScoring.edit])">
                   <button class="btn btn-primary btn-xs margin-right-5"
                           data-toggle="modal"
                           data-target="#criteriaModal">
                     <i class="fa fa-edit"></i>
                   </button>
                 </template>
-                <template v-if="can([$Permissions.backend.setting.profileScoring.calculate])">
+                <template v-if="can([$Permissions.backend.profileScoring.calculate])">
                   <button class="btn btn-success btn-xs" @click="calculateScore">
                     <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
                   </button>
@@ -39,22 +39,22 @@
         </div>
         <div class="col-md-9">
           <div class="row">
-            <div class="col-md-12" v-if="can([$Permissions.backend.setting.profileScoring.viewStatisticProfileScoring])">
+            <div class="col-md-12" v-if="can([$Permissions.backend.profileScoring.viewStatisticProfileScoring])">
               <cash-hero-statistic/>
             </div>
-            <div class="col-md-12" v-if="can([$Permissions.backend.setting.criteriaScore.list])">
+            <div class="col-md-12" v-if="can([$Permissions.backend.criteriaScore.list])">
               <div class="box box-primary">
                 <div class="box-header with-border">
                   <h3 class="box-title">{{ $t('list.score') }}</h3>
-                  <div class="box-tools">
-                    <template v-if="can([$Permissions.backend.setting.criteriaScore.store])">
+                  <!--<div class="box-tools">
+                    <template v-if="can([$Permissions.backend.criteriaScore.store])">
                       <button class="btn btn-primary btn-sm"
                               data-toggle="modal"
                               @click="resetStateScoreModal"
                               data-target="#newScoreModal">{{ $t('button.newScore') }}
                       </button>
                     </template>
-                  </div>
+                  </div>-->
                 </div>
                 <div class="box-body">
                   <div>
@@ -125,7 +125,7 @@ export default {
       }
     },
     'selectedCriteria'() {
-      if (this.can([this.$Permissions.backend.setting.criteriaScore.list])) {
+      if (this.can([this.$Permissions.backend.criteriaScore.list])) {
         this.oTable.draw(true)
       }
     }

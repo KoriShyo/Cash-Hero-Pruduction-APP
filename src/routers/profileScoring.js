@@ -1,5 +1,5 @@
-import Criteria from "../../views/setting/profileScoring/Index"
-import ListCriteria from "../../views/setting/profileScoring/List"
+import Criteria from "../views/profileScoring/Index"
+import ListCriteria from "../views/profileScoring/List"
 import Permissions from "@/permissions"
 
 export const profileScoringRouters = {
@@ -7,7 +7,7 @@ export const profileScoringRouters = {
   component: Criteria,
   redirect: '',
   meta: {
-    permissions: [Permissions.backend.setting.profileScoring.manage],
+    permissions: [Permissions.backend.profileScoring.manage],
     groups: 'profileScoring'
   },
   children: [
@@ -17,14 +17,10 @@ export const profileScoringRouters = {
       component: ListCriteria,
       meta: {
         permissions: [
-          Permissions.backend.setting.profileScoring.list
+          Permissions.backend.profileScoring.list
         ],
         groups: 'profileScoring',
         breadcrumb: [
-          {
-            name_en: 'Setting',
-            name_km: 'ការកំណត់'
-          },
           {
             name_en: 'Profile Scoring',
             name_km: 'រវ្វាយតម្លៃពិន្ទុ'

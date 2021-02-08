@@ -50,6 +50,7 @@
                     :placeholder="$t('placeholder.chooseDateRage')"
                     format="DD/MM/YYYY"
                     range
+                    :disabled-date="notBeforeToday"
                     :lang="$datepickerlocale[$i18n.locale]['lang']"/>
                 </div>
               </div>
@@ -443,6 +444,9 @@ export default {
     }
   },
   methods: {
+    notBeforeToday(date) {
+      return date > new Date(new Date().setHours(0, 0, 0, 0));
+    },
     toggleColumn(column) {
       column = this.oTable.column(column);
       column.visible(!column.visible());

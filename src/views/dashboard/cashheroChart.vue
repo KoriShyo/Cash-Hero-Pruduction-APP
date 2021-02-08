@@ -10,6 +10,7 @@
                 :placeholder="$t('placeholder.chooseDateRage')"
                 format="DD/MM/YYYY"
                 range
+                :disabled-date="notBeforeToday"
                 @input="fetchReport"
                 :lang="$datepickerlocale[$i18n.locale]['lang']"></date-picker>
             </div>
@@ -174,6 +175,9 @@ export default {
     }
   },
   methods: {
+    notBeforeToday(date) {
+      return date > new Date(new Date().setHours(0, 0, 0, 0));
+    },
     onFilterData(filter) {
       this.$store.commit('dashboard/changeButtonGroupActive', filter)
     },
