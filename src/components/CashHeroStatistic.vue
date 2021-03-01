@@ -30,7 +30,7 @@
               <td>{{ item.clients }}</td>
               <td>{{ item.open }}</td>
               <td>{{ item.defaulted }}</td>
-              <td>{{ (item.defaulted / item.clients) | percentage }}</td>
+              <td>{{ item.percentage | percentage }}</td>
               <td>{{ item.fully_paid }}</td>
               <td>{{ item.restructured }}</td>
             </tr>
@@ -145,7 +145,7 @@ export default {
         case 'Company Type':
           this.column = 'company_type'
           break
-        case 'Gross Monthly Income':
+        case 'Monthly Income':
           this.column = 'gross_monthly_income'
           break
         case 'Study Major':

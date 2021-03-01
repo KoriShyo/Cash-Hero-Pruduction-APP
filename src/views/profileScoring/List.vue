@@ -46,7 +46,7 @@
               <div class="box box-primary">
                 <div class="box-header with-border">
                   <h3 class="box-title">{{ $t('list.score') }}</h3>
-                  <!--<div class="box-tools">
+                  <div class="box-tools">
                     <template v-if="can([$Permissions.backend.criteriaScore.store])">
                       <button class="btn btn-primary btn-sm"
                               data-toggle="modal"
@@ -54,7 +54,7 @@
                               data-target="#newScoreModal">{{ $t('button.newScore') }}
                       </button>
                     </template>
-                  </div>-->
+                  </div>
                 </div>
                 <div class="box-body">
                   <div>
