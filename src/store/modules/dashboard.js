@@ -1,6 +1,7 @@
 const state = {
   buttonGroupActive: null,
-  filters: []
+  filters: [],
+  daterange: null
 }
 
 const getters = {}
@@ -21,6 +22,9 @@ const mutations = {
         return filter.active = false
       }
     })
+  },
+  setDateRange(state, daterange) {
+    state.daterange = daterange
   }
 }
 

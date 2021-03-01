@@ -2,6 +2,7 @@ const state = {
   data: {
     previous_id: null,
     current_id: null,
+    loan_uuid: null
   }
 }
 

@@ -36,98 +36,145 @@
                   </div>
                 </div>
                 <div class="box-body">
-                  <table class="table table-bordered table-striped" v-if="client">
-                    <tbody>
-                    <tr>
-                      <th>{{ $t('label.name') }}</th>
-                      <td class="text-muted">: {{ client.name }} {{ client.last_name }}</td>
-                      <th>{{ $t('label.nationalIdNumber') }}</th>
-                      <td class="text-muted">: {{ client.national_id_number }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.phone') }}</th>
-                      <td class="text-muted">: {{ client.phone }}</td>
-                      <th>{{ $t('label.email') }}</th>
-                      <td class="text-muted">: {{ client.email }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.dateOfBirth') }}</th>
-                      <td class="text-muted">: {{ client.date_of_birth }}</td>
-                      <th>{{ $t('label.gender') }}</th>
-                      <td class="text-muted">: {{ client.gender }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.streetNumber') }}</th>
-                      <td class="text-muted">: {{ client.street_number || 'N/A' }}</td>
-                      <th>{{ $t('label.homeNumber') }}</th>
-                      <td class="text-muted">: {{ client.home_number || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.village') }}</th>
-                      <td class="text-muted">: {{ client.village || 'N/A' }}</td>
-                      <th>{{ $t('label.commune') }}</th>
-                      <td class="text-muted">: {{ client.commune || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.district') }}</th>
-                      <td class="text-muted">: {{ client.district || 'N/A' }}</td>
-                      <th>{{ $t('label.province') }}</th>
-                      <td class="text-muted">: {{ client.province || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.bankName') }}</th>
-                      <td class="text-muted">: {{ client.bank_name || 'N/A' }}</td>
-                      <th>{{ $t('label.bankAccountNumber') }}</th>
-                      <td class="text-muted">: {{ client.bank_account_number || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.relativeName') }}</th>
-                      <td class="text-muted">: {{ client.relative_name || 'N/A' }}</td>
-                      <th>{{ $t('label.relativeContactPhone') }}</th>
-                      <td class="text-muted">: {{ client.relative_contact_phone || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.relativeType') }}</th>
-                      <td class="text-muted">: {{ client.relative_type || 'N/A' }}</td>
-                      <th>{{ $t('label.sourceOfInformation') }}</th>
-                      <td class="text-muted">: {{ client.source_of_information || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.companyName') }}</th>
-                      <td class="text-muted">: {{ client.company_name || 'N/A' }}</td>
-                      <th>{{ $t('label.companyType') }}</th>
-                      <td class="text-muted">: {{ client.company_type || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.companyContactName') }}</th>
-                      <td class="text-muted">: {{ client.company_contact_name || 'N/A' }}</td>
-                      <th>{{ $t('label.companyContactPhone') }}</th>
-                      <td class="text-muted">: {{ client.company_contact_phone || 'N/A' }}</td>
-                    </tr>
-                    <tr>
-                      <th>{{ $t('label.grossMonthlyIncome') }}</th>
-                      <td class="text-muted">: {{ client.gross_monthly_income || 'N/A' }}</td>
-                      <th>{{ $t('label.studyMajor') }}</th>
-                      <td class="text-muted">: {{ client.study_major || 'N/A' }}</td>
-                    </tr>
-                    <template v-if="client.type === 'Pawn'">
+                  <div class="table-responsive">
+                    <table class="table table-bordered table-striped" v-if="client">
+                      <tbody>
                       <tr>
-                        <th>{{ $t('string.typeOfCollateral') }}</th>
-                        <td class="text-muted">: {{ client.type_of_collateral || 'N/A' }}</td>
-                        <th></th>
-                        <td class="text-muted"></td>
+                        <th>{{ $t('label.clientId') }}</th>
+                        <td class="text-muted" colspan="3">: {{ client.search_borrower_id }}</td>
                       </tr>
-                    </template>
-                    <template v-else-if="client.type === 'Purchasing'">
                       <tr>
-                        <th>{{ $t('fields.purchaseItem') }}</th>
-                        <td class="text-muted">: {{ client.purchase_item || 'N/A' }}</td>
-                        <th>{{ $t('fields.purchasePrice') }}</th>
-                        <td class="text-muted">: {{ client.purchase_total_price || 'N/A' }}</td>
+                        <th>{{ $t('label.name') }}</th>
+                        <td class="text-muted">: {{ client.name }} {{ client.last_name }}</td>
+                        <th>{{ $t('label.nationalIdNumber') }}</th>
+                        <td class="text-muted">: {{ client.national_id_number }}</td>
                       </tr>
-                    </template>
-                    </tbody>
-                  </table>
+                      <tr>
+                        <th>{{ $t('label.phone') }}</th>
+                        <td class="text-muted">: {{ client.phone }}</td>
+                        <th>{{ $t('label.email') }}</th>
+                        <td class="text-muted">: {{ client.email }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.nationalIdNumber') }}</th>
+                        <td class="text-muted">: {{ client.national_id_number || $t('string.na') }}</td>
+                        <th>{{ $t('fields.maritalStatus') }}</th>
+                        <td class="text-muted">: {{ client.marital_status || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.gender') }}</th>
+                        <td class="text-muted">: {{ client.gender }}</td>
+                        <th>{{ $t('label.dateOfBirth') }}</th>
+                        <td class="text-muted">: {{ client.date_of_birth }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.street_number') }}</th>
+                        <td class="text-muted">: {{ client.street_number || $t('string.na') }}</td>
+                        <th>{{ $t('label.homeNumber') }}</th>
+                        <td class="text-muted">: {{ client.home_number || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.village') }}</th>
+                        <td class="text-muted">: {{ client.village || $t('string.na') }}</td>
+                        <th>{{ $t('label.commune') }}</th>
+                        <td class="text-muted">: {{ client.commune || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.district') }}</th>
+                        <td class="text-muted">: {{ client.district || $t('string.na') }}</td>
+                        <th>{{ $t('label.province') }}</th>
+                        <td class="text-muted">: {{ client.province || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.howLongHaveBeenLivingThere') }}</th>
+                        <td class="text-muted">: {{ client.how_long_have_been_living_there || $t('string.na') }}</td>
+                        <th>{{ $t('fields.borrowEducation') }}</th>
+                        <td class="text-muted">: {{ client.borrow_education ? client.borrow_education.name :  $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.schoolName') }}</th>
+                        <td class="text-muted">: {{ client.school_name || $t('string.na') }}</td>
+                        <th>{{ $t('fields.graduateYear') }}</th>
+                        <td class="text-muted">: {{ client.graduate_year || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.studyMajor') }}</th>
+                        <td class="text-muted">: {{ client.study_major || $t('string.na') }}</td>
+                        <th>{{ $t('fields.howDidYouHearAboutUs?') }}</th>
+                        <td class="text-muted">: {{ client.source_of_information || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.membership') }}</th>
+                        <td class="text-muted">: {{ client.membership ? client.membership.name_en : $t('string.na') }}</td>
+                        <th>{{ $t('fields.borrower_status') }}</th>
+                        <td class="text-muted">: {{ client.borrower_status || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.occupation') }}</th>
+                        <td class="text-muted">: {{ client.occupation || $t('string.na') }}</td>
+                        <th>{{ $t('label.companyName') }}</th>
+                        <td class="text-muted">: {{ client.company_name || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.grossMonthlyIncome') }}</th>
+                        <td class="text-muted">: {{ client.gross_monthly_income || $t('string.na') }}</td>
+                        <th>{{ $t('label.companyContactName') }}</th>
+                        <td class="text-muted">: {{ client.company_contact_name || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.companyType') }}</th>
+                        <td class="text-muted">: {{ client.company_type || $t('string.na') }}</td>
+                        <th>{{ $t('label.companyContactPhone') }}</th>
+                        <td class="text-muted">: {{ client.company_contact_phone || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.relativeName') }}</th>
+                        <td class="text-muted">: {{ client.relative_name || $t('string.na') }}</td>
+                        <th>{{ $t('label.relativeContactPhone') }}</th>
+                        <td class="text-muted">: {{ client.relative_contact_phone || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.relativeType') }}</th>
+                        <td class="text-muted">: {{ client.relative_type || $t('string.na') }}</td>
+                        <th>{{ $t('label.sourceOfInformation') }}</th>
+                        <td class="text-muted">: {{ client.source_of_information || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('label.bankName') }}</th>
+                        <td class="text-muted">: {{ client.bank_name || $t('string.na') }}</td>
+                        <th>{{ $t('label.bankAccountNumber') }}</th>
+                        <td class="text-muted">: {{ client.bank_account_number || $t('string.na') }}</td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('fields.facebookName') }}</th>
+                        <td class="text-muted">: {{ client.facebook_name || $t('string.na') }}</td>
+                        <th>{{ $t('fields.facebookLink') }}</th>
+                        <td class="text-muted">:
+                          <template v-if="client.facebook_link">
+                            <a :href="client.facebook_link" target="_blank">{{ client.facebook_link }}</a>
+                          </template>
+                          <template v-else>{{ $t('string.na') }}</template>
+                        </td>
+                      </tr>
+                      <template v-if="client.type === 'Pawn'">
+                        <tr>
+                          <th>{{ $t('string.typeOfCollateral') }}</th>
+                          <td class="text-muted">: {{ client.type_of_collateral || $t('string.na') }}</td>
+                          <th></th>
+                          <td class="text-muted"></td>
+                        </tr>
+                      </template>
+                      <template v-else-if="client.type === 'Purchasing'">
+                        <tr>
+                          <th>{{ $t('fields.purchaseItem') }}</th>
+                          <td class="text-muted">: {{ client.purchase_item || $t('string.na') }}</td>
+                          <th>{{ $t('fields.purchasePrice') }}</th>
+                          <td class="text-muted">: {{ client.purchase_total_price || $t('string.na') }}</td>
+                        </tr>
+                      </template>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </div>
@@ -161,21 +208,52 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-12">
+              <x-box :title="$t('string.commentList')" tool>
+                <template slot="box-tools">
+                  <button class="btn btn-default btn-sm mr-2"
+                          @click="onRefreshCommentList">
+                    <i class="fa fa-refresh"></i> {{ $t('string.refresh') }}
+                  </button>
+                  <button class="btn btn-primary btn-sm"
+                          data-toggle="modal"
+                          @click="onAddNewComment"
+                          v-if="can([$Permissions.backend.comment.store])"
+                          data-target="#createCommentModal">
+                    {{ $t('string.addComment') }}
+                  </button>
+                </template>
+                <comment-list
+                  ref="commentList"
+                  :borrow-id="parseInt($route.params.borrow_id)"/>
+              </x-box>
+            </div>
           </div>
         </div>
       </div>
     </div>
     <loan-cancel-modal/>
+    <create-comment-modal
+      :borrow-id="parseInt($route.params.borrow_id)"/>
+    <edit-comment-modal/>
   </div>
 </template>
 
 <script>
 import {mapGetters} from 'vuex'
 import LoanCancelModal from "@/views/borrows/_components/LoanCancelModal"
+import CommentList from "@/views/comments/components/CommentList"
+import CreateCommentModal from "@/views/comments/components/CreateCommentModal"
+import EditCommentModal from "@/views/comments/components/EditCommentModal"
 
 export default {
   name: 'Show',
-  components: {LoanCancelModal},
+  components: {
+    EditCommentModal,
+    CreateCommentModal,
+    CommentList,
+    LoanCancelModal
+  },
   metaInfo() {
     return {
       title: this.$t('string.showBorrower'),
@@ -227,6 +305,13 @@ export default {
     }
   },
   methods: {
+    onRefreshCommentList() {
+      this.$store.commit('comment/setBorrowId', parseInt(this.$route.params.borrow_id))
+      this.$store.commit('comment/setRefreshCommentList')
+    },
+    onAddNewComment() {
+      this.$store.commit('comment/setBorrowId', parseInt(this.$route.params.borrow_id))
+    },
     dataTable() {
       const self = this
       return $('#client-table').DataTable({
@@ -236,6 +321,7 @@ export default {
         scrollX: true,
         scrollCollapse: true,
         pageLength: process.env.VUE_APP_PAGE_LENGTH,
+        lengthMenu: this.$lengthMenu,
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/client/datatable-loans',
@@ -260,14 +346,14 @@ export default {
             title: this.$t('table.approvedAt'),
           },
           {
-            data: 'loan_id',
-            name: 'loan_id',
+            data: 'search_loan_id',
+            name: 'search_loan_id',
             title: this.$t('table.loanNumber'),
           },
           {
             data: 'amount',
             name: 'amount',
-            title: this.$t('table.amount'),
+            title: this.$t('table.amountApproved'),
           },
           {
             data: 'loan_type',
@@ -282,7 +368,7 @@ export default {
               if (row['purpose_loan']) {
                 return row['purpose_loan']['name']
               }
-              return 'N/A'
+              return this.$t('string.na')
             }
           },
         ],

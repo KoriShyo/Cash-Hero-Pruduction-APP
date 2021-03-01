@@ -123,8 +123,10 @@ export default {
     }
   },
   mounted() {
+    const token = localStorage.getItem(process.env.VUE_APP_TOKEN)
+
     this.headers = {
-      'Authorization': localStorage.getItem('token'),
+      'Authorization': `Bearer ${token}`,
       'Accept': 'application/json'
     }
     this.locale = this.locales.km

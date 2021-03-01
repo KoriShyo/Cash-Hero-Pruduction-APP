@@ -1,66 +1,77 @@
+import Vue from 'vue'
+
 const state = {
-  main: {
-    id: null,
-    name: 'Cash Hero',
-    position: 'Administration',
-    email: 'cashhero@gmail.com',
-    emailVerifiedAt: new Date(),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    token: null,
-    address: 'ផ្សារ​ធំ​ថ្មី, Calmette St. (53), Phnom Penh',
-    location: 'Phnom Penh, Cambodia',
-    avatar: 'img/avatar.png',
-    state: {
-      color: 'green',
-      name: 'Online'
-    },
+  data: null,
+  administrators: [
+    process.env.VUE_APP_ROLE_ADMIN,
+    'admin'
+  ]
+}
+
+
+const getters = {
+  getUser: (state, getters, rootState) => {
+    return state.data
+  },
+  isAdmin: (state) => {
+    if (state.data) {
+      return state.data.roles.some(role => state.administrators.includes(role))
+    } else {
+      return false
+    }
   }
 }
 
 const mutations = {
-  setToken(state, payload) {
-    state.main.token = payload
-  },
-  setUserName(state, payload) {
-    state.main.name = payload
-  },
-  setUserAvatar(state, payload) {
-    if (payload.avatar !== null) {
-      state.main.avatar = payload.avatar
+  setUser(state, data) {
+    if (!state.data) {
+      Vue.set(state, 'data', {})
+    }
+    for (const attribute of Object.keys(data.user)) {
+      if (!['roles', 'permissions'].includes(attribute)) {
+        Vue.set(state.data, attribute, data.user[attribute])
+      }
     }
   },
-  setUser(state, payload) {
-    if (payload.avatar !== null) {
-      state.main.avatar = payload.avatar
+  setRoles(state, roles) {
+    if (state.data) {
+      state.data.roles = roles
     } else {
-      state.main.avatar = 'img/avatar.png'
+      console.log("User data not yet defined");
     }
-    state.main.name = payload.name
-    state.main.email = payload.email
-    state.main.emailVerifiedAt = payload.email_verified_at
-    state.main.createdAt = payload.created_at
-    state.main.updatedAt = payload.updated_at
+  },
+  setPermissions(state, permissions) {
+    if (state.data) {
+      state.data.permissions = permissions
+    } else {
+      console.log("User data not yet defined");
+    }
+  },
+
+  clearUser (state) {
+    state.data = null
   }
 }
 
 const actions = {
-  setToken(context, payload) {
-    context.commit('setToken', payload)
+  setUser({commit, state}, data) {
+    commit('setUser', data)
   },
-  setUserName(context, payload) {
-    context.commit('setUserName', payload)
+  setRoles({commit, state}, data) {
+    commit('setRoles', data)
   },
-  setUserAvatar(context, payload) {
-    context.commit('setUserAvatar', payload)
+  setPermissions({commit, state}, data) {
+    commit('setPermissions', data)
   },
-  setUser(context, payload) {
-    context.commit('setUser', payload)
+  clearUser({commit, state}) {
+    commit('clearUser')
   }
 }
 
 export default {
+  namespaced: true,
   state,
+  getters,
   actions,
   mutations
 }

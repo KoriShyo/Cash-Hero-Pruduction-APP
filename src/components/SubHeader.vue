@@ -1,38 +1,47 @@
 <template>
-    <section class="content-header d-sm-none">
-        <h1>
-            {{ title }}
-            <small>{{ $t('cashhero.desc') }}</small>
-        </h1>
-        <ol class="breadcrumb">
-            <li>
-                <router-link :to="{path: $route.path}">
-                    <i class="fa fa-dashboard"></i> {{ title }}
-                </router-link>
-            </li>
-            <li class="active">{{ $t('label.here') }}</li>
-        </ol>
-    </section>
+  <section class="content-header d-sm-none">
+    <h1>
+      {{ title }}
+      <small>{{ $t('cashhero.desc') }}</small>
+    </h1>
+    <ol v-if="$route.meta.breadcrumb" class="breadcrumb">
+      <li>
+        <router-link :to="{name: 'dashboard'}">
+          <i class="fas fa-tachometer-alt"></i> {{ $t('menu.dashboard') }}
+        </router-link>
+      </li>
+      <li v-for="(step, index) in $route.meta.breadcrumb"
+          :class="{active: index === $route.meta.breadcrumb.length - 1}">
+        <template v-if="step.route">
+          <router-link :to="step.route">{{ getName(step) }}</router-link>
+        </template>
+        <template v-else>
+          <span>{{ getName(step) }}</span>
+        </template>
+      </li>
+    </ol>
+  </section>
 </template>
 
 <script>
-    export default {
-        name: "SubHeader",
-        props: {
-            title: {
-                type: String
-            }
-        }
+export default {
+  name: "SubHeader",
+  props: {
+    title: {
+      type: String
     }
+  }
+}
 </script>
 
 <style scoped>
-    .d-sm-none {
-        display: block !important;
-    }
-    @media (max-width: 767px) {
-        .d-sm-none {
-            display: none !important;
-        }
-    }
+.d-sm-none {
+  display: block !important;
+}
+
+@media (max-width: 767px) {
+  .d-sm-none {
+    display: none !important;
+  }
+}
 </style>

@@ -17,7 +17,7 @@
               <div class="form-group row">
                 <label class="col-sm-3 control-label required">{{ $t('label.oldBorrowerId') }}</label>
                 <div class="col-sm-9">
-                  {{ 'L' + (client.borrower_id).toString().padStart(10, 0) }}
+                  {{ client.search_borrower_id }}
                 </div>
               </div>
               <div class="form-group row">

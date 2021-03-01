@@ -1,39 +1,128 @@
-import User from '../../views/administration/user/Index'
-import List from '../../views/administration/user/List'
-import Create from '../../views/administration/user/Create'
-import Edit from '../../views/administration/user/Edit'
-import Show from '../../views/administration/user/Show'
-import ResetPassword from '../../views/administration/user/ResetPassword'
+import Permissions from "../../permissions"
 
 export const userRouters = {
   path: 'user',
-  component: User,
-  redirect: '',
+  component: () => import('@/views/administration/user/Index'),
+  redirect: 'user',
+  meta: {
+    permissions: [Permissions.backend.administration.user.manage],
+    groups: 'user'
+  },
   children: [
     {
       path: '',
       name: 'list-user',
-      component: List,
+      component: () => import('@/views/administration/user/List'),
+      meta: {
+        permissions: [Permissions.backend.administration.user.list],
+        groups: 'user',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'User',
+            name_km: 'បញ្ជីអ្នកប្រើប្រាស់'
+          }
+        ]
+      }
     },
     {
       path: 'create',
       name: 'create-user',
-      component: Create,
+      component: () => import('@/views/administration/user/Create'),
+      meta: {
+        permissions: [Permissions.backend.administration.user.store],
+        groups: 'user',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'User',
+            name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
+            route: {name: 'list-user'}
+          },
+          {
+            name_en: 'Create',
+            name_km: 'បង្កើតអ្នកប្រើប្រាស់ថ្មី'
+          }
+        ]
+      }
     },
     {
-      path: 'edit/:user_id',
+      path: 'edit/:uuid',
       name: 'edit-user',
-      component: Edit,
+      component: () => import('@/views/administration/user/Edit'),
+      meta: {
+        permissions: [Permissions.backend.administration.user.edit],
+        groups: 'user',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'User',
+            name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
+            route: {name: 'list-user'}
+          },
+          {
+            name_en: 'Edit',
+            name_km: 'កែប្រែព័ត៌មានអ្នកប្រើប្រាស់'
+          }
+        ]
+      }
     },
     {
-      path: 'show/:user_id',
+      path: 'show/:uuid',
       name: 'show-user',
-      component: Show,
+      component: () => import('@/views/administration/user/Show'),
+      meta: {
+        permissions: [Permissions.backend.administration.user.show],
+        groups: 'user',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'User',
+            name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
+            route: {name: 'list-user'}
+          },
+          {
+            name_en: 'Use Detail',
+            name_km: 'បង្ហាញព័ត៌មានអ្នកប្រើប្រាស់'
+          }
+        ]
+      }
     },
     {
-      path: 'reset-password/:user_id',
+      path: 'reset-password/:uuid',
       name: 'reset-password',
-      component: ResetPassword,
-    },
+      component: () => import('@/views/administration/user/ResetPassword'),
+      meta: {
+        permissions: [Permissions.backend.administration.user.changePassword],
+        groups: 'user',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'User',
+            name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
+            route: {name: 'list-user'}
+          },
+          {
+            name_en: 'Reset User Password',
+            name_km: 'កំណត់ពាក្យសម្ងាត់របស់អ្នកប្រើប្រាស់ឡើងវិញ'
+          }
+        ]
+      }
+    }
   ]
 }

@@ -17,7 +17,7 @@
         <div class="row margin-bottom">
           <div class="col-md-3">{{ $t('label.clientId') }}</div>
           <div class="col-md-9">
-            {{ loan.borrow ? loan.borrow.client_id : $t('string.na') }}
+            {{ loan.borrow ? loan.borrow.search_borrower_id : $t('string.na') }}
           </div>
         </div>
         <div class="row margin-bottom">

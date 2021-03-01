@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.cashhero')"/>
+    <SubHeader :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
       <router-view/>
     </section>
@@ -8,10 +8,9 @@
 </template>
 
 <script>
-  import SubHeader from "../../components/SubHeader"
-
+  import SubHeader from "@/components/SubHeader"
   export default {
-    name: 'Administration',
+    name: "Administration",
     components: {SubHeader}
   }
 </script>
