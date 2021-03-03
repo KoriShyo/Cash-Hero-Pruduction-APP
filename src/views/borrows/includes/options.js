@@ -38,16 +38,27 @@ export default {
     },
     setGrossMonthlyIncomes() {
       this.grossMonthlyIncomes = [
-        {label: this.$t('grossMonthlyIncome.lessThan200'), value: 'Less than 200 USD'},
-        {label: this.$t('grossMonthlyIncome.201-250 USD'), value: '201 - 250 USD'},
-        {label: this.$t('grossMonthlyIncome.351-450 USD'), value: '351 - 450 USD'},
-        {label: this.$t('grossMonthlyIncome.451-600 USD'), value: '451 - 600 USD'},
-        {label: this.$t('grossMonthlyIncome.601-800 USD'), value: '601 - 800 USD'},
-        {label: this.$t('grossMonthlyIncome.801-1500 USD'), value: '801 - 1500 USD'},
-        {label: this.$t('grossMonthlyIncome.1501-2500 USD'), value: '1501 - 2500 USD'},
-        {label: this.$t('grossMonthlyIncome.2501-4000 USD'), value: '2501 - 4000 USD'},
-        {label: this.$t('grossMonthlyIncome.4001-6000 USD'), value: '4001 - 6000 USD'},
-        {label: this.$t('grossMonthlyIncome.6000+USD'), value: '6000+ USD'}
+        // {label: this.$t('grossMonthlyIncome.lessThan200'), value: 'Less than 200 USD'},
+        // {label: this.$t('grossMonthlyIncome.201-250 USD'), value: '201 - 250 USD'},
+        // {label: this.$t('grossMonthlyIncome.351-450 USD'), value: '351 - 450 USD'},
+        // {label: this.$t('grossMonthlyIncome.451-600 USD'), value: '451 - 600 USD'},
+        // {label: this.$t('grossMonthlyIncome.601-800 USD'), value: '601 - 800 USD'},
+        // {label: this.$t('grossMonthlyIncome.801-1500 USD'), value: '801 - 1500 USD'},
+        // {label: this.$t('grossMonthlyIncome.1501-2500 USD'), value: '1501 - 2500 USD'},
+        // {label: this.$t('grossMonthlyIncome.2501-4000 USD'), value: '2501 - 4000 USD'},
+        // {label: this.$t('grossMonthlyIncome.4001-6000 USD'), value: '4001 - 6000 USD'},
+        // {label: this.$t('grossMonthlyIncome.6000+USD'), value: '6000+ USD'}
+        {label: '<200', value: '<200'},
+        {label: '$200-$250', value: '$200-$250'},
+        {label: '$251-$350', value: '$251-$350'},
+        {label: '$351-$450', value: '$351-$450'},
+        {label: '$451-$600', value: '$451-$600'},
+        {label: '$601-$800', value: '$601-$800'},
+        {label: '$801-$1200', value: '$801-$1200'},
+        {label: '$1201-$1500', value: '$1201-$1500'},
+        {label: '$1501-$2500', value: '$1501-$2500'},
+        {label: '$2501-$4000', value: '$2501-$4000'},
+        {label: '$4000+', value: '$4000+'},
       ]
     },
     setRelatives() {
@@ -133,11 +144,18 @@ export default {
     },
     setLiving() {
       this.livings = [
-        {label: this.$t('livings.6m'), value: '6months'},
-        {label: this.$t('livings.6mn1y'), value: '6 months to 1 year'},
-        {label: this.$t('livings.1n2y'), value: '1-2 years'},
-        {label: this.$t('livings.2y'), value: 'More than 2 years'},
-        {label: this.$t('livings.other'), value: 'other'}
+        // {label: this.$t('livings.6m'), value: '6months'},
+        // {label: this.$t('livings.6mn1y'), value: '6 months to 1 year'},
+        // {label: this.$t('livings.1n2y'), value: '1-2 years'},
+        // {label: this.$t('livings.2y'), value: 'More than 2 years'},
+        // {label: this.$t('livings.other'), value: 'other'}
+        {label: '<6 months', value: '<6 months'},
+        {label: '6 to 12 months', value: '6 to 12 months'},
+        {label: '1 to 2 years', value: '1 to 2 years'},
+        {label: '2 to 3 years', value: '2 to 3 years'},
+        {label: '3  to 5 years', value: '3  to 5 years'},
+        {label: '5 to 10 years', value: '5 to 10 years'},
+        {label: '10+ years', value: '10+ years'},
       ]
     },
     setCompanyTypes() {
