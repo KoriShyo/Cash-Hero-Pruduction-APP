@@ -50,7 +50,6 @@
                     v-model="dateRange"
                     :placeholder="$t('placeholder.chooseDateRage')"
                     format="DD/MM/YYYY"
-                    :shortcuts="false"
                     :disabled-date="notBeforeToday"
                     range
                     :lang="$datepickerlocale[$i18n.locale]['lang']"/>
