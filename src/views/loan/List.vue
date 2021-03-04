@@ -93,10 +93,10 @@
             width: "8%",
             title: this.$t('table.refundDate')
           },
-          {data: 'loan_id', name: 'loan_id', width: "8%", title: this.$t('table.loanId')},
+          {data: 'search_loan_id', name: 'search_loan_id', width: "8%", title: this.$t('table.loanId')},
           {
-            data: 'borrow.borrower_id',
-            name: 'borrow.borrower_id',
+            data: 'borrow.search_borrower_id',
+            name: 'borrow.search_borrower_id',
             width: "8%",
             title: this.$t('table.borrowerId')
           },
@@ -256,16 +256,17 @@
           scrollX: true,
           scrollCollapse: true,
           pageLength: process.env.VUE_APP_PAGE_LENGTH,
+          lengthMenu: this.$lengthMenu,
           ajax: {
             method: 'POST',
             url: process.env.VUE_APP_API + '/api/v1/loan',
             data: (d) => {
               d.filter = self.filter
-              d.labelShow = self.labelShow
-              d.labelEdit = self.labelEdit
-              d.labelRefund = self.labelRefund
-              d.labelNotPaid = self.labelNotPaid
-              d.noPermission = this.$t('string.noPermission')
+              d.labelShow = self.$t('label.show')
+              d.labelEdit = self.$t('label.edit')
+              d.labelRefund = self.$t('label.refund')
+              d.labelNotPaid = self.$t('label.notPaid')
+              d.noPermission = self.$t('string.noPermission')
             },
             error: (xhr, error, code) => {
               this.onAccessDenied(xhr)

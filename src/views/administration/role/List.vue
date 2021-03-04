@@ -1,162 +1,206 @@
 <template>
-  <div class="box box-primary">
-    <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('label.roleList') }}</h3>
-      <div class="box-tools">
-        <template v-if="can(['create-role'])">
-          <router-link :to="{name: 'create-role'}" class="btn btn-primary btn-sm">
-            <i class="fa fa-plus"></i> {{ $t('string.add')}}
+  <div class="role">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('label.list.role') }}</h3>
+        <div class="box-tools pull-right">
+          <router-link v-if="can([$Permissions.backend.administration.role.store])"
+                       :to="{name: 'create-role'}"
+                       class="btn btn-primary btn-sm"
+                       type="button">
+            {{ $t('label.newRole') }}
           </router-link>
-        </template>
+        </div>
       </div>
-    </div>
-    <div class="box-body">
-      <table class="table table-hover table-striped table-bordered role-list">
-        <thead>
-        <tr>
-          <th>{{ $t('table.createdAt') }}</th>
-          <th>{{ $t('table.action') }}</th>
-          <th>{{ $t('table.name') }}</th>
-          <th>{{ $t('table.guardName') }}</th>
-        </tr>
-        </thead>
-      </table>
+      <div class="box-body">
+        <div>
+          <table id="role-table" class="table table-full-width table-hover table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.name') }}</th>
+              <th>{{ $t('table.nameInEnglish') }}</th>
+              <th>{{ $t('table.nameInKhmer') }}</th>
+              <th>{{ $t('table.numberOfUsers') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-  export default {
-    name: "List",
-    metaInfo() {
-    	return {
-    		title: this.$t('menu.roleList'),
-    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-    	}
-    },
-    data() {
-      return {
-        oTable: null,
-      }
-    },
-    watch: {
-      '$i18n.locale': function () {
-        this.oTable.clear()
-        this.oTable.destroy()
-        this.oTable = this.datatable()
-        this.enabledAction()
-        this.oTable.draw(true)
-      }
-    },
-    methods: {
-      datatable() {
-        return $('.role-list').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          pageLength: process.env.VUE_APP_PAGE_LENGTH,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/role/datatable',
-            data: (d) => {
-              d.show = this.$t('string.show')
-              d.edit = this.$t('string.edit')
-              d.delete = this.$t('string.delete')
-            },
-            error: (xhr, error, code) => {
-              this.onAccessDenied(xhr)
+
+export default {
+  name: 'List',
+  metaInfo() {
+    return {
+      title: this.$t('menu.roleList'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  data() {
+    return {
+      oTable: null
+    }
+  },
+  watch: {
+    '$i18n.locale': function () {
+      this.oTable.clear()
+      this.oTable.destroy()
+      this.oTable = this.refreshTable()
+      this.oTable.draw(true)
+    }
+  },
+  computed: {
+    columns() {
+      let self = this
+      return [
+        {
+          data: 'action',
+          name: 'action',
+          searchable: false,
+          orderable: false,
+          width: '70px',
+          title: self.$t('table.action')
+        },
+        {
+          data: 'name',
+          name: 'name',
+          title: self.$t('table.name')
+        },
+        {
+          data: 'display_name_en',
+          name: 'display_name_en',
+          title: self.$t('table.nameInEnglish'),
+          render: (data, type, row) => {
+            if (data !== null) {
+              return data
             }
-          },
-          columns: [
-            {
-              data: 'created_at',
-              name: 'created_at',
-              searchable: false,
-              title: this.$t('table.createdAt')
-            },
-            {
-              data: 'action',
-              name: 'action',
-              searchable: false,
-              orderable: false,
-              title: this.$t('table.action')
-            },
-            {
-              data: 'name',
-              name: 'name',
-              title: this.$t('table.name')
-            },
-            {
-              data: 'guard_name',
-              name: 'guard_name',
-              title: this.$t('table.guardName')
-            },
-          ],
-          language: {
-            url: `/locale/${this.$i18n.locale}.json`
-          },
-        })
-      },
-      deleteRole(id) {
-        const self = this
-        this.$swal({
-          title: self.$t('string.areYouSure?'),
-          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: self.$t('string.yesDeleteIt'),
-          cancelButtonText: self.$t('button.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/delete', {
-              role_id: id
-            }).then((response) => {
-              if (response.data.code === 1) {
-                this.oTable.draw(true)
-                this.onResponseSuccess()
-              }
-            })
+            return this.$t('string.na')
           }
-        }).catch((error) => {
-          this.onResponseError(error)
+        },
+        {
+          data: 'display_name_km',
+          name: 'display_name_km',
+          title: self.$t('table.nameInKhmer'),
+          render: (data, type, row) => {
+            if (data !== null) {
+              return data
+            }
+            return this.$t('string.na')
+          }
+        },
+        {
+          data: 'number_of_users',
+          name: 'number_of_users',
+          searchable: false,
+          orderable: false,
+          title: self.$t('table.numberOfUsers')
+        },
+        {
+          data: 'created_at',
+          name: 'created_at',
+          width: '150px',
+          searchable: false,
+          title: self.$t('table.createdAt'),
+          render: (data, type, row) => {
+            return this.getDateFormat(data)
+          }
+        }
+      ]
+    }
+  },
+  methods: {
+    refreshDataTable() {
+      this.oTable.draw(true)
+    },
+    deleteRole(id) {
+      let self = this
+      this.$swal.fire({
+        title: self.$t('label.swal.title'),
+        text: self.$t('label.swal.desc'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        cancelButtonText: self.$t('label.swal.no'),
+        confirmButtonText: self.$t('label.swal.yes')
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/delete', {
+            id: id
+          }).then((response) => {
+            self.$swal.fire(
+              self.$t('label.swal.deletelabel'),
+              self.$t('label.swal.success'),
+              'success'
+            )
+            self.oTable.draw(true)
+          }).catch(error => {
+            this.onResponseError(error)
+          })
+        }
+      })
+    },
+    refreshTable() {
+      let self = this
+      return $('#role-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 100,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/role/datatable',
+          data: (d) => {
+            d.edit = self.$t('label.edit')
+            d.delete = self.$t('label.delete')
+            d.language = self.$i18n.locale || 'en'
+          },
+          error: (xhr, error, thrown) => {
+            self.onResponseError(xhr)
+          }
+        },
+        columns: self.columns,
+        language: {
+          url: `/locale/${this.$i18n.locale}.json`
+        },
+        fixedColumns: true,
+        order: [
+          [5, 'desc']
+        ]
+      })
+    },
+    loadAction() {
+      let self = this
+      this.clearEventHandler([
+        '.btn-edit',
+        '.btn-delete'
+      ])
+      $(function () {
+        $(document).on('click', '.btn-edit', function (e) {
+          e.preventDefault()
+          self.$router.push({name: 'edit-role', params: {id: $(this).attr('data-id')}})
         })
-      },
-      enabledAction() {
-        const self = this
-        this.clearAllEventListener([
-          '.btn-show',
-          '.btn-edit',
-          '.btn-delete'
-        ])
-        $(document).on('click', '.btn-delete', function () {
+        $(document).on('click', '.btn-delete', function (e) {
+          e.preventDefault()
           self.deleteRole($(this).attr('data-id'))
         })
-        $(document).on('click', '.btn-show', function () {
-          self.$router.push({
-            name: 'show-role',
-            params: {
-              role_id: $(this).attr('data-id'),
-            }
-          })
-        })
-        $(document).on('click', '.btn-edit', function () {
-          self.$router.push({
-            name: 'edit-role',
-            params: {
-              role_id: $(this).attr('data-id'),
-            }
-          })
-        })
-      },
-    },
-    mounted() {
-      this.oTable = this.datatable()
-      this.enabledAction()
+      })
     }
+  },
+  mounted() {
+    this.oTable = this.refreshTable()
+    this.loadAction()
   }
+}
 </script>
 
 <style scoped>

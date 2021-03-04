@@ -1,69 +1,102 @@
 <template>
-  <div class="box box-primary">
-    <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('string.showUser') }}</h3>
-    </div>
-    <div class="box-body">
-      <template v-if="user !== null">
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.name') }}</div>
-          <div class="col-md-10">
-            <strong>{{ user.name }}</strong>
-          </div>
+  <div v-if="user" class="user">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('label.showUser') }}</h3>
+        <div class="pull-right box-tools">
+          <a class="btn btn-default btn-sm" @click="$router.back()">
+            <i class="fa fa-arrow-circle-left"></i> {{ $t('button.back') }}
+          </a>
         </div>
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.email') }}</div>
-          <div class="col-md-10">
-            <strong>{{ user.email }}</strong>
+      </div>
+      <div class="box-body">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="active" role="presentation">
+            <a aria-controls="profile"
+               data-toggle="tab"
+               href="#profile"
+               role="tab">
+              <i class="fa fa-user"></i> {{ $t('label.profile') }}
+            </a>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div id="profile"
+               class="tab-pane active"
+               role="tabpanel">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped">
+                    <tbody>
+                    <tr>
+                      <td>{{ $t('label.avatar') }}</td>
+                      <td>
+                        <template v-if="user.avatar">
+                          <img alt="User Avatar" :src="`${$base_api}/${user.avatar}`"/>
+                        </template>
+                        <template v-else>
+                          <img alt="User Avatar" src="/img/avatar.png"/>
+                        </template>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.id_card') }}</td>
+                      <td>: {{ user.id_card || $t('string.na') }}</td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.loan_officer_access_id') }}</td>
+                      <td>: {{ user.loan_officer_access_id || $t('string.na') }}</td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.name') }}</td>
+                      <td>: {{ user.name }}</td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.gender') }}</td>
+                      <td>: {{ user.gender !== null ? user.gender.name_en : 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.updatedAt') }}</td>
+                      <td>: {{ user.updated_at || 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.role') }}</td>
+                      <td>
+                        <template v-if="user.roles && Array.isArray(user.roles) && user.roles.length">
+                          <ul>
+                            <li v-for="role in user.roles">
+                              {{ role['display_name_' + $i18n.locale] || role.name }}
+                            </li>
+                          </ul>
+                        </template>
+                        <template v-else>
+                          {{ $t('string.na') }}
+                        </template>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>{{ $t('label.additionalPermissions') }}</td>
+                      <td>
+                        <template v-if="user.permissions && Array.isArray(user.permissions) && user.permissions.length">
+                          <ul>
+                            <li v-for="permission in user.permissions">
+                              {{ permission['display_name_' + $i18n.locale] || role.name }}
+                            </li>
+                          </ul>
+                        </template>
+                        <template v-else>
+                          {{ $t('string.na') }}
+                        </template>
+                      </td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.createdAt') }}</div>
-          <div class="col-md-10">
-            <strong>{{ user.created_at }}</strong>
-          </div>
-        </div>
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.updatedAt') }}</div>
-          <div class="col-md-10">
-            <strong>{{ user.updated_at }}</strong>
-          </div>
-        </div>
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.roles') }}</div>
-          <div class="col-md-10">
-            <template v-if="user.roles.length > 0">
-              <label v-for="(role, key) in user.roles"
-                     class="label label-primary margin-r-5"
-                     :key="key">
-                {{ role.name }}
-              </label>
-            </template>
-            <template v-else>{{ $t('string.na') }}</template>
-          </div>
-        </div>
-        <div class="row margin-bottom">
-          <div class="col-md-2">{{ $t('label.permissions') }}</div>
-          <div class="col-md-10">
-            <template v-if="user.permissions.length > 0">
-              <label v-for="(permission, key) in user.permissions"
-                     class="label label-primary margin-r-5"
-                     :key="key">
-                {{ permission.name }}
-              </label>
-            </template>
-            <template v-else>{{ $t('string.na') }}</template>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-offset-2 col-md-10">
-            <asora-back-button/>
-          </div>
-        </div>
-      </template>
-      <div class="row" v-else>
-        <div class="col-md-12">
-          <p class="text-center">{{ $t('string.naResult') }}</p>
         </div>
       </div>
     </div>
@@ -71,42 +104,34 @@
 </template>
 
 <script>
-  import AsoraBackButton from "../../../components/AsoraBackButton";
-
-  export default {
-    name: "Show",
-    metaInfo() {
-    	return {
-    		title: this.$t('string.showUser'),
-    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-    	}
-    },
-    components: {AsoraBackButton},
-    data() {
-      return {
-        user: null,
-      }
-    },
-    methods: {
-      getUser() {
-        this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/show', {
-          user_id: this.$route.params.user_id,
-        }).then((res) => {
-          if (res.data.data) {
-            this.user = res.data.data
-          } else {
-            this.user = {}
-          }
-        }).catch((error) => {
-          this.onResponseError(error)
-          this.$router.push({name: 'list-user'})
-        })
-      },
-    },
-    created() {
-      this.getUser()
+export default {
+  name: "Show",
+  metaInfo() {
+    return {
+      title: this.$t('label.showUser'),
+      titleTemplate: '%s | ' + this.$t('string.appName'),
     }
+  },
+  data() {
+    return {
+      user: null
+    }
+  },
+  methods: {
+    fetchUserByUuid() {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/get-user-by-uuid', {
+        uuid: this.$route.params.uuid
+      }).then((response) => {
+        this.user = response.data.data
+      }).catch(error => {
+        this.onResponseError(error)
+      })
+    }
+  },
+  mounted() {
+    this.fetchUserByUuid()
   }
+}
 </script>
 
 <style scoped>

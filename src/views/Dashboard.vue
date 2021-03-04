@@ -2,29 +2,19 @@
   <div class="content-wrapper">
     <sub-header :title="$t('menu.cashhero')"/>
     <section class="content container-fluid">
-      <template v-if="can([
-        'view-applicant-chart',
-        'view-new-client-chart',
-        'view-old-client-chart',
-        'view-loan-chart',
-        'view-rejected-chart',
-        'view-approved-rate-chart',
-        'view-invest-chart',
-      ])">
-        <cash-hero-chart/>
-      </template>
-      <template v-if="can([
-        'view-compare-table'
-      ])">
-        <cash-hero-compare/>
-      </template>
       <template v-if="show">
+        <cash-hero-chart/>
+        <template v-if="can([$Permissions.backend.dashboard.viewCompareTable])">
+          <cash-hero-compare/>
+        </template>
+      </template>
+      <template v-else>
         <div class="row">
           <div class="col-md-12">
             <div class="box box-primary">
               <div class="box-header with-border">
                 <h3 class="box-title">
-                  {{ $t('string.welcomeTo') }} <strong>CashHero Col., LTD</strong>
+                  {{ $t('string.welcomeTo') }} <strong>CashHero.</strong>
                 </h3>
               </div>
               <div class="box-body">
@@ -44,44 +34,44 @@
 </template>
 
 <script>
-  import SubHeader from "../components/SubHeader"
-  import CashHeroChart from "./dashboard/cashheroChart"
-  import CashHeroCompare from "./dashboard/cashheroCompare"
-  import CashHeroBoxCountRecords from "./dashboard/cashHeroBoxCountRecords"
+import SubHeader from "../components/SubHeader"
+import CashHeroChart from "./dashboard/cashheroChart"
+import CashHeroCompare from "./dashboard/cashheroCompare"
+import CashHeroBoxCountRecords from "./dashboard/cashHeroBoxCountRecords"
 
-  export default {
-    name: 'Dashboard',
-    components: {
-      CashHeroBoxCountRecords,
-      CashHeroCompare,
-      CashHeroChart,
-      SubHeader
-    },
-    metaInfo() {
-      return {
-        title: this.$t('string.dashboard'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      }
-    },
-    computed: {
-      show () {
-        let permissions = [
-          'view-applicant-chart',
-          'view-new-client-chart',
-          'view-old-client-chart',
-          'view-loan-chart',
-          'view-rejected-chart',
-          'view-approved-rate-chart',
-          'view-invest-chart',
-          'view-compare-table',
-        ]
-        if (!this.can(permissions)) {
-          return true
-        }
-        return false
-      }
+export default {
+  name: 'Dashboard',
+  components: {
+    CashHeroBoxCountRecords,
+    CashHeroCompare,
+    CashHeroChart,
+    SubHeader
+  },
+  metaInfo() {
+    return {
+      title: this.$t('string.dashboard'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  computed: {
+    show() {
+      let permissions = [
+        'view-applicant-chart',
+        'view-draft-chart',
+        'view-new-client-chart',
+        'view-old-client-chart',
+        'view-loan-chart',
+        'view-reject-chart',
+        'view-approval-rate-chart',
+        'view-investor-chart',
+        'view-applicant-cancellation-chart',
+        'view-loan-cancellation-chart',
+        'view-compare-table',
+      ]
+      return this.can(permissions)
     }
   }
+}
 </script>
 
 <style scoped></style>

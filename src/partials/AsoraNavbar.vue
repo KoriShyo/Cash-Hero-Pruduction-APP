@@ -1,180 +1,46 @@
 <template>
   <aside id="slider" class="main-sidebar">
-    <section class="sidebar">
+    <section class="sidebar" v-if="currentUser">
       <div class="user-panel">
         <div class="pull-left image">
-          <img :src="`${apiUrl}/${currentUser.avatar}`" class="img-circle" alt="User Image">
+          <img :src="userAvatar" class="img-circle" alt="User Image">
         </div>
         <div class="pull-left info">
           <p>{{ currentUser.name }}</p>
-          <a href="javascript:void(0)"><i class="fa fa-circle" :style="`color:${currentUser.state.color}`"></i> {{
-            currentUser.state.name }}</a>
+          <a href="javascript:void(0)">
+            <i class="fa fa-circle"
+               :style="`color:green`"></i> Online</a>
         </div>
       </div>
-      <ul class="sidebar-menu tree" data-widget="tree">
-        <li class="header">{{ $t('label.mainFeatures') }}</li>
-        <li :class="$route.name === 'Dashboard' ? 'active' : ''">
-          <router-link :to="{name: 'Dashboard'}">
-            <i class="fa fa-home"></i> <span>{{ $t('menu.dashboard') }}</span>
-          </router-link>
-        </li>
-        <template v-if="can(['list-applicant'])">
-          <li :class="$route.path.includes('applicant') ? 'active' : ''">
-            <router-link :to="{name: 'list-applicant'}">
-              <i class="fa fa-file-text-o"></i> <span>{{ $t('menu.applicant') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-draft'])">
-          <li :class="$route.path.includes('draft') ? 'active' : ''">
-            <router-link :to="{name: 'list-draft'}">
-              <i class="fa fa-pencil-square-o"></i> <span>{{ $t('menu.draft') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-client'])">
-          <li :class="$route.path.includes('client') ? 'active' : ''">
-            <router-link :to="{name: 'list-client'}">
-              <i class="fa fa-user"></i> <span>{{ $t('menu.borrower') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-reject'])">
-          <li :class="$route.path.includes('cancelled') ? 'active' : ''">
-            <router-link :to="{name: 'list-cancelled'}">
-              <i class="fa fa-ban"></i> <span>{{ $t('menu.cancelled') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-reject'])">
-          <li :class="$route.path.includes('rejected') ? 'active' : ''">
-            <router-link :to="{name: 'list-rejected'}">
-              <i class="fa fa-times-circle-o"></i> <span>{{ $t('menu.rejected') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-trash'])">
-          <li :class="$route.path.includes('trashed') ? 'active' : ''">
-            <router-link :to="{name: 'list-trashed'}">
-              <i class="fa fa-trash"></i> <span>{{ $t('menu.trash') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <li class="header" v-if="showLoanHeader">{{ $t('label.loan') }}</li>
-        <template v-if="can(['list-payday-loan'])">
-          <li :class="$route.path.includes('pay-day-loan') ? 'active' : ''">
-            <router-link to="/admin/loan/pay-day-loan">
-              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.payDayLoan') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-personal-loan'])">
-          <li :class="$route.path.includes('personal-loan') ? 'active' : ''">
-            <router-link to="/admin/loan/personal-loan">
-              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.personalLoan') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-pawn-loan'])">
-          <li :class="$route.path.includes('pawn-loan') ? 'active' : ''">
-            <router-link :to="{name: 'list-pawn-loan'}">
-              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.pawnLoan') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-purchasing-loan'])">
-          <li :class="$route.path.includes('purchasing-loan') ? 'active' : ''">
-            <router-link :to="{name: 'list-purchasing-loan'}">
-              <i class="fa fa-balance-scale"></i> <span>{{ $t('menu.purchasingLoan') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <li class="header" v-if="showInvestReferralHeader">{{ $t('label.investAndReferral') }}</li>
-        <template v-if="can(['list-invest'])">
-          <li :class="$route.path.includes('invest') ? 'active' : ''">
-            <router-link to="/admin/invest">
-              <i class="fa fa-bank"></i> <span>{{ $t('menu.invest') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-referral'])">
-          <li :class="$route.path.includes('referral') ? 'active' : ''">
-            <router-link to="/admin/referral">
-              <i class="fa fa-paper-plane"></i> <span>{{ $t('menu.referral') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <li class="header" v-if="showInterestRateHeader">{{ $t('label.interestRate') }}</li>
-        <template v-if="can(['list-payday-rate'])">
-          <li :class="$route.path.includes('pay-day-interest-rate') ? 'active' : ''">
-            <router-link to="/admin/pay-day-interest-rate">
-              <i class="fa fa-money"></i> <span>{{ $t('menu.payDayLoanRate') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-personal-rate'])">
-          <li :class="$route.path.includes('personal-interest-rate') ? 'active' : ''">
-            <router-link to="/admin/personal-interest-rate">
-              <i class="fa fa-money"></i> <span>{{ $t('menu.personalLoanRate') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-pawn-interest-rate'])">
-          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('pawn-interest-rate') ? 'active' : ''">
-            <router-link :to="{name: 'list-pawn-interest-rate'}">
-              <i class="fa fa-money"></i> <span>{{ $t('menu.pawnInterestRate') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-purchasing-interest-rate'])">
-          <li :class="$route.meta && $route.meta.groups && $route.meta.groups.includes('purchasing-interest-rate') ? 'active' : ''">
-            <router-link :to="{name: 'list-purchasing-interest-rate'}">
-              <i class="fa fa-money"></i> <span>{{ $t('menu.purchasingInterestRate') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-membership'])">
-          <li :class="$route.path.includes('membership') ? 'active' : ''">
-            <router-link to="/admin/membership">
-              <i class="fa fa-id-card-o" aria-hidden="true"></i> <span>{{ $t('menu.membership') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-background'])">
-          <li :class="$route.path.includes('background') ? 'active' : ''">
-            <router-link :to="{name: 'list-background'}">
-              <i class="fa fa-play-circle" aria-hidden="true"></i> <span>{{ $t('menu.background') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-profile-scoring'])">
-          <li :class="$route.path.includes('profile-scoring') ? 'active' : ''">
-            <router-link to="/admin/profile-scoring">
-              <i class="fa fa-eercast" aria-hidden="true"></i> <span>{{ $t('menu.profileScoring') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <li class="header" v-if="showAdministrationHeader">{{ $t('string.administration') }}</li>
-        <template v-if="can(['list-user'])">
-          <li :class="$route.path.includes('user') ? 'active' : ''">
-            <router-link :to="{name: 'list-user'}">
-              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.userList') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-role'])">
-          <li :class="$route.path.includes('role') ? 'active' : ''">
-            <router-link :to="{name: 'list-role'}">
-              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.roleList') }}</span>
-            </router-link>
-          </li>
-        </template>
-        <template v-if="can(['list-permission'])">
-          <li :class="$route.path.includes('permission') ? 'active' : ''">
-            <router-link :to="{name: 'list-permission'}">
-              <i class="fa fa-circle-o" aria-hidden="true"></i> <span>{{ $t('menu.permissionList') }}</span>
-            </router-link>
-          </li>
+      <ul class="sidebar-menu">
+        <template v-for="(menu, key) in menus">
+          <template v-if="menu.route === null && menu.children === null">
+            <template v-if="can(menu.permissions) && hasRoles(menu.roles)">
+              <li class="header" :key="key">{{ menu.label }}</li>
+            </template>
+          </template>
+          <template v-else-if="menu.route !== null && menu.children === null">
+            <template v-if="can(menu.permissions) && hasRoles(menu.roles)">
+              <li :class="{active: $route.meta.groups === menu.route.groups}" :key="key">
+                <router-link :to="menu.route">
+                  <i :class="menu.icon"></i> <span>{{ menu.label }}</span>
+                  <template v-if="menu.badge && Array.isArray(menu.badge)">
+                    <span class="pull-right-container">
+                      <span v-for="(badge, key_badge) in menu.badge"
+                            :key="key_badge"
+                            :class="badge.class">{{ badge.label }}
+                      </span>
+                    </span>
+                  </template>
+                </router-link>
+              </li>
+            </template>
+          </template>
+          <template v-else>
+            <template v-if="can(menu.permissions) && hasRoles(menu.roles)">
+              <tree-menu :menu="menu" :key="key"></tree-menu>
+            </template>
+          </template>
         </template>
       </ul>
     </section>
@@ -182,51 +48,252 @@
 </template>
 
 <script>
-  import {mapGetters} from 'vuex'
+import TreeMenu from "@/components/TreeMenu"
+import {mapGetters} from 'vuex'
 
-  export default {
-    name: 'AsoradevNavbar',
-    data() {
-      return {
-        apiUrl: process.env.VUE_APP_API
-      }
-    },
-    computed: {
-      ...mapGetters([
-        'currentUser'
-      ]),
-      showLoanHeader() {
-        let permissions = [
-          'list-payday-loan',
-          'list-personal-loan',
-        ]
-        return this.can(permissions)
-      },
-      showInvestReferralHeader() {
-        let permissions = [
-          'list-invest',
-          'list-referral',
-        ]
-        return this.can(permissions)
-      },
-      showInterestRateHeader() {
-        let permissions = [
-          'list-payday-rate',
-          'list-personal-rate',
-          'list-background',
-          'list-membership',
-          'list-profile-scoring',
-        ]
-        return this.can(permissions)
-      },
-      showAdministrationHeader() {
-        let permissions = [
-          'list-user',
-          'list-role',
-          'list-permission',
-        ]
-        return this.can(permissions)
-      }
+export default {
+  name: 'AsoradevNavbar',
+  components: {
+    TreeMenu
+  },
+  data() {
+    return {
+      apiUrl: process.env.VUE_APP_API
+    }
+  },
+  computed: {
+    ...mapGetters([
+      'currentUser'
+    ]),
+    menus() {
+      return [
+        {
+          label: this.$t('menu.dashboard'),
+          route: null,
+          icon: null,
+          children: null,
+          permissions: [this.$Permissions.backend.manage],
+        },
+        {
+          label: this.$t('menu.dashboard'),
+          route: {name: 'dashboard', groups: 'dashboard'},
+          icon: 'fa fa-home',
+          children: null,
+          permissions: [],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.applicant'),
+          route: {name: 'list-applicant', groups: 'applicant'},
+          icon: 'fa fa-file-text-o',
+          children: null,
+          permissions: [this.$Permissions.backend.applicant.manage],
+          badge: [{class: 'label pull-right bg-green', label: this.$t('string.pending')}],
+        },
+        {
+          label: this.$t('menu.draft'),
+          route: {name: 'list-draft', groups: 'draft'},
+          icon: 'fa fa-pencil-square-o',
+          children: null,
+          permissions: [this.$Permissions.backend.draft.manage],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.borrower'),
+          route: {name: 'list-client', groups: 'client'},
+          icon: 'fa fa-user',
+          children: null,
+          permissions: [this.$Permissions.backend.client.manage],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.cancelled'),
+          route: {name: 'list-cancelled', groups: 'cancelled'},
+          icon: 'fa fa-ban',
+          children: null,
+          permissions: [this.$Permissions.backend.cancelled.manage],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.rejected'),
+          route: {name: 'list-rejected', groups: 'rejected'},
+          icon: 'fa fa-times-circle-o',
+          children: null,
+          permissions: [this.$Permissions.backend.rejected.manage],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.trash'),
+          route: {name: 'list-trashed', groups: 'trashed'},
+          icon: 'fa fa-trash',
+          children: null,
+          permissions: [this.$Permissions.backend.trashed.manage],
+          badge: null,
+        },
+        {
+          label: this.$t('label.loan'),
+          route: null,
+          icon: 'fa fa-balance-scale',
+          permissions: [this.$Permissions.backend.loan.manage],
+          badge: null,
+          children: [
+            {
+              label: this.$t('menu.payDayLoan'),
+              route: {name: 'PayDayLoanList', groups: 'payday'},
+              permissions: [this.$Permissions.backend.loan.payDay.list]
+            },
+            {
+              label: this.$t('menu.personalLoan'),
+              route: {name: 'PersonalLoanList', groups: 'personal'},
+              permissions: [this.$Permissions.backend.loan.personal.list]
+            },
+            {
+              label: this.$t('menu.pawnLoan'),
+              route: {name: 'list-pawn-loan', groups: 'pawn'},
+              permissions: [this.$Permissions.backend.loan.pawn.list]
+            },
+            {
+              label: this.$t('menu.purchasingLoan'),
+              route: {name: 'list-purchasing-loan', groups: 'purchasing'},
+              permissions: [this.$Permissions.backend.loan.purchasing.list]
+            }
+          ]
+        },
+        {
+          label: this.$t('label.interestRate'),
+          route: null,
+          icon: 'fa fa-money',
+          permissions: [this.$Permissions.backend.interestRate.manage],
+          badge: null,
+          children: [
+            {
+              label: this.$t('menu.payDayLoanRate'),
+              route: {name: 'InterestRate', groups: 'payday-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.payDay.list]
+            },
+            {
+              label: this.$t('menu.personalLoanRate'),
+              route: {name: 'PersonalLoanInterestRateList', groups: 'personal-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.personal.list]
+            },
+            {
+              label: this.$t('menu.pawnInterestRate'),
+              route: {name: 'list-pawn-interest-rate', groups: 'pawn-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.pawn.list]
+            },
+            {
+              label: this.$t('menu.purchasingInterestRate'),
+              route: {name: 'list-purchasing-interest-rate', groups: 'purchasing-interest-rate'},
+              permissions: [this.$Permissions.backend.interestRate.purchasing.list]
+            }
+          ]
+        },
+        {
+          label: this.$t('menu.profileScoring'),
+          route: {name: 'list-criteria', groups: 'profileScoring'},
+          permissions: [this.$Permissions.backend.profileScoring.list],
+          icon: 'fa fa-adjust',
+          children: null,
+          badge: null,
+        },
+        {
+          label: this.$t('label.investAndReferral'),
+          route: null,
+          icon: null,
+          children: null,
+          permissions: [
+            this.$Permissions.backend.invest.manage,
+            this.$Permissions.backend.referral.manage,
+          ]
+        },
+        {
+          label: this.$t('menu.invest'),
+          route: {name: 'Invest', groups: 'invest'},
+          icon: 'fa fa-bank',
+          children: null,
+          permissions: [this.$Permissions.backend.invest.list],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.referral'),
+          route: {name: 'Referral', groups: 'referral'},
+          icon: 'fa fa-paper-plane',
+          children: null,
+          permissions: [this.$Permissions.backend.referral.list],
+          badge: null,
+        },
+        {
+          label: this.$t('menu.system'),
+          route: null,
+          icon: null,
+          children: null,
+          permissions: [this.$Permissions.backend.administration.manage]
+        },
+        {
+          label: this.$t('menu.settings'),
+          route: null,
+          icon: 'fa fa-cog',
+          permissions: [
+            this.$Permissions.backend.setting.manage
+          ],
+          badge: null,
+          children: [
+            {
+              label: this.$t('menu.membership'),
+              route: {name: 'Membership', groups: 'membership'},
+              permissions: [this.$Permissions.backend.setting.membership.list]
+            },
+            {
+              label: this.$t('menu.background'),
+              route: {name: 'list-background', groups: 'background'},
+              permissions: [
+                this.$Permissions.backend.setting.background.list,
+                this.$Permissions.backend.setting.whyUsImage.list,
+              ]
+            },
+            {
+              label: this.$t('menu.assignLoanOfficer'),
+              route: {name: 'assign-loan-officer-list', groups: 'assignLoanOfficer'},
+              permissions: [this.$Permissions.backend.setting.assignLoanOfficer.list]
+            },
+            {
+              label: this.$t('menu.assignLoanOfficerOldClient'),
+              route: {name: 'list-assign-loan-officer-old-client', groups: 'assign-loan-officer-old-client'},
+              permissions: [this.$Permissions.backend.setting.assignLoanOfficerOldClient.list]
+            },
+            {
+              label: this.$t('menu.reason'),
+              route: {name: 'list-reason', groups: 'reason'},
+              permissions: [this.$Permissions.backend.setting.reason.list]
+            }
+          ]
+        },
+        {
+          label: this.$t('menu.administration'),
+          route: null,
+          icon: 'fa fa-code',
+          permissions: [this.$Permissions.backend.administration.manage],
+          badge: null,
+          children: [
+            {
+              label: this.$t('menu.userList'),
+              route: {name: 'list-user', groups: 'user'},
+              permissions: [this.$Permissions.backend.administration.user.list]
+            },
+            {
+              label: this.$t('menu.roleList'),
+              route: {name: 'list-role', groups: 'role'},
+              permissions: [this.$Permissions.backend.administration.role.list]
+            },
+            {
+              label: this.$t('menu.permissionList'),
+              route: {name: 'list-permission', groups: 'permission'},
+              permissions: [this.$Permissions.backend.administration.permission.list]
+            }
+          ]
+        }
+      ]
     }
   }
+}
 </script>

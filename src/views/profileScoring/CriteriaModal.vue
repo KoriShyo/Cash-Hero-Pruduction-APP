@@ -25,7 +25,7 @@
                    :placeholder="$t('label.englishName')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('name_en')">
-              {{  validations['name_en'][0] }}
+              {{ validations['name_en'][0] }}
             </span>
           </div>
           <div
@@ -37,7 +37,7 @@
                    :placeholder="$t('label.khmerName')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('name_km')">
-              {{  validations['name_km'][0] }}
+              {{ validations['name_km'][0] }}
             </span>
           </div>
           <div
@@ -49,7 +49,7 @@
                    :placeholder="$t('label.defaultScore')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('default_score')">
-              {{  validations['default_score'][0] }}
+              {{ validations['default_score'][0] }}
             </span>
           </div>
           <div
@@ -85,43 +85,43 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
+import {mapState} from 'vuex'
 
-    export default {
-        name: "CriteriaModal",
-        data() {
-            return {
-                isSubmitting: false,
-                validations: null
-            }
-        },
-        computed: {
-            ...mapState({
-                selectedCriteria: state => state.profileScoring.selectedCriteria
-            })
-        },
-        methods: {
-            resetState() {
-                this.validations = null
-            },
-            store() {
-                this.isSubmitting = true
-                this.selectedCriteria.criteria_id = this.selectedCriteria.id
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/update-criteria', this.selectedCriteria)
-                    .then((response) => {
-                        if (response.data.code === 1) {
-                            this.$emit('refreshTable')
-                            this.$refs.closeModal.click()
-                        } else {
-                            this.validations = response.data.message
-                        }
-                    })
-                    .finally(() => {
-                        this.isSubmitting = false
-                    })
-            }
-        }
+export default {
+  name: "CriteriaModal",
+  data() {
+    return {
+      isSubmitting: false,
+      validations: null
     }
+  },
+  computed: {
+    ...mapState({
+      selectedCriteria: state => state.profileScoring.selectedCriteria
+    })
+  },
+  methods: {
+    resetState() {
+      this.validations = null
+    },
+    store() {
+      this.isSubmitting = true
+      this.selectedCriteria.criteria_id = this.selectedCriteria.id
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/update-criteria', this.selectedCriteria)
+        .then((response) => {
+          if (response.data.code === 1) {
+            this.$emit('refreshTable')
+            this.$refs.closeModal.click()
+          } else {
+            this.validations = response.data.message
+          }
+        })
+        .finally(() => {
+          this.isSubmitting = false
+        })
+    }
+  }
+}
 </script>
 
 <style scoped>

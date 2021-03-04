@@ -27,7 +27,7 @@
                      :placeholder="$t('label.from')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('from')">
-                {{  validations['from'][0] }}
+                {{ validations['from'][0] }}
               </span>
             </div>
             <div class="form-group">
@@ -39,7 +39,7 @@
                      :placeholder="$t('label.to')"/>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('to')">
-                {{  validations['to'][0] }}
+                {{ validations['to'][0] }}
               </span>
             </div>
           </template>
@@ -56,7 +56,7 @@
               </select>
               <span class="label-error"
                     v-if="validations !== null && validations.hasOwnProperty('value')">
-                {{  validations['value'][0] }}
+                {{ validations['value'][0] }}
               </span>
             </div>
           </template>
@@ -80,7 +80,7 @@
                    :placeholder="$t('label.score')"/>
             <span class="label-error"
                   v-if="validations !== null && validations.hasOwnProperty('score')">
-              {{  validations['score'][0] }}
+              {{ validations['score'][0] }}
             </span>
           </div>
         </div>
@@ -110,82 +110,82 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
+import {mapState} from 'vuex'
 
-    export default {
-        name: "ScoreModal",
-        data() {
-            return {
-                isSubmitting: false,
-                options: [],
-                validations: null
-            }
-        },
-        watch: {
-            'selectedCriteria'() {
-                this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
-                if (this.selectedCriteria.value_type === 'reference') {
-                    this.getOptions()
-                } else {
-                    this.options = []
-                }
-            }
-        },
-        computed: {
-            ...mapState({
-                selectedCriteria: state => state.profileScoring.selectedCriteria,
-                score: state => state.profileScoring.score,
-            })
-        },
-        methods: {
-            updateFormDataScore(e) {
-                this.$store.commit('updateFormDataScore', e.target.value)
-            },
-            updateFormDataValue(e) {
-                this.$store.commit('updateFormDataValue', e.target.value)
-            },
-            updateFormDataFrom(e) {
-                this.$store.commit('updateFormDataFrom', e.target.value)
-            },
-            updateFormDataTo(e) {
-                this.$store.commit('updateFormDataTo', e.target.value)
-            },
-            resetState() {
-                this.$store.commit('resetScoreState')
-            },
-            store() {
-                this.isSubmitting = true
-                this.score.criteria_id = this.selectedCriteria.id
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/store-criteria-scores', this.score)
-                    .then((response) => {
-                        if (response.data.code === 1) {
-                            this.$emit('refreshTable')
-                            this.$refs.closeModal.click()
-                            this.$toastr(
-                                'success',
-                                this.$t('string.theRequestHaveBeenProceeded'),
-                                this.$t('string.success')
-                            )
-                        } else {
-                            this.validations = response.data.message
-                        }
-                    })
-                    .finally(() => {
-                        this.isSubmitting = false
-                    })
-            },
-            getOptions() {
-                this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-options', {
-                    criteria_id: this.selectedCriteria.id
-                }).then((response) => {
-                    this.options = response.data
-                })
-            }
-        },
-        mounted() {
-            this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
-        }
+export default {
+  name: "ScoreModal",
+  data() {
+    return {
+      isSubmitting: false,
+      options: [],
+      validations: null
     }
+  },
+  watch: {
+    'selectedCriteria'() {
+      this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
+      if (this.selectedCriteria.value_type === 'reference') {
+        this.getOptions()
+      } else {
+        this.options = []
+      }
+    }
+  },
+  computed: {
+    ...mapState({
+      selectedCriteria: state => state.profileScoring.selectedCriteria,
+      score: state => state.profileScoring.score,
+    })
+  },
+  methods: {
+    updateFormDataScore(e) {
+      this.$store.commit('updateFormDataScore', e.target.value)
+    },
+    updateFormDataValue(e) {
+      this.$store.commit('updateFormDataValue', e.target.value)
+    },
+    updateFormDataFrom(e) {
+      this.$store.commit('updateFormDataFrom', e.target.value)
+    },
+    updateFormDataTo(e) {
+      this.$store.commit('updateFormDataTo', e.target.value)
+    },
+    resetState() {
+      this.$store.commit('resetScoreState')
+    },
+    store() {
+      this.isSubmitting = true
+      this.score.criteria_id = this.selectedCriteria.id
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/store-criteria-scores', this.score)
+        .then((response) => {
+          if (response.data.code === 1) {
+            this.$emit('refreshTable')
+            this.$refs.closeModal.click()
+            this.$toastr(
+              'success',
+              this.$t('string.theRequestHaveBeenProceeded'),
+              this.$t('string.success')
+            )
+          } else {
+            this.validations = response.data.message
+          }
+        })
+        .finally(() => {
+          this.isSubmitting = false
+        })
+    },
+    getOptions() {
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-options', {
+        criteria_id: this.selectedCriteria.id
+      }).then((response) => {
+        this.options = response.data
+      })
+    }
+  },
+  mounted() {
+    this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
+  }
+}
 </script>
 
 <style scoped>

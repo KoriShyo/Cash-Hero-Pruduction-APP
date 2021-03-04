@@ -25,7 +25,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('amount')}">
                 <label class="required">{{ $t('fields.amount') }}</label>
                 <input type="number"
-                       :disabled="disabled ? true : loan.status!=='Pending'"
+                       :disabled="disabledInputLoanSection"
                        v-model="loan.amount"
                        :placeholder="$t('fields.amount')"
                        class="form-control"/>
@@ -38,7 +38,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('duration')}">
                 <label class="required">{{ $t('fields.duration') }}</label>
                 <input type="number"
-                       :disabled="disabled ? true : loan.status!=='Pending'"
+                       :disabled="disabledInputLoanSection"
                        v-model="loan.duration"
                        :placeholder="$t('fields.duration')"
                        class="form-control"/>
@@ -76,7 +76,7 @@
               <div class="form-group" :class="{'has-error' : validations.hasOwnProperty('loan_type')}">
                 <label class="required">{{ $t('fields.loanPurpose') }}</label>
                 <select class="form-control"
-                        :disabled="disabled ? true : loan.status!=='Pending'"
+                        :disabled="disabledInputLoanSection"
                         v-model="loan.purpose_loan">
                   <optgroup v-if="loanTypes !== null"
                             :label="loanType.name"
@@ -101,7 +101,10 @@
                 <label class="required">{{ $t('string.typeOfCollateral') }}</label>
                 <select class="form-control" v-model="borrow.type_of_collateral">
                   <template v-for="(typeOfCollateral, key) in typeOfCollaterals">
-                    <option :value="typeOfCollateral.value" :key="key">{{ typeOfCollateral['label_' + $i18n.locale] }}</option>
+                    <option :value="typeOfCollateral.value" :key="key">{{
+                        typeOfCollateral['label_' + $i18n.locale]
+                      }}
+                    </option>
                   </template>
                 </select>
                 <template v-if="validations.hasOwnProperty('type_of_collateral')">
@@ -194,7 +197,10 @@
                   <label class="required">{{ $t('string.typeOfCollateral') }}</label>
                   <select class="form-control" v-model="borrow.type_of_collateral">
                     <template v-for="(typeOfCollateral, key) in typeOfCollaterals">
-                      <option :value="typeOfCollateral.value" :key="key">{{ typeOfCollateral['label_' + $i18n.locale] }}</option>
+                      <option :value="typeOfCollateral.value" :key="key">{{
+                          typeOfCollateral['label_' + $i18n.locale]
+                        }}
+                      </option>
                     </template>
                   </select>
                   <template v-if="validations.hasOwnProperty('type_of_collateral')">
@@ -466,7 +472,7 @@
             </div>
             <div class="col-md-6 form-group"
                  :class="{'has-error' : validations.hasOwnProperty('school_name')}">
-              <label class="required">{{ $t('fields.schoolName') }}</label>
+              <label class="">{{ $t('fields.schoolName') }}</label>
               <input type="text"
                      :disabled="disabled"
                      v-model="borrow.school_name"
@@ -560,6 +566,26 @@
                   </option>
                 </template>
               </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 form-group" :class="{'has-error' : validations['borrower_status']}">
+              <label for="borrower_status" class="required">{{ $t('fields.borrower_status') }}</label>
+              <select class="form-control"
+                      :disabled="disabled"
+                      id="borrower_status"
+                      v-model="borrow.borrower_status">
+                <option value="null" selected disabled>{{ $t('string.chooseBorrowerStatus') }}</option>
+                <template v-if="borrowerStatuses.length">
+                  <option v-for="(item, key) in borrowerStatuses"
+                          :key="key"
+                          :value="item.value">{{ item['name_' + $i18n.locale] }}
+                  </option>
+                </template>
+              </select>
+              <span class="label-error" v-if="validations['borrower_status']">
+                  {{ validations['borrower_status'][0] }}
+                </span>
             </div>
           </div>
         </div>
@@ -855,6 +881,7 @@ import UploadPhoto from "../../includes/UploadPhoto"
 import UploadNationalIdCard from "../../includes/UploadNationalIdCard"
 import UploadEmployeeCard from "@/views/borrows/includes/UploadEmployeeCard"
 import ChangeBorrowTypeModal from "@/views/borrows/_components/ChangeBorrowTypeModal"
+import {borrowerStatuses} from '@/plugins/borrowerStatus'
 
 export default {
   name: 'PawnForm',
@@ -869,6 +896,10 @@ export default {
     editable: {
       type: Boolean,
       default: true,
+    },
+    isClientForm: {
+      type: Boolean,
+      default: false,
     }
   },
   data() {
@@ -881,6 +912,7 @@ export default {
       disabled: false,
       memberships: [],
       loan: null,
+      borrowerStatuses
     }
   },
   computed: {
@@ -889,6 +921,22 @@ export default {
       districts: state => state.location.districts,
       communes: state => state.location.communes,
     }),
+    disabledInputLoanSection() {
+      if (this.disabled) {
+        return true
+      } else {
+        if (this.loan) {
+          const statuses = ['Draft', 'Pending', 'Cancelled']
+          return !(statuses.includes(this.loan.status));
+        }
+      }
+    },
+    apiUrl () {
+      if (this.isClientForm) {
+        return '/api/v4/backend/client/update'
+      }
+      return '/api/v1/borrows/update'
+    }
   },
   watch: {
     '$i18n.locale'() {
@@ -905,7 +953,7 @@ export default {
     }
   },
   methods: {
-    changeBorrowType () {
+    changeBorrowType() {
       this.$store.commit('changeBorrowType/SET_DATA', {
         id: this.$route.params.id || this.$route.params.borrow_id,
         type: this.borrow.type,
@@ -934,7 +982,7 @@ export default {
             }
 
             // occupation
-            let occupation = this.livings.find((item) => {
+            let occupation = this.occupations.find((item) => {
               return item.value === this.borrow.occupation
             })
             if (occupation === undefined) {
@@ -960,7 +1008,7 @@ export default {
               this.borrow.study_major = 'other'
             }
 
-            // study_major
+            // relative type
             let relative_type = this.relatives.find((item) => {
               return item.value === this.borrow.relative_type
             })
@@ -969,7 +1017,7 @@ export default {
               this.borrow.relative_type = 'other'
             }
 
-            // study_major
+            // company type
             let company_type = this.companyTypes.find((item) => {
               return item.value === this.borrow.company_type
             })
@@ -1026,7 +1074,7 @@ export default {
         cancelButtonText: self.$t('button.cancel'),
       }).then((result) => {
         if (result.value) {
-          self.validations = null
+          self.validations = {}
           self.$isLoading(true)
 
           // loan
@@ -1070,7 +1118,7 @@ export default {
             this.borrow.company_type = this.borrow.company_type_other
           }
 
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update', self.borrow)
+          self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
             .then((response) => {
               self.$isLoading(false)
               if (response.data.code === 1) {
@@ -1105,6 +1153,9 @@ export default {
                   })
                 }
               }
+            })
+            .catch((error) => {
+              this.onResponseError(error)
             })
             .finally(() => {
               this.$isLoading(false)
@@ -1174,12 +1225,10 @@ export default {
     }
   },
   mounted() {
-    const self = this
-    $(function () {
-      if (self.$route.name === "BorrowerShow") {
-        self.disabled = true
-      }
-    })
+    if (this.$route.name === "show-applicant") {
+      this.disabled = true
+    }
+
     this.$nextTick(() => {
       this.getBorrow()
       this.getLoanTypes()

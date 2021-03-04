@@ -1,238 +1,236 @@
 <template>
-  <div class="box box-primary">
-    <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('label.userList') }}</h3>
-      <div class="box-tools">
-        <template v-if="can(['create-user'])">
-          <router-link :to="{name: 'create-user'}" class="btn btn-primary btn-sm">
-            <i class="fa fa-plus"></i> {{ $t('string.add')}}
+  <div class="user">
+    <div class="box box-primary">
+      <div class="box-header with-border">
+        <h3 class="box-title">{{ $t('label.list.user') }}</h3>
+        <div class="pull-right box-tools">
+          <router-link v-if="can([$Permissions.backend.administration.user.store])"
+                       :to="{name: 'create-user'}"
+                       class="btn btn-primary btn-sm">
+            <i class="fa fa-plus-circle"></i> {{ $t('button.newUser') }}
           </router-link>
-        </template>
+        </div>
       </div>
-    </div>
-    <div class="box-body">
-      <table class="table table-hover table-striped table-bordered user-list">
-        <thead>
-        <tr>
-          <th>{{ $t('table.createdAt') }}</th>
-          <th>{{ $t('table.action') }}</th>
-          <th>{{ $t('table.name') }}</th>
-          <th>{{ $t('table.username') }}</th>
-          <th>{{ $t('table.roles') }}</th>
-        </tr>
-        </thead>
-      </table>
+      <div class="box-body">
+        <div>
+          <table id="user-table" class="table table-hover table-full-width table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>Code</th>
+              <th>{{ $t('table.id_card') }}</th>
+              <th>{{ $t('table.email') }}</th>
+              <th>{{ $t('table.gender') }}</th>
+              <th>{{ $t('table.confirmed') }}</th>
+              <th>{{ $t('table.role') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-  export default {
-    name: "List",
-    metaInfo() {
-    	return {
-    		title: this.$t('menu.userList'),
-    		titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-    	}
-    },
-    data() {
-      return {
-        oTable: null,
-      }
-    },
-    watch: {
-      '$i18n.locale'() {
-        this.oTable.clear()
-        this.oTable.destroy()
-        this.oTable = this.datatable()
-        this.enabledAction()
-        this.oTable.draw(true)
-      }
-    },
-    methods: {
-      datatable() {
-        return $('.user-list').DataTable({
-          stateSave: true,
-          processing: true,
-          serverSide: true,
-          scrollX: true,
-          pageLength: process.env.VUE_APP_PAGE_LENGTH,
-          ajax: {
-            method: 'POST',
-            url: process.env.VUE_APP_API + '/api/v1/user/datatable',
-            data: (d) => {
-              d.show = this.$t('string.show')
-              d.edit = this.$t('string.edit')
-              d.delete = this.$t('string.delete')
-              d.na = this.$t('string.na')
-              d.active = this.$t('string.active')
-              d.deactivate = this.$t('string.deactivate')
-              d.resetPassword = this.$t('string.restPassword')
-              d.noPermission = this.$t('string.noPermission')
-            },
-            error: (xhr, error, code) => {
-              this.onAccessDenied(xhr)
-            }
+export default {
+  name: 'List',
+  metaInfo() {
+    return {
+      title: this.$t('menu.userList'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+    }
+  },
+  data() {
+    return {
+      oTable: null
+    }
+  },
+  watch: {
+    '$i18n.locale': function () {
+      this.oTable.clear()
+      this.oTable.destroy()
+      this.oTable = this.refreshTable()
+      this.oTable.draw(true)
+    }
+  },
+  computed: {
+    columns() {
+      return [
+        {
+          data: 'action',
+          name: 'action',
+          width: '120px',
+          orderable: false,
+          searchable: false,
+          title: this.$t('table.action')
+        },
+        {data: 'name', name: 'name', title: 'Code'},
+        {data: 'id_card', name: 'id_card', title: this.$t('table.id_card')},
+        {data: 'email', name: 'email', title: this.$t('table.email')},
+        {
+          data: 'gender.name_en',
+          name: 'gender.name_en',
+          title: this.$t('table.gender'),
+          render: (data, type, row) => data || this.$t('string.na')
+        },
+        {data: 'confirmed', name: 'confirmed', title: this.$t('table.confirmed'), searchable: false},
+        {data: 'role', name: 'role', title: this.$t('table.role'), searchable: true, orderable: false},
+        {
+          data: 'created_at',
+          name: 'created_at',
+          width: '150px',
+          searchable: false,
+          title: this.$t('table.createdAt'),
+          render: (data, type, row) => {
+            return this.getDateFormat(data)
+          }
+        }
+      ]
+    }
+  },
+  methods: {
+    refreshTable() {
+      let self = this
+      return $('#user-table').DataTable({
+        stateSave: true,
+        processing: true,
+        serverSide: true,
+        scrollX: true,
+        pageLength: 100,
+        ajax: {
+          method: 'POST',
+          url: process.env.VUE_APP_API + '/api/v1/user/datatable',
+          data: (d) => {
+            d.active = self.$t('label.active')
+            d.edit = self.$t('label.edit')
+            d.show = self.$t('label.show')
+            d.delete = self.$t('label.delete')
+            d.deactive = self.$t('label.deactive')
+            d.changePassword = self.$t('label.changePassword')
+            d.language = self.$i18n.locale || 'en'
           },
-          columns: [
-            {
-              data: 'created_at',
-              name: 'created_at',
-              searchable: false,
-              title: this.$t('table.createdAt')
-            },
-            {
-              data: 'action',
-              name: 'action',
-              searchable: false,
-              orderable: false,
-              title: this.$t('table.action')
-            },
-            {
-              data: 'name',
-              name: 'name',
-              title: this.$t('table.name')
-            },
-            {
-              data: 'username',
-              name: 'username',
-              title: this.$t('table.username')
-            },
-            {
-              data: 'role_list',
-              name: 'role_list',
-              title: this.$t('table.roles'),
-            },
-          ],
-          language: {
-            url: `/locale/${this.$i18n.locale}.json`
-          },
-        })
-      },
-      deleteUser(id) {
-        const self = this
-        this.$swal({
-          title: self.$t('string.areYouSure?'),
-          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: self.$t('string.yesDeleteIt'),
-          cancelButtonText: self.$t('button.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/delete', {
-              user_id: id
-            }).then((response) => {
-              if (response.data.code === 1) {
-                this.oTable.draw(true)
-                this.onResponseSuccess()
-              }
-            })
+          error: (xhr, error, thrown) => {
+            self.onResponseError(xhr)
           }
-        }).catch((error) => {
-          this.onResponseError(error)
+        },
+        columns: self.columns,
+        language: {
+          url: `/locale/${this.$i18n.locale}.json`
+        },
+        fixedColumns: true,
+        order: [
+          [7, 'desc']
+        ]
+      })
+    },
+    deleteUser(uuid) {
+      let self = this
+      this.$swal.fire({
+        title: self.$t('label.swal.title'),
+        text: self.$t('label.swal.desc'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        cancelButtonText: self.$t('label.swal.no'),
+        confirmButtonText: self.$t('label.swal.yes')
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/delete', {
+            uuid: uuid
+          }).then(() => {
+            this.showToastr()
+            this.oTable.draw(true)
+          }).catch(error => {
+            this.onResponseError(error)
+          })
+        }
+      })
+    },
+    toggleUserAccess(uuid) {
+      this.$swal.fire({
+        title: this.$t('string.are_you_sure'),
+        text: this.$t('string.the_action_will_toggle_user_access'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        cancelButtonText: this.$t('button.cancel'),
+        confirmButtonText: this.$t('string.yes')
+      }).then((result) => {
+        if (result.value) {
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/toggle', {
+            uuid: uuid
+          }).then((response) => {
+            this.showToastr()
+            this.oTable.draw(true)
+          }).catch(error => {
+            this.onResponseError(error)
+          })
+        }
+      })
+    },
+    loadAction() {
+      let self = this
+      this.clearEventHandler([
+        '.btn-delete-user',
+        '.btn-toggle-user',
+        '.btn-show-user',
+        '.btn-edit-user',
+        '.btn-reset-password-user'
+      ])
+      $(function () {
+        $(document).on('click', '.btn-delete-user', function (e) {
+          e.preventDefault()
+          self.deleteUser($(this).attr('data-uuid'))
         })
-      },
-      activeUser(id) {
-        const self = this
-        this.$swal({
-          title: self.$t('string.areYouSure?'),
-          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: self.$t('string.yesIWantIt'),
-          cancelButtonText: self.$t('button.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/active', {
-              user_id: id
-            }).then((response) => {
-              if (response.data.code === 1) {
-                this.oTable.draw(true)
-              }
-              this.onResponseSuccess()
-            })
-          }
+        $(document).on('click', '.btn-toggle-user', function (e) {
+          e.preventDefault()
+          self.toggleUserAccess($(this).attr('data-uuid'))
         })
-      },
-      deactivateUser(id) {
-        const self = this
-        this.$swal({
-          title: self.$t('string.areYouSure?'),
-          text: self.$t('string.youWillNotBeAbleToRevertThis!'),
-          type: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: self.$t('string.yesDeactivateIt!'),
-          cancelButtonText: self.$t('button.cancel')
-        }).then((result) => {
-          if (result.value) {
-            this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/deactivate', {
-              user_id: id
-            }).then((response) => {
-              if (response.data.code === 1) {
-                this.oTable.draw(true)
-              }
-              this.onResponseSuccess()
-            })
-          }
-        })
-      },
-      enabledAction() {
-        const self = this
-        this.clearAllEventListener([
-          '.btn-show',
-          '.btn-edit',
-          '.btn-delete',
-          '.btn-active',
-          '.btn-deactivate',
-          '.btn-reset-password'
-        ])
-        $(document).on('click', '.btn-delete', function () {
-          self.deleteUser($(this).attr('data-id'))
-        })
-        $(document).on('click', '.btn-active', function () {
-          self.activeUser($(this).attr('data-id'))
-        })
-        $(document).on('click', '.btn-deactivate', function () {
-          self.deactivateUser($(this).attr('data-id'))
-        })
-        $(document).on('click', '.btn-show', function () {
+        $(document).on('click', '.btn-show-user', function (e) {
+          e.preventDefault()
           self.$router.push({
             name: 'show-user',
             params: {
-              user_id: $(this).attr('data-id'),
+              uuid: $(this).attr('data-uuid')
             }
           })
         })
-        $(document).on('click', '.btn-edit', function () {
+        $(document).on('click', '.btn-edit-user', function (e) {
+          e.preventDefault()
           self.$router.push({
             name: 'edit-user',
             params: {
-              user_id: $(this).attr('data-id'),
+              uuid: $(this).attr('data-uuid')
             }
           })
         })
-        $(document).on('click', '.btn-reset-password', function () {
+        $(document).on('click', '.btn-reset-password-user', function (e) {
+          e.preventDefault()
           self.$router.push({
             name: 'reset-password',
             params: {
-              user_id: $(this).attr('data-id'),
+              uuid: $(this).attr('data-uuid')
             }
           })
         })
-      },
-    },
-    mounted() {
-      this.oTable = this.datatable()
-      this.enabledAction()
+      })
     }
+  },
+  mounted() {
+    this.oTable = this.refreshTable()
+    this.loadAction()
+  },
+  beforeDestroy() {
+    this.oTable.clear()
+    this.oTable.destroy()
   }
+}
 </script>
 
 <style scoped>

@@ -1,15 +1,32 @@
-import Permission from '../../views/administration/permissions/Index'
-import List from '../../views/administration/permissions/List'
+import Permissions from "../../permissions"
 
 export const permissionRouters = {
   path: 'permission',
-  component: Permission,
-  redirect: '',
+  component: () => import('@/views/administration/permission/Index'),
+  redirect: 'permission',
+  meta: {
+    permissions: [Permissions.backend.administration.permission.manage],
+    groups: 'permission'
+  },
   children: [
     {
       path: '',
       name: 'list-permission',
-      component: List,
+      component: () => import('@/views/administration/permission/List'),
+      meta: {
+        permissions: [Permissions.backend.administration.permission.list],
+        groups: 'permission',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'Permission',
+            name_km: 'សិទ្ធិ'
+          }
+        ]
+      }
     }
   ]
 }

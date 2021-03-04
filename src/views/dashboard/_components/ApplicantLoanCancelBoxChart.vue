@@ -10,10 +10,10 @@
           <div class="row">
             <div class="col-xs-12" v-if="borrowAmount && borrowAmount">
               <cash-hero-table-with-chart :title-primary="$t('string.amountApplicantCancelled')"
-                                          :current-amount="borrowAmount[borrowAmount.length - 1]"
-                                          :previous-amount="borrowAmount[borrowAmount.length - 2]"
-                                          :current-total="borrowTotal[borrowTotal.length - 1]"
-                                          :previous-total="borrowTotal[borrowTotal.length - 2]"
+                                          :current-amount="borrowCurrentAmount"
+                                          :previous-amount="borrowPreviousAmount"
+                                          :current-total="borrowCurrentTotal"
+                                          :previous-total="borrowPreviousTotal"
                                           :title-secondary="$t('string.totalApplicantCancelled')"/>
             </div>
             <div class="col-xs-12">
@@ -33,10 +33,10 @@
           <div class="row">
             <div class="col-xs-12" v-if="loanAmount && loanTotal">
               <cash-hero-table-with-chart :title-primary="$t('string.amountLoanCancelled')"
-                                          :current-amount="loanAmount[loanAmount.length - 1]"
-                                          :previous-amount="loanAmount[loanAmount.length - 2]"
-                                          :current-total="loanTotal[loanTotal.length - 1]"
-                                          :previous-total="loanTotal[loanTotal.length - 2]"
+                                          :current-amount="loanCurrentAmount"
+                                          :previous-amount="loanPreviousAmount"
+                                          :current-total="loanCurrentTotal"
+                                          :previous-total="loanPreviousTotal"
                                           :title-secondary="$t('string.totalLoanCancelled')"/>
             </div>
             <div class="col-xs-12">
@@ -66,6 +66,10 @@ export default {
     return {
       borrowAmount: null,
       borrowTotal: null,
+      borrowCurrentAmount: 0,
+      borrowCurrentTotal: 0,
+      borrowPreviousAmount: 0,
+      borrowPreviousTotal: 0,
       borrowChartOptions: {
         width: '100%',
 
@@ -137,6 +141,10 @@ export default {
       },
       loanAmount: null,
       loanTotal: null,
+      loanCurrentAmount: 0,
+      loanCurrentTotal: 0,
+      loanPreviousAmount: 0,
+      loanPreviousTotal: 0,
       loanChartOptions: {
         width: '100%',
 
@@ -210,43 +218,97 @@ export default {
   },
   computed: {
     ...mapState({
-      type: state => state.dashboard.buttonGroupActive
+      type: state => state.dashboard.buttonGroupActive,
+      daterange: state => state.dashboard.daterange
     })
   },
   watch: {
     "$i18n.locale"() {
-      this.chartOptions.title.text = this.title
+      if (this.chartOptions && this.chartOptions.title && this.chartOptions.title.text) {
+        this.chartOptions.title.text = this.title
+      }
     },
     type() {
+      this.getApplicantChart()
+    },
+    daterange() {
       this.getApplicantChart()
     }
   },
   methods: {
     getApplicantChart() {
-      this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-data-cancelled', {
-        type: this.type.value.toUpperCase(),
-      }).then((response) => {
-        if (response.data && response.data.data) {
-          const data = response.data.data
-          const borrow = data['borrow']
-          const loan = data['loan']
-          // borrow
-          this.borrowChartOptions.series = borrow['series']
-          this.borrowChartOptions.xAxis[0].categories = borrow['categories']
-          this.borrowTotal = borrow['series'][0]['data']
-          this.borrowAmount = borrow['series'][1]['data']
-
-          // loan
-          this.loanChartOptions.series = loan['series']
-          this.loanChartOptions.xAxis[0].categories = loan['categories']
-          this.loanTotal = loan['series'][0]['data']
-          this.loanAmount = loan['series'][1]['data']
+      let params = {}
+      if (this.daterange && this.daterange[0] !== null && this.daterange[1] !== null) {
+        params = {
+          type: 'daterange',
+          start_date: this.$moment(this.daterange[0]).locale('en').format('YYYY-MM-DD'),
+          end_date: this.$moment(this.daterange[1]).locale('en').format('YYYY-MM-DD'),
         }
-      })
+      } else {
+        params = {
+          type: this.type.value.toUpperCase()
+        }
+      }
+
+      this.$axios.post(process.env.VUE_APP_API + '/api/v1/report/dashboard/get-data-cancelled', params)
+        .then((response) => {
+          if (response.data && response.data.data) {
+            const data = response.data.data
+            const borrow = data['borrow']
+            const loan = data['loan']
+            // borrow
+            this.borrowChartOptions.series = borrow['series']
+            this.borrowChartOptions.xAxis[0].categories = borrow['categories']
+
+            const series = borrow['series']
+            this.borrowTotal = series[0]['data']
+            this.borrowAmount = series[1]['data']
+
+            if (Array.isArray(this.borrowAmount) && this.borrowAmount.length >= 2) {
+              this.borrowCurrentAmount = this.borrowAmount[this.borrowAmount.length - 1]
+              this.borrowPreviousAmount = this.borrowAmount[this.borrowAmount.length - 2]
+            } else {
+              this.borrowCurrentAmount = this.borrowAmount[0]
+              this.borrowPreviousAmount = 0
+            }
+
+            if (Array.isArray(this.borrowTotal) && this.borrowTotal.length >= 2) {
+              this.borrowCurrentTotal = this.borrowTotal[this.borrowTotal.length - 1]
+              this.borrowPreviousTotal = this.borrowTotal[this.borrowTotal.length - 2]
+            } else {
+              this.borrowCurrentTotal = this.borrowTotal[0]
+              this.borrowPreviousTotal = 0
+            }
+
+            // loan
+            this.loanChartOptions.series = loan['series']
+            this.loanChartOptions.xAxis[0].categories = loan['categories']
+
+            const loanSeries = loan['series']
+            this.loanTotal = loanSeries[0]['data']
+            this.loanAmount = loanSeries[1]['data']
+
+            if (Array.isArray(this.loanAmount) && this.loanAmount.length >= 2) {
+              this.loanCurrentAmount = this.loanAmount[this.loanAmount.length - 1]
+              this.loanPreviousAmount = this.loanAmount[this.loanAmount.length - 2]
+            } else {
+              this.loanCurrentAmount = this.loanAmount[0]
+              this.loanPreviousAmount = 0
+            }
+
+            if (Array.isArray(this.loanTotal) && this.loanTotal.length >= 2) {
+              this.loanCurrentTotal = this.loanTotal[this.loanTotal.length - 1]
+              this.loanPreviousTotal = this.loanTotal[this.loanTotal.length - 2]
+            } else {
+              this.loanCurrentTotal = this.loanTotal[0]
+              this.loanPreviousTotal = 0
+            }
+          }
+        })
     }
   },
   mounted() {
-    if (this.type !== null) {
+    if (this.type) {
       this.getApplicantChart()
     }
   }

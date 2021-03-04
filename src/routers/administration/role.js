@@ -1,33 +1,104 @@
-import Permission from '../../views/administration/role/Index'
-import List from '../../views/administration/role/List'
-import Create from '../../views/administration/role/Create'
-import Edit from '../../views/administration/role/Edit'
-import Show from '../../views/administration/role/Show'
+import Permissions from "../../permissions"
 
 export const roleRouters = {
   path: 'role',
-  component: Permission,
-  redirect: '',
+  component: () => import('@/views/administration/role/Index'),
+  redirect: 'role',
+  meta: {
+    permissions: [Permissions.backend.administration.role.manage],
+    groups: 'role'
+  },
   children: [
     {
       path: '',
       name: 'list-role',
-      component: List,
+      component: () => import('@/views/administration/role/List'),
+      meta: {
+        permissions: [Permissions.backend.administration.role.list],
+        groups: 'role',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'Role',
+            name_km: 'បញ្ជីតួនាទី'
+          }
+        ]
+      }
     },
     {
       path: 'create',
       name: 'create-role',
-      component: Create,
+      component: () => import('@/views/administration/role/Create'),
+      meta: {
+        permissions: [Permissions.backend.administration.role.store],
+        groups: 'role',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'Role',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Create',
+            name_km: 'បង្កើតតួនាទី'
+          }
+        ]
+      }
     },
     {
-      path: 'edit/:role_id',
-      name: 'edit-role',
-      component: Edit,
-    },
-    {
-      path: 'show/:role_id',
+      path: 'show/:id',
       name: 'show-role',
-      component: Show,
+      component: () => import('@/views/administration/role/Create'),
+      meta: {
+        permissions: [Permissions.backend.administration.role.show],
+        groups: 'role',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'Role',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Detail',
+            name_km: 'លម្អីតព័ត៌មានតួនាទី'
+          }
+        ]
+      }
     },
+    {
+      path: 'edit/:id',
+      name: 'edit-role',
+      component: () => import('@/views/administration/role/Edit'),
+      meta: {
+        permissions: [Permissions.backend.administration.role.edit],
+        groups: 'role',
+        breadcrumb: [
+          {
+            name_en: 'Administration',
+            name_km: 'រដ្ឋបាល'
+          },
+          {
+            name_en: 'Role',
+            name_km: 'បញ្ជីតួនាទី',
+            route: {name: 'list-role'}
+          },
+          {
+            name_en: 'Edit',
+            name_km: 'កែប្រែព័ត៌មានតួនាទី'
+          }
+        ]
+      }
+    }
   ]
 }
