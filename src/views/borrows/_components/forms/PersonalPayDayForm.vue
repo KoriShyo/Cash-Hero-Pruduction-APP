@@ -388,14 +388,14 @@
                 <option selected disabled>{{ $t('fields.howLongHaveBeenLivingThere') }}</option>
                 <option v-for="(living, key) in livings" :value="living.value">{{ living.label }}</option>
               </select>
-              <template v-if="borrow.how_long_have_been_living_there === 'other'">
+              <!--<template v-if="borrow.how_long_have_been_living_there === 'other'">
                 <div class="margin-bottom"></div>
                 <input type="text"
                        :disabled="disabled"
                        class="form-control"
                        :placeholder="$t('label.other')"
                        v-model="borrow.lived_other"/>
-              </template>
+              </template>-->
               <span class="label-error" v-if="validations['how_long_have_been_living_there']">
                   {{ validations['how_long_have_been_living_there'][0] }}
                 </span>
