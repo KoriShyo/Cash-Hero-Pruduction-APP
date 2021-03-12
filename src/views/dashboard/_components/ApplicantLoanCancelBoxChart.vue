@@ -265,16 +265,26 @@ export default {
             this.borrowAmount = series[1]['data']
 
             if (Array.isArray(this.borrowAmount) && this.borrowAmount.length >= 2) {
-              this.borrowCurrentAmount = this.borrowAmount[this.borrowAmount.length - 1]
-              this.borrowPreviousAmount = this.borrowAmount[this.borrowAmount.length - 2]
+              if (params.hasOwnProperty('start_date')) {
+                this.borrowPreviousAmount = 0
+                this.borrowCurrentAmount = this.borrowAmount.reduce((total, item) => total + item, 0)
+              } else {
+                this.borrowPreviousAmount = this.borrowAmount[this.borrowAmount.length - 2]
+                this.borrowCurrentAmount = this.borrowAmount[this.borrowAmount.length - 1]
+              }
             } else {
               this.borrowCurrentAmount = this.borrowAmount[0]
               this.borrowPreviousAmount = 0
             }
 
             if (Array.isArray(this.borrowTotal) && this.borrowTotal.length >= 2) {
-              this.borrowCurrentTotal = this.borrowTotal[this.borrowTotal.length - 1]
-              this.borrowPreviousTotal = this.borrowTotal[this.borrowTotal.length - 2]
+              if (params.hasOwnProperty('start_date')) {
+                this.borrowPreviousTotal = 0
+                this.borrowCurrentTotal = this.borrowTotal.reduce((total, item) => total + item, 0)
+              } else {
+                this.borrowPreviousTotal = this.borrowTotal[this.borrowTotal.length - 2]
+                this.borrowCurrentTotal = this.borrowTotal[this.borrowTotal.length - 1]
+              }
             } else {
               this.borrowCurrentTotal = this.borrowTotal[0]
               this.borrowPreviousTotal = 0
@@ -289,16 +299,26 @@ export default {
             this.loanAmount = loanSeries[1]['data']
 
             if (Array.isArray(this.loanAmount) && this.loanAmount.length >= 2) {
-              this.loanCurrentAmount = this.loanAmount[this.loanAmount.length - 1]
-              this.loanPreviousAmount = this.loanAmount[this.loanAmount.length - 2]
+              if (params.hasOwnProperty('start_date')) {
+                this.loanPreviousAmount = 0
+                this.loanCurrentAmount = this.loanAmount.reduce((total, item) => total + item, 0)
+              } else {
+                this.loanPreviousAmount = this.loanAmount[this.loanAmount.length - 2]
+                this.loanCurrentAmount = this.loanAmount[this.loanAmount.length - 1]
+              }
             } else {
               this.loanCurrentAmount = this.loanAmount[0]
               this.loanPreviousAmount = 0
             }
 
             if (Array.isArray(this.loanTotal) && this.loanTotal.length >= 2) {
-              this.loanCurrentTotal = this.loanTotal[this.loanTotal.length - 1]
-              this.loanPreviousTotal = this.loanTotal[this.loanTotal.length - 2]
+              if (params.hasOwnProperty('start_date')) {
+                this.loanPreviousTotal = 0
+                this.loanCurrentTotal = this.loanTotal.reduce((total, item) => total + item, 0)
+              } else {
+                this.loanPreviousTotal = this.loanTotal[this.loanTotal.length - 2]
+                this.loanCurrentTotal = this.loanTotal[this.loanTotal.length - 1]
+              }
             } else {
               this.loanCurrentTotal = this.loanTotal[0]
               this.loanPreviousTotal = 0

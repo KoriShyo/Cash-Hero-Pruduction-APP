@@ -169,16 +169,26 @@ export default {
             this.amount = series[1]['data']
 
             if (Array.isArray(this.amount) && this.amount.length >= 2) {
-              this.previousAmount = this.amount[this.amount.length - 2]
-              this.currentAmount = this.amount[this.amount.length - 1]
+              if (params.hasOwnProperty('start_date')) {
+                this.previousAmount = 0
+                this.currentAmount = this.amount.reduce((total, item) => total + item, 0)
+              } else {
+                this.previousAmount = this.amount[this.amount.length - 2]
+                this.currentAmount = this.amount[this.amount.length - 1]
+              }
             } else {
               this.previousAmount = 0
               this.currentAmount = this.amount[0]
             }
 
             if (Array.isArray(this.total) && this.total.length >= 2) {
-              this.previousTotal = this.total[this.total.length - 2]
-              this.currentTotal = this.total[this.total.length - 1]
+              if (params.hasOwnProperty('start_date')) {
+                this.previousTotal = 0
+                this.currentTotal = this.total.reduce((total, item) => total + item, 0)
+              } else {
+                this.previousTotal = this.total[this.total.length - 2]
+                this.currentTotal = this.total[this.total.length - 1]
+              }
             } else {
               this.currentTotal = this.total[0]
               this.previousTotal = 0

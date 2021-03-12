@@ -8,29 +8,28 @@
         </div>
         <div class="box-body">
           <div class="row">
-            <template v-if="preventRate && currentRate">
-              <div class="col-xs-12">
-                <div class="table-responsive">
-                  <table class="table table-hover table-bordered">
-                    <thead>
-                    <tr>
-                      <th></th>
-                      <th>{{ $t('label.current') }}</th>
-                      <th>{{ $t('label.previous') }}</th>
-                      <th>{{ $t('label.percentage') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                      <td>{{ $t('string.approvalRate') }}</td>
-                      <td>
-                        <p class="text-number">{{ currentRate }}%</p>
-                      </td>
-                      <td>
-                        <p class="text-number">{{ preventRate }}%</p>
-                      </td>
-                      <td>
-                        <template v-if="currentRate > preventRate">
+            <div class="col-xs-12">
+              <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                  <thead>
+                  <tr>
+                    <th></th>
+                    <th>{{ $t('label.current') }}</th>
+                    <th>{{ $t('label.previous') }}</th>
+                    <th>{{ $t('label.percentage') }}</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr>
+                    <td>{{ $t('string.approvalRate') }}</td>
+                    <td>
+                      <p class="text-number">{{ currentRate }}%</p>
+                    </td>
+                    <td>
+                      <p class="text-number">{{ preventRate }}%</p>
+                    </td>
+                    <td>
+                      <template v-if="currentRate > preventRate">
                           <span class="description-percentage text-green">
                             <i class="fa fa-caret-up"></i>
                             <template v-if="preventRate > 0">
@@ -40,13 +39,13 @@
                               {{ currentRate * 100 }}%
                             </template>
                           </span>
-                        </template>
-                        <template v-else-if="currentRate === preventRate">
+                      </template>
+                      <template v-else-if="currentRate === preventRate">
                           <span class="description-percentage text-black">
                             0%
                           </span>
-                        </template>
-                        <template v-else>
+                      </template>
+                      <template v-else>
                           <span class="description-percentage text-red">
                             <i class="fa fa-caret-down"></i>
                             <template v-if="preventRate > 0">
@@ -56,14 +55,13 @@
                               {{ currentRate * 100 }}%
                             </template>
                           </span>
-                        </template>
-                      </td>
-                    </tr>
-                    </tbody>
-                  </table>
-                </div>
+                      </template>
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
               </div>
-            </template>
+            </div>
             <div class="col-xs-12">
               <highcharts :options="chartOptions"></highcharts>
             </div>
@@ -85,6 +83,7 @@ export default {
   components: {CashHeroTableWithChart, CashHeroBoxToolsAction, CashHeroBlockRate},
   data() {
     return {
+      isRangeFilter: false,
       preventRate: null,
       currentRate: null,
       chartOptions: {
@@ -152,12 +151,14 @@ export default {
     getApprovalRateChart() {
       let params = {}
       if (this.daterange && this.daterange[0] !== null && this.daterange[1] !== null) {
+        this.isRangeFilter = true
         params = {
           type: 'daterange',
           start_date: this.$moment(this.daterange[0]).locale('en').format('YYYY-MM-DD'),
           end_date: this.$moment(this.daterange[1]).locale('en').format('YYYY-MM-DD'),
         }
       } else {
+        this.isRangeFilter = false
         params = {
           type: this.type.value.toUpperCase()
         }
@@ -172,8 +173,13 @@ export default {
 
             if (Array.isArray(rates)) {
               if (rates.length >= 2) {
-                this.preventRate = rates[rates.length - 2]
-                this.currentRate = rates[rates.length - 1]
+                if (this.isRangeFilter) {
+                  this.preventRate = 0
+                  this.currentRate = ((rates.reduce((total, item) => total + item, 0))/rates.length).toFixed(2)
+                } else {
+                  this.preventRate = rates[rates.length - 2]
+                  this.currentRate = rates[rates.length - 1]
+                }
               } else {
                 this.preventRate = 0
                 this.currentRate = rates[0]
