@@ -1,24 +1,26 @@
 const state = {
   applicable_id: null,
   product: null,
-  toggle_reason_rejection_list_modal: false
+  fetchData: false
 }
 
-const getters = {}
+const getters = {
+  fetchData: state => state.fetchData
+}
 
 const mutations = {
-  setApplicableId(state, id) {
+  setRejectApplicant(state, {id, product}) {
     state.applicable_id = id
-  },
-  setBorrowProduct(state, product) {
     state.product = product
-  },
-  toggleReasonRejectionListModal(state) {
-    state.toggle_reason_rejection_list_modal = !state.toggle_reason_rejection_list_modal
+    state.fetchData = !state.fetchData
   }
 }
 
-const actions = {}
+const actions = {
+  setRejectApplicant({commit}, {id, product}) {
+    commit('setRejectApplicant', {id, product})
+  }
+}
 
 export default {
   namespaced: true,

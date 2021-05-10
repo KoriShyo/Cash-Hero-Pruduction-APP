@@ -2,6 +2,7 @@
   <div class="modal fade"
        id="applicantCancelModal"
        tabindex="-1"
+       ref="applicantCancelModal"
        role="dialog"
        aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
@@ -91,6 +92,7 @@ export default {
     ...mapGetters({
       applicantSelected: 'applicantCancel/getApplicantSelected',
       reloadOTable: 'applicantCancel/getReloadOTable',
+      fetchData: 'applicantCancel/fetchData'
     }),
     ...mapState({
       product: state => state.applicantCancel.product
@@ -111,7 +113,7 @@ export default {
     }
   },
   watch: {
-    product() {
+    fetchData () {
       this.getReasonOption()
     }
   },

@@ -91,7 +91,7 @@
 </template>
 
 <script>
-import {mapGetters, mapState} from "vuex"
+import {mapGetters, mapState, mapActions} from "vuex"
 import CommentModal from "@/views/comments/components/CommentModal"
 import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
 import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
@@ -589,6 +589,12 @@ export default {
         }
       })
     },
+    ...mapActions('rejectApplicant', {
+      setRejectApplicant: 'setRejectApplicant',
+    }),
+    ...mapActions('applicantCancel', {
+      set_applicable_id_product: 'set_applicable_id_product',
+    }),
     setButtonAction() {
       const self = this
       this.clearEventHandlers([
@@ -628,8 +634,10 @@ export default {
       })
       $(document).on('click', '.borrow-rejected', function (e) {
         e.preventDefault()
-        self.$store.commit('rejectApplicant/setApplicableId', $(this).attr('data-borrow'))
-        self.$store.commit('rejectApplicant/setBorrowProduct', $(this).attr('data-product-type'))
+        self.setRejectApplicant({
+          id: $(this).attr('data-borrow'),
+          product: $(this).attr('data-product-type')
+        })
       })
       $(document).on('click', '.borrow-delete', function (e) {
         e.preventDefault()
@@ -655,8 +663,10 @@ export default {
       })
       $(document).on('click', '.borrow-cancel', function (e) {
         e.preventDefault()
-        self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
-        self.$store.commit('applicantCancel/setBorrowProduct', $(this).attr('data-product-type'))
+        self.set_applicable_id_product({
+          applicantSelected: $(this).attr('data-borrow'),
+          product: $(this).attr('data-product-type')
+        })
       })
 
       // comment feature

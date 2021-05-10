@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import {mapState, mapActions} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
 import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
 import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
@@ -252,6 +252,9 @@ export default {
         }
       })
     },
+    ...mapActions('applicantCancel', {
+      set_applicable_id_product: 'set_applicable_id_product',
+    }),
     enabledAction() {
       this.clearEventHandlers([
         '.borrow-delete',
@@ -306,8 +309,10 @@ export default {
       // cancel
       $(document).on('click', '.borrow-cancel', function (e) {
         e.preventDefault()
-        self.$store.commit('applicantCancel/SET_APPLICANT_SELECTED', $(this).attr('data-borrow'))
-        self.$store.commit('applicantCancel/setBorrowProduct', $(this).attr('data-product-type'))
+        self.set_applicable_id_product({
+          applicantSelected: $(this).attr('data-borrow'),
+          product: $(this).attr('data-product-type')
+        })
       })
     },
     async getColumns() {

@@ -94,6 +94,11 @@ export default {
         this.isLoading = false
       })
     }
+  },
+  mounted() {
+    if (this.applicable_id) {
+      this.getApplicationStatus()
+    }
   }
 }
 </script>

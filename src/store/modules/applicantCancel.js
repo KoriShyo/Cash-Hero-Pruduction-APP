@@ -7,7 +7,8 @@ const state = {
   // reason cancel list
   toggle_reason_cancel_list_modal: false,
   applicable_id: null,
-  product: null
+  product: null,
+  fetchData: false
 }
 
 const getters = {
@@ -23,7 +24,8 @@ const getters = {
   },
   getReloadLoanTable() {
     return state.reloadLoanTable
-  }
+  },
+  fetchData: state => state.fetchData
 }
 
 const mutations = {
@@ -48,10 +50,19 @@ const mutations = {
   },
   setBorrowProduct(state, product) {
     state.product = product
+  },
+  set_applicable_id_product(state, {applicantSelected, product}) {
+    state.applicantSelected = applicantSelected
+    state.product = product
+    state.fetchData = !state.fetchData
   }
 }
 
-const actions = {}
+const actions = {
+  set_applicable_id_product({commit}, {applicantSelected, product}) {
+    commit('set_applicable_id_product', {applicantSelected, product})
+  }
+}
 
 export default {
   namespaced: true,

@@ -71,7 +71,7 @@
 
 <script>
 import ButtonAsyncLoading from "@/views/borrows/_components/ButtonAsyncLoading"
-import {mapState} from 'vuex'
+import {mapState, mapGetters} from 'vuex'
 
 export default {
   name: "ApplicantRejectionModal",
@@ -92,6 +92,9 @@ export default {
       product: state => state.rejectApplicant.product,
       applicable_id: state => state.rejectApplicant.applicable_id
     }),
+    ...mapGetters('rejectApplicant', {
+      fetchData: 'fetchData'
+    }),
     visibleOtherText() {
       let visible = false
       if (this.selected_cancellation_options.length) {
@@ -108,7 +111,7 @@ export default {
     }
   },
   watch: {
-    product() {
+    fetchData() {
       this.getReasonOption()
     }
   },

@@ -79,7 +79,7 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import {mapState, mapActions} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
 import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
 import ReasonRejectedListModal from "@/views/borrows/_components/ReasonRejectedListModal"
@@ -255,6 +255,9 @@ export default {
         }
       })
     },
+    ...mapActions('rejectApplicant', {
+      setRejectApplicant: 'setRejectApplicant',
+    }),
     enabledAction() {
       const self = this
       this.clearEventHandlers([
@@ -278,8 +281,12 @@ export default {
       // the reason list
       $(document).on('click', '.btn-reason-list', function (e) {
         e.preventDefault()
-        self.$store.commit('rejectApplicant/toggleReasonRejectionListModal')
-        self.$store.commit('rejectApplicant/setApplicableId', $(this).attr('data-borrow'))
+        self.setRejectApplicant({
+          id: $(this).attr('data-borrow'),
+          product: null
+        })
+        // self.$store.commit('rejectApplicant/toggleReasonRejectionListModal')
+        // self.$store.commit('rejectApplicant/setApplicableId', $(this).attr('data-borrow'))
       })
     }
   },

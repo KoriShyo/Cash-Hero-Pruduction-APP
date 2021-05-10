@@ -68,12 +68,11 @@ export default {
   },
   computed: {
     ...mapState({
-      toggle_reason_rejection_list_modal: state => state.rejectApplicant.toggle_reason_rejection_list_modal,
       applicable_id: state => state.rejectApplicant.applicable_id
     })
   },
   watch: {
-    toggle_reason_rejection_list_modal() {
+    applicable_id () {
       if (this.applicable_id) {
         this.getApplicationStatus()
       }
@@ -93,6 +92,11 @@ export default {
       }).finally(() => {
         this.isLoading = false
       })
+    }
+  },
+  mounted() {
+    if (this.applicable_id) {
+      this.getApplicationStatus()
     }
   }
 }
