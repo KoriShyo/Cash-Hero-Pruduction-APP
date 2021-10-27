@@ -5,14 +5,16 @@
         <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <template v-if="can([$Permissions.backend.client.filterColumnTable])">
-            <router-link :to="{name: 'switch-table-column-client'}"
-                         class="btn btn-default btn-sm margin-right-5">
+            <router-link
+              :to="{name: 'switch-table-column-client'}"
+              class="btn btn-default btn-sm margin-right-5">
               <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
             </router-link>
           </template>
-          <button class="btn btn-primary btn-sm margin-r-5"
-                  v-if="can([$Permissions.backend.client.syncAllLoan])"
-                  @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
+          <button
+            class="btn btn-primary btn-sm margin-r-5"
+            v-if="can([$Permissions.backend.client.syncAllLoan])"
+            @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
           </button>
           <template v-if="can([$Permissions.backend.client.export])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
@@ -26,9 +28,16 @@
           <div class="dataTables_row_up">
             <div class="col-xs-8 col-sm-6 margin-bottom">
               <div class="btn-group">
-                <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
-                <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
+                <button
+                  type="button"
+                  class="btn btn-default">{{ $t('label.showOrHideColumns') }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default dropdown-toggle"
+                  data-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false">
                   <span class="caret"></span>
                   <span class="sr-only">Toggle Dropdown</span>
                 </button>
@@ -58,8 +67,9 @@
           </div>
           <div class="col-md-12">
             <div>
-              <table id="borrow-table"
-                     class="table table-hover table-striped table-bordered">
+              <table
+                id="borrow-table"
+                class="table table-hover table-striped table-bordered">
                 <tbody>
                 </tbody>
               </table>
@@ -75,17 +85,23 @@
       }
     }"/>
     <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <AssignCollectionOfficerModal @refreshList="() => {oTable.draw()}"/>
   </div>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
+import AssignCollectionOfficerModal from "@/views/borrows/_components/AssignCollectionOfficerModal"
 
 export default {
   name: 'List',
-  components: {AssignLoanOfficerModal, CommentModal},
+  components: {
+    AssignCollectionOfficerModal,
+    AssignLoanOfficerModal,
+    CommentModal
+  },
   metaInfo() {
     return {
       title: this.$t('menu.borrower'),
@@ -104,17 +120,18 @@ export default {
           return column
         })
       }
+      return []
     }
   },
   watch: {
-    "$i18n.locale": function () {
+    "$i18n.locale"() {
       if (this.oTable !== null) {
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
       }
     },
-    'oTable': function () {
+    'oTable'() {
       this.setButtonAction()
     }
   },
@@ -213,6 +230,7 @@ export default {
             d.labelDelete = self.$t('label.delete')
             d.noPermission = self.$t('string.noPermission')
             d.assignLoanOfficerLabel = self.$t('string.assignLoanOfficer')
+            d.assignCollectionOfficerLabel = self.$t('string.assign_collection_officer')
             d.commentLabel = self.$t('string.comment')
             d.na = self.$t('string.na')
           },
@@ -264,12 +282,14 @@ export default {
                   self.$toastr('warning', response.data.message, 'Loandisk Integration')
                 }
               }
-            }).finally(() => {
-            this.$isLoading(false)
-          })
+            })
+            .catch((error) => {
+              this.onResponseError(error)
+            })
+            .finally(() => {
+              this.$isLoading(false)
+            })
         }
-      }).cache((error) => {
-        this.onResponseError(error)
       })
     },
     setButtonAction() {
@@ -282,7 +302,8 @@ export default {
         '.borrow-sync-loans',
         '.borrow-change-id',
         '.btn-comment',
-        '.btn-assign-loan-officer'
+        '.btn-assign-loan-officer',
+        '.btn-collection-loan-officer'
       ])
       const self = this
       $(document).on('click', '.borrow-change-id', function (e) {
@@ -336,6 +357,10 @@ export default {
       $(document).on('click', '.btn-assign-loan-officer', function () {
         self.$store.commit('loanOfficerAssignment/toggleAssignLoanOfficerModal')
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
+      })
+      // assign collection officer
+      $(document).on('click', '.btn-collection-loan-officer', function () {
+        self.$store.dispatch('collectionOfficer/setBorrowId', $(this).attr('data-borrow'))
       })
     },
     newLoan(borrowerId) {

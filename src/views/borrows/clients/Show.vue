@@ -5,20 +5,26 @@
         <div class="col-md-3" v-if="client">
           <div class="row">
             <div class="col-md-12 margin-bottom">
-              <img :src="borrower_photo"
-                   onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
-                   class="img-thumbnail img-responsive"/>
+              <img
+                :src="borrower_photo"
+                alt="take_photo_with_id"
+                onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+                class="img-thumbnail img-responsive"/>
             </div>
             <div class="col-md-12 margin-bottom">
-              <img :src="borrower_national_id_photo"
-                   onerror="javascript:this.src='/img/national_id_card.jpg'"
-                   class="img-thumbnail img-responsive"/>
+              <img
+                :src="borrower_national_id_photo"
+                alt="national_id_card"
+                onerror="javascript:this.src='/img/national_id_card.jpg'"
+                class="img-thumbnail img-responsive"/>
             </div>
             <template v-if="client.type === 'Pawn' || client.type === 'Purchasing'">
               <div class="col-md-12">
-                <img :src="borrower_employment_card_photo"
-                     onerror="javascript:this.src='/img/employee_card.png'"
-                     class="img-thumbnail img-responsive"/>
+                <img
+                  :src="borrower_employment_card_photo"
+                  alt="employee_card"
+                  onerror="javascript:this.src='/img/employee_card.png'"
+                  class="img-thumbnail img-responsive"/>
               </div>
             </template>
           </div>
@@ -30,8 +36,9 @@
                 <div class="box-header with-border">
                   <h3 class="box-title">{{ $t('label.information') }}</h3>
                   <div class="box-tools">
-                    <button @click="$router.push({name: 'list-client'})"
-                            class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+                    <button
+                      @click="$router.push({name: 'list-client'})"
+                      class="btn btn-default btn-sm btn-back">{{ $t('button.back') }}
                     </button>
                   </div>
                 </div>
@@ -89,7 +96,9 @@
                         <th>{{ $t('fields.howLongHaveBeenLivingThere') }}</th>
                         <td class="text-muted">: {{ client.how_long_have_been_living_there || $t('string.na') }}</td>
                         <th>{{ $t('fields.borrowEducation') }}</th>
-                        <td class="text-muted">: {{ client.borrow_education ? client.borrow_education.name :  $t('string.na') }}</td>
+                        <td class="text-muted">:
+                          {{ client.borrow_education ? client.borrow_education.name : $t('string.na') }}
+                        </td>
                       </tr>
                       <tr>
                         <th>{{ $t('fields.schoolName') }}</th>
@@ -105,7 +114,10 @@
                       </tr>
                       <tr>
                         <th>{{ $t('fields.membership') }}</th>
-                        <td class="text-muted">: {{ client.membership ? client.membership.name_en : $t('string.na') }}</td>
+                        <td class="text-muted">: {{
+                            client.membership ? client.membership.name_en : $t('string.na')
+                          }}
+                        </td>
                         <th>{{ $t('fields.borrower_status') }}</th>
                         <td class="text-muted">: {{ client.borrower_status || $t('string.na') }}</td>
                       </tr>
@@ -154,6 +166,12 @@
                             <a :href="client.facebook_link" target="_blank">{{ client.facebook_link }}</a>
                           </template>
                           <template v-else>{{ $t('string.na') }}</template>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>{{ $t('string.collection_officer') }}</th>
+                        <td class="text-muted">:
+                          {{ client.collection_officer ? client.collection_officer.name : $t('string.na') }}
                         </td>
                       </tr>
                       <template v-if="client.type === 'Pawn'">

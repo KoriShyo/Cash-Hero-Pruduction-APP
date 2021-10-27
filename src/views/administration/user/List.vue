@@ -4,21 +4,26 @@
       <div class="box-header with-border">
         <h3 class="box-title">{{ $t('label.list.user') }}</h3>
         <div class="pull-right box-tools">
-          <router-link v-if="can([$Permissions.backend.administration.user.store])"
-                       :to="{name: 'create-user'}"
-                       class="btn btn-primary btn-sm">
+          <router-link
+            v-if="can([$Permissions.backend.administration.user.store])"
+            :to="{name: 'create-user'}"
+            class="btn btn-primary btn-sm">
             <i class="fa fa-plus-circle"></i> {{ $t('button.newUser') }}
           </router-link>
         </div>
       </div>
       <div class="box-body">
         <div>
-          <table id="user-table" class="table table-hover table-full-width table-striped table-bordered">
+          <table
+            id="user-table"
+            class="table table-hover table-full-width table-striped table-bordered">
             <thead>
             <tr>
               <th>{{ $t('table.action') }}</th>
               <th>Code</th>
               <th>{{ $t('table.id_card') }}</th>
+              <th>{{ $t('label.loan_officer_access_id') }}</th>
+              <th>{{ $t('string.collection_officer_value') }}</th>
               <th>{{ $t('table.email') }}</th>
               <th>{{ $t('table.gender') }}</th>
               <th>{{ $t('table.confirmed') }}</th>
@@ -50,7 +55,7 @@ export default {
     }
   },
   watch: {
-    '$i18n.locale': function () {
+    '$i18n.locale' () {
       this.oTable.clear()
       this.oTable.destroy()
       this.oTable = this.refreshTable()
@@ -70,6 +75,18 @@ export default {
         },
         {data: 'name', name: 'name', title: 'Code'},
         {data: 'id_card', name: 'id_card', title: this.$t('table.id_card')},
+        {
+          data: 'loan_officer_access_id',
+          name: 'loan_officer_access_id',
+          title: this.$t('label.loan_officer_access_id'),
+          render: (data) => data || this.$t('string.na')
+        },
+        {
+          data: 'loandisk_collection_officer',
+          name: 'loandisk_collection_officer',
+          title: this.$t('string.collection_officer_value'),
+          render: (data) => data || this.$t('string.na')
+        },
         {data: 'email', name: 'email', title: this.$t('table.email')},
         {
           data: 'gender.name_en',
@@ -123,7 +140,7 @@ export default {
         },
         fixedColumns: true,
         order: [
-          [7, 'desc']
+          [9, 'desc']
         ]
       })
     },

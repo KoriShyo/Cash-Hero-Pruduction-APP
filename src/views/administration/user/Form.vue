@@ -18,113 +18,135 @@
                   </p>
                   <a class="btn btn-primary"
                      @click="toggleShow">{{ $t('label.uploadYourAvatar') }}</a>
-                  <my-upload v-model="show"
-                             :headers="headers"
-                             :height="200"
-                             :params="params"
-                             :url="`${apiUrl}/api/v1/user/change-avatar`"
-                             :width="200"
-                             field="avatar"
-                             img-format="png"
-                             lang-type="en"
-                             @crop-success="cropSuccess"
-                             @crop-upload-success="cropUploadSuccess"
-                             @crop-upload-fail="cropUploadFail"/>
+                  <my-upload
+                    v-model="show"
+                    :headers="headers"
+                    :height="200"
+                    :params="params"
+                    :url="`${apiUrl}/api/v1/user/change-avatar`"
+                    :width="200"
+                    field="avatar"
+                    img-format="png"
+                    lang-type="en"
+                    @crop-success="cropSuccess"
+                    @crop-upload-success="cropUploadSuccess"
+                    @crop-upload-fail="cropUploadFail"/>
                 </div>
               </div>
               <div class="form-group">
                 <label class="col-sm-3 control-label">{{ $t('label.id_card') }}</label>
                 <div class="col-sm-9">
-                  <input v-model="user.id_card"
-                         :placeholder="$t('placeholder.id_card')"
-                         autofocus
-                         class="form-control"
-                         type="text"/>
+                  <input
+                    v-model="user.id_card"
+                    :placeholder="$t('placeholder.id_card')"
+                    autofocus
+                    class="form-control"
+                    type="text"/>
                 </div>
               </div>
               <div class="form-group">
                 <label class="col-sm-3 control-label">{{ $t('label.loan_officer_access_id') }}</label>
                 <div class="col-sm-9">
-                  <input v-model="user.loan_officer_access_id"
-                         :placeholder="$t('placeholder.loan_officer_access_id')"
-                         autofocus
-                         class="form-control"
-                         type="text"/>
+                  <input
+                    v-model="user.loan_officer_access_id"
+                    :placeholder="$t('placeholder.loan_officer_access_id')"
+                    autofocus
+                    class="form-control"
+                    type="text"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ $t('string.collection_officer') }}</label>
+                <div class="col-sm-9">
+                  <input
+                    v-model="user.loandisk_collection_officer"
+                    :placeholder="$t('string.enter_collection_officer_value_map_to_loandisk_system')"
+                    autofocus
+                    class="form-control"
+                    type="text"/>
                 </div>
               </div>
               <div
-                :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name') ? 'has-error' : '')">
+                class="form-group"
+                :class="{'has-error' : validations.name }">
                 <label class="required col-sm-3 control-label">{{ $t('label.name') }}</label>
                 <div class="col-sm-9">
-                  <input v-model="user.name"
-                         :placeholder="$t('label.name')"
-                         autofocus
-                         class="form-control"
-                         type="text"/>
-                  <span v-if="validations !== null && validations.hasOwnProperty('name')"
+                  <input
+                    v-model="user.name"
+                    :placeholder="$t('label.name')"
+                    autofocus
+                    class="form-control"
+                    type="text"/>
+                  <span v-if="validations.name"
                         class="label-error">
                     {{ validations['name'][0] }}
                   </span>
                 </div>
               </div>
               <div
-                :class="'form-group ' + (validations !== null && validations.hasOwnProperty('email') ? 'has-error' : '')">
+                class="form-group"
+                :class="{'has-error' : validations.email}">
                 <label class="required col-sm-3 control-label">{{ $t('label.email') }}</label>
                 <div class="col-sm-9">
-                  <input v-model="user.email"
-                         :placeholder="$t('label.email')"
-                         autofocus
-                         class="form-control"
-                         type="email"/>
-                  <span v-if="validations !== null && validations.hasOwnProperty('email')"
+                  <input
+                    v-model="user.email"
+                    :placeholder="$t('label.email')"
+                    autofocus
+                    class="form-control"
+                    type="email"/>
+                  <span v-if="validations.email"
                         class="label-error">
-                {{ validations['email'][0] }}
-              </span>
+                    {{ validations['email'][0] }}
+                  </span>
                 </div>
               </div>
               <template v-if="!isEdit">
                 <div
-                  :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
+                  class="form-group"
+                  :class="{'has-error' : validations.password}">
                   <label class="required col-sm-3 control-label">{{ $t('label.password') }}</label>
                   <div class="col-sm-9">
-                    <input v-model="user.password"
-                           :placeholder="$t('label.password')"
-                           autofocus
-                           class="form-control"
-                           type="password"/>
-                    <span v-if="validations !== null && validations.hasOwnProperty('password')"
+                    <input
+                      v-model="user.password"
+                      :placeholder="$t('label.password')"
+                      autofocus
+                      class="form-control"
+                      type="password"/>
+                    <span v-if="validations.password"
                           class="label-error">
                       {{ validations['password'][0] }}
                     </span>
                   </div>
                 </div>
                 <div
-                  :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password_confirmation') ? 'has-error' : '')">
+                  class="form-group"
+                  :class="{'has-error' : validations.password_confirmation}">
                   <label class="required col-sm-3 control-label">{{ $t('label.passwordConfirmation') }}</label>
                   <div class="col-sm-9">
-                    <input v-model="user.password_confirmation"
-                           :placeholder="$t('label.passwordConfirmation')"
-                           autofocus
-                           class="form-control"
-                           type="password"/>
-                    <span v-if="validations !== null && validations.hasOwnProperty('password_confirmation')"
+                    <input
+                      v-model="user.password_confirmation"
+                      :placeholder="$t('label.passwordConfirmation')"
+                      autofocus
+                      class="form-control"
+                      type="password"/>
+                    <span v-if="validations.password_confirmation"
                           class="label-error">
                       {{ validations['password_confirmation'][0] }}
                     </span>
                   </div>
                 </div>
               </template>
-              <div :class="{'has-error': validations !== null && validations.hasOwnProperty('gender_id')}"
-                   class="form-group"
-              >
+              <div
+                class="form-group"
+                :class="{'has-error': validations.gender_id}">
                 <label class="required col-sm-3 control-label">{{ $t('label.gender') }}</label>
                 <div class="col-sm-9">
                   <select v-model="user.gender_id" class="form-control">
-                    <option disabled selected value="0">{{ $t('string.selectGender') }}</option>
+                    <option disabled selected :value="null">{{ $t('string.selectGender') }}</option>
                     <option value="1">{{ $t('label.male') }}</option>
                     <option value="2">{{ $t('label.female') }}</option>
                   </select>
-                  <span v-if="validations !== null && validations.hasOwnProperty('gender_id')"
+                  <span v-if="validations.gender_id"
                         class="label-error">
                     {{ validations['gender_id'][0] }}
                   </span>
@@ -138,50 +160,64 @@
                   </label>
                 </div>
               </div>
-              <div :class="{'has-error': validations !== null && validations.hasOwnProperty('role')}"
-                   class="form-group"
+              <div
+                class="form-group"
+                :class="{'has-error': validations.roles}"
               >
-                <label class="required col-sm-3 control-label">{{ $t('label.role') }}</label>
+                <label class="required col-sm-3 control-label">{{ $t('label.roles') }}</label>
                 <div class="col-sm-9">
                   <div class="row">
-                    <template v-if="rolesOption.length > 0">
-                      <div v-for="(role, key) in rolesOption" class="col-md-12">
-                        <label :key="key" style="color: #333333">
-                          <input v-model="user.roles"
-                                 :value="role"
-                                 type="checkbox"/> {{ role['display_name_' + $i18n.locale] || role.name }}
-                        </label>
+                    <div class="col-md-12">
+                      <div :class="{'red-border pl-3': validations.roles}">
+                        <div class="row">
+                          <template v-if="rolesOption.length > 0">
+                            <div v-for="(role, key) in rolesOption" class="col-md-12">
+                              <label :key="key" style="color: #333333">
+                                <input v-model="user.roles"
+                                       :value="role"
+                                       type="checkbox"/> {{ role['display_name_' + $i18n.locale] || role.name }}
+                              </label>
+                            </div>
+                          </template>
+                          <div class="col-md-12">
+                            <span v-if="validations.roles"
+                                  class="label-error">
+                              {{ validations['roles'][0] }}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    </template>
-                    <span v-if="validations !== null && validations.hasOwnProperty('role')"
-                          class="label-error">
-                      {{ validations['role'][0] }}
-                    </span>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div :class="{'has-error': validations !== null && validations.hasOwnProperty('permissions')}"
-                   class="form-group"
-              >
+              <div
+                class="form-group"
+                :class="{'has-error': validations.permissions}">
                 <label class="col-sm-3 control-label">{{ $t('label.additionalPermissions') }}</label>
                 <div class="col-sm-9">
-                  <div :class="{'red-border': validations !== null && validations.hasOwnProperty('permissions')}"
-                       class="permission-tree-wrapper">
-                    <permission-tree v-model="user.permissions"
-                                     :disable-all="disableAll"
-                                     :disabledPermissions="disabledPermissions"
-                                     :selected="selected"
-                    ></permission-tree>
+                  <div
+                    :class="{'red-border': validations.permissions}"
+                    class="permission-tree-wrapper">
+                    <permission-tree
+                      v-model="user.permissions"
+                      :disable-all="disableAll"
+                      :disabledPermissions="disabledPermissions"
+                      :selected="selected"
+                    />
                   </div>
                 </div>
               </div>
               <div class="form-group">
                 <div class="col-sm-9 col-sm-offset-3">
-                  <button class="btn btn-primary btn-sm margin-r-5"
-                          @click="onSubmit">
+                  <button
+                    class="btn btn-primary btn-sm margin-r-5"
+                    @click="onSubmit">
                     <i class="fa fa-check-circle"></i> {{ $t('button.save') }}
                   </button>
-                  <a class="btn btn-default btn-sm" @click="$router.back()">
+                  <a
+                    class="btn btn-default btn-sm"
+                    @click="$router.back()">
                     <i class="fa fa-arrow-circle-left"></i> {{ $t('button.back') }}
                   </a>
                 </div>
@@ -210,25 +246,8 @@ export default {
       required: true
     },
     validations: {
-      type: Object | null,
-      required: true
-    },
-    user: {
       type: Object,
-      required: false,
-      default: () => ({
-        email: null,
-        password: null,
-        password_confirmation: null,
-        first_name: null,
-        last_name: null,
-        gender_id: 0,
-        active: true,
-        roles: [],
-        permissions: [],
-        id_card: null,
-        loan_officer_access_id: null,
-      })
+      required: true
     }
   },
   data() {
@@ -242,7 +261,20 @@ export default {
         name: 'avatar'
       },
       headers: null,
-      imgDataUrl: ''
+      imgDataUrl: '',
+      user: {
+        email: null,
+        password: null,
+        password_confirmation: null,
+        name: null,
+        gender_id: null,
+        active: true,
+        roles: [],
+        permissions: [],
+        id_card: null,
+        loan_officer_access_id: null,
+        loandisk_collection_officer: null,
+      }
     }
   },
   computed: {
@@ -250,14 +282,23 @@ export default {
       return this.$route.name === 'edit-user'
     },
     disabledPermissions() {
-      if (this.user.roles.length === 0) return []
-      return this.user.roles
-        .map(role => role.permissions)
-        .reduce((p1, p2) => p1.concat(p2))
-        .map(permission => permission.id)
+      if (this.user && this.user.roles && Array.isArray(this.user.roles) && this.user.roles.length >0) {
+        const permissions = this.user.roles.map(role => role.permissions)
+        if (Array.isArray(permissions) && permissions.length > 0) {
+          const _permissions =  permissions.reduce((p1, p2) => {
+            if (Array.isArray(p1) && p1.length > 0 && Array.isArray(p2) && p2.length > 0) {
+              return p1.concat(p2)
+            }
+          })
+          if (Array.isArray(_permissions) && _permissions.length > 0) {
+            return _permissions.map(permission => permission.id)
+          }
+        }
+      }
+      return []
     },
     disableAll() {
-      return this.user.roles.some(role => role.name === process.env.VUE_APP_ROLE_ADMIN)
+      return this.user.roles.some(role => role === process.env.VUE_APP_ROLE_ADMIN)
     }
   },
   watch: {
@@ -270,14 +311,14 @@ export default {
     onSubmit() {
       this.$emit('submit', this.user)
     },
-    fetchRoles() {
-      this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/get-roles')
+    async fetchRoles() {
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/get-roles')
         .then((response) => {
           this.rolesOption = response.data.data
           this.user.roles = this.rolesOption.filter(role => this.user.roles.map(r => r.id).includes(role.id))
         }).catch(error => {
-        this.onResponseError(error)
-      })
+          this.onResponseError(error)
+        })
     },
     toggleShow() {
       this.show = !this.show
@@ -288,14 +329,30 @@ export default {
       this.imgDataUrl = this.apiUrl + '/' + jsonData.data.avatar
     },
     cropUploadFail(status, field) {
+    },
+    async fetchUserByUuid() {
+      if (this.$route && this.$route.params && !this.$route.params.uuid) {
+        return 0
+      }
+
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/get-user-by-uuid', {
+        uuid: this.$route.params.uuid
+      }).then(({data}) => {
+        if (data.data) {
+          this.user = data.data
+        }
+      }).catch(error => {
+        this.onResponseError(error)
+      })
     }
   },
-  mounted() {
-    this.fetchRoles()
+  async mounted() {
     this.headers = {
       'Authorization': 'Bearer ' + localStorage.getItem(this.$token),
       'Accept': 'application/json'
     }
+    await this.fetchUserByUuid()
+    await this.fetchRoles()
   }
 }
 </script>
@@ -313,5 +370,9 @@ export default {
 .permission-tree-wrapper {
   padding-bottom: 20px;
   overflow: auto;
+}
+
+.pl-3 {
+  padding-left: 15px;
 }
 </style>
