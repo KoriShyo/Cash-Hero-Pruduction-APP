@@ -514,7 +514,7 @@
         "chooseDateRage": "Choose date range",
         "comment": "Comment",
         "id_card": "Enter the users' ID Card",
-        "loan_officer_access_id": "Enter the Loan Officer Access ID",
+        "loan_officer_access_id": "Enter loan officer access ID value link to Loandisk system",
         "role": {
             "nameEn": "Enter the displaying role name in English",
             "nameKm": "Enter the displaying role name in Khmer"
@@ -561,6 +561,16 @@
         "yourSessionHaveBeenExpired!": "Your session have been expired!"
     },
     "string": {
+        "login_account": "Login Account",
+        "phone": "Phone",
+        "enter_phone_number": "Enter phone number",
+        "edit_login_account": "Edit Login Account",
+        "appName": "Cash Hero",
+        "collection_officer_value": "Loandisk collection officer",
+        "enter_collection_officer_value_map_to_loandisk_system": "Enter collection officer value link to Loandisk system",
+        "collection_officer": "Collection Officer",
+        "choose_collection_officer": "Choose collection officer",
+        "assign_collection_officer": "Assign Collection Officer",
         "404": "Page not found",
         "active": "Active",
         "add": "Add",
@@ -769,6 +779,7 @@
         "register": "Register"
     },
     "table": {
+        "collection_officer": "Collection Officer",
         "actPaybackAmount": "Act payback amount",
         "actPaybackDate": "Act payback date",
         "action": "Action",

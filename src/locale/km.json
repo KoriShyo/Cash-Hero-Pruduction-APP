@@ -233,7 +233,7 @@
         },
         "loan": "កម្ចី",
         "loanHistory": "ប្រវត្តិប្រាក់កម្ចី",
-        "loan_officer_access_id": "Loan Officer Access ID",
+        "loan_officer_access_id": "លេខសម្គាល់ការមន្រ្តី Loandisk",
         "location": "ទីតាំង",
         "mainFeatures": "មុខងារសំខាន់ៗ",
         "male": "ប្រុស",
@@ -513,7 +513,7 @@
         "chooseDateRage": "ជ្រើសរើសជួរកាលបរិច្ឆេទ",
         "comment": "មតិយោបល់",
         "id_card": "សូមបញ្ជូលអត្តលេខរបស់អ្នកប្រើប្រាស់ប្រព័ន្ធ",
-        "loan_officer_access_id": "Enter the Loan Officer Access ID",
+        "loan_officer_access_id": "សូមបញ្ចូលតំណភ្ជាប់តម្លៃលេខសម្គាល់របស់មន្រ្តីប្រាក់កម្ចីទៅកាន់ប្រព័ន្ធ Loandisk",
         "role": {
             "nameEn": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាអង់គ្លេស",
             "nameKm": "បញ្ចូលឈ្មោះតួនាទីបង្ហាញជាភាសាខ្មែរ"
@@ -560,7 +560,17 @@
         "yourSessionHaveBeenExpired!": "សិទ្ធិក្នុងប្រព័ន្ធរបស់អ្នកត្រូវអស់សុពលភាព"
     },
     "string": {
-        "404": "Page not found",
+        "login_account": "គណនីចូលប្រព័ន្ធ",
+        "phone": "លេខទូរស័ព្ឌ",
+        "enter_phone_number": "សូមបញ្ជូលលេខទូរស័ព្ឌអ្នកប្រើប្រាស់",
+        "edit_login_account": "កែសម្រួលគណនីចូលប្រព័ន្ធ",
+        "appName": "Cash Hero",
+        "collection_officer_value": "មន្ត្រីប្រមូលលុយ Loandisk",
+        "enter_collection_officer_value_map_to_loandisk_system": "សូមបញ្ជូលតម្លៃសម្គាល់មន្ត្រីប្រមូលលុយដែលភ្ជាប់ជាមួយប្រព័ន្ធគ្រប់គ្រងនៃ Loandisk",
+        "collection_officer": "មន្ត្រីប្រមូលលុយ",
+        "choose_collection_officer": "សូមជ្រើសរើសមន្ត្រីប្រមូលលុយ",
+        "assign_collection_officer": "ចាត់តាំងមន្ត្រីដើម្បើប្រមូលលុយ",
+        "404": "រកមិនឃើញទំព័រនេះទេ",
         "active": "សកម្ម",
         "add": "បន្ថែម",
         "addComment": "បន្ថែមមតិយោបល់",
@@ -768,6 +778,7 @@
         "register": "ចុះឈ្មោះ"
     },
     "table": {
+        "collection_officer": "មន្ត្រីប្រមូលប្រាក់",
         "actPaybackAmount": "ចំនួនទឹកប្រាក់សងត្រលប់វិញ",
         "actPaybackDate": "កាលបរិច្ឆេទទូទាត់សងវិញ",
         "action": "ប្រតិបត្តិការ",

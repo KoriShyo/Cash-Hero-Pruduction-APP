@@ -50,12 +50,16 @@
                       <td>: {{ user.loan_officer_access_id || $t('string.na') }}</td>
                     </tr>
                     <tr>
+                      <td>{{ $t('string.collection_officer_value') }}</td>
+                      <td>: {{ user.loandisk_collection_officer || $t('string.na') }}</td>
+                    </tr>
+                    <tr>
                       <td>{{ $t('label.name') }}</td>
                       <td>: {{ user.name }}</td>
                     </tr>
                     <tr>
                       <td>{{ $t('label.gender') }}</td>
-                      <td>: {{ user.gender !== null ? user.gender.name_en : 'N/A' }}</td>
+                      <td>: {{ user.gender ? user.gender['name_' + $i18n.locale] : $t('string.na') }}</td>
                     </tr>
                     <tr>
                       <td>{{ $t('label.updatedAt') }}</td>
