@@ -560,6 +560,10 @@
         "yourSessionHaveBeenExpired!": "សិទ្ធិក្នុងប្រព័ន្ធរបស់អ្នកត្រូវអស់សុពលភាព"
     },
     "string": {
+        "login_account": "គណនីចូលប្រព័ន្ធ",
+        "phone": "លេខទូរស័ព្ឌ",
+        "enter_phone_number": "សូមបញ្ជូលលេខទូរស័ព្ឌអ្នកប្រើប្រាស់",
+        "edit_login_account": "កែសម្រួលគណនីចូលប្រព័ន្ធ",
         "appName": "Cash Hero",
         "collection_officer_value": "មន្ត្រីប្រមូលលុយ Loandisk",
         "enter_collection_officer_value_map_to_loandisk_system": "សូមបញ្ជូលតម្លៃសម្គាល់មន្ត្រីប្រមូលលុយដែលភ្ជាប់ជាមួយប្រព័ន្ធគ្រប់គ្រងនៃ Loandisk",

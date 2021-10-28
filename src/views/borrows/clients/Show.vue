@@ -37,6 +37,12 @@
                   <h3 class="box-title">{{ $t('label.information') }}</h3>
                   <div class="box-tools">
                     <button
+                      data-toggle="modal"
+                      data-target="#editLoginAccountModal"
+                      class="btn btn-primary btn-sm margin-right-5">
+                      <i class="fa fa-edit"/> {{ $t('string.edit_login_account') }}
+                    </button>
+                    <button
                       @click="$router.push({name: 'list-client'})"
                       class="btn btn-default btn-sm btn-back">{{ $t('button.back') }}
                     </button>
@@ -48,7 +54,16 @@
                       <tbody>
                       <tr>
                         <th>{{ $t('label.clientId') }}</th>
-                        <td class="text-muted" colspan="3">: {{ client.search_borrower_id }}</td>
+                        <td class="text-muted">: {{ client.search_borrower_id }}</td>
+                        <td class="text-bold">{{ $t('string.login_account') }}</td>
+                        <td>
+                          <template v-if="user">
+                            (UE: {{
+                              user.username ? user.username : $t('string.na')
+                            }}/TEL:{{ user.phone ? user.phone : $t('string.na') }})
+                          </template>
+                          <template v-else>{{ $t('string.na') }}</template>
+                        </td>
                       </tr>
                       <tr>
                         <th>{{ $t('label.name') }}</th>
@@ -254,6 +269,7 @@
     <create-comment-modal
       :borrow-id="parseInt($route.params.borrow_id)"/>
     <edit-comment-modal/>
+    <EditLoginAccountModal/>
   </div>
 </template>
 
@@ -263,10 +279,12 @@ import LoanCancelModal from "@/views/borrows/_components/LoanCancelModal"
 import CommentList from "@/views/comments/components/CommentList"
 import CreateCommentModal from "@/views/comments/components/CreateCommentModal"
 import EditCommentModal from "@/views/comments/components/EditCommentModal"
+import EditLoginAccountModal from "@/views/borrows/_components/EditLoginAccountModal";
 
 export default {
   name: 'Show',
   components: {
+    EditLoginAccountModal,
     EditCommentModal,
     CreateCommentModal,
     CommentList,
@@ -287,8 +305,14 @@ export default {
   },
   computed: {
     ...mapGetters({
-      reloadLoanTable: 'applicantCancel/getReloadLoanTable'
+      reloadLoanTable: 'applicantCancel/getReloadLoanTable',
     }),
+    user() {
+      if (this.client && this.client.user) {
+        return this.client.user
+      }
+      return null
+    },
     borrower_photo() {
       if (this.client && this.client.borrower_photo) {
         return `${this.baseUrl}/${this.client.borrower_photo}`
