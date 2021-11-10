@@ -189,7 +189,7 @@ export default {
             title: this.$t('table.status'),
             searchable: false,
             render: (data, type, row) => {
-              if (row.active === '1') {
+              if (row.active) {
                 return `<label class="label label-primary">${this.$t('string.active')}</label>`
               } else {
                 return `<label class="label label-default">${this.$t('string.inactive')}</label>`

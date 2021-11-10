@@ -73,6 +73,7 @@ const Permissions = {
       syncLoan: 'sync-loan',
       changeBorrowerId: 'change-borrower-id',
       filterColumnTable: 'filter-column-client-table',
+      uploadLoanAndCollectionOfficer: 'upload-loan-and-collection-officer',
     },
     cancelled: {
       name: {
@@ -599,6 +600,10 @@ export const naming = {
   filterColumnTable: {
     en: 'Filter columns table',
     km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង',
+  },
+  uploadLoanAndCollectionOfficer: {
+    en: 'Upload loan and collection officer',
+    km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់',
   }
 }
 
