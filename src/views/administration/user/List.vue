@@ -26,7 +26,7 @@
               <th>{{ $t('string.collection_officer_value') }}</th>
               <th>{{ $t('table.email') }}</th>
               <th>{{ $t('table.gender') }}</th>
-              <th>{{ $t('table.confirmed') }}</th>
+              <th>{{ $t('table.status') }}</th>
               <th>{{ $t('table.role') }}</th>
               <th>{{ $t('table.createdAt') }}</th>
             </tr>
@@ -94,7 +94,19 @@ export default {
           title: this.$t('table.gender'),
           render: (data, type, row) => data || this.$t('string.na')
         },
-        {data: 'confirmed', name: 'confirmed', title: this.$t('table.confirmed'), searchable: false},
+        {
+          data: 'active',
+          name: 'active',
+          title: this.$t('table.status'),
+          searchable: false,
+          render: (data, type, row) => {
+            if (row.active) {
+              return `<label class="label label-primary">${this.$t('string.active')}</label>`
+            } else {
+              return `<label class="label label-default">${this.$t('string.inactive')}</label>`
+            }
+          }
+        },
         {data: 'role', name: 'role', title: this.$t('table.role'), searchable: true, orderable: false},
         {
           data: 'created_at',
