@@ -16,6 +16,11 @@
             v-if="can([$Permissions.backend.client.syncAllLoan])"
             @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
           </button>
+          <router-link
+            :to="{name: 'upload-loan-and-collection-officer'}"
+            class="btn btn-success btn-sm margin-r-5"
+            v-if="can([$Permissions.backend.client.uploadLoanAndCollectionOfficer])">{{ $t('string.upload_loan_and_collection_officer') }}
+          </router-link>
           <template v-if="can([$Permissions.backend.client.export])">
             <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
               <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
@@ -192,22 +197,35 @@ export default {
       })
     },
     onSyncAllLoans() {
-      this.$isLoading(true)
-      this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
-        .then((response) => {
-          if (response.data.code === 1) {
-            let message = response.data.data
-            this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
-          } else {
-            this.$toastr('error', response.data.message, this.$t('string.error'))
-          }
-        })
-        .catch((error) => {
-          this.onResponseError(error)
-        })
-        .finally(() => {
-          this.$isLoading(false)
-        })
+      this.$swal({
+        title: this.$t('string.are_you_sure'),
+        text: this.$t('string.it_will_sync_all_loans_form_the_loandisk'),
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: this.$t('button.yes_i_am_sure'),
+        cancelButtonText: this.$t('button.cancel')
+      }).then((result) => {
+        if (result.value) {
+          this.$isLoading(true)
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
+            .then((response) => {
+              if (response.data.code === 1) {
+                let message = response.data.data
+                this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
+              } else {
+                this.$toastr('error', response.data.message, this.$t('string.error'))
+              }
+            })
+            .catch((error) => {
+              this.onResponseError(error)
+            })
+            .finally(() => {
+              this.$isLoading(false)
+            })
+        }
+      })
     },
     dataTable() {
       const self = this

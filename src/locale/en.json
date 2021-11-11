@@ -1,6 +1,10 @@
 {
     "": "hello",
     "button": {
+        "yes_i_am_sure": "Yes, I am sure",
+        "update_all_borrows_from_backend_to_loandisk": "Update all borrows from Backend to Loandisk",
+        "download": "Download",
+        "upload": "Upload",
         "add": "Add New",
         "back": "Back",
         "calculateScore": "Calculate score",
@@ -561,6 +565,11 @@
         "yourSessionHaveBeenExpired!": "Your session have been expired!"
     },
     "string": {
+        "processing": "Processing...",
+        "it_will_sync_all_loans_form_the_loandisk": "It will sync all loans from Loandisk to update at the Backend",
+        "it_takes_along_time_to_do_this": "It takes a long time to do this",
+        "it_will_update_all_borrows_form_the_backend_to_loandisk": "It will update all borrows from the Backend to Loandisk",
+        "upload_loan_and_collection_officer": "Upload loan and collection officer",
         "login_account": "Login Account",
         "phone": "Phone",
         "enter_phone_number": "Enter phone number",
