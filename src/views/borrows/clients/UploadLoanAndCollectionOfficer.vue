@@ -63,17 +63,20 @@ export default {
       if (this.$refs.file.files && this.$refs.file.files[0]) {
         const params = new FormData()
         params.set('file', this.$refs.file.files[0])
+
         this.isUploading = true
+        this.$isLoading(true)
 
         this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/loan-and-collection-officer/upload', params)
-          .then(({data}) => {
-            console.log(data)
+          .then(() => {
+            this.showToastr()
           })
           .catch((error) => {
             this.onResponseError(error)
           })
           .finally(() => {
             this.isUploading = false
+            this.$isLoading(false)
           })
       }
     },
@@ -102,7 +105,7 @@ export default {
         .catch(error => console.log(error))
         .finally(() => this.isDownloading = false)
     },
-    updateAllBorrowsFromBackendToLoandisk () {
+    updateAllBorrowsFromBackendToLoandisk() {
       this.$swal({
         title: this.$t('string.are_you_sure'),
         text: this.$t('string.it_will_update_all_borrows_form_the_backend_to_loandisk'),
