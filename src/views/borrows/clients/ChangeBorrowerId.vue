@@ -50,6 +50,9 @@
                              :searchable="true"
                              :close-on-select="true"
                              :show-labels="false"
+                             :deselect-label="$t('string.press_enter_to_remove')"
+                             :select-label="$t('string.press_enter_to_select')"
+                             :selected-label="$t('string.multiple_select_selected')"
                              :placeholder="$t('string.selectUser')">
                   <template slot="noOptions">{{ $t('string.empty') }}</template>
                   <template slot="noResult">{{ $t('string.noResult') }}</template>

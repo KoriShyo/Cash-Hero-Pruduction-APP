@@ -50,7 +50,7 @@ export const clientRouters = {
             name_km: 'អតិថិជន'
           },
           {
-            name_en: 'Upload loan and collection officer',
+            name_en: 'Upload Loan and Collection Officer',
             name_km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់',
           }
         ]

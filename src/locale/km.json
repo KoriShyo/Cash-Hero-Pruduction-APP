@@ -564,6 +564,9 @@
         "yourSessionHaveBeenExpired!": "សិទ្ធិក្នុងប្រព័ន្ធរបស់អ្នកត្រូវអស់សុពលភាព"
     },
     "string": {
+        "multiple_select_selected": "បានជ្រើសរើស",
+        "press_enter_to_remove": "ចុច Enter ដើម្បីលុបចេញ",
+        "press_enter_to_select": "ចុច Enter ដើម្បីជ្រើសរើស",
         "it_will_sync_all_loans_form_the_loandisk": "វានឹងធ្វើសមកាលកម្មប្រាក់កម្ចីទាំងអស់ពី Loandisk ដើម្បីធ្វើបច្ចុប្បន្នភាពនៅផ្នែកខាងក្រោយ",
         "it_takes_along_time_to_do_this": "វាត្រូវការពេលយូរដើម្បីធ្វើរឿងនេះ",
         "it_will_update_all_borrows_form_the_backend_to_loandisk": "វានឹងធ្វើបច្ចុប្បន្នភាពព៏ត៌មានអ្នកខ្ចីទាំងអស់ពី Backend ទៅកាន់ Loandisk",
