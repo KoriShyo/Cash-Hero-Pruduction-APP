@@ -27,6 +27,9 @@
               :close-on-select="true"
               :clear-on-select="false"
               :preserve-search="true"
+              :deselect-label="$t('string.press_enter_to_remove')"
+              :select-label="$t('string.press_enter_to_select')"
+              :selected-label="$t('string.multiple_select_selected')"
               :placeholder="$t('string.chooseLoanOfficers')"
               label="name"
               track-by="id"/>
