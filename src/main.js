@@ -7,7 +7,7 @@ import App from './App.vue'
 import getRouter from './router'
 import store from './store/store'
 import Meta from 'vue-meta'
-import {i18n} from './locale'
+import { i18n } from './locale'
 import loading from 'vuejs-loading-screen'
 import VueToastr from '@deveodk/vue-toastr'
 import VueSweetalert2 from 'vue-sweetalert2'
@@ -17,9 +17,8 @@ import HighchartsVue from 'highcharts-vue'
 import vueNumeralFilterInstaller from 'vue-numeral-filter'
 import Multiselect from 'vue-multiselect'
 import XBackend from 'x-backend'
-import Permissions, {copyPermission} from "./permissions"
+import Permissions, { copyPermission } from './permissions'
 import DatePicker from 'vue2-datepicker'
-
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -33,10 +32,9 @@ Vue.use(VueSweetalert2)
 Vue.use(VCharts)
 Vue.use(cashhero)
 Vue.use(HighchartsVue)
-Vue.use(vueNumeralFilterInstaller, {locale: 'en-gb'})
+Vue.use(vueNumeralFilterInstaller, { locale: 'en-gb' })
 Vue.use(XBackend)
 Vue.use(DatePicker)
-
 
 // vue moment js
 const moment = require('moment')
@@ -62,7 +60,7 @@ new Vue({
   router: getRouter(store),
   store,
   i18n,
-  render: function (h) {
+  render: (h) => {
     return h(App)
   }
 }).$mount('#app')

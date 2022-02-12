@@ -7,29 +7,31 @@ const state = {
 const getters = {}
 
 const mutations = {
-  setButtonGroupActive(state, buttonGroupActive) {
+  setButtonGroupActive (state, buttonGroupActive) {
     state.buttonGroupActive = buttonGroupActive
   },
-  setFilters(state, filters) {
+  setFilters (state, filters) {
     state.filters = filters
   },
-  changeButtonGroupActive(state, selectedButtonGroupActive) {
+  changeButtonGroupActive (state, selectedButtonGroupActive) {
     state.buttonGroupActive = selectedButtonGroupActive
     state.filters.map((filter) => {
       if (filter.value === selectedButtonGroupActive.value) {
+        // eslint-disable-next-line no-return-assign
         return filter.active = true
       } else {
+        // eslint-disable-next-line no-return-assign
         return filter.active = false
       }
     })
   },
-  setDateRange(state, daterange) {
+  setDateRange (state, daterange) {
     state.daterange = daterange
   }
 }
 
 const actions = {
-  setButtonGroupActive({commit, state}, buttonGroupActive) {
+  setButtonGroupActive ({ commit, state }, buttonGroupActive) {
     commit('setButtonGroupActive', buttonGroupActive)
   }
 }
@@ -37,6 +39,7 @@ const actions = {
 export default {
   namespaced: true,
   state,
+  getters,
   actions,
   mutations
 }

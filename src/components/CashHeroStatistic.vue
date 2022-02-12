@@ -1,54 +1,98 @@
 <template>
   <div class="box box-primary">
     <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('label.statistic') }}</h3>
+      <h3 class="box-title">
+        {{ $t('label.statistic') }}
+      </h3>
     </div>
     <div class="box-body">
       <div class="table-responsive">
         <table style="width: 100%;   border-collapse: collapse;">
           <thead>
-          <tr class="bg-gray text-uppercase">
-            <th rowspan="3"></th>
-            <th rowspan="3" class="text-center">{{ $t('score.totalClient') }}</th>
-            <th colspan="5" class="text-center">Loan</th>
-          </tr>
-          <tr class="bg-gray text-uppercase">
-            <th class="text-primary text-center" rowspan="2">{{ $t('score.open') }}</th>
-            <th class="text-danger text-center" colspan="2">{{ $t('score.defaulted') }}</th>
-            <th class="text-success text-center" rowspan="2">{{ $t('score.fullyPaid') }}</th>
-            <th class="text-warning text-center" rowspan="2">{{ $t('score.restructured') }}</th>
-          </tr>
-          <tr class="bg-gray text-uppercase">
-            <th class="text-center">{{ $t('score.amount') }}</th>
-            <th class="text-center">{{ $t('score.percentage') }}</th>
-          </tr>
+            <tr class="bg-gray text-uppercase">
+              <th rowspan="3" />
+              <th
+                rowspan="3"
+                class="text-center"
+              >
+                {{ $t('score.totalClient') }}
+              </th>
+              <th
+                colspan="5"
+                class="text-center"
+              >
+                Loan
+              </th>
+            </tr>
+            <tr class="bg-gray text-uppercase">
+              <th
+                class="text-primary text-center"
+                rowspan="2"
+              >
+                {{ $t('score.open') }}
+              </th>
+              <th
+                class="text-danger text-center"
+                colspan="2"
+              >
+                {{ $t('score.defaulted') }}
+              </th>
+              <th
+                class="text-success text-center"
+                rowspan="2"
+              >
+                {{ $t('score.fullyPaid') }}
+              </th>
+              <th
+                class="text-warning text-center"
+                rowspan="2"
+              >
+                {{ $t('score.restructured') }}
+              </th>
+            </tr>
+            <tr class="bg-gray text-uppercase">
+              <th class="text-center">
+                {{ $t('score.amount') }}
+              </th>
+              <th class="text-center">
+                {{ $t('score.percentage') }}
+              </th>
+            </tr>
           </thead>
           <tbody>
-          <template v-if="counts.length > 0">
-            <tr v-for="(item, key) in counts" :key="key">
-              <td>{{ item.label }}</td>
-              <td>{{ item.clients }}</td>
-              <td>{{ item.open }}</td>
-              <td>{{ item.defaulted }}</td>
-              <td>{{ item.percentage | percentage }}</td>
-              <td>{{ item.fully_paid }}</td>
-              <td>{{ item.restructured }}</td>
-            </tr>
-            <tr class="bg-gray">
-              <td><strong>Total</strong></td>
-              <td><strong>{{ totalCounts.client }}</strong></td>
-              <td><strong>{{ totalCounts.open }}</strong></td>
-              <td><strong>{{ totalCounts.default }}</strong></td>
-              <td><strong>{{ totalCounts.percentage | percentage }}</strong></td>
-              <td><strong>{{ totalCounts.fully_paid }}</strong></td>
-              <td><strong>{{ totalCounts.restructured }}</strong></td>
-            </tr>
-          </template>
-          <template v-else>
-            <tr>
-              <td class="text-center" colspan="7">{{ $t('string.noMatchingRecordsFound') }}</td>
-            </tr>
-          </template>
+            <template v-if="counts.length > 0">
+              <tr
+                v-for="(item, key) in counts"
+                :key="key"
+              >
+                <td>{{ item.label }}</td>
+                <td>{{ item.clients }}</td>
+                <td>{{ item.open }}</td>
+                <td>{{ item.defaulted }}</td>
+                <td>{{ item.percentage | percentage }}</td>
+                <td>{{ item.fully_paid }}</td>
+                <td>{{ item.restructured }}</td>
+              </tr>
+              <tr class="bg-gray">
+                <td><strong>Total</strong></td>
+                <td><strong>{{ totalCounts.client }}</strong></td>
+                <td><strong>{{ totalCounts.open }}</strong></td>
+                <td><strong>{{ totalCounts.default }}</strong></td>
+                <td><strong>{{ totalCounts.percentage | percentage }}</strong></td>
+                <td><strong>{{ totalCounts.fully_paid }}</strong></td>
+                <td><strong>{{ totalCounts.restructured }}</strong></td>
+              </tr>
+            </template>
+            <template v-else>
+              <tr>
+                <td
+                  class="text-center"
+                  colspan="7"
+                >
+                  {{ $t('string.noMatchingRecordsFound') }}
+                </td>
+              </tr>
+            </template>
           </tbody>
         </table>
       </div>
@@ -57,13 +101,11 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CashHeroCard from "./CashHeroCard"
+import { mapState } from 'vuex'
 
 export default {
-  name: "CashHeroStatistic",
-  components: {CashHeroCard},
-  data() {
+  name: 'CashHeroStatistic',
+  data () {
     return {
       column: 'age',
       counts: []
@@ -73,7 +115,7 @@ export default {
     ...mapState({
       selectedCriteria: state => state.profileScoring.selectedCriteria
     }),
-    totalCounts() {
+    totalCounts () {
       const total = {
         client: 0,
         open: 0,
@@ -94,11 +136,11 @@ export default {
     }
   },
   watch: {
-    selectedCriteria() {
+    selectedCriteria () {
       this.setColumn()
       this.getData()
     },
-    '$i18n.locale'() {
+    '$i18n.locale' () {
       if (this.oTable !== null) {
         this.oTable.destroy()
         this.oTable = this.refreshTable()
@@ -107,7 +149,7 @@ export default {
     }
   },
   methods: {
-    setColumn() {
+    setColumn () {
       switch (this.selectedCriteria.name_en) {
         case 'Gender':
           this.column = 'gender'
@@ -155,10 +197,10 @@ export default {
           break
       }
     },
-    getData() {
+    getData () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-data', {
-        column: this.column,
+        column: this.column
       }).then((response) => {
         if (response.data.code === 1) {
           this.counts = response.data.data
@@ -168,7 +210,7 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.getData()
   }
 }

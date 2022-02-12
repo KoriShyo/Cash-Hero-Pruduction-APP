@@ -1,35 +1,52 @@
 <template>
   <div class="comment-item">
     <div class="comment-author">
-      <img :src="`${$base_api}/${item.user.avatar}`" class="avatar" alt="avatar"/>
+      <img
+        :src="`${$base_api}/${item.user.avatar}`"
+        alt="avatar"
+        class="avatar"
+      >
     </div>
     <div class="comment-body">
       <div class="comment-head">
-        <p class="text-bold">{{ item.user ? item.user.name : 'N/A' }}</p>
-        <p class="text-muted">{{ $moment(item.created_at).format('DD/MM/YYYY hh:mm:ss A') }}</p>
+        <p class="text-bold">
+          {{ item.user ? item.user.name : 'N/A' }}
+        </p>
+        <p class="text-muted">
+          {{ $moment(item.created_at).format('DD/MM/YYYY hh:mm:ss A') }}
+        </p>
       </div>
       <p>{{ item.comment }}</p>
       <div>
         <ul v-if="Array.isArray(item.files)">
-          <li v-for="(file, key) in item.files"
-              :key="key">
-            <a :href="`${$base_api}/${file.src}`" target="_blank">{{ file.filename }}</a>
+          <li
+            v-for="(file, key) in item.files"
+            :key="key"
+          >
+            <a
+              :href="`${$base_api}/${file.src}`"
+              target="_blank"
+            >{{ file.filename }}</a>
           </li>
         </ul>
       </div>
       <template v-if="action && user && user.id === item.user_id">
         <div class="d-flex justify-items-end">
-          <button class="btn btn-primary btn-xs mr-2"
-                  @click="onEdit"
-                  v-if="can([$Permissions.backend.comment.edit])"
-                  data-toggle="modal"
-                  data-target="#editCommentModal">
-            <i class="fa fa-edit"></i>
+          <button
+            v-if="can([Permissions.backend.comment.edit])"
+            class="btn btn-primary btn-xs mr-2"
+            data-target="#editCommentModal"
+            data-toggle="modal"
+            @click="onEdit"
+          >
+            <i class="fa fa-edit" />
           </button>
-          <button class="btn btn-danger btn-xs"
-                  v-if="can([$Permissions.backend.comment.delete])"
-                  @click="onDelete">
-            <i class="fa fa-trash-o"></i>
+          <button
+            v-if="can([Permissions.backend.comment.delete])"
+            class="btn btn-danger btn-xs"
+            @click="onDelete"
+          >
+            <i class="fa fa-trash-o" />
           </button>
         </div>
       </template>
@@ -38,9 +55,11 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
+import Permissions from '@/permissions'
+
 export default {
-  name: "CommentItem",
+  name: 'CommentItem',
   props: {
     item: {
       type: Object,
@@ -51,17 +70,22 @@ export default {
       required: false
     }
   },
+  data () {
+    return {
+      Permissions
+    }
+  },
   computed: {
     ...mapState({
       user: state => state.user.data
     })
   },
   methods: {
-    onEdit() {
+    onEdit () {
       this.$store.commit('comment/toggleEditCommentModal')
       this.$store.commit('comment/setCommentUuid', this.item.uuid)
     },
-    onDelete() {
+    onDelete () {
       this.onConfirm().then((accept) => {
         if (accept) {
           this.$isLoading(true)

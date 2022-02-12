@@ -2,64 +2,89 @@
   <div class="personal-loan-interest-rate">
     <div class="form-group row">
       <div
-        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start_amount') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start_amount') ? 'has-error' : '')"
+      >
         <label class="required">{{ $t('fields.startAmount') }}</label>
-        <input type="number"
-               class="form-control"
-               v-model="interestRate.start_amount"
-               :placeholder="$t('fields.startAmount')"/>
-        <span class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('start_amount')">
+        <input
+          type="number"
+          class="form-control"
+          v-model="interestRate.start_amount"
+          :placeholder="$t('fields.startAmount')"
+        >
+        <span
+          class="label-error"
+          v-if="validations !== null && validations.hasOwnProperty('start_amount')"
+        >
           {{ validations['start_amount'][0] }}
         </span>
       </div>
       <div
-        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end_amount') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end_amount') ? 'has-error' : '')"
+      >
         <label class="required">{{ $t('fields.endAmount') }}</label>
-        <input type="number"
-               class="form-control"
-               v-model="interestRate.end_amount"
-               :placeholder="$t('fields.endAmount')"/>
-        <span class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('end_amount')">
+        <input
+          type="number"
+          class="form-control"
+          v-model="interestRate.end_amount"
+          :placeholder="$t('fields.endAmount')"
+        >
+        <span
+          class="label-error"
+          v-if="validations !== null && validations.hasOwnProperty('end_amount')"
+        >
           {{ validations['end_amount'][0] }}
         </span>
       </div>
       <div
-        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('start') ? 'has-error' : '')"
+      >
         <label class="required">{{ $t('fields.startMonth') }}</label>
-        <input type="number"
-               class="form-control"
-               v-model="interestRate.start"
-               :placeholder="$t('fields.startMonth')"/>
-        <span class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('start')">
+        <input
+          type="number"
+          class="form-control"
+          v-model="interestRate.start"
+          :placeholder="$t('fields.startMonth')"
+        >
+        <span
+          class="label-error"
+          v-if="validations !== null && validations.hasOwnProperty('start')"
+        >
           {{ validations['start'][0] }}
         </span>
       </div>
 
       <div
-        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')">
+        :class="'col-md-2 form-group ' + (validations !== null && validations.hasOwnProperty('end') ? 'has-error' : '')"
+      >
         <label class="required">{{ $t('fields.endMonth') }}</label>
-        <input type="number"
-               class="form-control"
-               v-model="interestRate.end"
-               :placeholder="$t('fields.endMonth')"/>
-        <span class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('end')">
+        <input
+          type="number"
+          class="form-control"
+          v-model="interestRate.end"
+          :placeholder="$t('fields.endMonth')"
+        >
+        <span
+          class="label-error"
+          v-if="validations !== null && validations.hasOwnProperty('end')"
+        >
           {{ validations['end'][0] }}
         </span>
       </div>
 
       <div
-        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('percentage') ? 'has-error' : '')">
+        :class="'col-md-4 form-group ' + (validations !== null && validations.hasOwnProperty('percentage') ? 'has-error' : '')"
+      >
         <label class="required">{{ $t('fields.percentage') }}</label>
-        <input type="number"
-               class="form-control"
-               v-model="interestRate.percentage"
-               :placeholder="$t('fields.percentage')"/>
-        <span class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('percentage')">
+        <input
+          type="number"
+          class="form-control"
+          v-model="interestRate.percentage"
+          :placeholder="$t('fields.percentage')"
+        >
+        <span
+          class="label-error"
+          v-if="validations !== null && validations.hasOwnProperty('percentage')"
+        >
           {{ validations['percentage'][0] }}
         </span>
       </div>
@@ -68,12 +93,18 @@
     <div class="form-group row">
       <div class="col-md-12">
         <template v-if="editable">
-          <button @click="onClickUpdate"
-                  class="btn btn-primary margin-right-5 btn-sm btn-update">{{ $t('buttons.save') }}
+          <button
+            @click="onClickUpdate"
+            class="btn btn-primary margin-right-5 btn-sm btn-update"
+          >
+            {{ $t('buttons.save') }}
           </button>
         </template>
-        <button @click="onClickBack"
-                class="btn btn-default btn-sm btn-back">{{ $t('buttons.cancel') }}
+        <button
+          @click="onClickBack"
+          class="btn btn-default btn-sm btn-back"
+        >
+          {{ $t('buttons.cancel') }}
         </button>
       </div>
     </div>
@@ -89,7 +120,7 @@ export default {
       default: true
     }
   },
-  data() {
+  data () {
     return {
       interestRate: {
         percentage: null,
@@ -103,12 +134,12 @@ export default {
     }
   },
   methods: {
-    onClickBack() {
+    onClickBack () {
       this.$router.push({
         name: 'PersonalLoanInterestRateList'
       })
     },
-    onClickUpdate() {
+    onClickUpdate () {
       const self = this
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/store', this.interestRate)
@@ -132,7 +163,7 @@ export default {
           this.$isLoading(false)
         })
     },
-    getInterestRate() {
+    getInterestRate () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/personal-loan/get-interest-rate', {
         id: this.$route.params.id
@@ -147,7 +178,7 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.$nextTick(() => {
       if (!this.editable) {
         $('input').attr('disabled', 'disabled')

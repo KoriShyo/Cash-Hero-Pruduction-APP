@@ -1,9 +1,9 @@
-import InterestRateLayout from "../../views/interestRate/payDayLoanInterestRate/Index"
-import InterestRateList from "../../views/interestRate/payDayLoanInterestRate/List"
-import InterestRateEdit from "../../views/interestRate/payDayLoanInterestRate/Edit"
-import InterestRateCreate from "../../views/interestRate/payDayLoanInterestRate/Create"
-import InterestRateShow from "../../views/interestRate/payDayLoanInterestRate/Show"
-import Permissions from "@/permissions"
+import InterestRateLayout from '../../views/interestRate/payDayLoanInterestRate/Index'
+import InterestRateList from '../../views/interestRate/payDayLoanInterestRate/List'
+import InterestRateEdit from '../../views/interestRate/payDayLoanInterestRate/Edit'
+import InterestRateCreate from '../../views/interestRate/payDayLoanInterestRate/Create'
+import InterestRateShow from '../../views/interestRate/payDayLoanInterestRate/Show'
+import Permissions from '@/permissions'
 
 export const paydayInterestRateRouters = {
   path: 'pay-day-interest-rate',

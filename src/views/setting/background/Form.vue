@@ -3,44 +3,56 @@
     <div class="col-md-12">
       <div class="form-horizontal">
         <div
-          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('title_km') ? 'has-error' : '')">
+          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('title_km') ? 'has-error' : '')"
+        >
           <label class="col-sm-3 control-label required">{{ $t('fields.khmerName') }}</label>
           <div class="col-sm-9">
-            <input type="text"
-                   class="form-control"
-                   v-model="background.title_km"
-                   :placeholder="$t('fields.khmerName')"/>
-            <span class="label-error"
-                  v-if="validations !== null && validations.hasOwnProperty('title_km')">
-                {{ validations['title_km'][0] }}
-              </span>
+            <input
+              type="text"
+              class="form-control"
+              v-model="background.title_km"
+              :placeholder="$t('fields.khmerName')"
+            >
+            <span
+              class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('title_km')"
+            >
+              {{ validations['title_km'][0] }}
+            </span>
           </div>
         </div>
 
         <div
-          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('title_en') ? 'has-error' : '')">
+          :class="'form-group ' + (validations !== null && validations.hasOwnProperty('title_en') ? 'has-error' : '')"
+        >
           <label class="col-sm-3 control-label required">{{ $t('fields.englishName') }}</label>
           <div class="col-sm-9">
-            <input type="text"
-                   class="form-control"
-                   v-model="background.title_en"
-                   :placeholder="$t('fields.englishName')"/>
-            <span class="label-error"
-                  v-if="validations !== null && validations.hasOwnProperty('title_en')">
-                {{ validations['title_en'][0] }}
-              </span>
+            <input
+              type="text"
+              class="form-control"
+              v-model="background.title_en"
+              :placeholder="$t('fields.englishName')"
+            >
+            <span
+              class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('title_en')"
+            >
+              {{ validations['title_en'][0] }}
+            </span>
           </div>
         </div>
 
         <div :class="'form-group ' + (validations !== null && validations.hasOwnProperty('image') ? 'has-error' : '')">
           <label class="col-sm-3 control-label">{{ $t('fields.image') }}</label>
           <div class="col-sm-9">
-            <input type="file"
-                   id="icon"
-                   ref="image"
-                   accept="image/jpeg,image/png,image/jpg"
-                   class="custom-file-input"
-                   @change="previewFiles">
+            <input
+              type="file"
+              id="icon"
+              ref="image"
+              accept="image/jpeg,image/png,image/jpg"
+              class="custom-file-input"
+              @change="previewFiles"
+            >
             <label for="icon">
               {{ $i18n.locale === "km" ? 'ជ្រើសរើសរូបតំណាង' : 'Choose an image' }}
             </label>
@@ -51,15 +63,22 @@
                 <li>Aspect ratio 1:1</li>
               </ul>
             </tooltip-info>
-            <span class="label-error"
-                  v-if="validations !== null && validations.hasOwnProperty('image')">
-                <br/>{{ validations['image'][0] }}
-              </span>
+            <span
+              class="label-error"
+              v-if="validations !== null && validations.hasOwnProperty('image')"
+            >
+              <br>{{ validations['image'][0] }}
+            </span>
           </div>
         </div>
         <div class="form-group">
           <div class="col-sm-offset-3 col-sm-9">
-            <img v-if="preview" :src="preview" class="preview-img"/>
+            <img
+              v-if="preview"
+              :src="preview"
+              class="preview-img"
+              alt="Image"
+            >
           </div>
         </div>
         <div class="form-group">
@@ -67,20 +86,26 @@
             {{ $t('fields.active') }}
           </label>
           <div class="col-sm-9">
-            <input type="checkbox"
-                   :value="true"
-                   v-model="background.active">
+            <input
+              type="checkbox"
+              :value="true"
+              v-model="background.active"
+            >
           </div>
         </div>
 
         <div class="form-group">
           <div class="col-sm-offset-3 col-sm-9">
-            <button @click="newBackground"
-                    class="btn btn-primary margin-right-5 btn-sm btn-update">
+            <button
+              @click="newBackground"
+              class="btn btn-primary margin-right-5 btn-sm btn-update"
+            >
               {{ $t('buttons.save') }}
             </button>
-            <button @click="$router.push({name: 'list-background'})"
-                    class="btn btn-default btn-sm btn-back">
+            <button
+              @click="$router.push({name: 'list-background'})"
+              class="btn btn-default btn-sm btn-back"
+            >
               {{ $t('buttons.cancel') }}
             </button>
           </div>
@@ -91,23 +116,23 @@
 </template>
 
 <script>
-import TooltipInfo from "@/components/TooltipInfo"
+import TooltipInfo from '@/components/TooltipInfo'
 
 export default {
   name: 'BackgroundForm',
-  components: {TooltipInfo},
+  components: { TooltipInfo },
   props: {
     editable: {
       type: Boolean,
       default: true
     }
   },
-  data() {
+  data () {
     return {
       background: {
         title_km: '',
         title_en: '',
-        active: true,
+        active: true
       },
       preview: process.env.VUE_APP_API + '/img/default.png',
       uuid: null,
@@ -115,12 +140,12 @@ export default {
     }
   },
   methods: {
-    getBackground() {
+    getBackground () {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/background/show', {
         background_uuid: this.$route.params.uuid
       }).then((response) => {
         if (response.data.code === 1) {
-          let res = response.data.data
+          const res = response.data.data
           this.background = {
             uuid: res.uuid,
             title_en: res.title_en,
@@ -133,10 +158,10 @@ export default {
         this.onResponseError(error)
       })
     },
-    newBackground() {
-      let data = new FormData()
-      for (let key in this.background) {
-        let value = this.background[key]
+    newBackground () {
+      const data = new FormData()
+      for (const key in this.background) {
+        const value = this.background[key]
         if (value === '') {
           data.delete(key)
         } else {
@@ -154,7 +179,7 @@ export default {
           if (response.data.code === 1) {
             this.$toastr('success', 'The request was processed', 'Background')
             this.$router.push({
-              name: 'list-background',
+              name: 'list-background'
             })
           }
         })
@@ -166,16 +191,16 @@ export default {
             this.onResponseError(error)
           }
         })
-        .finally((res) => {
+        .finally(() => {
           this.$isLoading(false)
         })
     },
-    previewFiles(e) {
+    previewFiles (e) {
       this.background.icon = e.target.files[0]
       this.preview = URL.createObjectURL(this.background.icon)
     }
   },
-  mounted() {
+  mounted () {
     this.$nextTick(() => {
       if (this.$route.params.hasOwnProperty('uuid')) {
         this.uuid = this.$route.params.uuid

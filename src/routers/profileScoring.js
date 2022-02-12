@@ -1,6 +1,6 @@
-import Criteria from "../views/profileScoring/Index"
-import ListCriteria from "../views/profileScoring/List"
-import Permissions from "@/permissions"
+import Criteria from '../views/profileScoring/Index'
+import ListCriteria from '../views/profileScoring/List'
+import Permissions from '@/permissions'
 
 export const profileScoringRouters = {
   path: 'profile-scoring',

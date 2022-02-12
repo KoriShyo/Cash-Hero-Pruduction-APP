@@ -8,18 +8,18 @@
 
 export default {
   name: 'App',
-  mounted() {
+  mounted () {
     if (localStorage.getItem(this.$token)) {
       this.getUserInfo()
       $.ajaxSetup({
         headers: {
-          'Accept': 'application/json',
-          'Authorization': "Bearer " + localStorage.getItem(this.$token),
+          Accept: 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem(this.$token)
         }
       })
     }
 
-    $(document.body).tooltip({selector: "[title]"})
+    $(document.body).tooltip({ selector: '[title]' })
 
     if (localStorage.hasOwnProperty('locale')) {
       this.$axios.defaults.headers.common['X-localization'] = localStorage.getItem('locale')

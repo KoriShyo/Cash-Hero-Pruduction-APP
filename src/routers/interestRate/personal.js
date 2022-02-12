@@ -1,9 +1,9 @@
-import PersonalLoanInterestRateLayout from "../../views/interestRate/personalLoanInterestRate/Index"
-import PersonalLoanInterestRateList from "../../views/interestRate/personalLoanInterestRate/List"
-import PersonalLoanInterestRateEdit from "../../views/interestRate/personalLoanInterestRate/Edit"
-import PersonalLoanInterestRateCreate from "../../views/interestRate/personalLoanInterestRate/Create"
-import PersonalLoanInterestRateShow from "../../views/interestRate/personalLoanInterestRate/Show"
-import Permissions from "@/permissions"
+import PersonalLoanInterestRateLayout from '../../views/interestRate/personalLoanInterestRate/Index'
+import PersonalLoanInterestRateList from '../../views/interestRate/personalLoanInterestRate/List'
+import PersonalLoanInterestRateEdit from '../../views/interestRate/personalLoanInterestRate/Edit'
+import PersonalLoanInterestRateCreate from '../../views/interestRate/personalLoanInterestRate/Create'
+import PersonalLoanInterestRateShow from '../../views/interestRate/personalLoanInterestRate/Show'
+import Permissions from '@/permissions'
 
 export const personalInterestRateRouters = {
   path: 'personal-interest-rate',

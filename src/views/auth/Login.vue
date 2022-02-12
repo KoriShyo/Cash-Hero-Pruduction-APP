@@ -3,82 +3,119 @@
     <div class="login-box">
       <div class="login-logo">
         <p class="text-center">
-          <img src="/img/icon.png">
+          <img
+            src="/img/icon.png"
+            alt="Logo"
+          >
         </p>
       </div>
       <div class="login-box-body">
         <p class="login-box-msg">
           {{ $t('string.login') }} <br><b>CashHero</b>
         </p>
-        <div v-if="isLoginFail"
-             class="alert alert-danger alert-dismissible"
-             role="alert">
-          <button type="button"
-                  class="close"
-                  data-dismiss="alert"
-                  aria-label="Close">
+        <div
+          v-if="isLoginFail"
+          class="alert alert-danger alert-dismissible"
+          role="alert"
+        >
+          <button
+            type="button"
+            class="close"
+            data-dismiss="alert"
+            aria-label="Close"
+          >
             <span aria-hidden="true">&times;</span>
           </button>
           {{ messageLoginFail }}
         </div>
-        <div v-if="expiredSession"
-             class="alert alert-info alert-dismissible"
-             role="alert">
-          <button type="button"
-                  class="close"
-                  data-dismiss="alert"
-                  aria-label="Close">
+        <div
+          v-if="expiredSession"
+          class="alert alert-info alert-dismissible"
+          role="alert"
+        >
+          <button
+            type="button"
+            class="close"
+            data-dismiss="alert"
+            aria-label="Close"
+          >
             <span aria-hidden="true">&times;</span>
           </button>
           {{ $t('stings.yourSessionHaveBeenExpired!') }}
         </div>
-        <form action="javascript:void(0)" method="post">
-          <div class="form-group" :class="{'has-error' : validations['username']}">
-            <input type="text"
-                   v-model="credentials.username"
-                   class="form-control"
-                   :placeholder="$t('label.username')">
-            <span class="label-error" v-if="validations['username']">
+        <form
+          action="javascript:void(0)"
+          method="post"
+        >
+          <div
+            class="form-group"
+            :class="{'has-error' : validations['username']}"
+          >
+            <input
+              type="text"
+              v-model="credentials.username"
+              class="form-control"
+              :placeholder="$t('label.username')"
+            >
+            <span
+              class="label-error"
+              v-if="validations['username']"
+            >
               {{ validations['username'][0] }}
             </span>
           </div>
-          <div class="form-group" :class="{'has-error' : validations['password']}">
-            <input type="password"
-                   class="form-control"
-                   v-model="credentials.password"
-                   :placeholder="$t('label.password')">
-            <span class="label-error" v-if="validations['password']">
+          <div
+            class="form-group"
+            :class="{'has-error' : validations['password']}"
+          >
+            <input
+              type="password"
+              class="form-control"
+              v-model="credentials.password"
+              :placeholder="$t('label.password')"
+            >
+            <span
+              class="label-error"
+              v-if="validations['password']"
+            >
               {{ validations['password'][0] }}
             </span>
           </div>
           <div class="row">
             <div class="col-xs-12">
-              <button class="btn btn-primary btn-block btn-flat"
-                      @click="onClickLogin">
-                <i class="fa fa-sign-in"></i> {{ $t('button.signin') }}
+              <button
+                class="btn btn-primary btn-block btn-flat"
+                @click="onClickLogin"
+              >
+                <i class="fa fa-sign-in" /> {{ $t('button.signin') }}
               </button>
-              <br/>
+              <br>
             </div>
           </div>
         </form>
-        <p class="text-center">&copy; {{ $t('string.copyright') }} <b>Cash Hero Financial Co., Ltd</b></p>
+        <p class="text-center">
+          &copy; {{ $t('string.copyright') }} <b>Cash Hero Financial Co., Ltd</b>
+        </p>
       </div>
     </div>
     <div class="version">
-      អភិវឌ្ឍន៍ដោយ <a href="https://asorasoft.com" target="_blank">Asorasoft.com</a>
+      អភិវឌ្ឍន៍ដោយ <a
+        href="https://asorasoft.com"
+        target="_blank"
+      >Asorasoft.com</a>
     </div>
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
   name: 'Login',
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('string.login'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   computed: {
@@ -87,12 +124,12 @@ export default {
       expiredSession: state => state.auth.expiredSession
     })
   },
-  data() {
+  data () {
     return {
       appName: process.env.VUE_APP_NAME,
       credentials: {
         username: '',
-        password: '',
+        password: ''
       },
       validations: {},
       isLoginFail: false,
@@ -100,7 +137,7 @@ export default {
     }
   },
   methods: {
-    onClickLogin(e) {
+    onClickLogin (e) {
       e.preventDefault()
       this.$store.commit('auth/setExpiredSession', false)
       this.validations = {}
@@ -108,34 +145,32 @@ export default {
       this.$isLoading(true)
       const self = this
       this.$axios.post(process.env.VUE_APP_API + '/api/auth/backend/login', this.credentials)
-        .then((response) => {
-          if (response.data && response.data.data) {
+        .then(({ data }) => {
+          if (data.data) {
             window.removeEventListener('keyup', this.onPressEnter)
+            const {
+              access_token,
+              refresh_token,
+              user,
+              roles,
+              permissions
+            } = data.data
 
-            const result = response.data.data
-            const token = result.access_token
-            const refresh = result.refresh_token
+            localStorage.setItem(this.$token, access_token)
+            localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, refresh_token)
 
-            localStorage.setItem(this.$token, token)
-            localStorage.setItem(process.env.VUE_APP_REFRESH_TOKEN, refresh)
+            self.$axios.defaults.headers.common.Authorization = 'Bearer ' + access_token
+            self.$axios.defaults.headers.common.Accept = 'application/json'
 
-            self.$axios.defaults.headers.common['Authorization'] = 'Bearer ' + token
-            self.$axios.defaults.headers.common['Accept'] = 'application/json'
-
-            // store user data
-            self.$store.dispatch('user/setUser', {user: result.user})
-
-            // store roles
-            self.$store.dispatch('user/setRoles', result.roles)
-
-            // store permission
-            self.$store.commit('user/setPermissions', result.permissions)
+            self.$store.dispatch('user/setUser', { user })
+            self.$store.dispatch('user/setRoles', roles)
+            self.$store.commit('user/setPermissions', permissions)
 
             // set ajax request headers
             $.ajaxSetup({
               headers: {
-                'Accept': 'application/json',
-                'Authorization': "Bearer " + localStorage.getItem(this.$token),
+                Accept: 'application/json',
+                Authorization: 'Bearer ' + localStorage.getItem(this.$token)
               }
             })
 
@@ -155,7 +190,7 @@ export default {
             this.isLoginFail = true
             if (error.response && error.response.data && error.response.data.message) {
               let message = error.response.data.message
-              if (message['message_en'] || message['message_km']) {
+              if (message.message_en || message.message_km) {
                 message = message['message_' + this.$i18n.locale]
               }
               this.messageLoginFail = message
@@ -166,15 +201,15 @@ export default {
           this.$isLoading(false)
         })
     },
-    onPressEnter(e) {
+    onPressEnter (e) {
       if (e.code === 'Enter') {
         this.onClickLogin(e)
       }
     }
   },
-  mounted() {
+  mounted () {
     this.$isLoading(false)
-    window.addEventListener("keyup", this.onPressEnter);
+    window.addEventListener('keyup', this.onPressEnter)
   }
 }
 </script>

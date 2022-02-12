@@ -1,8 +1,8 @@
-import Cancelled from "@/views/borrows/cancelled/Index"
-import List from "@/views/borrows/cancelled/List"
-import Show from "@/views/borrows/cancelled/Show"
-import Edit from "@/views/borrows/cancelled/Edit"
-import Permissions from "@/permissions"
+import Cancelled from '@/views/borrows/cancelled/Index'
+import List from '@/views/borrows/cancelled/List'
+import Show from '@/views/borrows/cancelled/Show'
+import Edit from '@/views/borrows/cancelled/Edit'
+import Permissions from '@/permissions'
 
 export const cancelRouters = {
   path: 'cancelled',

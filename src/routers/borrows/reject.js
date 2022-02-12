@@ -1,7 +1,7 @@
-import Reject from "@/views/borrows/rejects/Index"
-import List from "@/views/borrows/rejects/List"
-import Show from "@/views/borrows/rejects/Show"
-import Permissions from "@/permissions";
+import Reject from '@/views/borrows/rejects/Index'
+import List from '@/views/borrows/rejects/List'
+import Show from '@/views/borrows/rejects/Show'
+import Permissions from '@/permissions'
 
 export const rejectRouters = {
   path: 'rejected',

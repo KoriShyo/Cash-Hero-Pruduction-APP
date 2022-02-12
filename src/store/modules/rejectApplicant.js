@@ -9,7 +9,7 @@ const getters = {
 }
 
 const mutations = {
-  setRejectApplicant(state, {id, product}) {
+  setRejectApplicant (state, { id, product }) {
     state.applicable_id = id
     state.product = product
     state.fetchData = !state.fetchData
@@ -17,8 +17,8 @@ const mutations = {
 }
 
 const actions = {
-  setRejectApplicant({commit}, {id, product}) {
-    commit('setRejectApplicant', {id, product})
+  setRejectApplicant ({ commit }, { id, product }) {
+    commit('setRejectApplicant', { id, product })
   }
 }
 

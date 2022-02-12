@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-webpack-loader-syntax
 import 'expose-loader?$!expose-loader?jQuery!jquery'
 import 'bootstrap'
 import 'admin-lte'

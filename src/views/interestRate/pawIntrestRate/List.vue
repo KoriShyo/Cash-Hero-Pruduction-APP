@@ -2,33 +2,38 @@
   <div class="invest">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.pawnInterestRate') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.pawnInterestRate') }}
+        </h3>
         <div class="box-tools pull-right">
           <template v-if="can([$Permissions.backend.interestRate.pawn.store])">
-            <router-link :to="{name: 'create-pawn-interest-rate'}"
-                         class="btn btn-primary btn-sm"
-                         data-widget="remove">
-              <i class="fa fa-plus-circle"></i> {{ $t('button.add') }}
+            <router-link
+              :to="{name: 'create-pawn-interest-rate'}"
+              class="btn btn-primary btn-sm"
+              data-widget="remove"
+            >
+              <i class="fa fa-plus-circle" /> {{ $t('button.add') }}
             </router-link>
           </template>
         </div>
       </div>
       <div class="box-body">
-        <table id="personal-loan-interest-rate-table"
-               class="table table-hover table-striped table-bordered">
+        <table
+          id="personal-loan-interest-rate-table"
+          class="table table-hover table-striped table-bordered"
+        >
           <thead>
-          <tr>
-            <th>{{ $t('table.action') }}</th>
-            <th>{{ $t('table.createdAt') }}</th>
-            <th>{{ $t('table.startAmount') }}</th>
-            <th>{{ $t('table.endAmount') }}</th>
-            <th>{{ $t('table.startMonth') }}</th>
-            <th>{{ $t('table.endMonth') }}</th>
-            <th>{{ $t('table.percentage') }}</th>
-          </tr>
+            <tr>
+              <th>{{ $t('table.action') }}</th>
+              <th>{{ $t('table.createdAt') }}</th>
+              <th>{{ $t('table.startAmount') }}</th>
+              <th>{{ $t('table.endAmount') }}</th>
+              <th>{{ $t('table.startMonth') }}</th>
+              <th>{{ $t('table.endMonth') }}</th>
+              <th>{{ $t('table.percentage') }}</th>
+            </tr>
           </thead>
-          <tbody>
-          </tbody>
+          <tbody />
         </table>
       </div>
     </div>
@@ -38,30 +43,30 @@
 <script>
 export default {
   name: 'List',
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.pawnInterestRate'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null
     }
   },
   watch: {
-    "$i18n.locale": function () {
+    '$i18n.locale': function () {
       this.oTable.clear()
       this.oTable.destroy()
       this.oTable = this.refreshTable()
       this.oTable.draw(true)
     },
-    'oTable': function () {
+    oTable: function () {
       this.setButtonAction()
-    },
+    }
   },
   computed: {
-    columns() {
+    columns () {
       return [
         {
           data: 'action',
@@ -78,16 +83,16 @@ export default {
           width: '8%',
           title: this.$t('table.createdAt')
         },
-        {data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount')},
-        {data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount')},
-        {data: 'start', name: 'start', width: '8%', title: this.$t('table.startMonth')},
-        {data: 'end', name: 'end', width: '8%', title: this.$t('table.endMonth')},
-        {data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage')},
+        { data: 'start_amount', name: 'start_amount', width: '8%', title: this.$t('table.startAmount') },
+        { data: 'end_amount', name: 'end_amount', width: '8%', title: this.$t('table.endAmount') },
+        { data: 'start', name: 'start', width: '8%', title: this.$t('table.startMonth') },
+        { data: 'end', name: 'end', width: '8%', title: this.$t('table.endMonth') },
+        { data: 'percentage', name: 'percentage', width: '8%', title: this.$t('table.percentage') }
       ]
     }
   },
   methods: {
-    deleteInterest(id) {
+    deleteInterest (id) {
       const self = this
       this.$swal({
         title: self.$t('string.areYouSure?'),
@@ -100,7 +105,7 @@ export default {
         cancelButtonText: self.$t('button.cancel')
       }).then((result) => {
         if (result.value) {
-          self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/pawn/delete', {id: id})
+          self.$axios.post(process.env.VUE_APP_API + '/api/v1/interest-rate/pawn/delete', { id: id })
             .then((response) => {
               self.oTable.draw(true)
               self.$swal({
@@ -115,7 +120,7 @@ export default {
         this.onResponseError(error)
       })
     },
-    refreshTable() {
+    refreshTable () {
       const self = this
       return $('#personal-loan-interest-rate-table').DataTable({
         stateSave: true,
@@ -132,7 +137,7 @@ export default {
             d.labelDelete = self.$t('label.delete')
             d.noPermission = self.$t('string.noPermission')
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -143,10 +148,10 @@ export default {
         }
       })
     },
-    setButtonAction() {
+    setButtonAction () {
       this.clearEventHandlers([
         '.interest-rate-delete',
-        '.interest-rate-edit',
+        '.interest-rate-edit'
       ])
       const self = this
       $(document).on('click', '.interest-rate-delete', function () {
@@ -154,7 +159,7 @@ export default {
       })
 
       $(document).on('click', '.interest-rate-edit', function () {
-        var id = $(this).attr('data-interest-rate')
+        const id = $(this).attr('data-interest-rate')
         self.$router.push({
           name: 'edit-pawn-interest-rate',
           params: {
@@ -164,7 +169,7 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     const self = this
     this.$nextTick(() => {
       $(function () {
@@ -172,7 +177,7 @@ export default {
       })
     })
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

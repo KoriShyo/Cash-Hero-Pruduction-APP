@@ -2,28 +2,38 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.borrower') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.borrower') }}
+        </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can([$Permissions.backend.client.filterColumnTable])">
+          <template v-if="can([Permissions.backend.client.filterColumnTable])">
             <router-link
               :to="{name: 'switch-table-column-client'}"
-              class="btn btn-default btn-sm margin-right-5">
-              <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
+              class="btn btn-default btn-sm margin-right-5"
+            >
+              <i class="fa fa-columns" /> {{ $t('label.showOrHideColumns') }}
             </router-link>
           </template>
           <button
             class="btn btn-primary btn-sm margin-r-5"
-            v-if="can([$Permissions.backend.client.syncAllLoan])"
-            @click="onSyncAllLoans">{{ $t('string.syncAllLoans') }}
+            v-if="can([Permissions.backend.client.syncAllLoan])"
+            @click="onSyncAllLoans"
+          >
+            {{ $t('string.syncAllLoans') }}
           </button>
           <router-link
             :to="{name: 'upload-loan-and-collection-officer'}"
             class="btn btn-success btn-sm margin-r-5"
-            v-if="can([$Permissions.backend.client.uploadLoanAndCollectionOfficer])">{{ $t('string.upload_loan_and_collection_officer') }}
+            v-if="can([Permissions.backend.client.uploadLoanAndCollectionOfficer])"
+          >
+            {{ $t('string.upload_loan_and_collection_officer') }}
           </router-link>
-          <template v-if="can([$Permissions.backend.client.export])">
-            <a :href="`${baseUrl}/export/approved`" class="btn btn-info btn-sm">
-              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+          <template v-if="can([Permissions.backend.client.export])">
+            <a
+              :href="`${baseUrl}/export/approved`"
+              class="btn btn-info btn-sm"
+            >
+              <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
             </a>
           </template>
         </div>
@@ -35,26 +45,36 @@
               <div class="btn-group">
                 <button
                   type="button"
-                  class="btn btn-default">{{ $t('label.showOrHideColumns') }}
+                  class="btn btn-default"
+                >
+                  {{ $t('label.showOrHideColumns') }}
                 </button>
                 <button
                   type="button"
                   class="btn btn-default dropdown-toggle"
                   data-toggle="dropdown"
                   aria-haspopup="true"
-                  aria-expanded="false">
-                  <span class="caret"></span>
+                  aria-expanded="false"
+                >
+                  <span class="caret" />
                   <span class="sr-only">Toggle Dropdown</span>
                 </button>
-                <ul class="dropdown-menu"
-                    aria-labelledby="showColumnRow">
+                <ul
+                  class="dropdown-menu"
+                  aria-labelledby="showColumnRow"
+                >
                   <template v-for="(column, columnIndex) in columns">
-                    <li @click="toggleColumn(columnIndex)"
-                        :key="columnIndex">
-                      <a href="javascript:void(0)"
-                         :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
+                    <li
+                      @click="toggleColumn(columnIndex)"
+                      :key="columnIndex"
+                    >
+                      <a
+                        href="javascript:void(0)"
+                        :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
+                      >
                         <i
-                          :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                          :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"
+                        />
                         {{ $t(column.titleKey) }}
                       </a>
                     </li>
@@ -64,8 +84,11 @@
             </div>
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
-                <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+                <a
+                  :href="`${baseUrl}/export/pending`"
+                  class="btn btn-info btn-sm"
+                >
+                  <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>
@@ -74,31 +97,34 @@
             <div>
               <table
                 id="borrow-table"
-                class="table table-hover table-striped table-bordered">
-                <tbody>
-                </tbody>
+                class="table table-hover table-striped table-bordered"
+              >
+                <tbody />
               </table>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <comment-modal :route-view-all-comments="{
-      name: 'show-client',
-      params: {
-        borrow_id
-      }
-    }"/>
-    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
-    <AssignCollectionOfficerModal @refreshList="() => {oTable.draw()}"/>
+    <comment-modal
+      :route-view-all-comments="{
+        name: 'show-client',
+        params: {
+          borrow_id
+        }
+      }"
+    />
+    <assign-loan-officer-modal @refreshList="oTable.draw()" />
+    <AssignCollectionOfficerModal @refreshList="() => {oTable.draw()}" />
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
-import AssignCollectionOfficerModal from "@/views/borrows/_components/AssignCollectionOfficerModal"
+import { mapState } from 'vuex'
+import CommentModal from '@/views/comments/components/CommentModal'
+import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
+import AssignCollectionOfficerModal from '@/views/borrows/_components/AssignCollectionOfficerModal'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
@@ -107,17 +133,17 @@ export default {
     AssignLoanOfficerModal,
     CommentModal
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.borrower'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   computed: {
     ...mapState({
       borrow_id: state => state.comment.borrow_id
     }),
-    columns() {
+    columns () {
       if (this.filterColumns.length) {
         return this.filterColumns.map((filterColumn) => {
           const column = JSON.parse(filterColumn.option)
@@ -129,30 +155,31 @@ export default {
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       if (this.oTable !== null) {
         this.oTable.destroy()
         this.oTable = this.dataTable()
         this.oTable.draw(true)
       }
     },
-    'oTable'() {
+    'oTable' () {
       this.setButtonAction()
     }
   },
-  data() {
+  data () {
     return {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
       filterColumns: [],
+      Permissions
     }
   },
   methods: {
-    toggleColumn(column) {
-      column = this.oTable.column(column);
-      column.visible(!column.visible());
+    toggleColumn (column) {
+      column = this.oTable.column(column)
+      column.visible(!column.visible())
     },
-    onDeleteClient(borrow_id) {
+    onDeleteClient (borrow_id) {
       const self = this
       this.$swal({
         title: this.$t('string.areYouSure?'),
@@ -165,7 +192,7 @@ export default {
         cancelButtonText: this.$t('string.cancel')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/client/delete', {client_id: borrow_id})
+          this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/client/delete', { client_id: borrow_id })
             .then(() => {
               self.oTable.draw(true)
               self.$swal(
@@ -180,7 +207,7 @@ export default {
         }
       })
     },
-    onSyncLoans(borrow_id) {
+    onSyncLoans (borrow_id) {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-loan-by-borrower', {
         borrow_id: borrow_id
@@ -196,7 +223,7 @@ export default {
         this.$isLoading(false)
       })
     },
-    onSyncAllLoans() {
+    onSyncAllLoans () {
       this.$swal({
         title: this.$t('string.are_you_sure'),
         text: this.$t('string.it_will_sync_all_loans_form_the_loandisk'),
@@ -212,7 +239,7 @@ export default {
           this.$axios.post(process.env.VUE_APP_API + '/api/v1/loan/sync-all-loans')
             .then((response) => {
               if (response.data.code === 1) {
-                let message = response.data.data
+                const message = response.data.data
                 this.$toastr('success', message['message_' + this.$i18n.locale], this.$t('string.success'))
               } else {
                 this.$toastr('error', response.data.message, this.$t('string.error'))
@@ -227,7 +254,7 @@ export default {
         }
       })
     },
-    dataTable() {
+    dataTable () {
       const self = this
       return $('#borrow-table').DataTable({
         stateSave: true,
@@ -252,7 +279,7 @@ export default {
             d.commentLabel = self.$t('string.comment')
             d.na = self.$t('string.na')
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -265,7 +292,7 @@ export default {
         }
       })
     },
-    updateToLoandisk(id) {
+    updateToLoandisk (id) {
       const self = this
       this.$swal({
         title: 'Are you sure?',
@@ -278,7 +305,7 @@ export default {
       }).then((result) => {
         if (result.value) {
           this.$isLoading(true)
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', {id: id})
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/update-to-loandisk', { id: id })
             .then((response) => {
               if (response.data.code === 1) {
                 self.oTable.draw(true)
@@ -289,8 +316,8 @@ export default {
                 )
               } else {
                 if (response.data.message.length > 0) {
-                  let messages = response.data.message
-                  let html = '<ul>';
+                  const messages = response.data.message
+                  let html = '<ul>'
                   messages.forEach((message) => {
                     html += '<li>' + message + '</li>'
                   })
@@ -310,7 +337,7 @@ export default {
         }
       })
     },
-    setButtonAction() {
+    setButtonAction () {
       this.clearEventHandlers([
         '.btn-delete',
         '.borrow-show',
@@ -324,7 +351,7 @@ export default {
         '.btn-collection-loan-officer'
       ])
       const self = this
-      $(document).on('click', '.borrow-change-id', function (e) {
+      $(document).on('click', '.borrow-change-id', function () {
         self.$router.push({
           name: 'change-borrower-id',
           params: {
@@ -332,17 +359,17 @@ export default {
           }
         })
       })
-      $(document).on('click', '.borrow-update-to-loandisk', function (e) {
+      $(document).on('click', '.borrow-update-to-loandisk', function () {
         self.updateToLoandisk($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-sync-loans', function (e) {
+      $(document).on('click', '.borrow-sync-loans', function () {
         self.onSyncLoans($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.btn-delete', function (e) {
+      $(document).on('click', '.btn-delete', function () {
         e.preventDefault()
         self.onDeleteClient($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-show', function (e) {
+      $(document).on('click', '.borrow-show', function () {
         e.preventDefault()
         self.$router.push({
           name: 'show-client',
@@ -362,7 +389,7 @@ export default {
       })
       $(document).on('click', '.borrow-new-loan', function (e) {
         e.preventDefault()
-        let borrowerId = $(this).attr('data-borrow')
+        const borrowerId = $(this).attr('data-borrow')
         self.newLoan(borrowerId)
       })
 
@@ -381,7 +408,7 @@ export default {
         self.$store.dispatch('collectionOfficer/setBorrowId', $(this).attr('data-borrow'))
       })
     },
-    newLoan(borrowerId) {
+    newLoan (borrowerId) {
       const self = this
       this.$swal({
         title: 'Are you sure?',
@@ -390,7 +417,7 @@ export default {
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
-        confirmButtonText: `Yes, I want it!`
+        confirmButtonText: 'Yes, I want it!'
       }).then((result) => {
         if (result.value) {
           self.$router.push({
@@ -402,7 +429,7 @@ export default {
         }
       })
     },
-    async getColumns() {
+    async getColumns () {
       if (localStorage.hasOwnProperty('client_columns')) {
         this.filterColumns = JSON.parse(localStorage.getItem('client_columns'))
         return 0
@@ -410,7 +437,7 @@ export default {
 
       await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
         model_type: 'Client'
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.filterColumns = data.data
           localStorage.setItem('client_columns', JSON.stringify(this.filterColumns))
@@ -418,12 +445,12 @@ export default {
       })
     }
   },
-  async mounted() {
+  async mounted () {
     await this.getColumns().then(() => {
       this.oTable = this.dataTable()
     })
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

@@ -2,67 +2,74 @@
   <div>
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.assignLoanOfficerOldClient') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.assignLoanOfficerOldClient') }}
+        </h3>
         <div class="box-tools pull-right">
           <template v-if="can([$Permissions.backend.setting.assignLoanOfficerOldClient.store])">
-            <button class="btn btn-primary btn-sm"
-                    data-toggle="modal"
-                    data-target="#createLoanOfficerAssignment">
-              <i class="fa fa-plus-circle"></i> {{ $t('button.add') }}
+            <button
+              class="btn btn-primary btn-sm"
+              data-toggle="modal"
+              data-target="#createLoanOfficerAssignment"
+            >
+              <i class="fa fa-plus-circle" /> {{ $t('button.add') }}
             </button>
           </template>
         </div>
       </div>
       <div class="box-body">
-        <table id="loan-officer-assign"
-               class="table table-hover table-striped table-bordered">
-          <tbody>
-          </tbody>
+        <table
+          id="loan-officer-assign"
+          class="table table-hover table-striped table-bordered"
+        >
+          <tbody />
         </table>
       </div>
     </div>
     <CreateLoanOfficerAssignment
       :products="products"
-      @refreshList="oTable.draw()"/>
+      @refreshList="oTable.draw()"
+    />
     <EditLoanOfficerAssignment
       :products="products"
-      @refreshList="oTable.draw()"/>
+      @refreshList="oTable.draw()"
+    />
   </div>
 </template>
 
 <script>
-import CreateLoanOfficerAssignment from "./modals/CreateLoanOfficerAssignment"
-import EditLoanOfficerAssignment from "./modals/EditLoanOfficerAssignment"
+import CreateLoanOfficerAssignment from './modals/CreateLoanOfficerAssignment'
+import EditLoanOfficerAssignment from './modals/EditLoanOfficerAssignment'
 
 export default {
-  name: "List",
-  components: {EditLoanOfficerAssignment, CreateLoanOfficerAssignment},
-  metaInfo() {
+  name: 'List',
+  components: { EditLoanOfficerAssignment, CreateLoanOfficerAssignment },
+  metaInfo () {
     return {
       title: this.pageTitle,
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null
     }
   },
   computed: {
-    pageTitle() {
+    pageTitle () {
       return this.$t('menu.assignLoanOfficerList')
     },
-    products() {
+    products () {
       return [
-        {id: 1, name: this.$t('product.payday'), value: 'payday'},
-        {id: 2, name: this.$t('product.personal'), value: 'personal'},
-        {id: 3, name: this.$t('product.purchasing'), value: 'purchasing'},
-        {id: 4, name: this.$t('product.pawn'), value: 'pawn'},
+        { id: 1, name: this.$t('product.payday'), value: 'payday' },
+        { id: 2, name: this.$t('product.personal'), value: 'personal' },
+        { id: 3, name: this.$t('product.purchasing'), value: 'purchasing' },
+        { id: 4, name: this.$t('product.pawn'), value: 'pawn' }
       ]
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       this.oTable.clear()
       this.oTable.destroy()
       this.oTable = this.refreshTable()
@@ -70,13 +77,13 @@ export default {
     }
   },
   methods: {
-    onDelete(id) {
+    onDelete (id) {
       this.onConfirm().then((accept) => {
         if (accept) {
           this.$isLoading(true)
           this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment-old-client/delete', {
             loan_officer_id: id
-          }).then(({}) => {
+          }).then(() => {
             this.onDeleted()
             this.oTable.draw()
           }).catch((error) => {
@@ -87,8 +94,7 @@ export default {
         }
       })
     },
-    refreshTable() {
-      const self = this
+    refreshTable () {
       return $('#loan-officer-assign').DataTable({
         stateSave: true,
         processing: true,
@@ -99,7 +105,7 @@ export default {
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v4/backend/loan-officer-assignment-old-client/list',
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -120,7 +126,7 @@ export default {
                 action += `<button class="btn btn-danger btn-delete btn-xs" title="${this.$t('label.delete')}" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
               }
 
-              return action;
+              return action
             }
           },
           {
@@ -141,7 +147,7 @@ export default {
             name: 'id_card',
             width: '8%',
             title: this.$t('table.id_card'),
-            render: (data, type, row) => data || this.$t('string.na')
+            render: (data) => data || this.$t('string.na')
           },
           {
             data: 'product',
@@ -156,10 +162,10 @@ export default {
         }
       })
     },
-    enabledAction() {
+    enabledAction () {
       this.clearEventHandlers([
         '.btn-delete',
-        '.btn-edit',
+        '.btn-edit'
       ])
       const self = this
       $(document).on('click', '.btn-delete', function () {
@@ -173,11 +179,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.enabledAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

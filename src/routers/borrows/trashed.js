@@ -1,7 +1,7 @@
-import Trashed from "@/views/borrows/trashes/Index"
-import List from "@/views/borrows/trashes/List"
-import Show from "@/views/borrows/trashes/Show"
-import Permissions from "@/permissions"
+import Trashed from '@/views/borrows/trashes/Index'
+import List from '@/views/borrows/trashes/List'
+import Show from '@/views/borrows/trashes/Show'
+import Permissions from '@/permissions'
 
 export const trashedRouters = {
   path: 'trashed',

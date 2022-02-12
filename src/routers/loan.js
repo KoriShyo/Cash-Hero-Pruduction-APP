@@ -1,12 +1,12 @@
-import LoanLayout from "../views/loan/Index"
-import PayDayLoanList from "../views/loan/PayDayLoanList"
-import PersonalLoanList from "../views/loan/PersonalLoanList"
-import UnknownLoanTypeList from "../views/loan/UnknownLoanTypeList"
-import PawnLoanList from "../views/loan/PawnLoanList"
-import PurchasingLoanList from "../views/loan/PurchasingLoanList"
-import Show from "../views/loan/Show"
-import Edit from "../views/loan/Edit"
-import Permissions from "@/permissions"
+import LoanLayout from '../views/loan/Index'
+import PayDayLoanList from '../views/loan/PayDayLoanList'
+import PersonalLoanList from '../views/loan/PersonalLoanList'
+import UnknownLoanTypeList from '../views/loan/UnknownLoanTypeList'
+import PawnLoanList from '../views/loan/PawnLoanList'
+import PurchasingLoanList from '../views/loan/PurchasingLoanList'
+import Show from '../views/loan/Show'
+import Edit from '../views/loan/Edit'
+import Permissions from '@/permissions'
 
 export const loanRouters = {
   path: 'loan',
@@ -14,7 +14,7 @@ export const loanRouters = {
   redirect: '',
   meta: {
     permissions: [Permissions.backend.setting.manage],
-    groups: 'payday',
+    groups: 'payday'
   },
   children: [
     {
@@ -123,6 +123,6 @@ export const loanRouters = {
           }
         ]
       }
-    },
+    }
   ]
 }

@@ -4,9 +4,10 @@
     v-bind="$attrs"
     v-on="$listeners"
     :class="{'disabled' : isLoading }"
-    class="btn btn-primary">
+    class="btn btn-primary"
+  >
     <template v-if="isLoading">
-      <i class="fa fa-spinner fa-spin fa-fw"></i>
+      <i class="fa fa-spinner fa-spin fa-fw" />
     </template> {{ title }}
   </button>
 </template>
@@ -14,7 +15,7 @@
 <script>
 export default {
   inheritAttrs: false,
-  name: "ButtonAsyncLoading",
+  name: 'ButtonAsyncLoading',
   props: {
     title: {
       type: String,
@@ -22,7 +23,7 @@ export default {
     },
     isLoading: {
       type: Boolean,
-      default: false,
+      default: false
     }
   }
 }

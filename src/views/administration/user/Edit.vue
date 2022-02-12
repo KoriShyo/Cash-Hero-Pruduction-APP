@@ -2,37 +2,38 @@
   <user-form
     :title="$t('label.editUser')"
     :validations="validations"
-    @submit="onSubmit"/>
+    @submit="onSubmit"
+  />
 </template>
 
 <script>
 import UserForm from './Form'
 
 export default {
-  name: "Edit",
-  metaInfo() {
+  name: 'Edit',
+  metaInfo () {
     return {
       title: this.$t('label.editUser'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   components: {
     UserForm
   },
-  data() {
+  data () {
     return {
       validations: {}
     }
   },
   methods: {
-    onSubmit(user) {
+    onSubmit (user) {
       this.validations = {}
       const permissions = user.permissions.map(permission => ({
         id: permission.id,
         name: permission.name
       }))
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/update', {
-        ...{...user, permissions: permissions}
+        ...{ ...user, permissions: permissions }
       }).then(() => {
         this.$toastr(
           'success',

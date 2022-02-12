@@ -1,11 +1,11 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.cashhero')"/>
+    <sub-header :title="$t('menu.cashhero')" />
     <section class="content container-fluid">
       <template v-if="show">
-        <cash-hero-chart/>
+        <cash-hero-chart />
         <template v-if="can([$Permissions.backend.dashboard.viewCompareTable])">
-          <cash-hero-compare/>
+          <cash-hero-compare />
         </template>
       </template>
       <template v-else>
@@ -19,7 +19,12 @@
               </div>
               <div class="box-body">
                 <div class="alert alert-success alert-dismissible">
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <button
+                    type="button"
+                    class="close"
+                    data-dismiss="alert"
+                    aria-label="Close"
+                  >
                     <span aria-hidden="true">&times;</span>
                   </button>
                   <p>{{ $t('string.introduction') }}</p>
@@ -34,10 +39,10 @@
 </template>
 
 <script>
-import SubHeader from "../components/SubHeader"
-import CashHeroChart from "./dashboard/cashheroChart"
-import CashHeroCompare from "./dashboard/cashheroCompare"
-import CashHeroBoxCountRecords from "./dashboard/cashHeroBoxCountRecords"
+import SubHeader from '../components/SubHeader'
+import CashHeroChart from './dashboard/cashheroChart'
+import CashHeroCompare from './dashboard/cashheroCompare'
+import CashHeroBoxCountRecords from './dashboard/cashHeroBoxCountRecords'
 
 export default {
   name: 'Dashboard',
@@ -47,15 +52,15 @@ export default {
     CashHeroChart,
     SubHeader
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('string.dashboard'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   computed: {
-    show() {
-      let permissions = [
+    show () {
+      const permissions = [
         'view-applicant-chart',
         'view-draft-chart',
         'view-new-client-chart',
@@ -66,7 +71,7 @@ export default {
         'view-investor-chart',
         'view-applicant-cancellation-chart',
         'view-loan-cancellation-chart',
-        'view-compare-table',
+        'view-compare-table'
       ]
       return this.can(permissions)
     }

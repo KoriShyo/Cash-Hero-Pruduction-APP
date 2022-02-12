@@ -9,19 +9,19 @@ const state = {
 const actions = {}
 
 const mutations = {
-  setBorrowId(state, id) {
+  setBorrowId (state, id) {
     state.borrow_id = id
   },
-  setRefreshCommentList() {
+  setRefreshCommentList () {
     state.refreshCommentList = !state.refreshCommentList
   },
-  setCommentUuid(state, uuid) {
+  setCommentUuid (state, uuid) {
     state.comment_uuid = uuid
   },
-  openCommentModal(state) {
+  openCommentModal (state) {
     state.open_comment_modal = !state.open_comment_modal
   },
-  toggleEditCommentModal(state) {
+  toggleEditCommentModal (state) {
     state.toggle_edit_comment_modal = !state.toggle_edit_comment_modal
   }
 }

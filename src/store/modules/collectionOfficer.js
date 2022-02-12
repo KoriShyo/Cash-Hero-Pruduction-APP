@@ -7,13 +7,13 @@ const getters = {
 }
 
 const mutations = {
-  setBorrowId(state, borrow_id) {
+  setBorrowId (state, borrow_id) {
     state.borrow_id = borrow_id
   }
 }
 
 const actions = {
-  setBorrowId({commit}, borrow_id) {
+  setBorrowId ({ commit }, borrow_id) {
     commit('setBorrowId', borrow_id)
   }
 }

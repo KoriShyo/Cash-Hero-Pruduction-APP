@@ -1,22 +1,38 @@
 <template>
-  <li class="treeview" :class="{'menu-open': opened}">
+  <li
+    class="treeview"
+    :class="{'menu-open': opened}"
+  >
     <a href="javascript:void(0)">
-      <i :class="menu.icon"></i> <span>{{ menu.label }}</span>
+      <i :class="menu.icon" /> <span>{{ menu.label }}</span>
       <span class="pull-right-container">
-        <i class="fa fa-angle-left pull-right"></i>
+        <i class="fa fa-angle-left pull-right" />
       </span>
     </a>
-    <ul class="treeview-menu" :style="opened ? 'display: block' : 'display: none'">
+    <ul
+      class="treeview-menu"
+      :style="opened ? 'display: block' : 'display: none'"
+    >
       <template v-for="(child, childKey) in menu.children">
         <template v-if="can(child.permissions) && hasRoles(child.roles)">
           <template v-if="child.route.hasOwnProperty('groups') && $route.meta.hasOwnProperty('groups')">
-            <li :class="{active: $route.meta.groups === child.route.groups}" :key="childKey">
-              <router-link :to="child.route">{{ child.label }}</router-link>
+            <li
+              :class="{active: $route.meta.groups === child.route.groups}"
+              :key="childKey"
+            >
+              <router-link :to="child.route">
+                {{ child.label }}
+              </router-link>
             </li>
           </template>
           <template v-else>
-            <li :class="{active: $route.name === child.route.name}" :key="childKey">
-              <router-link :to="child.route">{{ child.label }}</router-link>
+            <li
+              :class="{active: $route.name === child.route.name}"
+              :key="childKey"
+            >
+              <router-link :to="child.route">
+                {{ child.label }}
+              </router-link>
             </li>
           </template>
         </template>
@@ -27,7 +43,7 @@
 
 <script>
 export default {
-  name: "TreeMenu",
+  name: 'TreeMenu',
   props: {
     menu: {
       label: String,
@@ -35,7 +51,7 @@ export default {
       icon: String,
       permissions: Array,
       children: Array
-    },
+    }
   },
   computed: {
     opened () {
@@ -46,9 +62,9 @@ export default {
       }
     }
   },
-  mounted() {
+  mounted () {
     this.$nextTick(() => {
-      $(document.body).tree({selector: ".sidebar-menu"})
+      $(document.body).tree({ selector: '.sidebar-menu' })
     })
   }
 }

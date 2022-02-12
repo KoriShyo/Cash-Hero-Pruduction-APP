@@ -1,9 +1,9 @@
-import MembershipLayout from "../../views/setting/membership/Index"
-import MembershipList from "../../views/setting/membership/List"
-import MembershipCreate from "../../views/setting/membership/Create"
-import MembershipEdit from "../../views/setting/membership/Edit"
-import MembershipShow from "../../views/setting/membership/Show"
-import Permissions from "@/permissions"
+import MembershipLayout from '../../views/setting/membership/Index'
+import MembershipList from '../../views/setting/membership/List'
+import MembershipCreate from '../../views/setting/membership/Create'
+import MembershipEdit from '../../views/setting/membership/Edit'
+import MembershipShow from '../../views/setting/membership/Show'
+import Permissions from '@/permissions'
 
 export const membershipRouters = {
   path: 'membership',

@@ -1,15 +1,15 @@
-import {lengthMenu} from "@/plugins/lengthMenu"
-import {datePickerLocale} from "@/plugins/datePickerLocale"
-import store from "@/store/store"
-import {mapState} from 'vuex'
+import { lengthMenu } from '@/plugins/lengthMenu'
+import { datePickerLocale } from '@/plugins/datePickerLocale'
+import store from '@/store/store'
+import { mapState } from 'vuex'
 
 export default {
-  install(Vue, options) {
+  install (Vue, options) {
     Vue.prototype.$lengthMenu = lengthMenu
     Vue.prototype.$datepickerlocale = datePickerLocale
 
     Vue.mixin({
-      data() {
+      data () {
         return {
           administrators: [
             process.env.VUE_APP_ROLE_ADMIN,
@@ -23,7 +23,7 @@ export default {
           userRoles: state => state.user.data ? state.user.data.roles : null,
           userPermissions: state => state.user.data ? state.user.data.permissions : null
         }),
-        userAvatar() {
+        userAvatar () {
           if (this.userLogged && this.userLogged.avatar) {
             return `${process.env.VUE_APP_API}/${this.userLogged.avatar}`
           }
@@ -31,14 +31,14 @@ export default {
         }
       },
       methods: {
-        showToastr() {
+        showToastr () {
           this.$toastr(
             'success',
             this.$t('string.theRequestHaveBeenProcessed'),
             this.$t('string.success')
           )
         },
-        getName(object) {
+        getName (object) {
           if (object) {
             if (object.hasOwnProperty('name_' + this.$i18n.locale)) {
               return object['name_' + this.$i18n.locale]
@@ -50,18 +50,18 @@ export default {
           }
           return this.$t('string.na')
         },
-        getDateFormat(date, format = process.env.VUE_APP_DATE_FORMAT) {
+        getDateFormat (date, format = process.env.VUE_APP_DATE_FORMAT) {
           if (this.$moment(date).isValid()) {
             return this.$moment(date).format(format)
           }
           return this.$t('string.na')
         },
-        clearEventHandler(classNames) {
+        clearEventHandler (classNames) {
           classNames.map((className) => {
             return $(document).off('click', className)
           })
         },
-        currentFormat(amount, currency = 'USD') {
+        currentFormat (amount, currency = 'USD') {
           if (amount) {
             return (parseFloat(amount)).toLocaleString('en-US', {
               style: 'currency',
@@ -70,7 +70,7 @@ export default {
           }
           return '$0.00'
         },
-        onConfirm(options) {
+        onConfirm (options) {
           const self = this
           return new Promise((resolve, reject) => {
             this.$swal.fire(Object.assign({
@@ -96,34 +96,34 @@ export default {
             })
           })
         },
-        onDeleted() {
+        onDeleted () {
           this.$swal.fire(
             this.$t('string.deleted'),
             this.$t('string.yourDataHasBeenDeleted!'),
             'success'
           )
         },
-        clearEventHandlers(classNames) {
+        clearEventHandlers (classNames) {
           if (classNames.length > 0) {
             classNames.map((className) => {
               return $(document).off('click', className)
             })
           }
         },
-        onResponseError(error) {
+        onResponseError (error) {
           if (error.response && error.response.status) {
-            let status = error.response.status
+            const status = error.response.status
             if (status === 403) {
               this.showAccessDenied()
-              this.$router.push({name: 'unauthorized'})
+              this.$router.push({ name: 'unauthorized' })
             } else {
               if (status === 401) {
                 localStorage.removeItem('token')
                 localStorage.removeItem('fromRoutePath')
                 store.commit('auth/setExpiredSession', true)
-                this.$router.push({name: 'login'})
+                this.$router.push({ name: 'login' })
               } else {
-                let message = error.response.data.message
+                const message = error.response.data.message
                 if (message && message.hasOwnProperty('message_en')) {
                   this.$toastr('error', message['message_' + this.$i18n.locale], this.$t('string.error'))
                 } else {
@@ -140,25 +140,25 @@ export default {
             this.$toastr('error', message, this.$t('string.error'))
           }
         },
-        onResponseSuccess() {
+        onResponseSuccess () {
           this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
         },
-        getUserInfo() {
-          let self = this
+        getUserInfo () {
+          const self = this
           this.$axios.post(this.$base_api + '/api/v1/user/get-roles-and-permissions')
             .then((response) => {
-              let result = response.data.data
-              self.$store.dispatch('user/setUser', {user: result.user})
+              const result = response.data.data
+              self.$store.dispatch('user/setUser', { user: result.user })
               // store roles
               self.$store.commit('user/setRoles', result.roles)
 
               // store permission
               self.$store.commit('user/setPermissions', result.permissions)
             }).catch(error => {
-            self.onResponseError(error)
-          })
+              self.onResponseError(error)
+            })
         },
-        can(permissions) {
+        can (permissions) {
           if (!permissions || permissions.length === 0 || this.$store.getters['user/isAdmin']) {
             return true
           }
@@ -169,10 +169,10 @@ export default {
 
           return this.userPermissions.some(permission => permissions.includes(permission))
         },
-        hasRoles(roles) {
+        hasRoles (roles) {
           return this.$store.getters['user/isAdmin'] || this.onlyHasRoles(roles)
         },
-        onlyHasRoles(roles) {
+        onlyHasRoles (roles) {
           if (!roles || roles.length === 0) {
             return true
           }
@@ -183,21 +183,21 @@ export default {
 
           return this.userRoles.some(role => roles.includes(role))
         },
-        isAdmin() {
+        isAdmin () {
           if (!this.userRoles) {
             return false
           }
           return this.userRoles.some(role => this.administrators.includes(role))
         },
-        showAccessDenied() {
+        showAccessDenied () {
           this.$toastr('error', 'You have no right to access.', 'Access Denied!')
         },
-        onAccessDenied(xhr) {
-          let message = (JSON.parse(xhr.responseText))['message']
+        onAccessDenied (xhr) {
+          const message = (JSON.parse(xhr.responseText)).message
           this.$toastr('error', message, 'Error')
 
           if (xhr.status === 401) {
-            this.$router.push({name: 'unauthorized'})
+            this.$router.push({ name: 'unauthorized' })
           }
         }
       }

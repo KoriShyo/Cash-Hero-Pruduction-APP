@@ -8,7 +8,6 @@ const state = {
   ]
 }
 
-
 const getters = {
   getUser: (state, getters, rootState) => {
     return state.data
@@ -23,7 +22,7 @@ const getters = {
 }
 
 const mutations = {
-  setUser(state, data) {
+  setUser (state, data) {
     if (!state.data) {
       Vue.set(state, 'data', {})
     }
@@ -33,18 +32,18 @@ const mutations = {
       }
     }
   },
-  setRoles(state, roles) {
+  setRoles (state, roles) {
     if (state.data) {
       state.data.roles = roles
     } else {
-      console.log("User data not yet defined");
+      console.log('User data not yet defined')
     }
   },
-  setPermissions(state, permissions) {
+  setPermissions (state, permissions) {
     if (state.data) {
       state.data.permissions = permissions
     } else {
-      console.log("User data not yet defined");
+      console.log('User data not yet defined')
     }
   },
 
@@ -54,16 +53,16 @@ const mutations = {
 }
 
 const actions = {
-  setUser({commit, state}, data) {
+  setUser ({ commit, state }, data) {
     commit('setUser', data)
   },
-  setRoles({commit, state}, data) {
+  setRoles ({ commit, state }, data) {
     commit('setRoles', data)
   },
-  setPermissions({commit, state}, data) {
+  setPermissions ({ commit, state }, data) {
     commit('setPermissions', data)
   },
-  clearUser({commit, state}) {
+  clearUser ({ commit, state }) {
     commit('clearUser')
   }
 }

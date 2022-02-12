@@ -3,21 +3,28 @@
     <div class="col-md-6">
       <div class="box box-primary">
         <div class="box-header with-border">
-          <h3 class="box-title">{{ $t('string.applicantCancelled') }}</h3>
-          <cash-hero-box-tools-action/>
+          <h3 class="box-title">
+            {{ $t('string.applicantCancelled') }}
+          </h3>
+          <cash-hero-box-tools-action />
         </div>
         <div class="box-body">
           <div class="row">
-            <div class="col-xs-12" v-if="borrowAmount && borrowAmount">
-              <cash-hero-table-with-chart :title-primary="$t('string.amountApplicantCancelled')"
-                                          :current-amount="borrowCurrentAmount"
-                                          :previous-amount="borrowPreviousAmount"
-                                          :current-total="borrowCurrentTotal"
-                                          :previous-total="borrowPreviousTotal"
-                                          :title-secondary="$t('string.totalApplicantCancelled')"/>
+            <div
+              class="col-xs-12"
+              v-if="borrowAmount && borrowAmount"
+            >
+              <cash-hero-table-with-chart
+                :title-primary="$t('string.amountApplicantCancelled')"
+                :current-amount="borrowCurrentAmount"
+                :previous-amount="borrowPreviousAmount"
+                :current-total="borrowCurrentTotal"
+                :previous-total="borrowPreviousTotal"
+                :title-secondary="$t('string.totalApplicantCancelled')"
+              />
             </div>
             <div class="col-xs-12">
-              <highcharts :options="borrowChartOptions"></highcharts>
+              <highcharts :options="borrowChartOptions" />
             </div>
           </div>
         </div>
@@ -26,21 +33,28 @@
     <div class="col-md-6">
       <div class="box box-primary">
         <div class="box-header with-border">
-          <h3 class="box-title">{{ $t('string.loanCancelled') }}</h3>
-          <cash-hero-box-tools-action/>
+          <h3 class="box-title">
+            {{ $t('string.loanCancelled') }}
+          </h3>
+          <cash-hero-box-tools-action />
         </div>
         <div class="box-body">
           <div class="row">
-            <div class="col-xs-12" v-if="loanAmount && loanTotal">
-              <cash-hero-table-with-chart :title-primary="$t('string.amountLoanCancelled')"
-                                          :current-amount="loanCurrentAmount"
-                                          :previous-amount="loanPreviousAmount"
-                                          :current-total="loanCurrentTotal"
-                                          :previous-total="loanPreviousTotal"
-                                          :title-secondary="$t('string.totalLoanCancelled')"/>
+            <div
+              class="col-xs-12"
+              v-if="loanAmount && loanTotal"
+            >
+              <cash-hero-table-with-chart
+                :title-primary="$t('string.amountLoanCancelled')"
+                :current-amount="loanCurrentAmount"
+                :previous-amount="loanPreviousAmount"
+                :current-total="loanCurrentTotal"
+                :previous-total="loanPreviousTotal"
+                :title-secondary="$t('string.totalLoanCancelled')"
+              />
             </div>
             <div class="col-xs-12">
-              <highcharts :options="loanChartOptions"></highcharts>
+              <highcharts :options="loanChartOptions" />
             </div>
           </div>
         </div>
@@ -50,19 +64,17 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CashHeroBlockRate from "./../cashHeroBlockRate"
-import CashHeroBoxToolsAction from "../../../components/CashHeroBoxToolsAction"
-import CashHeroTableWithChart from "@/views/dashboard/charts/CashHeroTableWithChart"
+import { mapState } from 'vuex'
+import CashHeroBoxToolsAction from '../../../components/CashHeroBoxToolsAction'
+import CashHeroTableWithChart from '@/views/dashboard/charts/CashHeroTableWithChart'
 
 export default {
-  name: "ApplicantLoanCancelBoxChart",
+  name: 'ApplicantLoanCancelBoxChart',
   components: {
     CashHeroTableWithChart,
-    CashHeroBoxToolsAction,
-    CashHeroBlockRate,
+    CashHeroBoxToolsAction
   },
-  data() {
+  data () {
     return {
       borrowAmount: null,
       borrowTotal: null,
@@ -74,11 +86,11 @@ export default {
         width: '100%',
 
         title: {
-          text: this.title,
+          text: this.title
         },
         xAxis: [
           {
-            categories: [],
+            categories: []
           }
         ],
         yAxis: [
@@ -149,11 +161,11 @@ export default {
         width: '100%',
 
         title: {
-          text: this.title,
+          text: this.title
         },
         xAxis: [
           {
-            categories: [],
+            categories: []
           }
         ],
         yAxis: [
@@ -213,7 +225,7 @@ export default {
             }
           }
         ]
-      },
+      }
     }
   },
   computed: {
@@ -223,26 +235,26 @@ export default {
     })
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       if (this.chartOptions && this.chartOptions.title && this.chartOptions.title.text) {
         this.chartOptions.title.text = this.title
       }
     },
-    type() {
+    type () {
       this.getApplicantChart()
     },
-    daterange() {
+    daterange () {
       this.getApplicantChart()
     }
   },
   methods: {
-    getApplicantChart() {
+    getApplicantChart () {
       let params = {}
       if (this.daterange && this.daterange[0] !== null && this.daterange[1] !== null) {
         params = {
           type: 'daterange',
           start_date: this.$moment(this.daterange[0]).locale('en').format('YYYY-MM-DD'),
-          end_date: this.$moment(this.daterange[1]).locale('en').format('YYYY-MM-DD'),
+          end_date: this.$moment(this.daterange[1]).locale('en').format('YYYY-MM-DD')
         }
       } else {
         params = {
@@ -254,15 +266,15 @@ export default {
         .then((response) => {
           if (response.data && response.data.data) {
             const data = response.data.data
-            const borrow = data['borrow']
-            const loan = data['loan']
+            const borrow = data.borrow
+            const loan = data.loan
             // borrow
-            this.borrowChartOptions.series = borrow['series']
-            this.borrowChartOptions.xAxis[0].categories = borrow['categories']
+            this.borrowChartOptions.series = borrow.series
+            this.borrowChartOptions.xAxis[0].categories = borrow.categories
 
-            const series = borrow['series']
-            this.borrowTotal = series[0]['data']
-            this.borrowAmount = series[1]['data']
+            const series = borrow.series
+            this.borrowTotal = series[0].data
+            this.borrowAmount = series[1].data
 
             if (Array.isArray(this.borrowAmount) && this.borrowAmount.length >= 2) {
               if (params.hasOwnProperty('start_date')) {
@@ -291,12 +303,12 @@ export default {
             }
 
             // loan
-            this.loanChartOptions.series = loan['series']
-            this.loanChartOptions.xAxis[0].categories = loan['categories']
+            this.loanChartOptions.series = loan.series
+            this.loanChartOptions.xAxis[0].categories = loan.categories
 
-            const loanSeries = loan['series']
-            this.loanTotal = loanSeries[0]['data']
-            this.loanAmount = loanSeries[1]['data']
+            const loanSeries = loan.series
+            this.loanTotal = loanSeries[0].data
+            this.loanAmount = loanSeries[1].data
 
             if (Array.isArray(this.loanAmount) && this.loanAmount.length >= 2) {
               if (params.hasOwnProperty('start_date')) {
@@ -327,7 +339,7 @@ export default {
         })
     }
   },
-  mounted() {
+  mounted () {
     if (this.type) {
       this.getApplicantChart()
     }

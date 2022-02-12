@@ -13,59 +13,63 @@ const state = {
 }
 
 const getters = {
-  getSelectedCriteria() {
+  getSelectedCriteria () {
     return state.selectedCriteria
   }
 }
 
 const mutations = {
-  setCriteria(state, criteria) {
+  setCriteria (state, criteria) {
     state.criteria = criteria
   },
 
-  setSelectedCriteria(state, criteria) {
+  setSelectedCriteria (state, criteria) {
     state.selectedCriteria = criteria
   },
 
-  changeCriteriaSelected(state, criteria) {
+  changeCriteriaSelected (state, criteria) {
     state.criteria.map((item) => {
       if (item.id === criteria.id) {
         state.selectedCriteria = criteria
         state.score.criteria = criteria
+        // eslint-disable-next-line no-return-assign
         return item.selected = true
       }
+      // eslint-disable-next-line no-return-assign
       return item.selected = false
     })
   },
 
-  changeCriteriaLabel(state, lang) {
+  changeCriteriaLabel (state, lang) {
     if (state.criteria.length > 0) {
       state.criteria.map((item) => {
         if (lang === 'en') {
+          // eslint-disable-next-line no-return-assign
           return item.name = item.name_en
         } else {
+          // eslint-disable-next-line no-return-assign
           return item.name = item.name_km
         }
       })
     }
   },
 
-  updateFormDataTo(state, to) {
+  updateFormDataTo (state, to) {
     state.score.to = to
   },
-  updateFormDataFrom(state, from) {
+  updateFormDataFrom (state, from) {
     state.score.from = from
   },
-  updateFormDataScore(state, score) {
+  updateFormDataScore (state, score) {
     state.score.score = score
   },
-  updateFormDataValue(state, value) {
+  updateFormDataValue (state, value) {
     state.score.value = value
   },
-  updateFormDataCriteria(state, criteria) {
+  updateFormDataCriteria (state, criteria) {
     state.score.criteria = criteria
   },
-  resetScoreState(state) {
+  resetScoreState (state) {
     state.score = {
       id: null,
       value: '',
@@ -75,7 +79,7 @@ const mutations = {
       to: ''
     }
   },
-  setFormDataScore(state, score) {
+  setFormDataScore (state, score) {
     state.score = {
       id: score.id,
       value: score.value_string !== null ? score.value_string : score.value_reference_id,
@@ -85,28 +89,30 @@ const mutations = {
       to: score.value_number_secondary
     }
   },
-  setScoreDescription(state, scoreDesc) {
+  setScoreDescription (state, scoreDesc) {
     state.scoreDescription = scoreDesc
   }
 }
 
 const actions = {
-  setCriteria({commit, status}, criteria) {
+  setCriteria ({ commit, status }, criteria) {
     commit('setCriteria', criteria)
   },
-  setSelectedCriteria({commit, status}, criteria) {
+  setSelectedCriteria ({ commit, status }, criteria) {
     commit('setSelectedCriteria', criteria)
   },
-  changeCriteriaSelected({commit, status}, criteria) {
+  changeCriteriaSelected ({ commit, status }, criteria) {
     commit('changeCriteriaSelected', criteria)
   },
-  changeCriteriaLabel({commit, status}, lang) {
+  changeCriteriaLabel ({ commit, status }, lang) {
     commit('changeCriteriaLabel', lang)
   }
 }
 
 export default {
+  namespaced: true,
   state,
+  getters,
   actions,
   mutations
 }

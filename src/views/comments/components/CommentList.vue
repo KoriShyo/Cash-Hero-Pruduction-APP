@@ -2,31 +2,40 @@
   <div class="comments">
     <template v-if="Array.isArray(comments) && comments.length">
       <template v-for="(item, key) in comments">
-        <comment-item :item="item" :key="key" action/>
+        <comment-item
+          :key="key"
+          :item="item"
+          action
+        />
       </template>
     </template>
-    <div class="empty-comments" v-else>
-      <p class="text-center text-muted">{{ $t('string.emptyComments') }}</p>
+    <div
+      v-else
+      class="empty-comments"
+    >
+      <p class="text-center text-muted">
+        {{ $t('string.emptyComments') }}
+      </p>
     </div>
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CommentItem from "@/views/comments/components/CommentItem";
+import { mapState } from 'vuex'
+import CommentItem from '@/views/comments/components/CommentItem'
 
 export default {
-  name: "CommentList",
-  components: {CommentItem},
+  name: 'CommentList',
+  components: { CommentItem },
   props: {
     borrowId: {
       type: Number,
       required: true
     }
   },
-  data() {
+  data () {
     return {
-      comments: [],
+      comments: []
     }
   },
   computed: {
@@ -35,16 +44,16 @@ export default {
     })
   },
   watch: {
-    refreshCommentList() {
+    refreshCommentList () {
       this.getCommentList()
     }
   },
   methods: {
-    getCommentList() {
+    getCommentList () {
       this.isLoading = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/list', {
-        borrow_id: this.borrowId,
-      }).then(({data}) => {
+        borrow_id: this.borrowId
+      }).then(({ data }) => {
         if (data.data) {
           this.comments = data.data
         } else {
@@ -57,7 +66,7 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.getCommentList()
   }
 }

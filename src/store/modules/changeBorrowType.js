@@ -1,12 +1,12 @@
 const state = {
   type: 'Payday',
-  id: 1,
+  id: 1
 }
 
 const getters = {}
 
 const mutations = {
-  SET_DATA(state, data) {
+  SET_DATA (state, data) {
     state.id = data.id
     state.type = data.type
   }

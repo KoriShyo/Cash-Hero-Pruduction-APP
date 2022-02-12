@@ -1,16 +1,20 @@
 <template>
   <div class="box box-primary">
     <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('string.upload_loan_and_collection_officer') }}</h3>
+      <h3 class="box-title">
+        {{ $t('string.upload_loan_and_collection_officer') }}
+      </h3>
       <div class="box-tools">
         <button
           class="btn btn-sm btn-primary margin-r-5"
-          @click="updateAllBorrowsFromBackendToLoandisk">
+          @click="updateAllBorrowsFromBackendToLoandisk"
+        >
           {{ $t('button.update_all_borrows_from_backend_to_loandisk') }}
         </button>
         <button
           class="btn btn-sm btn-default"
-          @click="$router.back()">
+          @click="$router.back()"
+        >
           {{ $t('button.back') }}
         </button>
       </div>
@@ -19,24 +23,33 @@
       <button
         :disabled="isDownloading"
         class="btn btn-info margin-r-5"
-        @click="download">
+        @click="download"
+      >
         <template v-if="isDownloading">
-          <i class="fa fa-circle-o-notch fa-spin"></i> {{ $t('string.processing') }}
+          <i class="fa fa-circle-o-notch fa-spin" /> {{ $t('string.processing') }}
         </template>
         <template v-else>
-          <i class="fa fa-download"></i> {{ $t('button.download') }}
+          <i class="fa fa-download" /> {{ $t('button.download') }}
         </template>
       </button>
       <button
         :disabled="isUploading"
         class="btn btn-primary"
-        @click="() => {$refs.file.value = ''; $refs.file.click()}">
-        <input ref="file" type="file" @change="upload" name="file" id="file" style="display: none;">
+        @click="() => {$refs.file.value = ''; $refs.file.click()}"
+      >
+        <input
+          ref="file"
+          type="file"
+          @change="upload"
+          name="file"
+          id="file"
+          style="display: none;"
+        >
         <template v-if="isUploading">
-          <i class="fa fa-circle-o-notch fa-spin"></i> {{ $t('string.processing') }}
+          <i class="fa fa-circle-o-notch fa-spin" /> {{ $t('string.processing') }}
         </template>
         <template v-else>
-          <i class="fa fa-upload"></i> {{ $t('button.upload') }}
+          <i class="fa fa-upload" /> {{ $t('button.upload') }}
         </template>
       </button>
     </div>
@@ -45,21 +58,21 @@
 
 <script>
 export default {
-  name: "UploadLoanAndCollectionOfficer",
-  metaInfo() {
+  name: 'UploadLoanAndCollectionOfficer',
+  metaInfo () {
     return {
       title: this.$t('string.upload_loan_and_collection_officer'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       isDownloading: false,
       isUploading: false
     }
   },
   methods: {
-    upload() {
+    upload () {
       if (this.$refs.file.files && this.$refs.file.files[0]) {
         const params = new FormData()
         params.set('file', this.$refs.file.files[0])
@@ -80,13 +93,13 @@ export default {
           })
       }
     },
-    download() {
+    download () {
       this.isDownloading = true
       const filename = 'loan-and-collection-officer'
       const url = process.env.VUE_APP_API + '/api/v1/client/loan-and-collection-officer/download'
       const params = {}
 
-      this.$axios({method: 'POST', url, params, responseType: 'blob'})
+      this.$axios({ method: 'POST', url, params, responseType: 'blob' })
         .then((response) => {
           if (response.data) {
             const blob = new Blob([response.data], {
@@ -102,10 +115,14 @@ export default {
             window.URL.revokeObjectURL(href)
           }
         })
-        .catch(error => console.log(error))
-        .finally(() => this.isDownloading = false)
+        .catch((error) => {
+          this.onResponseError(error)
+        })
+        .finally(() => {
+          this.isDownloading = false
+        })
     },
-    updateAllBorrowsFromBackendToLoandisk() {
+    updateAllBorrowsFromBackendToLoandisk () {
       this.$swal({
         title: this.$t('string.are_you_sure'),
         text: this.$t('string.it_will_update_all_borrows_form_the_backend_to_loandisk'),

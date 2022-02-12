@@ -1,9 +1,11 @@
 <template>
   <div class="box box-primary">
     <div class="box-header with-border">
-      <h3 class="box-title">{{ $t('string.editLoan') }}</h3>
+      <h3 class="box-title">
+        {{ $t('string.editLoan') }}
+      </h3>
       <div class="box-tools">
-        <asora-back-button/>
+        <asora-back-button />
       </div>
     </div>
     <div class="box-body">
@@ -13,12 +15,12 @@
 </template>
 
 <script>
-  import AsoraBackButton from "../../components/AsoraBackButton"
+import AsoraBackButton from '../../components/AsoraBackButton'
 
-  export default {
-    name: "Edit",
-    components: {AsoraBackButton}
-  }
+export default {
+  name: 'Edit',
+  components: { AsoraBackButton }
+}
 </script>
 
 <style scoped>
