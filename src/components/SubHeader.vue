@@ -36,7 +36,8 @@ export default {
   name: 'SubHeader',
   props: {
     title: {
-      type: String
+      type: String,
+      required: true
     }
   }
 }

@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <router-view/>
+    <router-view />
   </div>
 </template>
 
@@ -9,6 +9,8 @@
 export default {
   name: 'App',
   mounted () {
+    this.onResizeWindow()
+
     if (localStorage.getItem(this.$token)) {
       this.getUserInfo()
       $.ajaxSetup({
@@ -31,7 +33,5 @@ export default {
 </script>
 
 <style>
-.wrapper {
-  height: 100vh !important;
-}
+
 </style>

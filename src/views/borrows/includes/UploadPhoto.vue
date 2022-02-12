@@ -46,7 +46,8 @@ export default {
   name: 'UploadPhoto',
   props: {
     borrow: {
-      type: Object
+      type: Object,
+      required: true
     }
   },
   components: {

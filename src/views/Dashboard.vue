@@ -42,12 +42,10 @@
 import SubHeader from '../components/SubHeader'
 import CashHeroChart from './dashboard/cashheroChart'
 import CashHeroCompare from './dashboard/cashheroCompare'
-import CashHeroBoxCountRecords from './dashboard/cashHeroBoxCountRecords'
 
 export default {
   name: 'Dashboard',
   components: {
-    CashHeroBoxCountRecords,
     CashHeroCompare,
     CashHeroChart,
     SubHeader

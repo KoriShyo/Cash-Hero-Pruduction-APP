@@ -52,10 +52,12 @@ export default {
   name: 'LoanList',
   props: {
     filter: {
-      type: String
+      type: String,
+      required: true
     },
     title: {
-      type: String
+      type: String,
+      required: true
     }
   },
   data () {

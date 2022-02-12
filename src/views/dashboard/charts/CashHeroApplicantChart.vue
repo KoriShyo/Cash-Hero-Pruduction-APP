@@ -46,13 +46,16 @@ export default {
   },
   props: {
     title: {
-      type: String
+      type: String,
+      required: true
     },
     firstLabel: {
-      type: String
+      type: String,
+      required: true
     },
     secondLabel: {
-      type: String
+      type: String,
+      required: true
     }
   },
   data () {

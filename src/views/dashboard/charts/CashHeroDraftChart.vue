@@ -37,13 +37,16 @@ export default {
   components: { CashHeroTableWithChart, CashHeroBoxToolsAction },
   props: {
     title: {
-      type: String
+      type: String,
+      required: true
     },
     firstLabel: {
-      type: String
+      type: String,
+      required: true
     },
     secondLabel: {
-      type: String
+      type: String,
+      required: true
     }
   },
   data () {

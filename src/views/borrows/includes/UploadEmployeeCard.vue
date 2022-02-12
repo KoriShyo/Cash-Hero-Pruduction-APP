@@ -46,7 +46,8 @@ export default {
   name: 'UploadEmployeeCard',
   props: {
     borrow: {
-      type: Object
+      type: Object,
+      required: true
     }
   },
   components: {

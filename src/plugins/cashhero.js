@@ -199,6 +199,12 @@ export default {
           if (xhr.status === 401) {
             this.$router.push({ name: 'unauthorized' })
           }
+        },
+        onResizeWindow () {
+          $(function () {
+            $(window).resize()
+            $(window).resize()
+          })
         }
       }
     })

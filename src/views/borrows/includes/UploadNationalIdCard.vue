@@ -46,7 +46,8 @@ export default {
   name: 'UploadNationalIdCard',
   props: {
     borrow: {
-      type: Object
+      type: Object,
+      required: true
     }
   },
   components: {
