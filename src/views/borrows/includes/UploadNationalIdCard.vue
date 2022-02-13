@@ -3,30 +3,38 @@
     <div class="col-md-12">
       <div class="change-avatar">
         <p class="text-center">
-          <img :src="imgDataUrl"
-               onerror="javascript:this.src='/img/national_id_card.jpg'"
-               class="img-responsive"/>
+          <img
+            :src="imgDataUrl"
+            onerror="javascript:this.src='/img/national_id_card.jpg'"
+            class="img-responsive"
+            alt="National ID Card"
+          >
         </p>
       </div>
     </div>
     <div class="col-md-12">
-      <div class="btn-upload" @click="toggleShow">
+      <div
+        class="btn-upload"
+        @click="toggleShow"
+      >
         {{ $t('label.uploadNewPhotoNationalIdCard') }}
       </div>
     </div>
-    <my-upload field="borrower_national_id_photo"
-               @crop-success="cropSuccess"
-               @crop-upload-success="cropUploadSuccess"
-               @crop-upload-fail="cropUploadFail"
-               v-model="show"
-               :width="300"
-               :lang-type="langType"
-               :lang-ext="locale"
-               :height="300"
-               :url="`${apiUrl}/api/v1/borrows/upload-borrower-national-id-photo`"
-               :params="params"
-               :headers="headers"
-               img-format="png"/>
+    <my-upload
+      field="borrower_national_id_photo"
+      @crop-success="cropSuccess"
+      @crop-upload-success="cropUploadSuccess"
+      @crop-upload-fail="cropUploadFail"
+      v-model="show"
+      :width="300"
+      :lang-type="langType"
+      :lang-ext="locale"
+      :height="300"
+      :url="`${apiUrl}/api/v1/borrows/upload-borrower-national-id-photo`"
+      :params="params"
+      :headers="headers"
+      img-format="png"
+    />
   </div>
 </template>
 
@@ -38,13 +46,14 @@ export default {
   name: 'UploadNationalIdCard',
   props: {
     borrow: {
-      type: Object
+      type: Object,
+      required: true
     }
   },
   components: {
     'my-upload': myUpload
   },
-  data() {
+  data () {
     return {
       apiUrl: process.env.VUE_APP_API,
       show: false,
@@ -98,12 +107,12 @@ export default {
     }
   },
   computed: {
-    langType() {
+    langType () {
       return this.$i18n.locale
     }
   },
   watch: {
-    '$i18n.locale'() {
+    '$i18n.locale' () {
       if (this.$i18n.locale === 'km') {
         this.locale = this.locales.km
       }
@@ -111,23 +120,23 @@ export default {
     }
   },
   methods: {
-    toggleShow() {
+    toggleShow () {
       this.show = !this.show
     },
-    cropSuccess(imgDataUrl, field) {
+    cropSuccess (imgDataUrl, field) {
     },
-    cropUploadSuccess(jsonData, field) {
+    cropUploadSuccess (jsonData) {
       this.imgDataUrl = this.apiUrl + '/' + jsonData.data.borrower_national_id_photo
     },
-    cropUploadFail(status, field) {
+    cropUploadFail (status, field) {
     }
   },
-  mounted() {
+  mounted () {
     const token = localStorage.getItem(process.env.VUE_APP_TOKEN)
 
     this.headers = {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/json'
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json'
     }
     this.locale = this.locales.km
     this.$nextTick(() => {

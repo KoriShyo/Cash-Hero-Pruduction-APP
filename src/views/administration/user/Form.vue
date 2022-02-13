@@ -2,22 +2,34 @@
   <div class="user">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ title }}</h3>
+        <h3 class="box-title">
+          {{ title }}
+        </h3>
       </div>
       <div class="box-body">
         <div class="row">
           <div class="col-md-12">
             <div class="form-horizontal">
-              <div v-if="isEdit" class="form-group text-center margin-50">
+              <div
+                v-if="isEdit"
+                class="form-group text-center margin-50"
+              >
                 <div class="change-avatar">
-                  <p class="text-center" style="margin-bottom: 10px;">
-                    <img :src="imgDataUrl || '/images/avatar/avatar.png'"
-                         alt="User Avatar"
-                         height="200"
-                         width="200"/>
+                  <p
+                    class="text-center"
+                    style="margin-bottom: 10px;"
+                  >
+                    <img
+                      :src="imgDataUrl || '/images/avatar/avatar.png'"
+                      alt="User Avatar"
+                      height="200"
+                      width="200"
+                    >
                   </p>
-                  <a class="btn btn-primary"
-                     @click="toggleShow">{{ $t('label.uploadYourAvatar') }}</a>
+                  <a
+                    class="btn btn-primary"
+                    @click="toggleShow"
+                  >{{ $t('label.uploadYourAvatar') }}</a>
                   <my-upload
                     v-model="show"
                     :headers="headers"
@@ -30,7 +42,8 @@
                     lang-type="en"
                     @crop-success="cropSuccess"
                     @crop-upload-success="cropUploadSuccess"
-                    @crop-upload-fail="cropUploadFail"/>
+                    @crop-upload-fail="cropUploadFail"
+                  />
                 </div>
               </div>
               <div class="form-group">
@@ -41,7 +54,8 @@
                     :placeholder="$t('placeholder.id_card')"
                     autofocus
                     class="form-control"
-                    type="text"/>
+                    type="text"
+                  >
                 </div>
               </div>
               <div class="form-group">
@@ -52,7 +66,8 @@
                     :placeholder="$t('placeholder.loan_officer_access_id')"
                     autofocus
                     class="form-control"
-                    type="text"/>
+                    type="text"
+                  >
                 </div>
               </div>
               <div class="form-group">
@@ -63,12 +78,14 @@
                     :placeholder="$t('string.enter_collection_officer_value_map_to_loandisk_system')"
                     autofocus
                     class="form-control"
-                    type="text"/>
+                    type="text"
+                  >
                 </div>
               </div>
               <div
                 class="form-group"
-                :class="{'has-error' : validations.name }">
+                :class="{'has-error' : validations.name }"
+              >
                 <label class="required col-sm-3 control-label">{{ $t('label.name') }}</label>
                 <div class="col-sm-9">
                   <input
@@ -76,16 +93,20 @@
                     :placeholder="$t('label.name')"
                     autofocus
                     class="form-control"
-                    type="text"/>
-                  <span v-if="validations.name"
-                        class="label-error">
+                    type="text"
+                  >
+                  <span
+                    v-if="validations.name"
+                    class="label-error"
+                  >
                     {{ validations['name'][0] }}
                   </span>
                 </div>
               </div>
               <div
                 class="form-group"
-                :class="{'has-error' : validations.email}">
+                :class="{'has-error' : validations.email}"
+              >
                 <label class="required col-sm-3 control-label">{{ $t('label.email') }}</label>
                 <div class="col-sm-9">
                   <input
@@ -93,9 +114,12 @@
                     :placeholder="$t('label.email')"
                     autofocus
                     class="form-control"
-                    type="email"/>
-                  <span v-if="validations.email"
-                        class="label-error">
+                    type="email"
+                  >
+                  <span
+                    v-if="validations.email"
+                    class="label-error"
+                  >
                     {{ validations['email'][0] }}
                   </span>
                 </div>
@@ -103,7 +127,8 @@
               <template v-if="!isEdit">
                 <div
                   class="form-group"
-                  :class="{'has-error' : validations.password}">
+                  :class="{'has-error' : validations.password}"
+                >
                   <label class="required col-sm-3 control-label">{{ $t('label.password') }}</label>
                   <div class="col-sm-9">
                     <input
@@ -111,16 +136,20 @@
                       :placeholder="$t('label.password')"
                       autofocus
                       class="form-control"
-                      type="password"/>
-                    <span v-if="validations.password"
-                          class="label-error">
+                      type="password"
+                    >
+                    <span
+                      v-if="validations.password"
+                      class="label-error"
+                    >
                       {{ validations['password'][0] }}
                     </span>
                   </div>
                 </div>
                 <div
                   class="form-group"
-                  :class="{'has-error' : validations.password_confirmation}">
+                  :class="{'has-error' : validations.password_confirmation}"
+                >
                   <label class="required col-sm-3 control-label">{{ $t('label.passwordConfirmation') }}</label>
                   <div class="col-sm-9">
                     <input
@@ -128,9 +157,12 @@
                       :placeholder="$t('label.passwordConfirmation')"
                       autofocus
                       class="form-control"
-                      type="password"/>
-                    <span v-if="validations.password_confirmation"
-                          class="label-error">
+                      type="password"
+                    >
+                    <span
+                      v-if="validations.password_confirmation"
+                      class="label-error"
+                    >
                       {{ validations['password_confirmation'][0] }}
                     </span>
                   </div>
@@ -138,16 +170,32 @@
               </template>
               <div
                 class="form-group"
-                :class="{'has-error': validations.gender_id}">
+                :class="{'has-error': validations.gender_id}"
+              >
                 <label class="required col-sm-3 control-label">{{ $t('label.gender') }}</label>
                 <div class="col-sm-9">
-                  <select v-model="user.gender_id" class="form-control">
-                    <option disabled selected :value="null">{{ $t('string.selectGender') }}</option>
-                    <option value="1">{{ $t('label.male') }}</option>
-                    <option value="2">{{ $t('label.female') }}</option>
+                  <select
+                    v-model="user.gender_id"
+                    class="form-control"
+                  >
+                    <option
+                      disabled
+                      selected
+                      :value="null"
+                    >
+                      {{ $t('string.selectGender') }}
+                    </option>
+                    <option value="1">
+                      {{ $t('label.male') }}
+                    </option>
+                    <option value="2">
+                      {{ $t('label.female') }}
+                    </option>
                   </select>
-                  <span v-if="validations.gender_id"
-                        class="label-error">
+                  <span
+                    v-if="validations.gender_id"
+                    class="label-error"
+                  >
                     {{ validations['gender_id'][0] }}
                   </span>
                 </div>
@@ -156,7 +204,11 @@
                 <label class="required col-sm-3 control-label">{{ $t('label.active') }}</label>
                 <div class="col-sm-9">
                   <label>
-                    <input v-model="user.active" :value="true" type="checkbox"/> {{ $t('label.active?') }}
+                    <input
+                      v-model="user.active"
+                      :value="true"
+                      type="checkbox"
+                    > {{ $t('label.active?') }}
                   </label>
                 </div>
               </div>
@@ -171,17 +223,28 @@
                       <div :class="{'red-border pl-3': validations.roles}">
                         <div class="row">
                           <template v-if="rolesOption.length > 0">
-                            <div v-for="(role, key) in rolesOption" class="col-md-12">
-                              <label :key="key" style="color: #333333">
-                                <input v-model="user.roles"
-                                       :value="role"
-                                       type="checkbox"/> {{ role['display_name_' + $i18n.locale] || role.name }}
+                            <div
+                              v-for="(role, key) in rolesOption"
+                              :key="key"
+                              class="col-md-12"
+                            >
+                              <label
+                                :key="key"
+                                style="color: #333333"
+                              >
+                                <input
+                                  v-model="user.roles"
+                                  :value="role"
+                                  type="checkbox"
+                                > {{ role['display_name_' + $i18n.locale] || role.name }}
                               </label>
                             </div>
                           </template>
                           <div class="col-md-12">
-                            <span v-if="validations.roles"
-                                  class="label-error">
+                            <span
+                              v-if="validations.roles"
+                              class="label-error"
+                            >
                               {{ validations['roles'][0] }}
                             </span>
                           </div>
@@ -193,16 +256,18 @@
               </div>
               <div
                 class="form-group"
-                :class="{'has-error': validations.permissions}">
+                :class="{'has-error': validations.permissions}"
+              >
                 <label class="col-sm-3 control-label">{{ $t('label.additionalPermissions') }}</label>
                 <div class="col-sm-9">
                   <div
                     :class="{'red-border': validations.permissions}"
-                    class="permission-tree-wrapper">
+                    class="permission-tree-wrapper"
+                  >
                     <permission-tree
                       v-model="user.permissions"
                       :disable-all="disableAll"
-                      :disabledPermissions="disabledPermissions"
+                      :disabled-permissions="disabledPermissions"
                       :selected="selected"
                     />
                   </div>
@@ -212,13 +277,15 @@
                 <div class="col-sm-9 col-sm-offset-3">
                   <button
                     class="btn btn-primary btn-sm margin-r-5"
-                    @click="onSubmit">
-                    <i class="fa fa-check-circle"></i> {{ $t('button.save') }}
+                    @click="onSubmit"
+                  >
+                    <i class="fa fa-check-circle" /> {{ $t('button.save') }}
                   </button>
                   <a
                     class="btn btn-default btn-sm"
-                    @click="$router.back()">
-                    <i class="fa fa-arrow-circle-left"></i> {{ $t('button.back') }}
+                    @click="$router.back()"
+                  >
+                    <i class="fa fa-arrow-circle-left" /> {{ $t('button.back') }}
                   </a>
                 </div>
               </div>
@@ -231,11 +298,11 @@
 </template>
 
 <script>
-import PermissionTree from "@/components/PermissionTree"
-import myUpload from "vue-image-crop-upload"
+import PermissionTree from '@/components/PermissionTree'
+import myUpload from 'vue-image-crop-upload'
 
 export default {
-  name: "UserForm",
+  name: 'UserForm',
   components: {
     PermissionTree,
     myUpload
@@ -250,7 +317,7 @@ export default {
       required: true
     }
   },
-  data() {
+  data () {
     return {
       rolesOption: [],
       selected: null,
@@ -273,19 +340,19 @@ export default {
         permissions: [],
         id_card: null,
         loan_officer_access_id: null,
-        loandisk_collection_officer: null,
+        loandisk_collection_officer: null
       }
     }
   },
   computed: {
-    isEdit() {
+    isEdit () {
       return this.$route.name === 'edit-user'
     },
-    disabledPermissions() {
-      if (this.user && this.user.roles && Array.isArray(this.user.roles) && this.user.roles.length >0) {
+    disabledPermissions () {
+      if (this.user && this.user.roles && Array.isArray(this.user.roles) && this.user.roles.length > 0) {
         const permissions = this.user.roles.map(role => role.permissions)
         if (Array.isArray(permissions) && permissions.length > 0) {
-          const _permissions =  permissions.reduce((p1, p2) => {
+          const _permissions = permissions.reduce((p1, p2) => {
             if (Array.isArray(p1) && p1.length > 0 && Array.isArray(p2) && p2.length > 0) {
               return p1.concat(p2)
             }
@@ -297,21 +364,21 @@ export default {
       }
       return []
     },
-    disableAll() {
+    disableAll () {
       return this.user.roles.some(role => role === process.env.VUE_APP_ROLE_ADMIN)
     }
   },
   watch: {
-    user() {
+    user () {
       this.selected = this.user.permissions
       this.imgDataUrl = this.user.avatar ? this.apiUrl + '/' + this.user.avatar : this.user.avatar
     }
   },
   methods: {
-    onSubmit() {
+    onSubmit () {
       this.$emit('submit', this.user)
     },
-    async fetchRoles() {
+    async fetchRoles () {
       await this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/get-roles')
         .then((response) => {
           this.rolesOption = response.data.data
@@ -320,24 +387,24 @@ export default {
           this.onResponseError(error)
         })
     },
-    toggleShow() {
+    toggleShow () {
       this.show = !this.show
     },
-    cropSuccess(imgDataUrl, field) {
+    cropSuccess (imgDataUrl, field) {
     },
-    cropUploadSuccess(jsonData, field) {
+    cropUploadSuccess (jsonData) {
       this.imgDataUrl = this.apiUrl + '/' + jsonData.data.avatar
     },
-    cropUploadFail(status, field) {
+    cropUploadFail (status, field) {
     },
-    async fetchUserByUuid() {
+    async fetchUserByUuid () {
       if (this.$route && this.$route.params && !this.$route.params.uuid) {
         return 0
       }
 
       await this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/get-user-by-uuid', {
         uuid: this.$route.params.uuid
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.user = data.data
         }
@@ -346,10 +413,10 @@ export default {
       })
     }
   },
-  async mounted() {
+  async mounted () {
     this.headers = {
-      'Authorization': 'Bearer ' + localStorage.getItem(this.$token),
-      'Accept': 'application/json'
+      Authorization: 'Bearer ' + localStorage.getItem(this.$token),
+      Accept: 'application/json'
     }
     await this.fetchUserByUuid()
     await this.fetchRoles()

@@ -10,31 +10,31 @@ const state = {
 const getters = {}
 
 const mutations = {
-  setCommune(state, commune) {
+  setCommune (state, commune) {
     state.commune = commune
   },
 
-  setDistrict(state, district) {
+  setDistrict (state, district) {
     state.district = district
   },
 
-  setProvince(state, province) {
+  setProvince (state, province) {
     state.province = province
   },
 
-  setCommunesOption(state, communes) {
+  setCommunesOption (state, communes) {
     state.communes = communes
   },
 
-  setDistrictsOption(state, districts) {
+  setDistrictsOption (state, districts) {
     state.districts = districts
   },
 
-  setProvincesOption(state, provinces) {
+  setProvincesOption (state, provinces) {
     state.provinces = provinces
   },
 
-  resetAllSelectedLocation(state) {
+  resetAllSelectedLocation (state) {
     state.province = null
     state.district = null
     state.commune = null
@@ -46,6 +46,7 @@ const actions = {}
 export default {
   namespaced: true,
   state,
+  getters,
   actions,
   mutations
 }

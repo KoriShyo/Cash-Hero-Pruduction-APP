@@ -2,70 +2,77 @@
   <div>
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.reason') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.reason') }}
+        </h3>
         <div class="box-tools pull-right">
           <template v-if="can([$Permissions.backend.setting.reason.store])">
-            <button class="btn btn-primary btn-sm"
-                    data-toggle="modal"
-                    data-target="#createReason">
-              <i class="fa fa-plus-circle"></i> {{ $t('button.add') }}
+            <button
+              class="btn btn-primary btn-sm"
+              data-toggle="modal"
+              data-target="#createReason"
+            >
+              <i class="fa fa-plus-circle" /> {{ $t('button.add') }}
             </button>
           </template>
         </div>
       </div>
       <div class="box-body">
-        <table id="loan-officer-assign"
-               class="table table-hover table-striped table-bordered">
-          <tbody>
-          </tbody>
+        <table
+          id="loan-officer-assign"
+          class="table table-hover table-striped table-bordered"
+        >
+          <tbody />
         </table>
       </div>
     </div>
     <CreateReasonModal
       :products="products"
-      @refreshList="oTable.draw()"/>
+      @refreshList="oTable.draw()"
+    />
     <EditReasonModal
       :products="products"
-      @refreshList="oTable.draw()"/>
+      @refreshList="oTable.draw()"
+    />
   </div>
 </template>
 
 <script>
-import CreateReasonModal from "./modals/CreateReasonModal"
-import EditReasonModal from "./modals/EditReasonModal"
+import CreateReasonModal from './modals/CreateReasonModal'
+import EditReasonModal from './modals/EditReasonModal'
 
 export default {
-  name: "List",
+  name: 'List',
   components: {
     EditReasonModal,
     CreateReasonModal
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.pageTitle,
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null
     }
   },
   computed: {
-    pageTitle() {
+    pageTitle () {
       return this.$t('menu.reason')
     },
-    products() {
+    products () {
       return [
-        {id: 1, name: this.$t('product.payday'), value: 'payday'},
-        {id: 2, name: this.$t('product.personal'), value: 'personal'},
-        {id: 3, name: this.$t('product.purchasing'), value: 'purchasing'},
-        {id: 4, name: this.$t('product.pawn'), value: 'pawn'},
+        { id: 1, name: this.$t('product.payday'), value: 'payday' },
+        { id: 2, name: this.$t('product.personal'), value: 'personal' },
+        { id: 3, name: this.$t('product.purchasing'), value: 'purchasing' },
+        { id: 4, name: this.$t('product.pawn'), value: 'pawn' }
       ]
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       this.oTable.clear()
       this.oTable.destroy()
       this.oTable = this.refreshTable()
@@ -73,7 +80,7 @@ export default {
     }
   },
   methods: {
-    onDelete(id) {
+    onDelete (id) {
       this.onConfirm().then((accept) => {
         if (accept) {
           this.$isLoading(true)
@@ -90,7 +97,7 @@ export default {
         }
       })
     },
-    refreshTable() {
+    refreshTable () {
       return $('#loan-officer-assign').DataTable({
         stateSave: true,
         processing: true,
@@ -101,7 +108,7 @@ export default {
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v4/backend/reason/datatable',
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -122,7 +129,7 @@ export default {
                 action += `<button class="btn btn-danger btn-delete btn-xs" title="${this.$t('label.delete')}" data-id="${row.id}"><i class="fa fa-trash"></i> </button>`
               }
 
-              return action;
+              return action
             }
           },
           {
@@ -137,16 +144,16 @@ export default {
             name: 'reason',
             width: '8%',
             title: this.$t('table.reason'),
-            render: (data, type, row) => `${row['number']} - ${data}` || this.$t('string.na')
+            render: (data, type, row) => `${row.number} - ${data}` || this.$t('string.na')
           },
           {
             data: 'for_cancellation',
             name: 'for_cancellation',
             width: '8%',
             title: this.$t('table.for_cancellation'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -156,9 +163,9 @@ export default {
             name: 'for_rejection',
             width: '8%',
             title: this.$t('table.for_rejection'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -168,9 +175,9 @@ export default {
             name: 'for_payday',
             width: '8%',
             title: this.$t('table.for_payday'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -180,9 +187,9 @@ export default {
             name: 'for_personal',
             width: '8%',
             title: this.$t('table.for_personal'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -192,9 +199,9 @@ export default {
             name: 'for_installment',
             width: '8%',
             title: this.$t('table.for_installment'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -204,9 +211,9 @@ export default {
             name: 'for_pawn',
             width: '8%',
             title: this.$t('table.for_pawn'),
-            render: (data, type, row) => {
+            render: (data) => {
               if (data) {
-                return `<span class="label label-info"><i class="fa fa-check"></i></span>`
+                return '<span class="label label-info"><i class="fa fa-check"></i></span>'
               }
               return '<span class="label label-danger"><i class="fa fa-times"></i> </span>'
             }
@@ -218,10 +225,10 @@ export default {
         }
       })
     },
-    enabledAction() {
+    enabledAction () {
       this.clearEventHandlers([
         '.btn-delete',
-        '.btn-edit',
+        '.btn-edit'
       ])
       const self = this
       $(document).on('click', '.btn-delete', function () {
@@ -235,11 +242,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.enabledAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

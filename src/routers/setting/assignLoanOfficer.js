@@ -1,6 +1,6 @@
-import Index from "../../views/setting/assignLoanOfficer/Index"
-import List from "../../views/setting/assignLoanOfficer/List"
-import Permissions from "@/permissions";
+import Index from '../../views/setting/assignLoanOfficer/Index'
+import List from '../../views/setting/assignLoanOfficer/List'
+import Permissions from '@/permissions'
 
 export const assignLoanOfficerRouters = {
   path: 'assign-loan-officer',

@@ -2,11 +2,13 @@
   <div class="permission">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('label.permissions') }}</h3>
+        <h3 class="box-title">
+          {{ $t('label.permissions') }}
+        </h3>
       </div>
       <div class="box-body">
         <div>
-          <permission-tree :read-only="true"></permission-tree>
+          <permission-tree :read-only="true" />
         </div>
       </div>
     </div>
@@ -14,17 +16,17 @@
 </template>
 
 <script>
-import PermissionTree from "@/components/PermissionTree"
+import PermissionTree from '@/components/PermissionTree'
 
 export default {
   name: 'List',
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.permissionList'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  components: {PermissionTree}
+  components: { PermissionTree }
 }
 </script>
 

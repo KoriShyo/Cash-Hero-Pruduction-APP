@@ -1,11 +1,11 @@
 <template>
-  <table-column-manager model-type="Draft"/>
+  <table-column-manager model-type="Draft" />
 </template>
 <script>
-import TableColumnManager from "@/views/borrows/_components/TableColumnManager"
+import TableColumnManager from '@/views/borrows/_components/TableColumnManager'
 
 export default {
   name: 'SwitchTableColumn',
-  components: {TableColumnManager}
+  components: { TableColumnManager }
 }
 </script>

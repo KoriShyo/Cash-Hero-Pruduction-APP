@@ -1,6 +1,6 @@
-import Index from "../../views/setting/assignLoanOfficerOldClient/Index"
-import List from "../../views/setting/assignLoanOfficerOldClient/List"
-import Permissions from "@/permissions"
+import Index from '../../views/setting/assignLoanOfficerOldClient/Index'
+import List from '../../views/setting/assignLoanOfficerOldClient/List'
+import Permissions from '@/permissions'
 
 export const assignLoanOfficerOldClientRouters = {
   path: 'assign-loan-officer-old-client',

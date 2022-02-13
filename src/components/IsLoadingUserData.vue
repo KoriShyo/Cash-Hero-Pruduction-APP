@@ -2,8 +2,13 @@
   <div class="col-md-12">
     <div class="is-loading-user-data">
       <div>
-        <img src="/img/undraw/loading.svg"/>
-        <h3 class="text-center">Loading...</h3>
+        <img
+          src="/img/undraw/loading.svg"
+          alt="Loading SVG"
+        >
+        <h3 class="text-center">
+          Loading...
+        </h3>
       </div>
     </div>
   </div>
@@ -11,7 +16,7 @@
 
 <script>
 export default {
-  name: "IsLoadingUserData"
+  name: 'IsLoadingUserData'
 }
 </script>
 

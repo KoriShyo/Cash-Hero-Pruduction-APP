@@ -1,4 +1,4 @@
-import Permissions from "../../permissions"
+import Permissions from '../../permissions'
 
 export const userRouters = {
   path: 'user',
@@ -43,7 +43,7 @@ export const userRouters = {
           {
             name_en: 'User',
             name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
-            route: {name: 'list-user'}
+            route: { name: 'list-user' }
           },
           {
             name_en: 'Create',
@@ -67,7 +67,7 @@ export const userRouters = {
           {
             name_en: 'User',
             name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
-            route: {name: 'list-user'}
+            route: { name: 'list-user' }
           },
           {
             name_en: 'Edit',
@@ -91,7 +91,7 @@ export const userRouters = {
           {
             name_en: 'User',
             name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
-            route: {name: 'list-user'}
+            route: { name: 'list-user' }
           },
           {
             name_en: 'Use Detail',
@@ -115,7 +115,7 @@ export const userRouters = {
           {
             name_en: 'User',
             name_km: 'បញ្ជីអ្នកប្រើប្រាស់',
-            route: {name: 'list-user'}
+            route: { name: 'list-user' }
           },
           {
             name_en: 'Reset User Password',

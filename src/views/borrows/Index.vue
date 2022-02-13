@@ -1,18 +1,19 @@
 <template>
   <div class="content-wrapper">
-    <sub-header :title="$t('menu.cashhero')"/>
+    <sub-header :title="$t('menu.cashhero')" />
     <section class="content container-fluid">
-      <router-view/>
+      <router-view />
     </section>
   </div>
 </template>
 
 <script>
-	import SubHeader from "../../components/SubHeader";
-  export default {
-	  name: 'Borrow',
-    components: {SubHeader}
-  }
+import SubHeader from '../../components/SubHeader'
+
+export default {
+  name: 'Borrow',
+  components: { SubHeader }
+}
 </script>
 
 <style scoped>

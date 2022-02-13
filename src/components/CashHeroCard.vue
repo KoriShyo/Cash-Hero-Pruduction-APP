@@ -1,26 +1,29 @@
 <template>
   <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-      <h3 class="card-title m-0 font-weight-bold text-primary">{{ title }}</h3>
+      <h3 class="card-title m-0 font-weight-bold text-primary">
+        {{ title }}
+      </h3>
       <div class="dropdown no-arrow">
-        <slot name="action"></slot>
+        <slot name="action" />
       </div>
     </div>
     <div class="card-body">
-      <slot></slot>
+      <slot />
     </div>
   </div>
 </template>
 
 <script>
-    export default {
-        name: "CashHeroCard",
-        props: {
-            title: {
-                type: String
-            }
-        }
+export default {
+  name: 'CashHeroCard',
+  props: {
+    title: {
+      type: String,
+      default: 'Card Title'
     }
+  }
+}
 </script>
 
 <style scoped>

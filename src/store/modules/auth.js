@@ -1,11 +1,11 @@
 const state = {
-  expiredSession: false,
+  expiredSession: false
 }
 
 const getters = {}
 
 const mutations = {
-  setExpiredSession(state, value) {
+  setExpiredSession (state, value) {
     state.expiredSession = value
   }
 }

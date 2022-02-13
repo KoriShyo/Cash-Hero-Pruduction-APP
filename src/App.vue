@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <router-view/>
+    <router-view />
   </div>
 </template>
 
@@ -8,18 +8,20 @@
 
 export default {
   name: 'App',
-  mounted() {
+  mounted () {
+    this.onResizeWindow()
+
     if (localStorage.getItem(this.$token)) {
       this.getUserInfo()
       $.ajaxSetup({
         headers: {
-          'Accept': 'application/json',
-          'Authorization': "Bearer " + localStorage.getItem(this.$token),
+          Accept: 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem(this.$token)
         }
       })
     }
 
-    $(document.body).tooltip({selector: "[title]"})
+    $(document.body).tooltip({ selector: '[title]' })
 
     if (localStorage.hasOwnProperty('locale')) {
       this.$axios.defaults.headers.common['X-localization'] = localStorage.getItem('locale')
@@ -31,7 +33,5 @@ export default {
 </script>
 
 <style>
-.wrapper {
-  height: 100vh !important;
-}
+
 </style>

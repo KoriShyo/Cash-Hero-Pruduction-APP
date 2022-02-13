@@ -2,31 +2,37 @@
   <div class="role">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('label.list.role') }}</h3>
+        <h3 class="box-title">
+          {{ $t('label.list.role') }}
+        </h3>
         <div class="box-tools pull-right">
-          <router-link v-if="can([$Permissions.backend.administration.role.store])"
-                       :to="{name: 'create-role'}"
-                       class="btn btn-primary btn-sm"
-                       type="button">
+          <router-link
+            v-if="can([$Permissions.backend.administration.role.store])"
+            :to="{name: 'create-role'}"
+            class="btn btn-primary btn-sm"
+            type="button"
+          >
             {{ $t('label.newRole') }}
           </router-link>
         </div>
       </div>
       <div class="box-body">
         <div>
-          <table id="role-table" class="table table-full-width table-hover table-striped table-bordered">
+          <table
+            id="role-table"
+            class="table table-full-width table-hover table-striped table-bordered"
+          >
             <thead>
-            <tr>
-              <th>{{ $t('table.action') }}</th>
-              <th>{{ $t('table.name') }}</th>
-              <th>{{ $t('table.nameInEnglish') }}</th>
-              <th>{{ $t('table.nameInKhmer') }}</th>
-              <th>{{ $t('table.numberOfUsers') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-            </tr>
+              <tr>
+                <th>{{ $t('table.action') }}</th>
+                <th>{{ $t('table.name') }}</th>
+                <th>{{ $t('table.nameInEnglish') }}</th>
+                <th>{{ $t('table.nameInKhmer') }}</th>
+                <th>{{ $t('table.numberOfUsers') }}</th>
+                <th>{{ $t('table.createdAt') }}</th>
+              </tr>
             </thead>
-            <tbody>
-            </tbody>
+            <tbody />
           </table>
         </div>
       </div>
@@ -38,13 +44,13 @@
 
 export default {
   name: 'List',
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.roleList'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null
     }
@@ -58,8 +64,8 @@ export default {
     }
   },
   computed: {
-    columns() {
-      let self = this
+    columns () {
+      const self = this
       return [
         {
           data: 'action',
@@ -117,11 +123,11 @@ export default {
     }
   },
   methods: {
-    refreshDataTable() {
+    refreshDataTable () {
       this.oTable.draw(true)
     },
-    deleteRole(id) {
-      let self = this
+    deleteRole (id) {
+      const self = this
       this.$swal.fire({
         title: self.$t('label.swal.title'),
         text: self.$t('label.swal.desc'),
@@ -148,8 +154,8 @@ export default {
         }
       })
     },
-    refreshTable() {
-      let self = this
+    refreshTable () {
+      const self = this
       return $('#role-table').DataTable({
         stateSave: true,
         processing: true,
@@ -178,8 +184,8 @@ export default {
         ]
       })
     },
-    loadAction() {
-      let self = this
+    loadAction () {
+      const self = this
       this.clearEventHandler([
         '.btn-edit',
         '.btn-delete'
@@ -187,7 +193,7 @@ export default {
       $(function () {
         $(document).on('click', '.btn-edit', function (e) {
           e.preventDefault()
-          self.$router.push({name: 'edit-role', params: {id: $(this).attr('data-id')}})
+          self.$router.push({ name: 'edit-role', params: { id: $(this).attr('data-id') } })
         })
         $(document).on('click', '.btn-delete', function (e) {
           e.preventDefault()
@@ -196,7 +202,7 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.loadAction()
   }

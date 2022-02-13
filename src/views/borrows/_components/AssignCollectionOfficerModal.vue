@@ -6,8 +6,12 @@
     data-backdrop="static"
     data-keyboard="false"
     role="dialog"
-    aria-labelledby="assignCollectionOfficerModalLabel">
-    <div class="modal-dialog" role="document">
+    aria-labelledby="assignCollectionOfficerModalLabel"
+  >
+    <div
+      class="modal-dialog"
+      role="document"
+    >
       <div class="modal-content">
         <div class="modal-header">
           <button
@@ -15,16 +19,26 @@
             type="button"
             class="close"
             data-dismiss="modal"
-            aria-label="Close">
+            aria-label="Close"
+          >
             <span aria-hidden="true">&times;</span>
           </button>
           <h4
             class="modal-title"
-            id="assignCollectionOfficerModalLabel">{{ $t('string.assign_collection_officer') }}</h4>
+            id="assignCollectionOfficerModalLabel"
+          >
+            {{ $t('string.assign_collection_officer') }}
+          </h4>
         </div>
         <div class="modal-body">
-          <div class="form-group" :class="{'has-error' : validations['collection_officer_id']}">
-            <label for="loanOfficers" class="required">{{ $t('string.collection_officer') }}</label>
+          <div
+            class="form-group"
+            :class="{'has-error' : validations['collection_officer_id']}"
+          >
+            <label
+              for="loanOfficers"
+              class="required"
+            >{{ $t('string.collection_officer') }}</label>
             <multiselect
               v-model="collection_officer"
               :options="collection_officers"
@@ -37,7 +51,8 @@
               :selected-label="$t('string.multiple_select_selected')"
               :placeholder="$t('string.choose_collection_officer')"
               label="name"
-              track-by="id"/>
+              track-by="id"
+            />
             <template v-if="validations['collection_officer_id']">
               <span class="help-block">{{ validations['collection_officer_id'][0] }}</span>
             </template>
@@ -49,15 +64,20 @@
             type="button"
             ref="close"
             class="btn btn-default"
-            data-dismiss="modal">
+            data-dismiss="modal"
+          >
             {{ $t('button.close') }}
           </button>
           <button
             type="button"
             @click="onSave"
             :disabled="isSaveWaiting"
-            class="btn btn-primary">
-            <i class="fa fa-spinner fa-spin" v-if="isSaveWaiting"></i> {{ $t('button.save') }}
+            class="btn btn-primary"
+          >
+            <i
+              class="fa fa-spinner fa-spin"
+              v-if="isSaveWaiting"
+            /> {{ $t('button.save') }}
           </button>
         </div>
       </div>
@@ -66,11 +86,11 @@
 </template>
 
 <script>
-import {mapActions, mapState} from "vuex"
+import { mapActions, mapState } from 'vuex'
 
 export default {
-  name: "AssignCollectionOfficerModal",
-  data() {
+  name: 'AssignCollectionOfficerModal',
+  data () {
     return {
       collection_officers: [],
       validations: {},
@@ -84,7 +104,7 @@ export default {
     })
   },
   watch: {
-    borrow_id() {
+    borrow_id () {
       if (this.borrow_id) {
         this.getCollectionOfficerByBorrower()
       }
@@ -94,18 +114,18 @@ export default {
     ...mapActions('collectionOfficer', {
       setBorrowId: 'setBorrowId'
     }),
-    onResetForm() {
+    onResetForm () {
       this.validations = {}
       this.collection_officer = null
       this.$refs.close.click()
       this.setBorrowId(null)
     },
-    onSave() {
+    onSave () {
       this.isSaveWaiting = true
       this.$axios.post(this.$base_api + '/api/v1/collection-officer/store', {
         borrow_id: this.borrow_id,
         collection_officer_id: this.collection_officer ? this.collection_officer.id : null
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.$emit('refreshList')
           this.onResponseSuccess()
@@ -121,9 +141,9 @@ export default {
         this.isSaveWaiting = false
       })
     },
-    getCollectionOfficers() {
+    getCollectionOfficers () {
       this.$axios.post(this.$base_api + '/api/v4/backend/loan-officer-assignment/loan-officer-list')
-        .then(({data}) => {
+        .then(({ data }) => {
           if (data.data) {
             this.collection_officers = data.data.map((user) => {
               return {
@@ -140,10 +160,10 @@ export default {
           this.isSaveWaiting = false
         })
     },
-    getCollectionOfficerByBorrower() {
+    getCollectionOfficerByBorrower () {
       this.$axios.post(this.$base_api + '/api/v1/collection-officer/get-collection-officer-by-borrower', {
         borrow_id: this.borrow_id
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           const collection_officer = data.data
           this.collection_officer = {
@@ -156,9 +176,9 @@ export default {
       }).finally(() => {
         this.isSaveWaiting = false
       })
-    },
+    }
   },
-  mounted() {
+  mounted () {
     this.getCollectionOfficers()
   }
 }

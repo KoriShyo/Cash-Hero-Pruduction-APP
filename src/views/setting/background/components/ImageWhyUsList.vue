@@ -1,35 +1,63 @@
 <template>
   <div>
-    <x-box :title="$t('string.whyUsSectionImage')" tool>
+    <x-box
+      :title="$t('string.whyUsSectionImage')"
+      tool
+    >
       <template slot="box-tools">
         <button
           v-if="can([$Permissions.backend.setting.whyUsImage.store])"
           class="btn btn-primary btn-sm"
           data-toggle="modal"
           ref="modal"
-          data-target="#myModal">
-          <i class="fa fa-plus"></i> {{ $t('string.add') }}
+          data-target="#myModal"
+        >
+          <i class="fa fa-plus" /> {{ $t('string.add') }}
         </button>
       </template>
-      <table id="why-us-image-table"
-             class="table table-hover table-striped table-bordered">
-        <tbody>
-        </tbody>
+      <table
+        id="why-us-image-table"
+        class="table table-hover table-striped table-bordered"
+      >
+        <tbody />
       </table>
     </x-box>
-
-    <!-- Modal -->
-    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-      <div class="modal-dialog" role="document">
+    <div
+      class="modal fade"
+      id="myModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="myModalLabel"
+    >
+      <div
+        class="modal-dialog"
+        role="document"
+      >
         <div class="modal-content">
           <div class="modal-header">
-            <button type="button" @click="onResetForm" ref="close" class="close" data-dismiss="modal"
-                    aria-label="Close"><span
-              aria-hidden="true">&times;</span></button>
-            <h4 class="modal-title" id="myModalLabel">{{ $t('string.whyUsImage') }}</h4>
+            <button
+              type="button"
+              @click="onResetForm"
+              ref="close"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span
+                aria-hidden="true"
+              >&times;</span>
+            </button>
+            <h4
+              class="modal-title"
+              id="myModalLabel"
+            >
+              {{ $t('string.whyUsImage') }}
+            </h4>
           </div>
           <div class="modal-body">
-            <template v-if="isLoading">{{ $t('string.isLoading') }}</template>
+            <template v-if="isLoading">
+              {{ $t('string.isLoading') }}
+            </template>
             <template v-else>
               <x-input
                 :label="$t('fields.khmerName')"
@@ -37,8 +65,8 @@
                 v-model="whyUsImage.title_km"
                 :required="true"
                 name="title_km"
-                :validations="validations">
-              </x-input>
+                :validations="validations"
+              />
 
               <x-input
                 :label="$t('fields.englishName')"
@@ -46,12 +74,13 @@
                 v-model="whyUsImage.title_en"
                 :required="true"
                 name="title_en"
-                :validations="validations">
-              </x-input>
+                :validations="validations"
+              />
 
               <div
                 class="form-group"
-                :class="{'has-error' : validations['image']}">
+                :class="{'has-error' : validations['image']}"
+              >
                 <label for="image">
                   {{ $t('fields.image') }}
                   <tooltip-info>
@@ -62,15 +91,20 @@
                     </ul>
                   </tooltip-info>
                 </label>
-                <input type="file"
-                       id="image"
-                       ref="image"
-                       accept="image/jpeg,image/png,image/jpg"
-                       class="custom-file-input"
-                       @change="previewFiles">
+                <input
+                  type="file"
+                  id="image"
+                  ref="image"
+                  accept="image/jpeg,image/png,image/jpg"
+                  class="custom-file-input"
+                  @change="previewFiles"
+                >
                 <div>
-                  <label for="image" class="btn btn-primary btn-sm">
-                    <i class="fa fa-image"></i> {{ $t('string.chooseAnImage') }}
+                  <label
+                    for="image"
+                    class="btn btn-primary btn-sm"
+                  >
+                    <i class="fa fa-image" /> {{ $t('string.chooseAnImage') }}
                   </label>
                 </div>
                 <template v-if="validations['image']">
@@ -78,14 +112,20 @@
                 </template>
               </div>
               <div class="form-group">
-                <img v-if="preview" :src="preview" class="preview-img"/>
+                <img
+                  v-if="preview"
+                  :src="preview"
+                  class="preview-img"
+                >
               </div>
               <div class="form-group">
                 <label for="active">
-                  <input type="checkbox"
-                         id="active"
-                         :value="true"
-                         v-model="whyUsImage.active">
+                  <input
+                    type="checkbox"
+                    id="active"
+                    :value="true"
+                    v-model="whyUsImage.active"
+                  >
                   {{ $t('fields.active') }}
                 </label>
               </div>
@@ -96,12 +136,16 @@
               type="button"
               @click="onResetForm"
               class="btn btn-default"
-              data-dismiss="modal">{{ $t('button.close') }}
+              data-dismiss="modal"
+            >
+              {{ $t('button.close') }}
             </button>
             <button
               @click="onSave"
               type="button"
-              class="btn btn-primary">{{ $t('button.save') }}
+              class="btn btn-primary"
+            >
+              {{ $t('button.save') }}
             </button>
           </div>
         </div>
@@ -111,12 +155,12 @@
 </template>
 
 <script>
-import TooltipInfo from "@/components/TooltipInfo"
+import TooltipInfo from '@/components/TooltipInfo'
 
 export default {
-  name: "ImageWhyUsList",
-  components: {TooltipInfo},
-  data() {
+  name: 'ImageWhyUsList',
+  components: { TooltipInfo },
+  data () {
     return {
       oTable: null,
       validations: {},
@@ -139,7 +183,7 @@ export default {
     }
   },
   methods: {
-    onResetForm() {
+    onResetForm () {
       this.$refs.close.click()
       this.whyUsImage = {
         title_en: '',
@@ -149,7 +193,7 @@ export default {
       this.validations = {}
       this.isLoading = false
     },
-    onSave() {
+    onSave () {
       const params = new FormData()
       Object.keys(this.whyUsImage).forEach((key) => {
         const value = this.whyUsImage[key]
@@ -167,13 +211,13 @@ export default {
       }
 
       let url = '/api/v4/backend/why-us-image/create'
-      if (this.whyUsImage['why_us_image_uuid']) {
+      if (this.whyUsImage.why_us_image_uuid) {
         url = '/api/v4/backend/why-us-image/update'
       }
 
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + url, params)
-        .then(({data}) => {
+        .then(({ data }) => {
           if (data.data) {
             this.oTable.draw()
             this.$toastr('success', 'The request was processed', 'Why Us Image')
@@ -191,11 +235,11 @@ export default {
           this.$isLoading(false)
         })
     },
-    getWhyUsImage(uuid) {
+    getWhyUsImage (uuid) {
       this.isLoading = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/why-us-image/show', {
         why_us_image_uuid: uuid
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           const whyUsImage = data.data
           this.whyUsImage = {
@@ -214,11 +258,11 @@ export default {
         this.isLoading = false
       })
     },
-    previewFiles(e) {
+    previewFiles (e) {
       this.whyUsImage.icon = e.target.files[0]
       this.preview = URL.createObjectURL(this.whyUsImage.icon)
     },
-    deleteWhyUsImage(uuid) {
+    deleteWhyUsImage (uuid) {
       const self = this
       this.$swal({
         title: self.$t('string.areYouSure?'),
@@ -246,7 +290,7 @@ export default {
         }
       })
     },
-    toggleWhyUsImage(uuid) {
+    toggleWhyUsImage (uuid) {
       const self = this
       this.$swal({
         title: self.$t('string.areYouSure?'),
@@ -274,7 +318,7 @@ export default {
         }
       })
     },
-    refreshTable() {
+    refreshTable () {
       return $('#why-us-image-table').DataTable({
         stateSave: true,
         processing: true,
@@ -285,7 +329,7 @@ export default {
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v4/backend/why-us-image/datatable',
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -334,7 +378,7 @@ export default {
             data: 'created_at',
             name: 'created_at',
             searchable: false,
-            title: this.$t('table.createdAt'),
+            title: this.$t('table.createdAt')
           },
           {
             data: 'active',
@@ -361,8 +405,8 @@ export default {
               }
             }
           },
-          {data: 'title_en', name: 'title_en', title: this.$t('table.titleEn'),},
-          {data: 'title_km', name: 'title_km', title: this.$t('table.titleKm'),},
+          { data: 'title_en', name: 'title_en', title: this.$t('table.titleEn') },
+          { data: 'title_km', name: 'title_km', title: this.$t('table.titleKm') }
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`
@@ -372,11 +416,11 @@ export default {
         ]
       })
     },
-    loadAction() {
+    loadAction () {
       this.clearEventHandlers([
         '.btn-why-us-edit',
         '.btn-why-us-toggle',
-        '.btn-why-us-delete',
+        '.btn-why-us-delete'
       ])
       const self = this
       $(document).on('click', '.btn-why-us-edit', function () {
@@ -391,11 +435,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.loadAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

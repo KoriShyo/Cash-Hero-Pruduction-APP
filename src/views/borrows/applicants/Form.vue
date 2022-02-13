@@ -1,44 +1,47 @@
 <template>
-  <div class="row" v-if="borrow">
+  <div
+    class="row"
+    v-if="borrow"
+  >
     <div class="col-md-12">
       <template v-if="borrow.type === 'Purchasing'">
-        <installment-form :editable="editable"/>
+        <installment-form :editable="editable" />
       </template>
       <template v-else-if="borrow.type === 'Pawn'">
-        <pawn-form :editable="editable"/>
+        <pawn-form :editable="editable" />
       </template>
       <template v-else>
-        <personal-pay-day-form :editable="editable"/>
+        <personal-pay-day-form :editable="editable" />
       </template>
     </div>
   </div>
 </template>
 
 <script>
-import PersonalPayDayForm from "@/views/borrows/_components/forms/PersonalPayDayForm"
-import InstallmentForm from "@/views/borrows/_components/forms/InstallmentForm"
-import PawnForm from "@/views/borrows/_components/forms/PawnForm"
+import PersonalPayDayForm from '@/views/borrows/_components/forms/PersonalPayDayForm'
+import InstallmentForm from '@/views/borrows/_components/forms/InstallmentForm'
+import PawnForm from '@/views/borrows/_components/forms/PawnForm'
 
 export default {
   name: 'Form',
   props: {
     editable: {
       type: Boolean,
-      default: true,
+      default: true
     }
   },
   components: {
     PawnForm,
     InstallmentForm,
-    PersonalPayDayForm,
+    PersonalPayDayForm
   },
-  data() {
+  data () {
     return {
-      borrow: null,
+      borrow: null
     }
   },
   methods: {
-    async getBorrow() {
+    async getBorrow () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
         id: this.$route.params.id
@@ -51,7 +54,7 @@ export default {
       })
     }
   },
-  async mounted() {
+  async mounted () {
     await this.getBorrow()
   }
 }

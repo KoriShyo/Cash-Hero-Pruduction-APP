@@ -1,56 +1,57 @@
 <template>
-  <role-form :role="role"
-             :title="$t('label.newRole')"
-             :validations="validations"
-             @submit="onSubmit"></role-form>
+  <role-form
+    :role="role"
+    :title="$t('label.newRole')"
+    :validations="validations"
+    @submit="onSubmit"
+  />
 </template>
 
 <script>
 import RoleForm from './Form'
 
 export default {
-  name: "CreateRole",
-  metaInfo() {
+  name: 'CreateRole',
+  metaInfo () {
     return {
       title: this.$t('string.createNewRole'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   components: {
     RoleForm
   },
-  data() {
+  data () {
     return {
       validations: null,
       role: undefined
     }
   },
   methods: {
-    onSubmit(role) {
+    onSubmit (role) {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/role/store', {
-        'name': role.name,
-        'guard_name': 'web',
-        'permissions': role.permissions.map(permission => (
+        name: role.name,
+        guard_name: 'web',
+        permissions: role.permissions.map(permission => (
           {
             id: permission.id,
             name: permission.name
           }
         )),
-        'display_name_en': role.display_name_en,
-        'display_name_km': role.display_name_km,
-      })
-        .then((response) => {
-          this.$swal(this.$t('label.swal.success'), this.$t('label.roleCreated'), 'success')
-            .then(() => {
-              this.$router.back()
-            })
-        }).catch((error) => {
+        display_name_en: role.display_name_en,
+        display_name_km: role.display_name_km
+      }).then(() => {
+        this.$swal(this.$t('label.swal.success'), this.$t('label.roleCreated'), 'success')
+          .then(() => {
+            this.$router.back()
+          })
+      }).catch((error) => {
         if (error.response.status === 422) {
           this.validations = error.response.data.errors
         }
         this.onResponseError(error)
       })
-    },
+    }
   }
 }
 </script>
