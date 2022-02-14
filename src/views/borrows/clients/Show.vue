@@ -283,6 +283,10 @@
                             :
                             {{ client.collection_officer ? client.collection_officer.name : $t('string.na') }}
                           </td>
+                          <th>{{ $t('fields.label.home_type') }}</th>
+                          <td class="text-muted">
+                            : {{ client.home_type || $t('string.na') }}
+                          </td>
                         </tr>
                         <template v-if="client.type === 'Pawn'">
                           <tr>

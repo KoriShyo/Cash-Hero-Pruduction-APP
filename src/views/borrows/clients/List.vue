@@ -365,11 +365,11 @@ export default {
       $(document).on('click', '.borrow-sync-loans', function () {
         self.onSyncLoans($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.btn-delete', function () {
+      $(document).on('click', '.btn-delete', function (e) {
         e.preventDefault()
         self.onDeleteClient($(this).attr('data-borrow'))
       })
-      $(document).on('click', '.borrow-show', function () {
+      $(document).on('click', '.borrow-show', function (e) {
         e.preventDefault()
         self.$router.push({
           name: 'show-client',

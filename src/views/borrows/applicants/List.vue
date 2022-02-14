@@ -6,7 +6,7 @@
           {{ $t('menu.applicant') }}
         </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can([$Permissions.backend.applicant.filterColumnTable])">
+          <template v-if="can([Permissions.backend.applicant.filterColumnTable])">
             <router-link
               :to="{name: 'switch-table-column-applicant'}"
               class="btn btn-default btn-sm margin-right-5"
@@ -14,7 +14,7 @@
               <i class="fa fa-columns" /> {{ $t('label.showOrHideColumns') }}
             </router-link>
           </template>
-          <template v-if="can([$Permissions.backend.applicant.export])">
+          <template v-if="can([Permissions.backend.applicant.export])">
             <a
               :href="`${baseUrl}/export/applicant/pending`"
               class="btn btn-info btn-sm margin-right-5"
@@ -128,6 +128,7 @@ import ApprovedRepeatedClientModal from '../includes/ApprovedRepeatedClientModal
 import ApplicantCancelModal from '@/views/borrows/_components/ApplicantCancelModal'
 import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
 import ApplicantRejectionModal from '@/views/borrows/_components/ApplicantRejectionModal'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
@@ -180,7 +181,8 @@ export default {
       baseUrl: process.env.VUE_APP_API,
       filterColumns: [],
       oTable: null,
-      dateRange: null
+      dateRange: null,
+      Permissions
     }
   },
   watch: {

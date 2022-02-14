@@ -866,6 +866,44 @@
                 {{ validations['borrower_status'][0] }}
               </span>
             </div>
+            <div
+              class="col-md-6 form-group"
+              :class="{'has-error' : validations['home_type']}"
+            >
+              <label
+                for="borrower_status"
+                class="required"
+              >{{ $t('fields.label.home_type') }}</label>
+              <select
+                class="form-control"
+                :disabled="disabled"
+                id="borrower_status"
+                v-model="borrow.home_type"
+              >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.pla.choose_a_home_type') }}
+                </option>
+                <template v-if="homeTypes && Array.isArray(homeTypes) && homeTypes.length > 0">
+                  <option
+                    v-for="(homeType, key) in homeTypes"
+                    :key="key"
+                    :value="homeType.value"
+                  >
+                    {{ homeType['name_' + $i18n.locale] }}
+                  </option>
+                </template>
+              </select>
+              <span
+                class="label-error"
+                v-if="validations['home_type']"
+              >
+                {{ validations['home_type'][0] }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -1276,7 +1314,9 @@ export default {
   },
   data () {
     return {
-      borrow: null,
+      borrow: {
+        home_type: null
+      },
       validations: {},
       baseApi: process.env.VUE_APP_API,
       loanTypes: null,
@@ -1284,7 +1324,8 @@ export default {
       disabled: false,
       memberships: [],
       loan: null,
-      borrowerStatuses
+      borrowerStatuses,
+      homeTypes: []
     }
   },
   computed: {
@@ -1421,6 +1462,12 @@ export default {
           if (response.data.code === 1 && response.data.data.length > 0) {
             this.memberships = response.data.data
           }
+        })
+    },
+    getHomeTypes () {
+      this.$axios.get(process.env.VUE_APP_API + '/api/v1/home-types')
+        .then(({ data }) => {
+          this.homeTypes = data.data
         })
     },
     getLoanTypes () {
@@ -1607,6 +1654,7 @@ export default {
       this.getLoanTypes()
       this.getBorrowEducations()
       this.getMemberships()
+      this.getHomeTypes()
     })
   }
 }
