@@ -138,8 +138,8 @@ export default {
         { label: this.$t('occupations.student'), value: 'Student' },
         { label: this.$t('occupations.teacher'), value: 'Teacher' },
         { label: this.$t('occupations.tourGuide'), value: 'Tour Guide' },
-        { label: this.$t('occupations.tukTukDriver'), value: 'Tuk Tuk Drivers' },
-        { label: this.$t('occupations.other'), value: 'other' }
+        { label: this.$t('occupations.tukTukDriver'), value: 'Tuk Tuk Drivers' }
+        // { label: this.$t('occupations.other'), value: 'other' }
       ]
     },
     setLiving () {
@@ -165,8 +165,8 @@ export default {
         { label: this.$t('companyTypes.ngo'), value: 'NGO' },
         { label: this.$t('companyTypes.school'), value: 'School' },
         { label: this.$t('companyTypes.selfEmployed'), value: 'Self-Employed' },
-        { label: this.$t('companyTypes.smallBusiness'), value: 'Small Business' },
-        { label: this.$t('companyTypes.other'), value: 'other' }
+        { label: this.$t('companyTypes.smallBusiness'), value: 'Small Business' }
+        // { label: this.$t('companyTypes.other'), value: 'other' }
       ]
     },
     setMajors () {
@@ -213,8 +213,8 @@ export default {
         { label: this.$t('majors.politicalScience'), value: 'Political Science' },
         { label: this.$t('majors.psychology'), value: 'Psychology' },
         { label: this.$t('majors.religion'), value: 'Religion' },
-        { label: this.$t('majors.sociology'), value: 'Sociology' },
-        { label: this.$t('majors.other'), value: 'other' }
+        { label: this.$t('majors.sociology'), value: 'Sociology' }
+        // { label: this.$t('majors.other'), value: 'other' }
       ]
     },
     setGraduateYears () {
@@ -222,7 +222,7 @@ export default {
       this.graduateYears.push(start)
       const now = this.$moment(new Date()).format('YYYY')
       for (let i = 1; i <= now - start; i++) {
-        this.graduateYears.push(parseInt(start) + parseInt(i))
+        this.graduateYears.push(parseInt(start.toString()) + parseInt(i.toString()))
       }
     },
     setPurchaseItems () {

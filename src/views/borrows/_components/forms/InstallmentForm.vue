@@ -737,6 +737,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.studyMajor') }}
                 </option>
@@ -748,16 +749,6 @@
                   {{ major.label }}
                 </option>
               </select>
-              <template v-if="borrow.study_major === 'other'">
-                <div class="margin-bottom" />
-                <input
-                  type="text"
-                  :disabled="disabled"
-                  class="form-control"
-                  :placeholder="$t('label.other')"
-                  v-model="borrow.study_major_other"
-                >
-              </template>
               <template v-if="validations.hasOwnProperty('study_major')">
                 <span class="label-error">
                   {{ validations['study_major'][0] }}
@@ -929,6 +920,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.occupation') }}
                 </option>
@@ -940,16 +932,6 @@
                   {{ occupation.label }}
                 </option>
               </select>
-              <template v-if="borrow.occupation === 'other'">
-                <div class="margin-bottom" />
-                <input
-                  type="text"
-                  :disabled="disabled"
-                  class="form-control"
-                  :placeholder="$t('label.other')"
-                  v-model="borrow.occupation_other"
-                >
-              </template>
               <template v-if="validations.hasOwnProperty('occupation')">
                 <span class="label-error">
                   {{ validations['occupation'][0] }}
@@ -1051,6 +1033,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.companyType') }}
                 </option>
@@ -1062,16 +1045,6 @@
                   {{ companyType.label }}
                 </option>
               </select>
-              <template v-if="borrow.company_type === 'other'">
-                <div class="margin-bottom" />
-                <input
-                  type="text"
-                  :disabled="disabled"
-                  class="form-control"
-                  v-model="borrow.company_type_other"
-                  :placeholder="$t('label.other')"
-                >
-              </template>
               <template v-if="validations.hasOwnProperty('company_type')">
                 <span class="label-error">
                   {{ validations['company_type'][0] }}
@@ -1315,7 +1288,10 @@ export default {
   data () {
     return {
       borrow: {
-        home_type: null
+        home_type: null,
+        company_type: null,
+        occupation: null,
+        study_major: null
       },
       validations: {},
       baseApi: process.env.VUE_APP_API,
@@ -1395,15 +1371,6 @@ export default {
               this.borrow.how_long_have_been_living_there = 'other'
             }
 
-            // occupation
-            const occupation = this.occupations.find((item) => {
-              return item.value === this.borrow.occupation
-            })
-            if (occupation === undefined) {
-              this.borrow.occupation_other = this.borrow.occupation
-              this.borrow.occupation = 'other'
-            }
-
             // source information
             const sourceInfo = this.sourceInformation.find((item) => {
               return item.value === this.borrow.source_of_information
@@ -1413,15 +1380,6 @@ export default {
               this.borrow.source_of_information = 'other'
             }
 
-            // study_major
-            const study_major = this.majors.find((item) => {
-              return item.value === this.borrow.study_major
-            })
-            if (study_major === undefined) {
-              this.borrow.study_major_other = this.borrow.study_major
-              this.borrow.study_major = 'other'
-            }
-
             // relative type
             const relative_type = this.relatives.find((item) => {
               return item.value === this.borrow.relative_type
@@ -1429,15 +1387,6 @@ export default {
             if (relative_type === undefined) {
               this.borrow.relative_type_other = this.borrow.relative_type
               this.borrow.relative_type = 'other'
-            }
-
-            // company type
-            const company_type = this.companyTypes.find((item) => {
-              return item.value === this.borrow.company_type
-            })
-            if (company_type === undefined) {
-              this.borrow.company_type_other = this.borrow.company_type
-              this.borrow.company_type = 'other'
             }
           }
         }
@@ -1513,29 +1462,14 @@ export default {
             this.borrow.how_long_have_been_living_there = this.borrow.lived_other
           }
 
-          // occupation
-          if (this.borrow.occupation === 'other') {
-            this.borrow.occupation = this.borrow.occupation_other
-          }
-
           // source_of_information
           if (this.borrow.source_of_information === 'other') {
             this.borrow.source_of_information = this.borrow.source_of_information_other
           }
 
-          // study_major
-          if (this.borrow.study_major === 'other') {
-            this.borrow.study_major = this.borrow.study_major_other
-          }
-
           // relative_type
           if (this.borrow.relative_type === 'other') {
             this.borrow.relative_type = this.borrow.relative_type_other
-          }
-
-          // relative_type
-          if (this.borrow.company_type === 'other') {
-            this.borrow.company_type = this.borrow.company_type_other
           }
 
           self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
