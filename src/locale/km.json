@@ -34,13 +34,23 @@
     "desc": "គឺជាអ្នកផ្តល់សេវាកម្ចីហិរញ្ញវត្ថុតាមបែបបច្ចេកវិទ្យា"
   },
   "companyTypes": {
-    "corporation": "សាជីវកម្ម",
-    "government": "រដ្ឋាភិបាល",
+    "bank": "ធានាគារ",
+    "micro_finance": "មីក្រូហិរញ្ញវត្ថុ",
+    "finetech":  "Finetech",
+    "media": "ប្រព័ន្ធផ្សព្វផ្សាយ",
+    "construction":  "ក្រុមហ៊ុនសាងសង់",
+    "insurance": "ធានារ៉ាប់រង",
+    "retail_shop":  "លក់រាយ - ហាង",
+    "logistic_delivery": "ដឹកជញ្ជូន",
+    "government":  "រដ្ឋាភិបាល",
+    "technology": "បច្ចេកវិទ្យា",
+    "import_trading":  "ក្រុមហ៊ុននាំចូល",
+    "malls_supermarket": "ផ្សារទំនើប",
+    "music_entertainment":  "តន្រ្តី និងការកំសាន្ត",
     "ngo": "អង្គការក្រៅរដ្ឋាភិបាល",
-    "other": "ផ្សេងទៀត",
-    "school": "សាលារៀន",
-    "selfEmployed": "ការងារផ្ទាល់ខ្លួន",
-    "smallBusiness": "អាជីវកម្មខ្នាតតូច"
+    "small_business_owner":  "ម្ចាស់អាជីវកម្មខ្នាតតូច",
+    "corporation_owner": "ម្ចាស់សាជីវកម្ម",
+    "medical_hospital":  "វេជ្ជសាស្រ្ដ - មន្ទីរពេទ្យ"
   },
   "fields": {
     "actPaybackAmount": "ចំនួនទឹកប្រាក់សងត្រលប់វិញ",

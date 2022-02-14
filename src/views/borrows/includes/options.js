@@ -38,16 +38,6 @@ export default {
     },
     setGrossMonthlyIncomes () {
       this.grossMonthlyIncomes = [
-        // {label: this.$t('grossMonthlyIncome.lessThan200'), value: 'Less than 200 USD'},
-        // {label: this.$t('grossMonthlyIncome.201-250 USD'), value: '201 - 250 USD'},
-        // {label: this.$t('grossMonthlyIncome.351-450 USD'), value: '351 - 450 USD'},
-        // {label: this.$t('grossMonthlyIncome.451-600 USD'), value: '451 - 600 USD'},
-        // {label: this.$t('grossMonthlyIncome.601-800 USD'), value: '601 - 800 USD'},
-        // {label: this.$t('grossMonthlyIncome.801-1500 USD'), value: '801 - 1500 USD'},
-        // {label: this.$t('grossMonthlyIncome.1501-2500 USD'), value: '1501 - 2500 USD'},
-        // {label: this.$t('grossMonthlyIncome.2501-4000 USD'), value: '2501 - 4000 USD'},
-        // {label: this.$t('grossMonthlyIncome.4001-6000 USD'), value: '4001 - 6000 USD'},
-        // {label: this.$t('grossMonthlyIncome.6000+USD'), value: '6000+ USD'}
         { label: '<200', value: '<200' },
         { label: '$200-$250', value: '$200-$250' },
         { label: '$251-$350', value: '$251-$350' },
@@ -139,16 +129,10 @@ export default {
         { label: this.$t('occupations.teacher'), value: 'Teacher' },
         { label: this.$t('occupations.tourGuide'), value: 'Tour Guide' },
         { label: this.$t('occupations.tukTukDriver'), value: 'Tuk Tuk Drivers' }
-        // { label: this.$t('occupations.other'), value: 'other' }
       ]
     },
     setLiving () {
       this.livings = [
-        // {label: this.$t('livings.6m'), value: '6months'},
-        // {label: this.$t('livings.6mn1y'), value: '6 months to 1 year'},
-        // {label: this.$t('livings.1n2y'), value: '1-2 years'},
-        // {label: this.$t('livings.2y'), value: 'More than 2 years'},
-        // {label: this.$t('livings.other'), value: 'other'}
         { label: '<6 months', value: '<6 months' },
         { label: '6 to 12 months', value: '6 to 12 months' },
         { label: '1 to 2 years', value: '1 to 2 years' },
@@ -160,13 +144,23 @@ export default {
     },
     setCompanyTypes () {
       this.companyTypes = [
-        { label: this.$t('companyTypes.corporation'), value: 'Corporation' },
+        { label: this.$t('companyTypes.bank'), value: 'Bank' },
+        { label: this.$t('companyTypes.micro_finance'), value: 'Micro Finance' },
+        { label: this.$t('companyTypes.finetech'), value: 'Finetech' },
+        { label: this.$t('companyTypes.media'), value: 'Media' },
+        { label: this.$t('companyTypes.construction'), value: 'Construction' },
+        { label: this.$t('companyTypes.insurance'), value: 'Insurance' },
+        { label: this.$t('companyTypes.retail_shop'), value: 'Retail-Shop' },
+        { label: this.$t('companyTypes.logistic_delivery'), value: 'Logistic - Delivery' },
         { label: this.$t('companyTypes.government'), value: 'Government' },
+        { label: this.$t('companyTypes.technology'), value: 'Technology' },
+        { label: this.$t('companyTypes.import_trading'), value: 'Import - Trading' },
+        { label: this.$t('companyTypes.malls_supermarket'), value: 'Malls - Supermarket' },
+        { label: this.$t('companyTypes.music_entertainment'), value: 'Music - Entertainment' },
         { label: this.$t('companyTypes.ngo'), value: 'NGO' },
-        { label: this.$t('companyTypes.school'), value: 'School' },
-        { label: this.$t('companyTypes.selfEmployed'), value: 'Self-Employed' },
-        { label: this.$t('companyTypes.smallBusiness'), value: 'Small Business' }
-        // { label: this.$t('companyTypes.other'), value: 'other' }
+        { label: this.$t('companyTypes.small_business_owner'), value: 'Small Business Owner' },
+        { label: this.$t('companyTypes.corporation_owner'), value: 'Corporation Owner' },
+        { label: this.$t('companyTypes.medical_hospital'), value: 'Medical - Hospital' }
       ]
     },
     setMajors () {
@@ -214,7 +208,6 @@ export default {
         { label: this.$t('majors.psychology'), value: 'Psychology' },
         { label: this.$t('majors.religion'), value: 'Religion' },
         { label: this.$t('majors.sociology'), value: 'Sociology' }
-        // { label: this.$t('majors.other'), value: 'other' }
       ]
     },
     setGraduateYears () {

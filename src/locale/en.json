@@ -35,13 +35,23 @@
     "desc": "is a financial technology loan service provider."
   },
   "companyTypes": {
-    "corporation": "Corporation",
-    "government": "Government",
-    "ngo": "Ngo",
-    "other": "Other",
-    "school": "School",
-    "selfEmployed": "Self employed",
-    "smallBusiness": "Small business"
+    "bank": "Bank",
+    "micro_finance": "Micro Finance",
+    "finetech":  "Finetech",
+    "media": "Media",
+    "construction":  "Construction",
+    "insurance": "Insurance",
+    "retail_shop":  "Retail - Shop",
+    "logistic_delivery": "Logistic - Delivery",
+    "government":  "Government",
+    "technology": "Technology",
+    "import_trading":  "Import - Trading",
+    "malls_supermarket": "Malls - Supermarket",
+    "music_entertainment":  "Music - Entertainment",
+    "ngo": "NGO",
+    "small_business_owner":  "Small Business Owner",
+    "corporation_owner": "Corporation Owner",
+    "medical_hospital":  "Medical - Hospital"
   },
   "fields": {
     "actPaybackAmount": "Act payback amount",
