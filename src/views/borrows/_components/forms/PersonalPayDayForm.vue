@@ -497,40 +497,21 @@
                 class="required"
                 for="province"
               >{{ $t('fields.province') }}</label>
-              <template v-if="$i18n.locale === 'km'">
-                <select
-                  class="form-control"
-                  :disabled="disabled"
-                  id="province"
-                  @change="getProvinces"
-                  v-model="borrow.province"
+              <select
+                class="form-control"
+                :disabled="disabled"
+                id="province"
+                @change="getProvinces"
+                v-model="borrow.province"
+              >
+                <option
+                  v-for="(province, key) in provinces"
+                  :key="key"
+                  :value="province['name_latin']"
                 >
-                  <option
-                    v-for="(province, key) in provinces"
-                    :key="key"
-                    :value="province.name_latin"
-                  >
-                    {{ province.name_km }}
-                  </option>
-                </select>
-              </template>
-              <template v-else>
-                <select
-                  class="form-control"
-                  id="province_1"
-                  :disabled="disabled"
-                  @change="getProvinces"
-                  v-model="borrow.province"
-                >
-                  <option
-                    v-for="(province, key) in provinces"
-                    :key="key"
-                    :value="province.name_latin"
-                  >
-                    {{ province.name_latin }}
-                  </option>
-                </select>
-              </template>
+                  {{ $i18n.locale === 'km' ? province['name_km'] : province['name_latin'] }}
+                </option>
+              </select>
               <span
                 class="label-error"
                 v-if="validations['province']"
@@ -546,39 +527,21 @@
                 class="required"
                 for="district"
               >{{ $t('fields.district') }}</label>
-              <template v-if="$i18n.locale === 'km'">
-                <select
-                  class="form-control"
-                  :disabled="disabled"
-                  id="district"
-                  @change="getCommunes"
-                  v-model="borrow.district"
+              <select
+                class="form-control"
+                :disabled="disabled"
+                id="district"
+                @change="getCommunes"
+                v-model="borrow.district"
+              >
+                <option
+                  v-for="(district, key) in districts"
+                  :key="key"
+                  :value="district['name_latin']"
                 >
-                  <option
-                    v-for="(district, key) in districts"
-                    :key="key"
-                    :value="district.name_latin"
-                  >
-                    {{ district.name_km }}
-                  </option>
-                </select>
-              </template>
-              <template v-else>
-                <select
-                  class="form-control"
-                  :disabled="disabled"
-                  @change="getCommunes"
-                  v-model="borrow.district"
-                >
-                  <option
-                    v-for="(district, key) in districts"
-                    :key="key"
-                    :value="district.name_latin"
-                  >
-                    {{ district.name_latin }}
-                  </option>
-                </select>
-              </template>
+                  {{ $i18n.locale === 'km' ? district['name_km'] : district['name_latin'] }}
+                </option>
+              </select>
               <span
                 class="label-error"
                 v-if="validations['district']"
@@ -596,37 +559,20 @@
                 class="required"
                 for="commune"
               >{{ $t('fields.commune') }}</label>
-              <template v-if="$i18n.locale === 'km'">
-                <select
-                  class="form-control"
-                  :disabled="disabled"
-                  id="commune"
-                  v-model="borrow.commune"
+              <select
+                class="form-control"
+                :disabled="disabled"
+                id="commune"
+                v-model="borrow.commune"
+              >
+                <option
+                  v-for="(commune, key) in communes"
+                  :key="key"
+                  :value="commune['name_latin']"
                 >
-                  <option
-                    v-for="(commune, key) in communes"
-                    :key="key"
-                    :value="commune.name_latin"
-                  >
-                    {{ commune.name_km }}
-                  </option>
-                </select>
-              </template>
-              <template v-else>
-                <select
-                  class="form-control"
-                  :disabled="disabled"
-                  v-model="borrow.commune"
-                >
-                  <option
-                    v-for="(commune, key) in communes"
-                    :key="key"
-                    :value="commune.name_latin"
-                  >
-                    {{ commune.name_latin }}
-                  </option>
-                </select>
-              </template>
+                  {{ $i18n.locale === 'km' ? commune['name_km'] : commune['name_latin'] }}
+                </option>
+              </select>
               <span
                 class="label-error"
                 v-if="validations['commune']"
@@ -651,6 +597,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.howLongHaveBeenLivingThere') }}
                 </option>
@@ -691,7 +638,7 @@
                     :key="eIndex"
                     v-for="(education, eIndex) in educations"
                   >
-                    {{ education.name }}
+                    {{ $i18n.locale === 'km' ? education['name_kh'] : education.name }}
                   </option>
                 </template>
               </select>
@@ -732,7 +679,6 @@
               :class="{'has-error' : validations['graduate_year']}"
             >
               <label
-                class="required"
                 for="graduate_year"
               >{{ $t('fields.graduateYear') }}</label>
               <select
@@ -744,6 +690,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.graduateYear') }}
                 </option>
@@ -849,19 +796,19 @@
                 v-model="borrow.membership"
               >
                 <option
-                  value="null"
+                  :value="null"
                   selected
                   disabled
                 >
                   {{ $t('string.chooseMembership') }}
                 </option>
-                <template v-if="memberships.length">
+                <template v-if="memberships && Array.isArray(memberships) && memberships.length">
                   <option
                     v-for="(item, key) in memberships"
                     :key="key"
                     :value="item"
                   >
-                    {{ item.name_en }}
+                    {{ item['name_' + $i18n.locale] }}
                   </option>
                 </template>
               </select>
@@ -883,7 +830,7 @@
                 v-model="borrow.borrower_status"
               >
                 <option
-                  value="null"
+                  :value="null"
                   selected
                   disabled
                 >
@@ -1401,10 +1348,41 @@ export default {
   data () {
     return {
       borrow: {
+        name: null,
+        last_name: null,
+        phone: null,
+        email: null,
+        national_id_number: null,
+        gender: null,
+        date_of_birth: null,
+        marital_status: null,
+        street_number: null,
+        home_number: null,
+        province: null,
+        district: null,
+        commune: null,
+        how_long_have_been_living_there: null,
+        borrow_education: null,
+        school_name: null,
+        graduate_year: null,
+        source_of_information: null,
+        membership: null,
+        borrower_status: null,
         home_type: null,
         company_type: null,
         occupation: null,
-        study_major: null
+        company_name: null,
+        gross_monthly_income: null,
+        company_contact_name: null,
+        company_contact_phone: null,
+        study_major: null,
+        relative_name: null,
+        relative_contact_phone: null,
+        relative_type: null,
+        bank_account_number: null,
+        bank_name: null,
+        facebook_name: null,
+        facebook_link: null
       },
       validations: {},
       baseApi: process.env.VUE_APP_API,
@@ -1412,7 +1390,12 @@ export default {
       educations: null,
       disabled: false,
       memberships: [],
-      loan: null,
+      loan: {
+        amount: null,
+        duration: null,
+        loan_type: null,
+        purpose_loan: null
+      },
       borrowerStatuses,
       homeTypes: []
     }
@@ -1439,6 +1422,9 @@ export default {
         return '/api/v4/backend/client/update'
       }
       return '/api/v1/borrows/update'
+    },
+    regionAPIUrl () {
+      return 'https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo'
     }
   },
   watch: {
@@ -1466,14 +1452,13 @@ export default {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow', {
         id: this.$route.params.id || this.$route.params.borrow_id
-      }).then((response) => {
-        if (response.data.code === 1) {
-          this.borrow = response.data.data
-          if (this.borrow.loans.length > 0) {
-            this.loan = this.borrow.loans[0]
-          } else {
-            this.loan = null
-          }
+      }).then(({ data }) => {
+        if (data.data) {
+          this.borrow = data.data
+
+          const { loans } = data.data
+          this.loan = loans && Array.isArray(loans) && loans.length > 0 ? loans[0] : null
+
           if (this.borrow) {
             // how_long_have_been_living_there
             const lived = this.livings.find((item) => {
@@ -1510,19 +1495,18 @@ export default {
       })
     },
     getBorrowEducations () {
-      this.$axios.get(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow-educations', {
-        id: this.$route.params.id
-      }).then((response) => {
-        if (response.data.code === 1) {
-          this.educations = response.data.data
-        }
-      })
+      this.$axios.get(process.env.VUE_APP_API + '/api/v1/borrows/get-borrow-educations')
+        .then(({ data }) => {
+          if (data.data) {
+            this.educations = data.data
+          }
+        })
     },
     getMemberships () {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/membership/get-option')
-        .then((response) => {
-          if (response.data.code === 1 && response.data.data.length > 0) {
-            this.memberships = response.data.data
+        .then(({ data }) => {
+          if (data.data) {
+            this.memberships = data.data
           }
         })
     },
@@ -1534,9 +1518,9 @@ export default {
     },
     getLoanTypes () {
       this.$axios.get(process.env.VUE_APP_API + '/api/v1/loan/get-loan-types')
-        .then((response) => {
-          if (response.data.code === 1) {
-            this.loanTypes = response.data.data
+        .then(({ data }) => {
+          if (data.data) {
+            this.loanTypes = data.data
           }
         })
     },
@@ -1560,7 +1544,7 @@ export default {
           self.$isLoading(true)
 
           // loan
-          if (this.loan !== null) {
+          if (this.loan) {
             if (this.loan.purpose_loan) {
               this.borrow.loan_type = this.loan.purpose_loan
             }
@@ -1633,62 +1617,83 @@ export default {
       })
     },
     getProvinces () {
-      this.$axios.get('https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&level=1&selects=name_km,name_latin,code').then((response) => {
-        this.$store.commit('location/setProvincesOption', response.data.data)
-        const province = this.provinces.find((item) => {
-          return item.name_latin === this.borrow.province || item.name_km === this.borrow.province
+      this.$axios.get(`${this.regionAPIUrl}&level=1&selects=name_km,name_latin,code`)
+        .then(({ data }) => {
+          if (data.data) {
+            const provinces = data.data
+            this.$store.commit('location/setProvincesOption', provinces)
+            const province = this.provinces.find((item) => {
+              const { name_latin } = item
+              return name_latin === this.borrow.province || item.name_km === this.borrow.province
+            })
+            if (province === undefined) {
+              const { name_latin } = this.provinces[0]
+              this.borrow.province = name_latin
+              this.$store.commit('location/setProvince', this.provinces[0])
+            } else {
+              const { name_latin } = province
+              this.borrow.province = name_latin
+              this.$store.commit('location/setProvince', province)
+            }
+          }
+        }).finally(() => {
+          this.getDistricts()
         })
-        if (province === undefined) {
-          this.borrow.province = this.provinces[0].name_latin
-          this.$store.commit('location/setProvince', this.provinces[0])
-        } else {
-          this.borrow.province = province.name_latin
-          this.$store.commit('location/setProvince', province)
-        }
-      }).finally(() => {
-        this.getDistricts()
-      })
     },
     getDistricts () {
       const province = this.$store.state.location.province
       if (province === null) {
         return 0
       }
-      this.$axios.get(`https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${province.code}&selects=name_km,name_latin,code`).then((response) => {
-        this.$store.commit('location/setDistrictsOption', response.data.data)
-        const district = this.districts.find((item) => {
-          return item.name_latin === this.borrow.district || item.name_km === this.borrow.district
-        })
+      this.$axios.get(`${this.regionAPIUrl}&code=${province.code}&selects=name_km,name_latin,code`)
+        .then(({ data }) => {
+          if (data.data) {
+            const districts = data.data
+            this.$store.commit('location/setDistrictsOption', districts)
+            const district = this.districts.find((item) => {
+              const { name_latin } = item
+              return name_latin === this.borrow.district || item.name_km === this.borrow.district
+            })
 
-        if (district === undefined) {
-          this.$store.commit('location/setDistrict', this.districts[0])
-          this.borrow.distirct = this.districts[0].name_latin
-        } else {
-          this.borrow.district = district.name_latin
-          this.$store.commit('location/setDistrict', district)
-        }
-      }).finally(() => {
-        this.getCommunes()
-      })
+            if (district === undefined) {
+              this.$store.commit('location/setDistrict', this.districts[0])
+              const { name_latin } = this.districts[0]
+              this.borrow.distirct = name_latin
+            } else {
+              const { name_latin } = district
+              this.borrow.district = name_latin
+              this.$store.commit('location/setDistrict', district)
+            }
+          }
+        }).finally(() => {
+          this.getCommunes()
+        })
     },
     getCommunes () {
       const district = this.$store.state.location.district
       if (district === null) {
         return 0
       }
-      this.$axios.get(`https://geo-api.asorasoft.com/api/v1/region/options?api_key=ThIsIsKeYfOrCaShHeRo&code=${district.code}&selects=name_km,name_latin,code`).then((response) => {
-        this.$store.commit('location/setCommunesOption', response.data.data)
-        const commune = this.communes.find((item) => {
-          return item.name_latin === this.borrow.commune || item.name_km === this.borrow.commune
+      this.$axios.get(`${this.regionAPIUrl}&code=${district.code}&selects=name_km,name_latin,code`)
+        .then(({ data }) => {
+          if (data.data) {
+            const communes = data.data
+            this.$store.commit('location/setCommunesOption', communes)
+            const commune = this.communes.find((item) => {
+              const { name_latin } = item
+              return name_latin === this.borrow.commune || item.name_km === this.borrow.commune
+            })
+            if (commune === undefined) {
+              this.$store.commit('location/setCommune', this.communes[0])
+              const { name_latin } = this.communes[0]
+              this.borrow.commue = name_latin
+            } else {
+              this.$store.commit('location/setCommune', commune)
+              const { name_latin } = commune
+              this.borrow.commune = name_latin
+            }
+          }
         })
-        if (commune === undefined) {
-          this.$store.commit('location/setCommune', this.communes[0])
-          this.borrow.commue = this.communes[0].name_latin
-        } else {
-          this.$store.commit('location/setCommune', commune)
-          this.borrow.commune = commune.name_latin
-        }
-      })
     }
   },
   mounted () {

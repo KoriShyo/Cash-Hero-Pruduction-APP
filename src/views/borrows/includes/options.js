@@ -137,7 +137,7 @@ export default {
         { label: '6 to 12 months', value: '6 to 12 months' },
         { label: '1 to 2 years', value: '1 to 2 years' },
         { label: '2 to 3 years', value: '2 to 3 years' },
-        { label: '3  to 5 years', value: '3  to 5 years' },
+        { label: '3 to 5 years', value: '3 to 5 years' },
         { label: '5 to 10 years', value: '5 to 10 years' },
         { label: '10+ years', value: '10+ years' }
       ]
