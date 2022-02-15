@@ -36,7 +36,7 @@
     "bank": "Bank",
     "construction": "Construction",
     "corporation_owner": "Corporation Owner",
-    "finetech": "Finetech",
+    "fintech": "Fintech",
     "government": "Government",
     "import_trading": "Import - Trading",
     "insurance": "Insurance",
@@ -49,7 +49,8 @@
     "ngo": "NGO",
     "retail_shop": "Retail - Shop",
     "small_business_owner": "Small Business Owner",
-    "technology": "Technology"
+    "technology": "Technology",
+    "factory_manufacturing": "Factory - Manufacturing"
   },
   "fields": {
     "actPaybackAmount": "Act payback amount",

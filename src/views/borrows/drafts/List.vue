@@ -9,7 +9,7 @@
           {{ $t('menu.draft') }}
         </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can([$Permissions.backend.draft.filterColumnTable])">
+          <template v-if="can([Permissions.backend.draft.filterColumnTable])">
             <router-link
               :to="{name: 'switch-table-column-draft'}"
               class="btn btn-default btn-sm margin-right-5"
@@ -17,7 +17,7 @@
               <i class="fa fa-columns" /> {{ $t('label.showOrHideColumns') }}
             </router-link>
           </template>
-          <template v-if="can([$Permissions.backend.draft.export])">
+          <template v-if="can([Permissions.backend.draft.export])">
             <a
               :href="`${baseUrl}/export/applicant/draft`"
               class="btn btn-info btn-sm"
@@ -78,7 +78,7 @@
                     format="DD/MM/YYYY"
                     range
                     :disabled-date="notBeforeToday"
-                    :lang="$datepickerlocale[$i18n.locale]['lang']"
+                    :lang="datePickerLocale[$i18n.locale]['lang']"
                   />
                 </div>
               </div>
@@ -126,6 +126,8 @@ import { mapState, mapActions } from 'vuex'
 import CommentModal from '@/views/comments/components/CommentModal'
 import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
 import ApplicantCancelModal from '@/views/borrows/_components/ApplicantCancelModal'
+import { datePickerLocale } from '@/plugins/datePickerLocale'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
@@ -141,7 +143,9 @@ export default {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
       dateRange: null,
-      filterColumns: []
+      filterColumns: [],
+      Permissions,
+      datePickerLocale
     }
   },
   computed: {
@@ -379,7 +383,6 @@ export default {
       $('.block').scroll(function () {
         const scrollAmt = $(this).scrollLeft()
         $('.fixedHeader-floating').css('left', 0 - parseInt(scrollAmt) + 'px')
-        console.log('test')
       })
     })
   },

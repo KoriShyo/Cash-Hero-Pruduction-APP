@@ -65,11 +65,11 @@
                 v-for="(item, key) in counts"
                 :key="key"
               >
-                <td>{{ item.label }}</td>
-                <td>{{ item.clients }}</td>
+                <td>{{ item.value }}</td>
+                <td>{{ item.total_client }}</td>
                 <td>{{ item.open }}</td>
-                <td>{{ item.defaulted }}</td>
-                <td>{{ item.percentage | percentage }}</td>
+                <td>{{ item.amount }}</td>
+                <td>{{ item.percentage }}%</td>
                 <td>{{ item.fully_paid }}</td>
                 <td>{{ item.restructured }}</td>
               </tr>
@@ -125,9 +125,9 @@ export default {
         restructured: 0
       }
       if (Array.isArray(this.counts) && this.counts.length) {
-        total.client = this.counts.map(item => item.clients).reduce((acc, curr) => acc + curr)
+        total.client = this.counts.map(item => item.total_client).reduce((acc, curr) => acc + curr)
         total.open = this.counts.map(item => item.open).reduce((acc, curr) => acc + curr)
-        total.default = this.counts.map(item => item.defaulted).reduce((acc, curr) => acc + curr)
+        total.default = this.counts.map(item => item.amount).reduce((acc, curr) => acc + curr)
         total.fully_paid = this.counts.map(item => item.fully_paid).reduce((acc, curr) => acc + curr)
         total.restructured = this.counts.map(item => item.restructured).reduce((acc, curr) => acc + curr)
         total.percentage = total.default / total.client
@@ -201,9 +201,9 @@ export default {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-data', {
         column: this.column
-      }).then((response) => {
-        if (response.data.code === 1) {
-          this.counts = response.data.data
+      }).then(({ data }) => {
+        if (data.data) {
+          this.counts = data.data
         }
       }).finally(() => {
         this.$isLoading(false)

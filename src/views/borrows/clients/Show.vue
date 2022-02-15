@@ -333,7 +333,7 @@
                 </div>
                 <div class="box-body">
                   <table
-                    id="client-table"
+                    id="loans-table"
                     style="width: 100%"
                     class="table table-hover table-striped table-bordered"
                   >
@@ -368,7 +368,7 @@
                     class="btn btn-primary btn-sm"
                     data-toggle="modal"
                     @click="onAddNewComment"
-                    v-if="can([$Permissions.backend.comment.store])"
+                    v-if="can([Permissions.backend.comment.store])"
                     data-target="#createCommentModal"
                   >
                     {{ $t('string.addComment') }}
@@ -400,6 +400,7 @@ import CommentList from '@/views/comments/components/CommentList'
 import CreateCommentModal from '@/views/comments/components/CreateCommentModal'
 import EditCommentModal from '@/views/comments/components/EditCommentModal'
 import EditLoginAccountModal from '@/views/borrows/_components/EditLoginAccountModal'
+import Permissions from '@/permissions'
 
 export default {
   name: 'Show',
@@ -420,7 +421,8 @@ export default {
     return {
       oTable: null,
       client: null,
-      baseUrl: process.env.VUE_APP_API
+      baseUrl: process.env.VUE_APP_API,
+      Permissions
     }
   },
   computed: {
@@ -476,7 +478,7 @@ export default {
     },
     dataTable () {
       const self = this
-      return $('#client-table').DataTable({
+      return $('#loans-table').DataTable({
         stateSave: true,
         processing: true,
         serverSide: true,
@@ -490,7 +492,7 @@ export default {
           data: (d) => {
             d.borrow_id = self.$route.params.borrow_id
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -558,6 +560,7 @@ export default {
       }).then((response) => {
         if (response.data.code === 1) {
           this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
+          this.oTable.draw()
         } else {
           this.$toastr('error', response.data.message, this.$t('string.error'))
         }
@@ -601,10 +604,10 @@ export default {
         '.btn-cancel-loan'
       ])
       const self = this
-      $(document).on('click', '.btn-delete-loan', function (e) {
+      $(document).on('click', '.btn-delete-loan', function () {
         self.onDeleteLoan($(this).attr('data-loan-id'))
       })
-      $(document).on('click', '.btn-cancel-loan', function (e) {
+      $(document).on('click', '.btn-cancel-loan', function () {
         self.$store.commit('applicantCancel/SET_LOAN_SELECTED', $(this).attr('data-loan-id'))
       })
     }

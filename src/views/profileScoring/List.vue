@@ -4,7 +4,7 @@
       <div class="row">
         <div
           class="col-md-3"
-          v-if="can([$Permissions.backend.profileScoring.list])"
+          v-if="can([Permissions.backend.profileScoring.list])"
         >
           <div class="box box-primary">
             <div class="box-header with-border">
@@ -12,7 +12,7 @@
                 {{ $t('list.criteria') }}
               </h3>
               <div class="box-tools">
-                <template v-if="can([$Permissions.backend.profileScoring.edit])">
+                <template v-if="can([Permissions.backend.profileScoring.edit])">
                   <button
                     class="btn btn-primary btn-xs margin-right-5"
                     data-toggle="modal"
@@ -21,7 +21,7 @@
                     <i class="fa fa-edit" />
                   </button>
                 </template>
-                <template v-if="can([$Permissions.backend.profileScoring.calculate])">
+                <template v-if="can([Permissions.backend.profileScoring.calculate])">
                   <button
                     class="btn btn-success btn-xs"
                     @click="calculateScore"
@@ -56,13 +56,13 @@
           <div class="row">
             <div
               class="col-md-12"
-              v-if="can([$Permissions.backend.profileScoring.viewStatisticProfileScoring])"
+              v-if="can([Permissions.backend.profileScoring.viewStatisticProfileScoring])"
             >
               <cash-hero-statistic />
             </div>
             <div
               class="col-md-12"
-              v-if="can([$Permissions.backend.criteriaScore.list])"
+              v-if="can([Permissions.backend.criteriaScore.list])"
             >
               <div class="box box-primary">
                 <div class="box-header with-border">
@@ -70,7 +70,7 @@
                     {{ $t('list.score') }}
                   </h3>
                   <div class="box-tools">
-                    <template v-if="can([$Permissions.backend.criteriaScore.store])">
+                    <template v-if="can([Permissions.backend.criteriaScore.store])">
                       <button
                         class="btn btn-primary btn-sm"
                         data-toggle="modal"
@@ -122,6 +122,7 @@ import { mapState } from 'vuex'
 import ScoreModal from './ScoreModal'
 import CriteriaModal from './CriteriaModal'
 import CashHeroStatistic from '@/components/CashHeroStatistic'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
@@ -139,7 +140,8 @@ export default {
   data () {
     return {
       oTable: null,
-      scores: []
+      scores: [],
+      Permissions
     }
   },
   computed: {
@@ -173,7 +175,7 @@ export default {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
         status: ['Pending', 'Approved']
-      }).then((response) => {
+      }).then(() => {
         this.oTable.draw(true)
         this.$toastr(
           'success',

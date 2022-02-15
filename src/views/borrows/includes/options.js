@@ -146,7 +146,7 @@ export default {
       this.companyTypes = [
         { label: this.$t('companyTypes.bank'), value: 'Bank' },
         { label: this.$t('companyTypes.micro_finance'), value: 'Micro Finance' },
-        { label: this.$t('companyTypes.finetech'), value: 'Finetech' },
+        { label: this.$t('companyTypes.fintech'), value: 'Fintech' },
         { label: this.$t('companyTypes.media'), value: 'Media' },
         { label: this.$t('companyTypes.construction'), value: 'Construction' },
         { label: this.$t('companyTypes.insurance'), value: 'Insurance' },
@@ -160,7 +160,8 @@ export default {
         { label: this.$t('companyTypes.ngo'), value: 'NGO' },
         { label: this.$t('companyTypes.small_business_owner'), value: 'Small Business Owner' },
         { label: this.$t('companyTypes.corporation_owner'), value: 'Corporation Owner' },
-        { label: this.$t('companyTypes.medical_hospital'), value: 'Medical - Hospital' }
+        { label: this.$t('companyTypes.medical_hospital'), value: 'Medical - Hospital' },
+        { label: this.$t('companyTypes.factory_manufacturing'), value: 'Factory - Manufacturing' }
       ]
     },
     setMajors () {

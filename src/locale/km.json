@@ -35,10 +35,10 @@
   "companyTypes": {
     "bank": "ធានាគារ",
     "construction": "ក្រុមហ៊ុនសាងសង់",
-    "corporation_owner": "ម្ចាស់សាជីវកម្ម",
-    "finetech": "Finetech",
+    "corporation_owner": "ម្ចាស់អាជីវកម្មខ្នាតធំ",
+    "fintech": "Fintech",
     "government": "រដ្ឋាភិបាល",
-    "import_trading": "ក្រុមហ៊ុននាំចូល",
+    "import_trading": "ក្រុមហ៊ុននាំចូលនាំចេញ",
     "insurance": "ធានារ៉ាប់រង",
     "logistic_delivery": "ដឹកជញ្ជូន",
     "malls_supermarket": "ផ្សារទំនើប",
@@ -49,7 +49,8 @@
     "ngo": "អង្គការក្រៅរដ្ឋាភិបាល",
     "retail_shop": "លក់រាយ - ហាង",
     "small_business_owner": "ម្ចាស់អាជីវកម្មខ្នាតតូច",
-    "technology": "បច្ចេកវិទ្យា"
+    "technology": "បច្ចេកវិទ្យា",
+    "factory_manufacturing": "រោងចក្រ"
   },
   "fields": {
     "actPaybackAmount": "ចំនួនទឹកប្រាក់សងត្រលប់វិញ",
