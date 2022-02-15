@@ -118,11 +118,11 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
 import ScoreModal from './ScoreModal'
 import CriteriaModal from './CriteriaModal'
 import CashHeroStatistic from '@/components/CashHeroStatistic'
 import Permissions from '@/permissions'
+import { mapFields } from 'vuex-map-fields'
 
 export default {
   name: 'List',
@@ -145,9 +145,9 @@ export default {
     }
   },
   computed: {
-    ...mapState({
-      criteria: state => state.profileScoring.criteria,
-      selectedCriteria: state => state.profileScoring.selectedCriteria
+    ...mapFields('profileScoring', {
+      criteria: 'criteria',
+      selectedCriteria: 'selectedCriteria'
     })
   },
   watch: {
@@ -157,7 +157,7 @@ export default {
         this.oTable = this.refreshTable()
         this.oTable.draw(true)
         this.loadAction()
-        this.$store.dispatch('changeCriteriaLabel', this.$i18n.locale)
+        this.$store.dispatch('profileScoring/changeCriteriaLabel', this.$i18n.locale)
       }
     },
     'selectedCriteria' () {
@@ -207,13 +207,13 @@ export default {
               }
               return item
             })
-            this.$store.dispatch('setCriteria', result)
-            this.$store.dispatch('setSelectedCriteria', result[0])
+            this.$store.dispatch('profileScoring/setCriteria', result)
+            this.$store.dispatch('profileScoring/setSelectedCriteria', result[0])
           }
         })
     },
     changeActiveItem (item) {
-      this.$store.dispatch('changeCriteriaSelected', item)
+      this.$store.dispatch('profileScoring/changeCriteriaSelected', item)
     },
     refreshDataTable () {
       this.oTable.draw(true)
@@ -314,7 +314,7 @@ export default {
         criteria_score_id: criteria_score_id
       }).then((response) => {
         if (response.data.code === 1) {
-          this.$store.commit('setFormDataScore', response.data.data)
+          this.$store.commit('profileScoring/setFormDataScore', response.data.data)
         }
       })
     }

@@ -31,9 +31,9 @@
         </div>
         <div
           class="modal-body"
-          v-if="selectedCriteria !== null"
+          v-if="selectedCriteria"
         >
-          <template v-if="selectedCriteria && selectedCriteria.value_type && selectedCriteria.value_type === 'range'">
+          <template v-if="selectedCriteria.value_type && selectedCriteria.value_type === 'range'">
             <div
               :class="'form-group ' + (validations !== null && validations.hasOwnProperty('from') ? 'has-error' : '')"
             >
@@ -167,8 +167,9 @@ export default {
   },
   watch: {
     'selectedCriteria' () {
-      this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
-      if (this.selectedCriteria.value_type === 'reference') {
+      this.$store.commit('profileScoring/updateFormDataCriteria', this.selectedCriteria)
+      const { value_type } = this.selectedCriteria
+      if (value_type === 'reference') {
         this.getOptions()
       } else {
         this.options = []
@@ -183,19 +184,19 @@ export default {
   },
   methods: {
     updateFormDataScore (e) {
-      this.$store.commit('updateFormDataScore', e.target.value)
+      this.$store.commit('profileScoring/updateFormDataScore', e.target.value)
     },
     updateFormDataValue (e) {
-      this.$store.commit('updateFormDataValue', e.target.value)
+      this.$store.commit('profileScoring/updateFormDataValue', e.target.value)
     },
     updateFormDataFrom (e) {
-      this.$store.commit('updateFormDataFrom', e.target.value)
+      this.$store.commit('profileScoring/updateFormDataFrom', e.target.value)
     },
     updateFormDataTo (e) {
-      this.$store.commit('updateFormDataTo', e.target.value)
+      this.$store.commit('profileScoring/updateFormDataTo', e.target.value)
     },
     resetState () {
-      this.$store.commit('resetScoreState')
+      this.$store.commit('profileScoring/resetScoreState')
     },
     store () {
       this.isSubmitting = true
@@ -227,7 +228,7 @@ export default {
     }
   },
   mounted () {
-    this.$store.commit('updateFormDataCriteria', this.selectedCriteria)
+    this.$store.commit('profileScoring/updateFormDataCriteria', this.selectedCriteria)
   }
 }
 </script>

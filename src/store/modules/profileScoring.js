@@ -1,3 +1,5 @@
+import { getField, updateField } from 'vuex-map-fields'
+
 const state = {
   criteria: [],
   selectedCriteria: null,
@@ -13,12 +15,14 @@ const state = {
 }
 
 const getters = {
+  getField,
   getSelectedCriteria () {
     return state.selectedCriteria
   }
 }
 
 const mutations = {
+  updateField,
   setCriteria (state, criteria) {
     state.criteria = criteria
   },
@@ -110,6 +114,7 @@ const actions = {
 }
 
 export default {
+  namespaced: true,
   state,
   getters,
   actions,

@@ -5,6 +5,8 @@
     tabindex="-1"
     role="dialog"
     aria-labelledby="criteriaModalLabel"
+    data-keyboard="false"
+    data-backdrop="static"
   >
     <div
       class="modal-dialog"
@@ -31,10 +33,11 @@
         </div>
         <div
           class="modal-body"
-          v-if="selectedCriteria !== null"
+          v-if="selectedCriteria"
         >
           <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name_en') ? 'has-error' : '')"
+            class="form-group"
+            :class="{'has-error' : validations.name_en}"
           >
             <label class="required">{{ $t('label.englishName') }}</label>
             <input
@@ -45,13 +48,14 @@
             >
             <span
               class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('name_en')"
+              v-if="validations.name_en"
             >
               {{ validations['name_en'][0] }}
             </span>
           </div>
           <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('name_km') ? 'has-error' : '')"
+            class="form-group"
+            :class="{'has-error' : validations.name_km}"
           >
             <label class="required">{{ $t('label.khmerName') }}</label>
             <input
@@ -62,13 +66,14 @@
             >
             <span
               class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('name_km')"
+              v-if="validations.name_km"
             >
               {{ validations['name_km'][0] }}
             </span>
           </div>
           <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('default_score') ? 'has-error' : '')"
+            class="form-group"
+            :class="{'has-error' : validations.default_score}"
           >
             <label class="required">{{ $t('label.defaultScore') }}</label>
             <input
@@ -79,14 +84,12 @@
             >
             <span
               class="label-error"
-              v-if="validations !== null && validations.hasOwnProperty('default_score')"
+              v-if="validations.default_score"
             >
               {{ validations['default_score'][0] }}
             </span>
           </div>
-          <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('default_value') ? 'has-error' : '')"
-          >
+          <div class="form-group">
             <label>
               <input
                 type="checkbox"
@@ -112,12 +115,7 @@
             class="btn btn-primary"
           >
             <i :class="`fa fa-${isSubmitting ? 'spinner fa-pulse fa-fw' : 'check-circle'}}`" />
-            <template v-if="isSubmitting">
-              {{ $t('button.processing') }}
-            </template>
-            <template v-else>
-              {{ $t('button.save') }}
-            </template>
+            {{ isSubmitting ? $t('button.processing') : $t('button.save') }}
           </button>
         </div>
       </div>
@@ -126,35 +124,66 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapFields } from 'vuex-map-fields'
 
 export default {
   name: 'CriteriaModal',
   data () {
     return {
       isSubmitting: false,
-      validations: null
+      validations: {},
+      selectedCriteria: {
+        name_en: null,
+        name_km: null,
+        default_score: null,
+        active: null,
+        criteria_id: null
+      }
     }
   },
   computed: {
-    ...mapState({
-      selectedCriteria: state => state.profileScoring.selectedCriteria
+    ...mapFields('profileScoring', {
+      _selectedCriteria: 'selectedCriteria'
     })
+  },
+  watch: {
+    _selectedCriteria () {
+      if (this._selectedCriteria) {
+        const {
+          name_en,
+          name_km,
+          default_score,
+          active,
+          id
+        } = this._selectedCriteria
+
+        this.selectedCriteria.name_en = name_en
+        this.selectedCriteria.name_km = name_km
+        this.selectedCriteria.default_score = default_score
+        this.selectedCriteria.active = active
+        this.selectedCriteria.criteria_id = id
+      }
+    }
   },
   methods: {
     resetState () {
-      this.validations = null
+      this.validations = {}
     },
     store () {
+      this.validations = {}
       this.isSubmitting = true
-      this.selectedCriteria.criteria_id = this.selectedCriteria.id
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/update-criteria', this.selectedCriteria)
-        .then((response) => {
-          if (response.data.code === 1) {
+        .then(({ data }) => {
+          if (data.data) {
             this.$emit('refreshTable')
             this.$refs.closeModal.click()
+          }
+        })
+        .catch((error) => {
+          if (error.response && error.response.status && error.response.status === 422) {
+            this.validations = error.response.data.errors
           } else {
-            this.validations = response.data.message
+            this.onResponseError(error)
           }
         })
         .finally(() => {

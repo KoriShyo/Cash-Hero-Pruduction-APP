@@ -7,7 +7,7 @@
     </div>
     <div class="box-body">
       <div class="table-responsive">
-        <table style="width: 100%;   border-collapse: collapse;">
+        <table style="width: 100%; border-collapse: collapse;">
           <thead>
             <tr class="bg-gray text-uppercase">
               <th rowspan="3" />
@@ -112,8 +112,8 @@ export default {
     }
   },
   computed: {
-    ...mapState({
-      selectedCriteria: state => state.profileScoring.selectedCriteria
+    ...mapState('profileScoring', {
+      selectedCriteria: 'selectedCriteria'
     }),
     totalCounts () {
       const total = {
@@ -139,13 +139,6 @@ export default {
     selectedCriteria () {
       this.setColumn()
       this.getData()
-    },
-    '$i18n.locale' () {
-      if (this.oTable !== null) {
-        this.oTable.destroy()
-        this.oTable = this.refreshTable()
-        this.oTable.draw(true)
-      }
     }
   },
   methods: {
