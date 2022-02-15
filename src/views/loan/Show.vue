@@ -12,6 +12,14 @@
       <template v-if="loan">
         <div class="row margin-bottom">
           <div class="col-md-3">
+            {{ $t('table.loanId') }}
+          </div>
+          <div class="col-md-9">
+            {{ loan.search_loan_id || $t('string.na') }}
+          </div>
+        </div>
+        <div class="row margin-bottom">
+          <div class="col-md-3">
             {{ $t('label.client') }}
           </div>
           <div class="col-md-9">
@@ -88,7 +96,18 @@ export default {
   components: { AsoraBackButton },
   data () {
     return {
-      loan: null
+      loan: {
+        search_loan_id: null,
+        borrow: {
+          search_borrower_id: null
+        },
+        amount: null,
+        duration: null,
+        loan_type: null,
+        purpose_loan: null,
+        status: null,
+        approved_at: null
+      }
     }
   },
   methods: {
