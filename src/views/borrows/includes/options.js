@@ -58,7 +58,7 @@ export default {
         { label: this.$t('relative.father'), value: 'Father' },
         { label: this.$t('relative.mother'), value: 'Mother' },
         { label: this.$t('relative.relatives'), value: 'Relatives' },
-        { label: this.$t('relative.other'), value: 'other' }
+        { label: this.$t('relative.other'), value: 'Other' }
       ]
     },
     setSourceInformation () {
@@ -71,7 +71,7 @@ export default {
         { label: this.$t('sourceOfInfo.instagram'), value: 'Instagram' },
         { label: this.$t('sourceOfInfo.tukTukAds'), value: 'Tuk Tuk Ads' },
         { label: this.$t('sourceOfInfo.byMail'), value: 'By Mail' },
-        { label: this.$t('sourceOfInfo.other'), value: 'other' }
+        { label: this.$t('sourceOfInfo.other'), value: 'Other' }
       ]
     },
     setOccupations () {
@@ -228,7 +228,7 @@ export default {
         { label_km: 'យានយន្ត - រថយន្ត', label_en: 'Auto - Car', value: 'Auto - Car', id: 'a-car' },
         { label_km: 'យានយន្ត - ម៉ូតូ', label_en: 'Auto - Motorcycle', value: 'Auto - Motorcycle', id: 'a-moto' },
         { label_km: 'អចលនទ្រព្យ - ដី', label_en: 'Real Estate - Land', value: 'Real Estate - Land', id: 're-land' },
-        { label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'other', id: 'other' }
+        { label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'Other', id: 'Other' }
       ]
     },
     setTypeOfCollaterals () {
@@ -239,7 +239,7 @@ export default {
         { label_km: 'មូលប្បទានប័ត្រធនាគារ', label_en: 'Bank Cheque', value: 'Bank Cheque', id: 'bank_cheque' },
         { label_km: 'កុំព្យូទ័រ', label_en: 'Computer', value: 'Computer', id: 'computer' },
         { label_km: 'ទូរស័ព្ទ', label_en: 'Phone', value: 'Phone', id: 'Phone' },
-        { label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'other', id: 'other' }
+        { label_km: 'ផ្សេងទៀត', label_en: 'Other', value: 'Other', id: 'Other' }
       ]
     },
     loadDataOption () {

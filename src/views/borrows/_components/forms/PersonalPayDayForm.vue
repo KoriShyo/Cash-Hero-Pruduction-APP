@@ -762,6 +762,13 @@
                 class="form-control"
               >
                 <option
+                  selected
+                  disabled
+                  :value="null"
+                >
+                  {{ $t('fields.howDidYouHearAboutUs?') }}
+                </option>
+                <option
                   v-for="(source, key) in sourceInformation"
                   :key="key"
                   :placeholder="$t('fields.howDidYouHearAboutUs?')"
@@ -770,7 +777,7 @@
                   {{ source.label }}
                 </option>
               </select>
-              <template v-if="borrow.source_of_information === 'other'">
+              <template v-if="borrow.source_of_information === 'Other'">
                 <div class="margin-bottom" />
                 <input
                   type="text"
@@ -980,6 +987,13 @@
                 class="form-control"
               >
                 <option
+                  selected
+                  disabled
+                  :value="null"
+                >
+                  {{ $t('fields.grossMonthlyIncome') }}
+                </option>
+                <option
                   v-for="(income, key) in grossMonthlyIncomes"
                   :key="key"
                   :value="income.value"
@@ -1153,6 +1167,13 @@
                 v-model="borrow.relative_type"
               >
                 <option
+                  selected
+                  disabled
+                  :value="null"
+                >
+                  {{ $t('fields.relativeType') }}
+                </option>
+                <option
                   v-for="(relative, relative_key) in relatives"
                   :key="relative_key"
                   :value="relative.value"
@@ -1160,7 +1181,7 @@
                   {{ relative.label }}
                 </option>
               </select>
-              <template v-if="borrow.relative_type === 'other'">
+              <template v-if="borrow.relative_type === 'Other'">
                 <div class="margin-bottom" />
                 <input
                   type="text"
@@ -1455,38 +1476,8 @@ export default {
       }).then(({ data }) => {
         if (data.data) {
           this.borrow = data.data
-
           const { loans } = data.data
           this.loan = loans && Array.isArray(loans) && loans.length > 0 ? loans[0] : null
-
-          if (this.borrow) {
-            // how_long_have_been_living_there
-            const lived = this.livings.find((item) => {
-              return item.value === this.borrow.how_long_have_been_living_there
-            })
-            if (lived === undefined) {
-              this.borrow.lived_other = this.borrow.how_long_have_been_living_there
-              this.borrow.how_long_have_been_living_there = 'other'
-            }
-
-            // source information
-            const sourceInfo = this.sourceInformation.find((item) => {
-              return item.value === this.borrow.source_of_information
-            })
-            if (sourceInfo === undefined) {
-              this.borrow.source_of_information_other = this.borrow.source_of_information
-              this.borrow.source_of_information = 'other'
-            }
-
-            // relative type
-            const relative_type = this.relatives.find((item) => {
-              return item.value === this.borrow.relative_type
-            })
-            if (relative_type === undefined) {
-              this.borrow.relative_type_other = this.borrow.relative_type
-              this.borrow.relative_type = 'other'
-            }
-          }
         }
       }).catch((error) => {
         this.onResponseError(error)
@@ -1554,19 +1545,12 @@ export default {
             this.borrow.duration = this.loan.duration
           }
 
-          // how_long_have_been_living_there
-          if (this.borrow.how_long_have_been_living_there === 'other') {
-            this.borrow.how_long_have_been_living_there = this.borrow.lived_other
+          if (this.borrow.relative_type !== 'Other') {
+            this.borrow.relative_type_other = null
           }
 
-          // source_of_information
-          if (this.borrow.source_of_information === 'other') {
-            this.borrow.source_of_information = this.borrow.source_of_information_other
-          }
-
-          // relative_type
-          if (this.borrow.relative_type === 'other') {
-            this.borrow.relative_type = this.borrow.relative_type_other
+          if (this.borrow.source_of_information !== 'Other') {
+            this.borrow.source_of_information_other = null
           }
 
           self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)

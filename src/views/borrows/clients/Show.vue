@@ -242,10 +242,16 @@
                           <th>{{ $t('label.relativeType') }}</th>
                           <td class="text-muted">
                             : {{ client.relative_type || $t('string.na') }}
+                            <template v-if="client.relative_type === 'Other' && client.relative_type_other">
+                              ({{ client.relative_type_other }})
+                            </template>
                           </td>
                           <th>{{ $t('label.sourceOfInformation') }}</th>
                           <td class="text-muted">
                             : {{ client.source_of_information || $t('string.na') }}
+                            <template v-if="client.source_of_information === 'Other' && client.source_of_information_other">
+                              ({{ client.source_of_information_other }})
+                            </template>
                           </td>
                         </tr>
                         <tr>
