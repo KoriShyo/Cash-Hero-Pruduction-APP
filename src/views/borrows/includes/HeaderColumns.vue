@@ -49,6 +49,7 @@
       <li>{{ $t('table.type_of_collateral') }}</li>
       <li>{{ $t('table.purchase_item') }}</li>
       <li>{{ $t('table.collection_officer') }}</li>
+      <li>{{ $t('table.credit_score') }}</li>
     </ul>
   </div>
 </template>

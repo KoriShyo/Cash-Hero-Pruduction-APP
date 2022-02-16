@@ -316,6 +316,12 @@
                             </td>
                           </tr>
                         </template>
+                        <tr>
+                          <th>{{ $t('table.credit_score') }}</th>
+                          <td class="text-muted">
+                            : {{ client.credit_score || $t('string.na') }}
+                          </td>
+                        </tr>
                       </tbody>
                     </table>
                   </div>
@@ -348,6 +354,7 @@
                         <th>{{ $t('table.action') }}</th>
                         <th>{{ $t('table.approvedAt') }}</th>
                         <th>{{ $t('table.loanNumber') }}</th>
+                        <th>{{ $t('table.loan_credit_score') }}</th>
                         <th>{{ $t('table.amount') }}</th>
                         <th>{{ $t('table.loanType') }}</th>
                         <th>{{ $t('table.purposeLoan') }}</th>
@@ -426,7 +433,49 @@ export default {
   data () {
     return {
       oTable: null,
-      client: null,
+      client: {
+        search_borrower_id: null,
+        name: null,
+        last_name: null,
+        national_id_number: null,
+        phone: null,
+        email: null,
+        marital_status: null,
+        gender: null,
+        date_of_birth: null,
+        street_number: null,
+        home_number: null,
+        village: null,
+        commune: null,
+        district: null,
+        province: null,
+        how_long_have_been_living_there: null,
+        borrow_education: null,
+        school_name: null,
+        graduate_year: null,
+        study_major: null,
+        source_of_information: null,
+        membership: null,
+        borrower_status: null,
+        occupation: null,
+        company_name: null,
+        gross_monthly_income: null,
+        company_type: null,
+        company_contact_name: null,
+        company_contact_phone: null,
+        relative_name: null,
+        relative_contact_phone: null,
+        relative_type_other: null,
+        bank_name: null,
+        bank_account_number: null,
+        facebook_name: null,
+        facebook_link: null,
+        collection_officer: null,
+        type: null,
+        purchase_item: null,
+        purchase_total_price: null,
+        credit_score: null
+      },
       baseUrl: process.env.VUE_APP_API,
       Permissions
     }
@@ -521,6 +570,12 @@ export default {
             title: this.$t('table.loanNumber')
           },
           {
+            data: 'loan_credit_score',
+            name: 'loan_credit_score',
+            title: this.$t('table.loan_credit_score'),
+            render: (data) => data || this.$t('string.na')
+          },
+          {
             data: 'amount',
             name: 'amount',
             title: this.$t('table.amountApproved')
@@ -543,7 +598,7 @@ export default {
           }
         ],
         order: [
-          [0, 'desc']
+          [1, 'desc']
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`

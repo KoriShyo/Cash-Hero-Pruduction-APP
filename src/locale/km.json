@@ -36,6 +36,7 @@
     "bank": "ធានាគារ",
     "construction": "ក្រុមហ៊ុនសាងសង់",
     "corporation_owner": "ម្ចាស់អាជីវកម្មខ្នាតធំ",
+    "factory_manufacturing": "រោងចក្រ",
     "fintech": "Fintech",
     "government": "រដ្ឋាភិបាល",
     "import_trading": "ក្រុមហ៊ុននាំចូលនាំចេញ",
@@ -49,8 +50,7 @@
     "ngo": "អង្គការក្រៅរដ្ឋាភិបាល",
     "retail_shop": "លក់រាយ - ហាង",
     "small_business_owner": "ម្ចាស់អាជីវកម្មខ្នាតតូច",
-    "technology": "បច្ចេកវិទ្យា",
-    "factory_manufacturing": "រោងចក្រ"
+    "technology": "បច្ចេកវិទ្យា"
   },
   "fields": {
     "actPaybackAmount": "ចំនួនទឹកប្រាក់សងត្រលប់វិញ",
@@ -252,7 +252,6 @@
     "oldBorrowerId": "លេខសម្គាល់អ្នកខ្ចីចាស់",
     "oldClient": "អតិថិនជនចាស់",
     "oldPassword": "ពាក្យសម្ងាត់ចាស់",
-    "other": "ផ្សេងៗ",
     "password": "ពាក្យសម្ងាត់",
     "passwordConfirmation": "ការបញ្ជាក់ពាក្យសម្ងាត់",
     "pawn": "កម្ជីបញ្ចាំ",
@@ -762,6 +761,7 @@
     "companyName": "ឈ្មោះក្រុមហ៊ុន",
     "companyType": "ប្រភេទនៃក្រុមហ៊ុន",
     "createdAt": "កាលបរិច្ឆេទ",
+    "credit_score": "ពិន្ទុឥណទាន",
     "criteria": "លក្ខណៈវិនិច្ឆ័យ",
     "dateOfBirth": "ថ្ងៃខែឆ្នាំកំណើត",
     "dayDifference": "ភាពខុសគ្នានៃថ្ងៃ",
@@ -801,6 +801,7 @@
     "loanOfficerName": "ឈ្មោះមន្ត្រីឥណទាន",
     "loanType": "បំណងនៃកម្ចី",
     "loanTypeId": "ប្រភេទកម្ចី",
+    "loan_credit_score": "ពិន្ទុឥណទាន",
     "loan_officer": "មន្ត្រីឥណទាន",
     "maritalStatus": "ស្ថានភាពគ្រួសារ",
     "moneySent": "ប្រាក់ត្រូវបានផ្ញើ",
