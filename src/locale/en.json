@@ -34,12 +34,12 @@
   },
   "companyTypes": {
     "bank": "Bank",
-    "construction": "Construction",
+    "construction": "Construction - Engineering",
     "corporation_owner": "Corporation Owner",
     "factory_manufacturing": "Factory - Manufacturing",
     "fintech": "Fintech",
     "government": "Government",
-    "import_trading": "Import - Trading",
+    "import_trading": "Import - Export - Trading",
     "insurance": "Insurance",
     "logistic_delivery": "Logistic - Delivery",
     "malls_supermarket": "Malls - Supermarket",
@@ -50,7 +50,8 @@
     "ngo": "NGO",
     "retail_shop": "Retail - Shop",
     "small_business_owner": "Small Business Owner",
-    "technology": "Technology"
+    "technology": "Technology",
+    "restaurant": "Restaurant"
   },
   "fields": {
     "actPaybackAmount": "Act payback amount",

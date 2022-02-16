@@ -145,23 +145,24 @@ export default {
     setCompanyTypes () {
       this.companyTypes = [
         { label: this.$t('companyTypes.bank'), value: 'Bank' },
-        { label: this.$t('companyTypes.micro_finance'), value: 'Micro Finance' },
+        { label: this.$t('companyTypes.construction'), value: 'Construction - Engineering' },
+        { label: this.$t('companyTypes.corporation_owner'), value: 'Corporation Owner' },
+        { label: this.$t('companyTypes.factory_manufacturing'), value: 'Factory - Manufacturing' },
         { label: this.$t('companyTypes.fintech'), value: 'Fintech' },
-        { label: this.$t('companyTypes.media'), value: 'Media' },
-        { label: this.$t('companyTypes.construction'), value: 'Construction' },
-        { label: this.$t('companyTypes.insurance'), value: 'Insurance' },
-        { label: this.$t('companyTypes.retail_shop'), value: 'Retail-Shop' },
-        { label: this.$t('companyTypes.logistic_delivery'), value: 'Logistic - Delivery' },
         { label: this.$t('companyTypes.government'), value: 'Government' },
-        { label: this.$t('companyTypes.technology'), value: 'Technology' },
-        { label: this.$t('companyTypes.import_trading'), value: 'Import - Trading' },
+        { label: this.$t('companyTypes.import_trading'), value: 'Import - Export - Trading' },
+        { label: this.$t('companyTypes.insurance'), value: 'Insurance' },
+        { label: this.$t('companyTypes.logistic_delivery'), value: 'Logistic - Delivery' },
         { label: this.$t('companyTypes.malls_supermarket'), value: 'Malls - Supermarket' },
+        { label: this.$t('companyTypes.media'), value: 'Media' },
+        { label: this.$t('companyTypes.medical_hospital'), value: 'Medical - Hospital' },
+        { label: this.$t('companyTypes.micro_finance'), value: 'Micro Finance' },
         { label: this.$t('companyTypes.music_entertainment'), value: 'Music - Entertainment' },
         { label: this.$t('companyTypes.ngo'), value: 'NGO' },
+        { label: this.$t('companyTypes.restaurant'), value: 'Restaurant' },
+        { label: this.$t('companyTypes.retail_shop'), value: 'Retail-Shop' },
         { label: this.$t('companyTypes.small_business_owner'), value: 'Small Business Owner' },
-        { label: this.$t('companyTypes.corporation_owner'), value: 'Corporation Owner' },
-        { label: this.$t('companyTypes.medical_hospital'), value: 'Medical - Hospital' },
-        { label: this.$t('companyTypes.factory_manufacturing'), value: 'Factory - Manufacturing' }
+        { label: this.$t('companyTypes.technology'), value: 'Technology' }
       ]
     },
     setMajors () {
