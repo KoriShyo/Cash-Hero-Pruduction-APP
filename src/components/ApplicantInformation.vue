@@ -5,23 +5,26 @@
         <div class="col-md-12 margin-bottom">
           <img
             :src="borrower_photo"
-            onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+            @error="(e) => {e.target.src='/img/take_photo_with_id.jpg'}"
             class="img-thumbnail img-responsive"
+            alt="Selfie Photo"
           >
         </div>
         <div class="col-md-12 margin-bottom">
           <img
             :src="borrower_national_id_photo"
-            onerror="javascript:this.src='/img/national_id_card.jpg'"
+            @error="(e) => {e.target.src='/img/national_id_card.jpg'}"
             class="img-thumbnail img-responsive"
+            alt="National ID Card"
           >
         </div>
         <template v-if="client.type === 'Pawn' || client.type === 'Purchasing'">
           <div class="col-md-12">
             <img
               :src="borrower_employment_card_photo"
-              onerror="javascript:this.src='/img/employee_card.png'"
+              @error="(e) => {e.target.src='/img/employee_card.png'}"
               class="img-thumbnail img-responsive"
+              alt="Employee Card"
             >
           </div>
         </template>

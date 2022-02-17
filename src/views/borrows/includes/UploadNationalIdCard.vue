@@ -8,7 +8,7 @@
         >
           <img
             :src="imgDataUrl"
-            onerror="javascript:this.src='/img/national_id_card.jpg'"
+            @error="(e) => {e.target.src='/img/national_id_card.jpg'}"
             class="img-responsive"
             alt="National ID Card"
           >

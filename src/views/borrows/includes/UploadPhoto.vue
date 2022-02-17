@@ -8,9 +8,9 @@
         >
           <img
             :src="imgDataUrl"
-            onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+            @error="(e) => {e.target.src='/img/take_photo_with_id.jpg'}"
             class="img-responsive"
-            alt="Take Photo With ID"
+            alt="Selfie Photo"
           >
         </p>
       </div>

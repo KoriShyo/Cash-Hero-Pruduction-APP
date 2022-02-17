@@ -19,11 +19,6 @@ body {
   font-family: "fontAwesome", serif !important;
 }
 
-/*Datatable custome style*/
-/*.table{*/
-/*  padding-bottom: 15px !important;*/
-/*}*/
-
 .dataTables_scrollBody {
   padding-bottom: 30px !important;
 }

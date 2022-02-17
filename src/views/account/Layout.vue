@@ -7,11 +7,15 @@
           v-if="currentUser"
         >
           <div class="box box-primary">
-            <div class="box-body box-profile">
+            <div
+              class="box-body box-profile"
+              v-viewer
+            >
               <img
                 class="profile-user-img img-responsive img-circle"
                 :src="userAvatar"
                 alt="User profile picture"
+                @error="(e) => {e.target.src='/img/avatar.png'}"
               >
               <h3 class="profile-username text-center">
                 {{ currentUser.name }}

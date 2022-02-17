@@ -13,6 +13,7 @@
             :src="userAvatar"
             class="img-circle"
             alt="User Image"
+            @error="(e) => {e.target.src='/img/avatar.png'}"
           >
         </div>
         <div class="pull-left info">

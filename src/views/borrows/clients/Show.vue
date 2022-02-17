@@ -7,28 +7,37 @@
           v-if="client"
         >
           <div class="row">
-            <div class="col-md-12 margin-bottom">
+            <div
+              class="col-md-12 margin-bottom cursor-pointer"
+              v-viewer
+            >
               <img
                 :src="borrower_photo"
                 alt="take_photo_with_id"
-                onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
+                @error="(e) => {e.target.src='/img/take_photo_with_id.jpg'}"
                 class="img-thumbnail img-responsive"
               >
             </div>
-            <div class="col-md-12 margin-bottom">
+            <div
+              class="col-md-12 margin-bottom cursor-pointer"
+              v-viewer
+            >
               <img
                 :src="borrower_national_id_photo"
                 alt="national_id_card"
-                onerror="javascript:this.src='/img/national_id_card.jpg'"
+                @error="(e) => {e.target.src='/img/national_id_card.jpg'}"
                 class="img-thumbnail img-responsive"
               >
             </div>
             <template v-if="client.type === 'Pawn' || client.type === 'Purchasing'">
-              <div class="col-md-12">
+              <div
+                class="col-md-12 cursor-pointer"
+                v-viewer
+              >
                 <img
                   :src="borrower_employment_card_photo"
                   alt="employee_card"
-                  onerror="javascript:this.src='/img/employee_card.png'"
+                  @error="(e) => {e.target.src='/img/employee_card.png'}"
                   class="img-thumbnail img-responsive"
                 >
               </div>
@@ -184,14 +193,20 @@
                           <th>{{ $t('fields.howDidYouHearAboutUs?') }}</th>
                           <td class="text-muted">
                             : {{ client.source_of_information || $t('string.na') }}
+                            <template v-if="client.source_of_information === 'Other' && client.source_of_information_other">
+                              {{ client.source_of_information_other }}
+                            </template>
                           </td>
                         </tr>
                         <tr>
                           <th>{{ $t('fields.membership') }}</th>
                           <td class="text-muted">
-                            : {{
-                              client.membership ? client.membership.name_en : $t('string.na')
-                            }}
+                            <template v-if="client.membership">
+                              {{ client.membership['name_' + $i18n.locale] }}
+                            </template>
+                            <template v-else>
+                              {{ $t('string.na') }}
+                            </template>
                           </td>
                           <th>{{ $t('fields.borrower_status') }}</th>
                           <td class="text-muted">
@@ -299,6 +314,9 @@
                             <th>{{ $t('string.typeOfCollateral') }}</th>
                             <td class="text-muted">
                               : {{ client.type_of_collateral || $t('string.na') }}
+                              <template v-if="client.type_of_collateral === 'Other' && client.type_of_collateral_other">
+                                ({{ client.type_of_collateral_other }})
+                              </template>
                             </td>
                             <th />
                             <td class="text-muted" />
@@ -309,6 +327,9 @@
                             <th>{{ $t('fields.purchaseItem') }}</th>
                             <td class="text-muted">
                               : {{ client.purchase_item || $t('string.na') }}
+                              <template v-if="client.purchase_item === 'Other' && client.purchase_item_other">
+                                ({{ client.purchase_item_other }})
+                              </template>
                             </td>
                             <th>{{ $t('fields.purchasePrice') }}</th>
                             <td class="text-muted">
@@ -455,6 +476,7 @@ export default {
         graduate_year: null,
         study_major: null,
         source_of_information: null,
+        source_of_information_other: null,
         membership: null,
         borrower_status: null,
         occupation: null,
@@ -473,8 +495,11 @@ export default {
         collection_officer: null,
         type: null,
         purchase_item: null,
+        purchase_item_other: null,
         purchase_total_price: null,
-        credit_score: null
+        credit_score: null,
+        type_of_collateral: null,
+        type_of_collateral_other: null
       },
       baseUrl: process.env.VUE_APP_API,
       Permissions

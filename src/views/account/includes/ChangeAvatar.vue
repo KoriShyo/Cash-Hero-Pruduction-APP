@@ -3,12 +3,14 @@
     <p
       class="text-center"
       style="margin-bottom: 10px;"
+      v-viewer
     >
       <img
         :src="imgDataUrl"
         width="300"
         height="300"
         alt="Avatar"
+        @error="(e) => {e.target.src='/img/avatar.png'}"
       >
     </p>
     <a
@@ -51,7 +53,7 @@ export default {
         name: 'avatar'
       },
       headers: null,
-      imgDataUrl: '' // the base64 url of created image
+      imgDataUrl: ''
     }
   },
   computed: {

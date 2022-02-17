@@ -44,6 +44,7 @@
                 :src="userAvatar"
                 class="user-image"
                 alt="User Image"
+                @error="(e) => {e.target.src='/img/avatar.png'}"
               >
               <span
                 class="hidden-xs"
