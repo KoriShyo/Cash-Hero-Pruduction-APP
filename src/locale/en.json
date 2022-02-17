@@ -148,7 +148,9 @@
     "street_number": "Street Number",
     "studyMajor": "Study Major",
     "typeOfCollateral": "Type of Collateral",
-    "updatedAt": "Updated at"
+    "updatedAt": "Updated at",
+    "purchase_item_other": "Purchase item other",
+    "type_of_collateral_other": "Type of collateral other"
   },
   "filter": {
     "day": "Day",

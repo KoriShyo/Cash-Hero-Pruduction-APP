@@ -2,7 +2,10 @@
   <div class="row">
     <div class="col-md-12">
       <div class="change-avatar">
-        <p class="text-center">
+        <p
+          class="text-center"
+          v-viewer
+        >
           <img
             :src="imgDataUrl"
             onerror="javascript:this.src='/img/employee_card.png'"
@@ -117,6 +120,16 @@ export default {
         this.locale = this.locales.km
       }
       this.locale = this.locales.en
+    },
+    borrow () {
+      if (this.borrow) {
+        this.params.id = this.borrow.id
+        if (this.borrow.borrower_employment_card_photo) {
+          this.imgDataUrl = `${this.apiUrl}/${this.borrow.borrower_employment_card_photo}`
+        } else {
+          this.imgDataUrl = `${this.apiUrl}/none.jpg`
+        }
+      }
     }
   },
   methods: {
@@ -130,22 +143,11 @@ export default {
     cropUploadFail (status, field) {}
   },
   mounted () {
-    const token = localStorage.getItem(process.env.VUE_APP_TOKEN)
-
+    this.locale = this.locales.km
     this.headers = {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${localStorage.getItem(process.env.VUE_APP_TOKEN)}`,
       Accept: 'application/json'
     }
-
-    this.locale = this.locales.km
-    this.$nextTick(() => {
-      this.params.id = this.borrow.id
-      if (this.borrow.borrower_employment_card_photo !== null) {
-        this.imgDataUrl = this.apiUrl + '/' + this.borrow.borrower_employment_card_photo
-      } else {
-        this.imgDataUrl = this.apiUrl + '/none.jpg'
-      }
-    })
   }
 }
 </script>
@@ -158,6 +160,7 @@ export default {
   border-top-left-radius: 4px;
   border-top-right-radius: 4px;
   padding: 30px;
+  cursor: pointer;
 }
 
 .btn-upload {

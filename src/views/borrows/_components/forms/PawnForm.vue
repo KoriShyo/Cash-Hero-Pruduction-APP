@@ -158,12 +158,19 @@
                       :value="typeOfCollateral.value"
                       :key="key"
                     >
-                      {{
-                        typeOfCollateral['label_' + $i18n.locale]
-                      }}
+                      {{ typeOfCollateral['label_' + $i18n.locale] }}
                     </option>
                   </template>
                 </select>
+                <template v-if="borrow.type_of_collateral === 'Other'">
+                  <div class="margin-bottom" />
+                  <input
+                    type="text"
+                    v-model="borrow.type_of_collateral_other"
+                    :placeholder="$t('fields.type_of_collateral_other')"
+                    class="form-control"
+                  >
+                </template>
                 <template v-if="validations.hasOwnProperty('type_of_collateral')">
                   <span class="label-error">{{ validations['type_of_collateral'][0] }}</span>
                 </template>
@@ -307,12 +314,19 @@
                         :value="typeOfCollateral.value"
                         :key="key"
                       >
-                        {{
-                          typeOfCollateral['label_' + $i18n.locale]
-                        }}
+                        {{ typeOfCollateral['label_' + $i18n.locale] }}
                       </option>
                     </template>
                   </select>
+                  <template v-if="borrow.type_of_collateral === 'Other'">
+                    <div class="margin-bottom" />
+                    <input
+                      type="text"
+                      v-model="borrow.type_of_collateral_other"
+                      :placeholder="$t('fields.type_of_collateral_other')"
+                      class="form-control"
+                    >
+                  </template>
                   <template v-if="validations.hasOwnProperty('type_of_collateral')">
                     <span class="label-error">{{ validations['type_of_collateral'][0] }}</span>
                   </template>
@@ -446,6 +460,13 @@
                 v-model="borrow.gender"
               >
                 <option
+                  disabled
+                  selected
+                  :value="null"
+                >
+                  {{ $t('fields.gender') }}
+                </option>
+                <option
                   v-for="(gender, key) in genders"
                   :key="key"
                   :value="gender.value"
@@ -469,6 +490,13 @@
                 :disabled="disabled"
                 v-model="borrow.marital_status"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.maritalStatus') }}
+                </option>
                 <option
                   v-for="(marital_status, key) in maritalStatuses"
                   :key="key"
@@ -533,6 +561,13 @@
                 v-model="borrow.province"
               >
                 <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.province') }}
+                </option>
+                <option
                   v-for="(province, key) in provinces"
                   :key="key"
                   :value="province['name_latin']"
@@ -557,6 +592,13 @@
                 @change="getCommunes"
                 v-model="borrow.district"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.district') }}
+                </option>
                 <option
                   v-for="(district, key) in districts"
                   :key="key"
@@ -583,6 +625,13 @@
                 :disabled="disabled"
                 v-model="borrow.commune"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.commune') }}
+                </option>
                 <option
                   v-for="(commune, key) in communes"
                   :key="key"
@@ -640,6 +689,13 @@
                 :disabled="disabled"
                 v-model="borrow.borrow_education"
               >
+                <option
+                  selected
+                  disabled
+                  :value="null"
+                >
+                  {{ $t('fields.borrowEducation') }}
+                </option>
                 <template v-if="educations && Array.isArray(educations) && educations.length > 0">
                   <option
                     :value="education"
@@ -1297,6 +1353,7 @@ export default {
         duration: null,
         loan_type: null,
         type_of_collateral: null,
+        type_of_collateral_other: null,
         name: null,
         last_name: null,
         phone: null,
@@ -1383,7 +1440,9 @@ export default {
       ]
     },
     'borrow.province' () {
-      this.getProvinces()
+      if (this.borrow && this.borrow.province) {
+        this.getProvinces()
+      }
     },
     'borrow.district' () {
       this.getDistricts()
@@ -1472,12 +1531,16 @@ export default {
             this.borrow.duration = this.loan.duration
           }
 
-          if (this.borrow.relative_type !== 'Other') {
+          if (this.borrow.relative_type && this.borrow.relative_type !== 'Other') {
             this.borrow.relative_type_other = null
           }
 
-          if (this.borrow.source_of_information !== 'Other') {
+          if (this.borrow.source_of_information && this.borrow.source_of_information !== 'Other') {
             this.borrow.source_of_information_other = null
+          }
+
+          if (this.borrow.type_of_collateral && this.borrow.type_of_collateral !== 'Other') {
+            this.borrow.type_of_collateral_other = null
           }
 
           self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
@@ -1537,14 +1600,14 @@ export default {
               const { name_latin } = item
               return name_latin === this.borrow.province || item.name_km === this.borrow.province
             })
-            if (province === undefined) {
-              const { name_latin } = this.provinces[0]
-              this.borrow.province = name_latin
-              this.$store.commit('location/setProvince', this.provinces[0])
-            } else {
+
+            if (province) {
               const { name_latin } = province
               this.borrow.province = name_latin
               this.$store.commit('location/setProvince', province)
+            } else {
+              this.borrow.province = null
+              this.$store.commit('location/setProvince', null)
             }
           }
         }).finally(() => {
@@ -1565,15 +1628,13 @@ export default {
               const { name_latin } = item
               return name_latin === this.borrow.district || item.name_km === this.borrow.district
             })
-
-            if (district === undefined) {
-              this.$store.commit('location/setDistrict', this.districts[0])
-              const { name_latin } = this.districts[0]
-              this.borrow.distirct = name_latin
-            } else {
+            if (district) {
               const { name_latin } = district
               this.borrow.district = name_latin
               this.$store.commit('location/setDistrict', district)
+            } else {
+              this.borrow.distirct = null
+              this.$store.commit('location/setDistrict', null)
             }
           }
         }).finally(() => {
@@ -1594,14 +1655,13 @@ export default {
               const { name_latin } = item
               return name_latin === this.borrow.commune || item.name_km === this.borrow.commune
             })
-            if (commune === undefined) {
-              this.$store.commit('location/setCommune', this.communes[0])
-              const { name_latin } = this.communes[0]
-              this.borrow.commue = name_latin
-            } else {
-              this.$store.commit('location/setCommune', commune)
+            if (commune) {
               const { name_latin } = commune
               this.borrow.commune = name_latin
+              this.$store.commit('location/setCommune', commune)
+            } else {
+              this.borrow.commue = null
+              this.$store.commit('location/setCommune', null)
             }
           }
         })
@@ -1613,6 +1673,7 @@ export default {
     }
 
     this.$nextTick(() => {
+      this.getProvinces()
       this.getBorrow()
       this.getLoanTypes()
       this.getBorrowEducations()

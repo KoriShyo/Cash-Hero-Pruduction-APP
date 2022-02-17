@@ -2,7 +2,10 @@
   <div class="row">
     <div class="col-md-12">
       <div class="change-avatar">
-        <p class="text-center">
+        <p
+          class="text-center"
+          v-viewer
+        >
           <img
             :src="imgDataUrl"
             onerror="javascript:this.src='/img/take_photo_with_id.jpg'"
@@ -116,17 +119,28 @@ export default {
       return this.locales.en
     }
   },
+  watch: {
+    borrow () {
+      if (this.borrow) {
+        this.params.id = this.borrow.id
+        if (this.borrow.borrower_photo) {
+          this.imgDataUrl = `${this.apiUrl}/${this.borrow.borrower_photo}`
+        } else {
+          this.imgDataUrl = `${this.apiUrl}/img/tmp-default.png`
+        }
+      }
+    }
+  },
   methods: {
     toggleShow () {
       this.show = !this.show
     },
     cropSuccess (imgDataUrl, field) {
     },
-    cropUploadSuccess (jsonData, field) {
+    cropUploadSuccess (jsonData) {
       this.imgDataUrl = this.apiUrl + '/' + jsonData.data.borrower_photo
     },
-    cropUploadFail (status, field) {
-    }
+    cropUploadFail (status, field) {}
   },
   mounted () {
     const token = localStorage.getItem(process.env.VUE_APP_TOKEN)
@@ -135,15 +149,6 @@ export default {
       Authorization: `Bearer ${token}`,
       Accept: 'application/json'
     }
-
-    this.$nextTick(() => {
-      this.params.id = this.borrow.id
-      if (this.borrow.borrower_photo === null) {
-        this.imgDataUrl = this.apiUrl + '/img/tmp-default.png'
-      } else {
-        this.imgDataUrl = this.apiUrl + '/' + this.borrow.borrower_photo
-      }
-    })
   }
 }
 </script>
@@ -156,6 +161,7 @@ export default {
   border-top-left-radius: 4px;
   border-top-right-radius: 4px;
   padding: 30px;
+  cursor: pointer;
 }
 
 .btn-upload {

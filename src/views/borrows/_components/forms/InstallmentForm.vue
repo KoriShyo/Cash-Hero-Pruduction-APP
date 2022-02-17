@@ -152,6 +152,7 @@
                 <select
                   class="form-control"
                   v-model="borrow.purchase_item"
+                  :disabled="disabledInputLoanSection"
                 >
                   <option
                     v-for="(purchaseItem, key) in purchaseItems"
@@ -161,6 +162,16 @@
                     {{ purchaseItem['label_' + $i18n.locale] }}
                   </option>
                 </select>
+                <template v-if="borrow && borrow.purchase_item && borrow.purchase_item === 'Other'">
+                  <div class="margin-bottom" />
+                  <input
+                    type="text"
+                    :disabled="disabled"
+                    v-model="borrow.purchase_item_other"
+                    :placeholder="$t('fields.purchase_item_other')"
+                    class="form-control"
+                  >
+                </template>
                 <template v-if="validations.hasOwnProperty('purchase_item')">
                   <span class="label-error">{{ validations['purchase_item'][0] }}</span>
                 </template>
@@ -178,6 +189,7 @@
                     v-model="borrow.purchase_total_price"
                     class="form-control"
                     :placeholder="$t('fields.purchasePrice')"
+                    :disabled="disabledInputLoanSection"
                   >
                   <span class="input-group-addon">USD</span>
                 </div>
@@ -290,6 +302,16 @@
                     {{ purchaseItem['label_' + $i18n.locale] }}
                   </option>
                 </select>
+                <template v-if="borrow && borrow.purchase_item && borrow.purchase_item === 'Other'">
+                  <div class="margin-bottom" />
+                  <input
+                    type="text"
+                    :disabled="disabled"
+                    v-model="borrow.purchase_item_other"
+                    :placeholder="$t('fields.purchase_item_other')"
+                    class="form-control"
+                  >
+                </template>
                 <template v-if="validations.hasOwnProperty('purchase_item')">
                   <span class="label-error">{{ validations['purchase_item'][0] }}</span>
                 </template>
@@ -442,6 +464,13 @@
                 v-model="borrow.gender"
               >
                 <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.gender') }}
+                </option>
+                <option
                   v-for="(gender, key) in genders"
                   :key="key"
                   :value="gender.value"
@@ -465,6 +494,13 @@
                 :disabled="disabled"
                 v-model="borrow.marital_status"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.maritalStatus') }}
+                </option>
                 <option
                   v-for="(marital_status, key) in maritalStatuses"
                   :key="key"
@@ -529,6 +565,13 @@
                 v-model="borrow.province"
               >
                 <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.province') }}
+                </option>
+                <option
                   v-for="(province, key) in provinces"
                   :key="key"
                   :value="province['name_latin']"
@@ -553,6 +596,13 @@
                 @change="getCommunes"
                 v-model="borrow.district"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.district') }}
+                </option>
                 <option
                   v-for="(district, key) in districts"
                   :key="key"
@@ -579,6 +629,13 @@
                 :disabled="disabled"
                 v-model="borrow.commune"
               >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.commune') }}
+                </option>
                 <option
                   v-for="(commune, key) in communes"
                   :key="key"
@@ -636,6 +693,13 @@
                 :disabled="disabled"
                 v-model="borrow.borrow_education"
               >
+                <option
+                  selected
+                  disabled
+                  :value="null"
+                >
+                  {{ $t('fields.borrowEducation') }}
+                </option>
                 <template v-if="educations && Array.isArray(educations) && educations.length > 0">
                   <option
                     :value="education"
@@ -685,6 +749,7 @@
                 <option
                   selected
                   disabled
+                  :value="null"
                 >
                   {{ $t('fields.graduateYear') }}
                 </option>
@@ -761,7 +826,7 @@
                   {{ source.label }}
                 </option>
               </select>
-              <template v-if="borrow.source_of_information === 'other'">
+              <template v-if="borrow.source_of_information === 'Other'">
                 <div class="margin-bottom" />
                 <input
                   type="text"
@@ -1118,7 +1183,7 @@
                   {{ relative.label }}
                 </option>
               </select>
-              <template v-if="borrow.relative_type === 'other'">
+              <template v-if="borrow.relative_type === 'Other'">
                 <div class="margin-bottom" />
                 <input
                   type="text"
@@ -1288,6 +1353,7 @@ export default {
     return {
       borrow: {
         purchase_item: null,
+        purchase_item_other: null,
         purchase_total_price: null,
         type: null,
         loan_type: null,
@@ -1379,7 +1445,9 @@ export default {
       ]
     },
     'borrow.province' () {
-      this.getProvinces()
+      if (this.borrow && this.borrow.province) {
+        this.getProvinces()
+      }
     },
     'borrow.district' () {
       this.getDistricts()
@@ -1468,12 +1536,16 @@ export default {
             this.borrow.duration = this.loan.duration
           }
 
-          if (this.borrow.relative_type !== 'Other') {
+          if (this.borrow.relative_type && this.borrow.relative_type !== 'Other') {
             this.borrow.relative_type_other = null
           }
 
-          if (this.borrow.source_of_information !== 'Other') {
+          if (this.borrow.source_of_information && this.borrow.source_of_information !== 'Other') {
             this.borrow.source_of_information_other = null
+          }
+
+          if (this.borrow.purchase_item && this.borrow.purchase_item !== 'Other') {
+            this.borrow.purchase_item_other = null
           }
 
           self.$axios.post(process.env.VUE_APP_API + this.apiUrl, self.borrow)
@@ -1533,14 +1605,13 @@ export default {
               const { name_latin } = item
               return name_latin === this.borrow.province || item.name_km === this.borrow.province
             })
-            if (province === undefined) {
-              const { name_latin } = this.provinces[0]
-              this.borrow.province = name_latin
-              this.$store.commit('location/setProvince', this.provinces[0])
-            } else {
+            if (province) {
               const { name_latin } = province
               this.borrow.province = name_latin
               this.$store.commit('location/setProvince', province)
+            } else {
+              this.borrow.province = null
+              this.$store.commit('location/setProvince', null)
             }
           }
         }).finally(() => {
@@ -1562,14 +1633,13 @@ export default {
               return name_latin === this.borrow.district || item.name_km === this.borrow.district
             })
 
-            if (district === undefined) {
-              this.$store.commit('location/setDistrict', this.districts[0])
-              const { name_latin } = this.districts[0]
-              this.borrow.distirct = name_latin
-            } else {
+            if (district) {
               const { name_latin } = district
               this.borrow.district = name_latin
               this.$store.commit('location/setDistrict', district)
+            } else {
+              this.borrow.distirct = null
+              this.$store.commit('location/setDistrict', null)
             }
           }
         }).finally(() => {
@@ -1590,14 +1660,13 @@ export default {
               const { name_latin } = item
               return name_latin === this.borrow.commune || item.name_km === this.borrow.commune
             })
-            if (commune === undefined) {
-              this.$store.commit('location/setCommune', this.communes[0])
-              const { name_latin } = this.communes[0]
-              this.borrow.commue = name_latin
-            } else {
+            if (commune) {
               this.$store.commit('location/setCommune', commune)
               const { name_latin } = commune
               this.borrow.commune = name_latin
+            } else {
+              this.borrow.commue = null
+              this.$store.commit('location/setCommune', null)
             }
           }
         })
@@ -1609,6 +1678,7 @@ export default {
     }
 
     this.$nextTick(() => {
+      this.getProvinces()
       this.getBorrow()
       this.getLoanTypes()
       this.getBorrowEducations()
