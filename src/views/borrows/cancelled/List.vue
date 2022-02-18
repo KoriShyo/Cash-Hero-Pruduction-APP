@@ -2,11 +2,16 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.cancelled') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.cancelled') }}
+        </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
           <template v-if="can([$Permissions.backend.cancelled.export])">
-            <a :href="`${baseUrl}/export/applicant/cancelled`" class="btn btn-info btn-sm">
-              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+            <a
+              :href="`${baseUrl}/export/applicant/cancelled`"
+              class="btn btn-info btn-sm"
+            >
+              <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
             </a>
           </template>
         </div>
@@ -18,21 +23,38 @@
               <div class="d-flex">
                 <div class="margin-right-5">
                   <div class="btn-group mr-2">
-                    <button class="btn btn-default" type="button">{{ $t('label.showOrHideColumns') }}</button>
-                    <button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle"
-                            data-toggle="dropdown" type="button">
-                      <span class="caret"></span>
+                    <button
+                      class="btn btn-default"
+                      type="button"
+                    >
+                      {{ $t('label.showOrHideColumns') }}
+                    </button>
+                    <button
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      class="btn btn-default dropdown-toggle"
+                      data-toggle="dropdown"
+                      type="button"
+                    >
+                      <span class="caret" />
                       <span class="sr-only">Toggle Dropdown</span>
                     </button>
-                    <ul aria-labelledby="showColumnRow"
-                        class="dropdown-menu">
+                    <ul
+                      aria-labelledby="showColumnRow"
+                      class="dropdown-menu"
+                    >
                       <template v-for="(column, columnIndex) in columns">
-                        <li :key="columnIndex"
-                            @click="toggleColumn(columnIndex)">
-                          <a :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
-                             href="javascript:void(0)">
+                        <li
+                          :key="columnIndex"
+                          @click="toggleColumn(columnIndex)"
+                        >
+                          <a
+                            :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
+                            href="javascript:void(0)"
+                          >
                             <i
-                              :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                              :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"
+                            />
                             {{ $t(column.titleKey) }}
                           </a>
                         </li>
@@ -45,60 +67,68 @@
                     format="DD/MM/YYYY"
                     range
                     :disabled-date="notBeforeToday"
-                    :lang="$datepickerlocale[$i18n.locale]['lang']"/>
+                    :lang="$datepickerlocale[$i18n.locale]['lang']"
+                  />
                 </div>
               </div>
             </div>
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
-                <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+                <a
+                  :href="`${baseUrl}/export/pending`"
+                  class="btn btn-info btn-sm"
+                >
+                  <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>
           </div>
           <div class="col-md-12">
             <div>
-              <table id="rejected-table" class="table table-hover table-striped table-bordered">
-                <tbody>
-                </tbody>
+              <table
+                id="rejected-table"
+                class="table table-hover table-striped table-bordered"
+              >
+                <tbody />
               </table>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <comment-modal :route-view-all-comments="{
-      name: 'show-cancelled',
-      params: {
-        borrow_id: borrow_id
-      }
-    }"/>
-    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
-    <reason-cancelled-list-modal/>
+    <comment-modal
+      :route-view-all-comments="{
+        name: 'show-cancelled',
+        params: {
+          borrow_id: borrow_id
+        }
+      }"
+    />
+    <assign-loan-officer-modal @refreshList="oTable.draw()" />
+    <reason-cancelled-list-modal />
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
-import ReasonCancelledListModal from "@/views/borrows/_components/ReasonCancelledListModal"
+import { mapState } from 'vuex'
+import CommentModal from '@/views/comments/components/CommentModal'
+import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
+import ReasonCancelledListModal from '@/views/borrows/_components/ReasonCancelledListModal'
 
 export default {
   name: 'List',
-  components: {ReasonCancelledListModal, AssignLoanOfficerModal, CommentModal},
-  metaInfo() {
+  components: { ReasonCancelledListModal, AssignLoanOfficerModal, CommentModal },
+  metaInfo () {
     return {
       title: this.$t('menu.cancelled'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
-      dateRange: null,
+      dateRange: null
     }
   },
   computed: {
@@ -109,13 +139,15 @@ export default {
       if (this.dateRange && this.dateRange[0]) {
         return this.$moment(this.dateRange[0]).locale('en').format('YYYY-MM-DD')
       }
+      return null
     },
     endDate () {
       if (this.dateRange && this.dateRange[1]) {
         return this.$moment(this.dateRange[1]).locale('en').format('YYYY-MM-DD')
       }
+      return null
     },
-    columns() {
+    columns () {
       return [
         {
           data: 'action',
@@ -123,7 +155,8 @@ export default {
           searchable: false,
           orderable: false,
           title: this.$t('table.action'),
-          titleKey: 'table.action', width: "1%"
+          titleKey: 'table.action',
+          width: '1%'
         },
         {
           data: 'cancelled_at',
@@ -131,80 +164,80 @@ export default {
           searchable: false,
           title: this.$t('table.cancelledAt'),
           titleKey: 'table.cancelledAt',
-          width: "8%"
+          width: '8%'
         },
         {
           data: 'loan_officers',
           name: 'loan_officers',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%",
-          render: (data, type, row) => data || this.$t('string.na')
+          width: '8%',
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'borrow.national_id_number',
           name: 'borrow.national_id_number',
           title: this.$t('table.nationalIdNumber'),
           titleKey: 'table.nationalIdNumber',
-          width: "10%",
-          render: (data, type, row) => data || this.$t('string.na')
+          width: '10%',
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'borrow.name',
           name: 'borrow.name',
           title: this.$t('table.name'),
           titleKey: 'table.name',
-          width: "8%"
+          width: '8%'
         },
         {
           data: 'amount',
           name: 'amount',
           title: this.$t('table.amount'),
           titleKey: 'table.amount',
-          width: "8%",
-          render: (data, type, row) => `${this.currentFormat(data)}` || this.$t('string.na')
+          width: '8%',
+          render: (data) => `${this.currentFormat(data)}` || this.$t('string.na')
         },
         {
           data: 'duration',
           name: 'duration',
           title: this.$t('table.duration'),
           titleKey: 'table.duration',
-          width: "8%",
-          render: (data, type, row) => row['loan_type'] === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
+          width: '8%',
+          render: (data, type, row) => row.loan_type === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
         },
         {
           data: 'purpose_loan',
           name: 'purpose_loan',
           title: this.$t('table.type'),
           titleKey: 'table.type',
-          width: "8%",
-          render: (data, type, row) => data || this.$t('string.na')
+          width: '8%',
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'borrow.phone',
           name: 'borrow.phone',
           title: this.$t('table.phone'),
           titleKey: 'table.phone',
-          width: "8%",
-          render: (data, type, row) => data || this.$t('string.na')
+          width: '8%',
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'borrow.amount_applies',
           name: 'borrow.amount_applies',
           title: this.$t('table.amount_applies'),
           titleKey: 'table.amount_applies',
-          width: "8%"
-        },
+          width: '8%'
+        }
       ]
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       this.oTable.destroy()
       this.oTable = this.dataTable()
       this.oTable.draw(true)
     },
-    oTable() {
+    oTable () {
       this.enabledAction()
     },
     dateRange () {
@@ -212,14 +245,14 @@ export default {
     }
   },
   methods: {
-    notBeforeToday(date) {
-      return date > new Date(new Date().setHours(0, 0, 0, 0));
+    notBeforeToday (date) {
+      return date > new Date(new Date().setHours(0, 0, 0, 0))
     },
-    toggleColumn(column) {
-      column = this.oTable.column(column);
-      column.visible(!column.visible());
+    toggleColumn (column) {
+      column = this.oTable.column(column)
+      column.visible(!column.visible())
     },
-    dataTable() {
+    dataTable () {
       const self = this
       return $('#rejected-table').DataTable({
         stateSave: true,
@@ -243,7 +276,7 @@ export default {
             d.startDate = self.startDate
             d.endDate = self.endDate
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -256,14 +289,14 @@ export default {
         }
       })
     },
-    enabledAction() {
+    enabledAction () {
       const self = this
       this.clearEventHandlers([
         '.btn-comment',
         '.btn-assign-loan-officer',
         '.borrow-to-be-applicant',
         '.borrow-edit',
-        '.btn-reason-list',
+        '.btn-reason-list'
       ])
 
       // comment
@@ -300,27 +333,27 @@ export default {
         self.$store.commit('applicantCancel/setApplicableId', $(this).attr('data-borrow'))
       })
     },
-    revertToApplicant(recordId) {
+    revertToApplicant (recordId) {
       const self = this
       this.$swal({
-        title: self.$t("string.moveAsApplication"),
+        title: self.$t('string.moveAsApplication'),
         text: self.$t('string.youWantToMoveTheClient?'),
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
         confirmButtonText: self.$t('string.yesIWantIt'),
-        cancelButtonText: self.$t('button.cancel'),
+        cancelButtonText: self.$t('button.cancel')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', {id: recordId})
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/move-from-draft-to-applicant', { id: recordId })
             .then((response) => {
               if (response.data.code === 1) {
                 this.oTable.draw(true)
                 this.$swal({
                   title: self.$t('string.moved'),
                   text: self.$t('string.theRequestHaveBeenProceeded'),
-                  type:'success',
+                  type: 'success',
                   confirmButtonText: self.$t('button.ok')
                 })
               }
@@ -335,13 +368,13 @@ export default {
             })
         }
       })
-    },
+    }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.dataTable()
     this.enabledAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

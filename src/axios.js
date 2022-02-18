@@ -1,19 +1,19 @@
-import axios from "axios"
+import axios from 'axios'
 
 axios.defaults.headers.common = {
   'X-Requested-With': 'XMLHttpRequest',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': '*',
   'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept',
-  'Accept': 'application/json',
-  'Content-Type': 'application/json',
+  Accept: 'application/json',
+  'Content-Type': 'application/json'
 }
 if (localStorage.getItem(process.env.VUE_APP_TOKEN)) {
-  axios.defaults.headers.common['Authorization'] = "Bearer " + localStorage.getItem(process.env.VUE_APP_TOKEN)
+  axios.defaults.headers.common.Authorization = 'Bearer ' + localStorage.getItem(process.env.VUE_APP_TOKEN)
   $.ajaxSetup({
     headers: {
-      'Accept': 'application/json',
-      'Authorization': "Bearer " + localStorage.getItem(process.env.VUE_APP_TOKEN),
+      Accept: 'application/json',
+      Authorization: 'Bearer ' + localStorage.getItem(process.env.VUE_APP_TOKEN)
     }
   })
 }
@@ -38,4 +38,3 @@ axios.interceptors.response.use(function (response) {
 })
 
 export default axios
-

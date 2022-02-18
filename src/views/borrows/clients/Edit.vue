@@ -1,20 +1,20 @@
 <template>
-  <client-form/>
+  <client-form />
 </template>
 
 <script>
-  import ClientForm from './Form'
+import ClientForm from './Form'
 
-  export default {
-    name: 'Edit',
-    components: {ClientForm},
-    metaInfo() {
-      return {
-        title: this.$t('string.editBorrower'),
-        titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
-      }
-    },
+export default {
+  name: 'Edit',
+  components: { ClientForm },
+  metaInfo () {
+    return {
+      title: this.$t('string.editBorrower'),
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
+    }
   }
+}
 </script>
 
 <style scoped>

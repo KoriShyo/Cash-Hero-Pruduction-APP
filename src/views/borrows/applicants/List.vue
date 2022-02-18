@@ -2,17 +2,24 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.applicant') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.applicant') }}
+        </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can([$Permissions.backend.applicant.filterColumnTable])">
-            <router-link :to="{name: 'switch-table-column-applicant'}"
-                         class="btn btn-default btn-sm margin-right-5">
-              <i class="fa fa-columns"></i> {{ $t('label.showOrHideColumns') }}
+          <template v-if="can([Permissions.backend.applicant.filterColumnTable])">
+            <router-link
+              :to="{name: 'switch-table-column-applicant'}"
+              class="btn btn-default btn-sm margin-right-5"
+            >
+              <i class="fa fa-columns" /> {{ $t('label.showOrHideColumns') }}
             </router-link>
           </template>
-          <template v-if="can([$Permissions.backend.applicant.export])">
-            <a :href="`${baseUrl}/export/applicant/pending`" class="btn btn-info btn-sm margin-right-5">
-              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+          <template v-if="can([Permissions.backend.applicant.export])">
+            <a
+              :href="`${baseUrl}/export/applicant/pending`"
+              class="btn btn-info btn-sm margin-right-5"
+            >
+              <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
             </a>
           </template>
         </div>
@@ -23,22 +30,38 @@
             <div class="col-xs-8 col-sm-6 margin-bottom">
               <div class="d-flex">
                 <div class="btn-group mr-2">
-                  <button type="button" class="btn btn-default">{{ $t('label.showOrHideColumns') }}</button>
-                  <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"
-                          aria-haspopup="true"
-                          aria-expanded="false">
-                    <span class="caret"></span>
+                  <button
+                    type="button"
+                    class="btn btn-default"
+                  >
+                    {{ $t('label.showOrHideColumns') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-default dropdown-toggle"
+                    data-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  >
+                    <span class="caret" />
                     <span class="sr-only">Toggle Dropdown</span>
                   </button>
-                  <ul class="dropdown-menu"
-                      aria-labelledby="showColumnRow">
+                  <ul
+                    class="dropdown-menu"
+                    aria-labelledby="showColumnRow"
+                  >
                     <template v-for="(column, columnIndex) in columns">
-                      <li @click="toggleColumn(columnIndex)"
-                          :key="columnIndex">
-                        <a href="javascript:void(0)"
-                           :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`">
+                      <li
+                        @click="toggleColumn(columnIndex)"
+                        :key="columnIndex"
+                      >
+                        <a
+                          href="javascript:void(0)"
+                          :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
+                        >
                           <i
-                            :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                            :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"
+                          />
                           {{ $t(column.titleKey) }}
                         </a>
                       </li>
@@ -52,52 +75,60 @@
                     format="DD/MM/YYYY"
                     :disabled-date="notBeforeToday"
                     range
-                    :lang="$datepickerlocale[$i18n.locale]['lang']"/>
+                    :lang="$datepickerlocale[$i18n.locale]['lang']"
+                  />
                 </div>
               </div>
             </div>
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
-                <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+                <a
+                  :href="`${baseUrl}/export/pending`"
+                  class="btn btn-info btn-sm"
+                >
+                  <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>
           </div>
           <div class="col-md-12">
             <div>
-              <table id="applicant-table"
-                     class="table table-hover table-striped table-bordered">
-                <tbody>
-                </tbody>
+              <table
+                id="applicant-table"
+                class="table table-hover table-striped table-bordered"
+              >
+                <tbody />
               </table>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <show-score-description-modal/>
-    <approved-repeated-client-modal @refreshDatatable="refreshDatatable"/>
-    <applicant-cancel-modal/>
-    <comment-modal :route-view-all-comments="{
-      name: 'comments-applicant',
-      params: {
-        borrow_id
-      }
-    }"/>
-    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
-    <applicant-rejection-modal @refreshList="oTable.draw()"/>
+    <show-score-description-modal />
+    <approved-repeated-client-modal @refreshDatatable="refreshDatatable" />
+    <applicant-cancel-modal />
+    <comment-modal
+      :route-view-all-comments="{
+        name: 'comments-applicant',
+        params: {
+          borrow_id
+        }
+      }"
+    />
+    <assign-loan-officer-modal @refreshList="oTable.draw()" />
+    <applicant-rejection-modal @refreshList="oTable.draw()" />
   </div>
 </template>
 
 <script>
-import {mapGetters, mapState, mapActions} from "vuex"
-import CommentModal from "@/views/comments/components/CommentModal"
-import ShowScoreDescriptionModal from "../includes/ShowScoreDescriptionModal"
-import ApprovedRepeatedClientModal from "../includes/ApprovedRepeatedClientModal"
-import ApplicantCancelModal from "@/views/borrows/_components/ApplicantCancelModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal"
-import ApplicantRejectionModal from "@/views/borrows/_components/ApplicantRejectionModal"
+import { mapGetters, mapState, mapActions } from 'vuex'
+import CommentModal from '@/views/comments/components/CommentModal'
+import ShowScoreDescriptionModal from '../includes/ShowScoreDescriptionModal'
+import ApprovedRepeatedClientModal from '../includes/ApprovedRepeatedClientModal'
+import ApplicantCancelModal from '@/views/borrows/_components/ApplicantCancelModal'
+import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
+import ApplicantRejectionModal from '@/views/borrows/_components/ApplicantRejectionModal'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
@@ -107,12 +138,12 @@ export default {
     CommentModal,
     ApplicantCancelModal,
     ApprovedRepeatedClientModal,
-    ShowScoreDescriptionModal,
+    ShowScoreDescriptionModal
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.applicant'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
   computed: {
@@ -120,63 +151,67 @@ export default {
       borrow_id: state => state.comment.borrow_id
     }),
     ...mapGetters({
-      reloadOTable: 'applicantCancel/getReloadOTable',
+      reloadOTable: 'applicantCancel/getReloadOTable'
     }),
-    startDate() {
+    startDate () {
       if (this.dateRange && this.dateRange[0]) {
         return this.$moment(this.dateRange[0]).locale('en').format('YYYY-MM-DD')
       }
+      return null
     },
-    endDate() {
+    endDate () {
       if (this.dateRange && this.dateRange[1]) {
         return this.$moment(this.dateRange[1]).locale('en').format('YYYY-MM-DD')
       }
+      return null
     },
-    columns() {
-      if (this.filterColumns.length) {
+    columns () {
+      if (this.filterColumns && Array.isArray(this.filterColumns) && this.filterColumns.length > 0) {
         return this.filterColumns.map((filterColumn) => {
           const column = JSON.parse(filterColumn.option)
           this.$set(column, 'title', this.$t(column.titleKey))
           return column
         })
       }
+      return []
     }
   },
-  data() {
+  data () {
     return {
       baseUrl: process.env.VUE_APP_API,
       filterColumns: [],
       oTable: null,
       dateRange: null,
+      Permissions
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       this.oTable.destroy()
       this.oTable = this.dataTable()
       this.oTable.draw(true)
     },
-    reloadOTable() {
+    reloadOTable () {
       if (this.reloadOTable) {
         this.oTable.draw(true)
       }
     },
-    dateRange() {
+    dateRange () {
       this.oTable.draw()
     }
   },
   methods: {
-    notBeforeToday(date) {
-      return date > new Date(new Date().setHours(0, 0, 0, 0));
+    notBeforeToday (date) {
+      return date > new Date(new Date().setHours(0, 0, 0, 0))
     },
-    refreshDatatable() {
+    refreshDatatable () {
       this.oTable.draw(true)
     },
-    toggleColumn(column) {
-      column = this.oTable.column(column);
-      column.visible(!column.visible());
+    toggleColumn (column) {
+      column = this.oTable.column(column)
+      column.visible(!column.visible())
     },
-    onApproved(borrowId, loanUuid) {
+    onApproved (borrowId, loanUuid) {
       this.$swal({
         title: this.$t('string.approvalApplication'),
         text: this.$t('string.doYouWantToApproveThisApplicant?'),
@@ -203,16 +238,16 @@ export default {
                   this.$toastr('error', response.data.message, this.$t('string.error'))
                 } else {
                   if (response.data.message.length > 0) {
-                    let messages = response.data.message
+                    const messages = response.data.message
                     try {
-                      let html = '<ul>';
+                      let html = '<ul>'
                       messages.forEach((message) => {
                         html += '<li>' + message + '</li>'
                       })
                       html += '</ul>'
                       this.$toastr('warning', html, this.$t('string.loandiskIntegration'))
                     } catch (e) {
-                      this.$toastr('warning', "Problem on returning message.", this.$t('string.loandiskIntegration'))
+                      this.$toastr('warning', 'Problem on returning message.', this.$t('string.loandiskIntegration'))
                     }
                   }
                 }
@@ -226,7 +261,7 @@ export default {
         }
       })
     },
-    onClickDeleteRecord(recordId) {
+    onClickDeleteRecord (recordId) {
       const self = this
       this.$swal({
         title: this.$t('string.deleteApplication'),
@@ -239,7 +274,7 @@ export default {
         cancelButtonText: this.$t('string.cancel')
       }).then((result) => {
         if (result.value) {
-          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', {id: recordId})
+          this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/delete', { id: recordId })
             .then((response) => {
               if (response.data.code === 1) {
                 self.oTable.draw(true)
@@ -258,7 +293,7 @@ export default {
         }
       })
     },
-    dataTable() {
+    dataTable () {
       const self = this
       return $('#applicant-table').DataTable({
         stateSave: true,
@@ -285,7 +320,7 @@ export default {
             d.startDate = self.startDate
             d.endDate = self.endDate
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -299,12 +334,12 @@ export default {
       })
     },
     ...mapActions('rejectApplicant', {
-      setRejectApplicant: 'setRejectApplicant',
+      setRejectApplicant: 'setRejectApplicant'
     }),
     ...mapActions('applicantCancel', {
-      set_applicable_id_product: 'set_applicable_id_product',
+      set_applicable_id_product: 'set_applicable_id_product'
     }),
-    setButtonAction() {
+    setButtonAction () {
       const self = this
       this.clearEventHandlers([
         '.borrow-approved',
@@ -316,7 +351,7 @@ export default {
         '.btn-approved-repeated-client',
         '.borrow-cancel',
         '.btn-comment',
-        '.btn-assign-loan-officer',
+        '.btn-assign-loan-officer'
       ])
 
       $(document).on('click', '.show-score-description', function (e) {
@@ -332,7 +367,7 @@ export default {
         self.$store.commit('approvedRepeatedClient/setApprovedRepeatedData', {
           previous_id: $(this).attr('data-previous-id'),
           current_id: $(this).attr('data-current-id'),
-          loan_uuid: $(this).attr('data-loan-uuid'),
+          loan_uuid: $(this).attr('data-loan-uuid')
         })
       })
       $(document).on('click', '.borrow-approved', function (e) {
@@ -391,7 +426,7 @@ export default {
         self.$store.commit('loanOfficerAssignment/setBorrowId', $(this).attr('data-borrow'))
       })
     },
-    async getColumns() {
+    async getColumns () {
       if (localStorage.hasOwnProperty('application_columns')) {
         this.filterColumns = JSON.parse(localStorage.getItem('application_columns'))
         return 0
@@ -399,7 +434,7 @@ export default {
 
       await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-option', {
         model_type: 'Applicant'
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.filterColumns = data.data
           localStorage.setItem('application_columns', JSON.stringify(this.filterColumns))
@@ -407,14 +442,14 @@ export default {
       })
     }
   },
-  async mounted() {
+  async mounted () {
     await this.getColumns()
       .then(() => {
         this.oTable = this.dataTable()
         this.setButtonAction()
       })
   },
-  beforeDestroy() {
+  beforeDestroy () {
     if (this.oTable !== null) {
       this.oTable.clear()
       this.oTable.destroy()

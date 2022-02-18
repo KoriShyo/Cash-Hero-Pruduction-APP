@@ -22,7 +22,7 @@ const Permissions = {
       viewInvestorChart: 'view-investor-chart',
       viewApplicantCancellationChart: 'view-applicant-cancellation-chart',
       viewLoanCancellationChart: 'view-loan-cancellation-chart',
-      viewCompareTable: 'view-compare-table',
+      viewCompareTable: 'view-compare-table'
     },
     applicant: {
       name: {
@@ -39,7 +39,7 @@ const Permissions = {
       cancelLoan: 'cancel-loan-applicant',
       rejectApplicant: 'reject-applicant',
       delete: 'delete-applicant',
-      filterColumnTable: 'filter-column-applicant-table',
+      filterColumnTable: 'filter-column-applicant-table'
     },
     draft: {
       name: {
@@ -55,7 +55,7 @@ const Permissions = {
       cancelLoan: 'cancel-loan-draft',
       move: 'move-draft',
       delete: 'delete-draft',
-      filterColumnTable: 'filter-column-draft-table',
+      filterColumnTable: 'filter-column-draft-table'
     },
     client: {
       name: {
@@ -73,7 +73,7 @@ const Permissions = {
       syncLoan: 'sync-loan',
       changeBorrowerId: 'change-borrower-id',
       filterColumnTable: 'filter-column-client-table',
-      uploadLoanAndCollectionOfficer: 'upload-loan-and-collection-officer',
+      uploadLoanAndCollectionOfficer: 'upload-loan-and-collection-officer'
     },
     cancelled: {
       name: {
@@ -87,7 +87,7 @@ const Permissions = {
       listReason: 'list-reason-cancelled',
       edit: 'edit-cancelled',
       move: 'move-cancelled',
-      show: 'show-cancelled',
+      show: 'show-cancelled'
     },
     rejected: {
       name: {
@@ -98,7 +98,7 @@ const Permissions = {
       list: 'list-rejected',
       export: 'export-rejected',
       show: 'show-rejected',
-      assignLoanOfficer: 'assign-loan-officer-rejected',
+      assignLoanOfficer: 'assign-loan-officer-rejected'
     },
     trashed: {
       name: {
@@ -110,7 +110,7 @@ const Permissions = {
       show: 'show-trashed',
       export: 'export-trashed',
       comment: 'comment-trashed',
-      assignLoanOfficer: 'assign-loan-officer-trashed',
+      assignLoanOfficer: 'assign-loan-officer-trashed'
     },
     profileScoring: {
       name: {
@@ -132,7 +132,7 @@ const Permissions = {
       list: 'list-criteria-score',
       edit: 'edit-criteria-score',
       delete: 'delete-criteria-score',
-      store: 'store-criteria-score',
+      store: 'store-criteria-score'
     },
     comment: {
       name: {
@@ -145,7 +145,7 @@ const Permissions = {
       store: 'store-comment',
       edit: 'edit-comment',
       delete: 'delete-comment',
-      deleteFilesComment: 'delete-files-comment',
+      deleteFilesComment: 'delete-files-comment'
     },
     referral: {
       name: {
@@ -156,7 +156,7 @@ const Permissions = {
       list: 'list-referral',
       show: 'show-referral',
       store: 'store-referral',
-      edit: 'edit-referral',
+      edit: 'edit-referral'
     },
     invest: {
       name: {
@@ -167,7 +167,7 @@ const Permissions = {
       list: 'list-invest',
       show: 'show-invest',
       store: 'store-invest',
-      edit: 'edit-invest',
+      edit: 'edit-invest'
     },
     loan: {
       name: {
@@ -184,7 +184,7 @@ const Permissions = {
         list: 'list-payday-loan',
         show: 'show-payday-loan',
         edit: 'edit-payday-loan',
-        refund: 'refund-payday-loan',
+        refund: 'refund-payday-loan'
       },
       personal: {
         name: {
@@ -195,7 +195,7 @@ const Permissions = {
         list: 'list-personal-loan',
         show: 'show-personal-loan',
         edit: 'edit-personal-loan',
-        refund: 'refund-personal-loan',
+        refund: 'refund-personal-loan'
       },
       pawn: {
         name: {
@@ -206,7 +206,7 @@ const Permissions = {
         list: 'list-pawn-loan',
         show: 'show-pawn-loan',
         edit: 'edit-pawn-loan',
-        refund: 'refund-pawn-loan',
+        refund: 'refund-pawn-loan'
       },
       purchasing: {
         name: {
@@ -217,8 +217,8 @@ const Permissions = {
         list: 'list-purchasing-loan',
         show: 'show-purchasing-loan',
         edit: 'edit-purchasing-loan',
-        refund: 'refund-purchasing-loan',
-      },
+        refund: 'refund-purchasing-loan'
+      }
     },
     interestRate: {
       name: {
@@ -236,7 +236,7 @@ const Permissions = {
         show: 'show-payday-interest-rate',
         store: 'store-payday-interest-rate',
         edit: 'edit-payday-interest-rate',
-        delete: 'delete-payday-interest-rate',
+        delete: 'delete-payday-interest-rate'
       },
       personal: {
         name: {
@@ -248,7 +248,7 @@ const Permissions = {
         show: 'show-personal-interest-rate',
         store: 'store-personal-interest-rate',
         edit: 'edit-personal-interest-rate',
-        delete: 'delete-personal-interest-rate',
+        delete: 'delete-personal-interest-rate'
       },
       pawn: {
         name: {
@@ -260,7 +260,7 @@ const Permissions = {
         show: 'show-pawn-interest-rate',
         store: 'store-pawn-interest-rate',
         edit: 'edit-pawn-interest-rate',
-        delete: 'delete-pawn-interest-rate',
+        delete: 'delete-pawn-interest-rate'
       },
       purchasing: {
         name: {
@@ -272,8 +272,8 @@ const Permissions = {
         show: 'show-purchasing-interest-rate',
         store: 'store-purchasing-interest-rate',
         edit: 'edit-purchasing-interest-rate',
-        delete: 'delete-purchasing-interest-rate',
-      },
+        delete: 'delete-purchasing-interest-rate'
+      }
     },
     setting: {
       name: {
@@ -291,7 +291,7 @@ const Permissions = {
         show: 'show-membership',
         store: 'store-membership',
         edit: 'edit-membership',
-        delete: 'delete-membership',
+        delete: 'delete-membership'
       },
       background: {
         name: {
@@ -304,7 +304,7 @@ const Permissions = {
         store: 'store-background',
         edit: 'edit-background',
         delete: 'delete-background',
-        toggle: 'toggle-background',
+        toggle: 'toggle-background'
       },
       whyUsImage: {
         name: {
@@ -317,7 +317,7 @@ const Permissions = {
         store: 'store-why-us-image',
         edit: 'edit-why-us-image',
         delete: 'delete-why-us-image',
-        toggle: 'toggle-why-us-image',
+        toggle: 'toggle-why-us-image'
       },
       assignLoanOfficer: {
         name: {
@@ -329,7 +329,7 @@ const Permissions = {
         edit: 'edit-assign-loan-officer',
         show: 'show-assign-loan-officer',
         store: 'store-assign-loan-officer',
-        delete: 'delete-assign-loan-officer',
+        delete: 'delete-assign-loan-officer'
       },
       assignLoanOfficerOldClient: {
         name: {
@@ -341,7 +341,7 @@ const Permissions = {
         edit: 'edit-assign-loan-officer-old-client',
         store: 'store-assign-loan-officer-old-client',
         show: 'show-assign-loan-officer-old-client',
-        delete: 'delete-assign-loan-officer-old-client',
+        delete: 'delete-assign-loan-officer-old-client'
       },
       reason: {
         name: {
@@ -353,7 +353,7 @@ const Permissions = {
         store: 'store-reason',
         edit: 'edit-reason',
         show: 'show-reason',
-        delete: 'delete-reason',
+        delete: 'delete-reason'
       }
     },
     administration: {
@@ -495,127 +495,127 @@ export const naming = {
   },
   viewApplicantChart: {
     en: 'View applicant chart',
-    km: 'មើលក្រាហ្វិចអ្នកស្នើខ្ចី',
+    km: 'មើលក្រាហ្វិចអ្នកស្នើខ្ចី'
   },
   viewDraftChart: {
     en: 'Show draft chart',
-    km: 'មើលក្រាហ្វិចអ្នកស្នើសុំព្រាង',
+    km: 'មើលក្រាហ្វិចអ្នកស្នើសុំព្រាង'
   },
   viewNewClientChart: {
     en: 'View new client chart',
-    km: 'មើលក្រាហ្វិចអតិថិជនថ្មី',
+    km: 'មើលក្រាហ្វិចអតិថិជនថ្មី'
   },
   viewOldClientChart: {
     en: 'View old client chart',
-    km: 'មើលក្រាហ្វិចអតិថិជនចាស់',
+    km: 'មើលក្រាហ្វិចអតិថិជនចាស់'
   },
   viewLoanChart: {
     en: 'View loan chart',
-    km: 'មើលក្រាហ្វិចកម្ចី',
+    km: 'មើលក្រាហ្វិចកម្ចី'
   },
   viewRejectChart: {
     en: 'View reject chart',
-    km: 'មើលក្រាហ្វិចបដិសេធ',
+    km: 'មើលក្រាហ្វិចបដិសេធ'
   },
   viewApprovalRateChart: {
     en: 'View approval rate chart',
-    km: 'មើលក្រាហ្វិចភាគរយយល់ព្រម',
+    km: 'មើលក្រាហ្វិចភាគរយយល់ព្រម'
   },
   viewInvestorChart: {
     en: 'View investor chart',
-    km: 'មើលក្រាហ្វិចវិនិយោគ',
+    km: 'មើលក្រាហ្វិចវិនិយោគ'
   },
   viewApplicantCancellationChart: {
     en: 'View applicant cancellation chart',
-    km: 'មើលក្រាហ្វិចបោះបង់អ្នកស្នើសុំ',
+    km: 'មើលក្រាហ្វិចបោះបង់អ្នកស្នើសុំ'
   },
   viewLoanCancellationChart: {
     en: 'View loan cancellation chart',
-    km: 'មើលក្រាហ្វិចបោះបង់កម្ជី',
+    km: 'មើលក្រាហ្វិចបោះបង់កម្ជី'
   },
   viewCompareTable: {
     en: 'View compare table chart',
-    km: 'មើលតារាងប្រៀបធៀប',
+    km: 'មើលតារាងប្រៀបធៀប'
   },
   calculate: {
     en: 'Calculate $$',
-    km: 'គណនា$$',
+    km: 'គណនា$$'
   },
   export: {
     en: 'Export $$',
-    km: 'ទាញយកទិន្នន័យ$$',
+    km: 'ទាញយកទិន្នន័យ$$'
   },
   comment: {
     en: 'Comment $$',
-    km: 'ផ្តល់មតិ្តយោលបល់$$',
+    km: 'ផ្តល់មតិ្តយោលបល់$$'
   },
   assignLoanOfficer: {
     en: 'Assign Loan Officer',
-    km: 'ចាត់មន្ត្រីឥណទាន',
+    km: 'ចាត់មន្ត្រីឥណទាន'
   },
   listReason: {
     en: 'List Reason',
-    km: 'មើលបញ្ជីហេតុផល',
+    km: 'មើលបញ្ជីហេតុផល'
   },
   move: {
     en: 'Move applicant',
-    km: 'ផ្លាស់ប្តូរទៅក្នុងបញ្ជីអ្នកស្នើ',
+    km: 'ផ្លាស់ប្តូរទៅក្នុងបញ្ជីអ្នកស្នើ'
   },
   syncAllLoan: {
     en: 'Sync All Loan',
-    km: 'Sync All Loan',
+    km: 'Sync All Loan'
   },
   syncLoan: {
     en: 'Sync Loan',
-    km: 'Sync Loan',
+    km: 'Sync Loan'
   },
   changeBorrowerId: {
     en: 'Change Borrower ID',
-    km: 'ផ្លាស់ប្តូរអត្តលេខអតិថិជន',
+    km: 'ផ្លាស់ប្តូរអត្តលេខអតិថិជន'
   },
   cancelLoan: {
     en: 'Cancel Loan',
-    km: 'បោះបង់ការស្នើសុំកម្ចី',
+    km: 'បោះបង់ការស្នើសុំកម្ចី'
   },
   rejectApplicant: {
     en: 'Reject Applicant',
-    km: 'បដិសេធការស្នើសុំកម្ចី',
+    km: 'បដិសេធការស្នើសុំកម្ចី'
   },
   approve: {
     en: 'Approve $$',
-    km: 'អនុម័តសំន្នើ $$',
+    km: 'អនុម័តសំន្នើ $$'
   },
   refund: {
     en: 'Refund',
-    km: 'សងត្រលប់វិញ',
+    km: 'សងត្រលប់វិញ'
   },
   viewStatisticProfileScoring: {
     en: 'View Statistic Profile Scoring',
-    km: 'មើលពិន្ទុប្រវត្តិរូបស្ថិតិ',
+    km: 'មើលពិន្ទុប្រវត្តិរូបស្ថិតិ'
   },
   deleteFilesComment: {
     en: 'Delete files comment',
-    km: 'លុបមតិយោបល់ឯកសារ',
+    km: 'លុបមតិយោបល់ឯកសារ'
   },
   filterColumnTable: {
     en: 'Filter columns table',
-    km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង',
+    km: 'ផ្លាស់ប្តូរព័ត៌មាននៃតារាង'
   },
   uploadLoanAndCollectionOfficer: {
     en: 'Upload loan and collection officer',
-    km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់',
+    km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់'
   }
 }
 
 export const generatePhpArray = () => {
   // Permissions convert to PHP array
   let php = ''
-  let obj;
+  let obj
 
   const tabs = (count = 1) => {
-    let t = ""
+    let t = ''
     for (let i = 0; i < count; i++) {
-      t += "\t"
+      t += '\t'
     }
     return t
   }
@@ -635,20 +635,20 @@ export const generatePhpArray = () => {
         php += tabs(tab) + '[\n'
         php += tabs(tab + 1) + `'name' => '${permission[key].manage}',\n`
         try {
-          php += tabs(tab + 1) + `'display_name_en' => '${naming.manage.en.replace("$$", permission[key].name.en).replace('\'', '\\\'')}',\n`
-          php += tabs(tab + 1) + `'display_name_km' => '${naming.manage.km.replace("$$", permission[key].name.km).replace('\'', '\\\'')}',\n`
+          php += tabs(tab + 1) + `'display_name_en' => '${naming.manage.en.replace('$$', permission[key].name.en).replace('\'', '\\\'')}',\n`
+          php += tabs(tab + 1) + `'display_name_km' => '${naming.manage.km.replace('$$', permission[key].name.km).replace('\'', '\\\'')}',\n`
         } catch (error) {
           console.log(naming)
         }
-        php += tabs(tab + 1) + `'children' => [\n`
+        php += tabs(tab + 1) + '\'children\' => [\n'
         recurse(permission[key], tab + 2)
-        php += tabs(tab + 1) + `],\n`
+        php += tabs(tab + 1) + '],\n'
         if (dependencies[permission[key].manage]) {
-          php += tabs(tab + 1) + `'dependencies' => [\n`
+          php += tabs(tab + 1) + '\'dependencies\' => [\n'
           php += dependencies[permission[key].manage].map(dep => tabs(tab + 2) + `'${dep}',\n`)
-          php += tabs(tab + 1) + `],\n`
+          php += tabs(tab + 1) + '],\n'
         } else {
-          php += tabs(tab + 1) + `'dependencies' => [],\n`
+          php += tabs(tab + 1) + '\'dependencies\' => [],\n'
         }
         php += tabs(tab) + '],\n'
       } else if (!['manage', 'name'].includes(key)) {
@@ -660,13 +660,13 @@ export const generatePhpArray = () => {
         } catch (error) {
           console.log(key)
         }
-        php += tabs(tab + 1) + `'children' => [],\n`
+        php += tabs(tab + 1) + '\'children\' => [],\n'
         if (dependencies[obj[key]]) {
-          php += tabs(tab + 1) + `'dependencies' => [\n`
+          php += tabs(tab + 1) + '\'dependencies\' => [\n'
           php += dependencies[obj[key]].map(dep => tabs(tab + 2) + `'${dep}',\n`)
-          php += tabs(tab + 1) + `],\n`
+          php += tabs(tab + 1) + '],\n'
         } else {
-          php += tabs(tab + 1) + `'dependencies' => [],\n`
+          php += tabs(tab + 1) + '\'dependencies\' => [],\n'
         }
         php += tabs(tab) + '],\n'
       }
@@ -680,13 +680,13 @@ export const generatePhpArray = () => {
 }
 
 export const copyPermission = () => {
-  const textArea = document.createElement("textarea");
-  textArea.value = generatePhpArray();
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
+  const textArea = document.createElement('textarea')
+  textArea.value = generatePhpArray()
+  document.body.appendChild(textArea)
+  textArea.focus()
+  textArea.select()
   document.execCommand('copy')
-  document.body.removeChild(textArea);
+  document.body.removeChild(textArea)
 }
 
 export default Permissions

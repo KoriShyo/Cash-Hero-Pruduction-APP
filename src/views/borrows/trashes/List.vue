@@ -2,11 +2,16 @@
   <div class="borrow">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('menu.trash') }}</h3>
+        <h3 class="box-title">
+          {{ $t('menu.trash') }}
+        </h3>
         <div class="pull-right box-tools d-sm-none d-md-block">
-          <template v-if="can([$Permissions.backend.trashed.export])">
-            <a :href="`${baseUrl}/export/trash`" class="btn btn-info btn-sm">
-              <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+          <template v-if="can([Permissions.backend.trashed.export])">
+            <a
+              :href="`${baseUrl}/export/trash`"
+              class="btn btn-info btn-sm"
+            >
+              <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
             </a>
           </template>
         </div>
@@ -16,21 +21,38 @@
           <div class="dataTables_row_up">
             <div class="col-xs-8 col-sm-6 margin-bottom">
               <div class="btn-group">
-                <button class="btn btn-default" type="button">{{ $t('label.showOrHideColumns') }}</button>
-                <button aria-expanded="false" aria-haspopup="true" class="btn btn-default dropdown-toggle"
-                        data-toggle="dropdown" type="button">
-                  <span class="caret"></span>
+                <button
+                  class="btn btn-default"
+                  type="button"
+                >
+                  {{ $t('label.showOrHideColumns') }}
+                </button>
+                <button
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  class="btn btn-default dropdown-toggle"
+                  data-toggle="dropdown"
+                  type="button"
+                >
+                  <span class="caret" />
                   <span class="sr-only">Toggle Dropdown</span>
                 </button>
-                <ul aria-labelledby="showColumnRow"
-                    class="dropdown-menu">
+                <ul
+                  aria-labelledby="showColumnRow"
+                  class="dropdown-menu"
+                >
                   <template v-for="(column, columnIndex) in columns">
-                    <li :key="columnIndex"
-                        @click="toggleColumn(columnIndex)">
-                      <a :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
-                         href="javascript:void(0)">
+                    <li
+                      :key="columnIndex"
+                      @click="toggleColumn(columnIndex)"
+                    >
+                      <a
+                        :class="`${(!oTable || oTable.columns().visible()[columnIndex]) ? 'text-blue' : 'text-red'}`"
+                        href="javascript:void(0)"
+                      >
                         <i
-                          :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"></i>
+                          :class="`fa fa-${(!oTable || oTable.columns().visible()[columnIndex]) ? 'eye' : 'eye-slash'}`"
+                        />
                         {{ $t(column.titleKey) }}
                       </a>
                     </li>
@@ -40,58 +62,67 @@
             </div>
             <div class="col-xs-4 col-sm-6 margin-bottom d-md-none d-sm-block">
               <div class="pull-right box-tools">
-                <a :href="`${baseUrl}/export/pending`" class="btn btn-info btn-sm">
-                  <i class="fa fa-file-excel-o"></i> {{ $t('label.exportAsExcel') }}
+                <a
+                  :href="`${baseUrl}/export/pending`"
+                  class="btn btn-info btn-sm"
+                >
+                  <i class="fa fa-file-excel-o" /> {{ $t('label.exportAsExcel') }}
                 </a>
               </div>
             </div>
           </div>
           <div class="col-md-12">
             <div>
-              <table id="borrow-table" class="table table-hover table-striped table-bordered">
-                <tbody>
-                </tbody>
+              <table
+                id="borrow-table"
+                class="table table-hover table-striped table-bordered"
+              >
+                <tbody />
               </table>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <comment-modal :route-view-all-comments="{
-      name: 'show-trashed',
-      params: {
-        borrow_id
-      }
-    }"/>
-    <assign-loan-officer-modal @refreshList="oTable.draw()"/>
+    <comment-modal
+      :route-view-all-comments="{
+        name: 'show-trashed',
+        params: {
+          borrow_id
+        }
+      }"
+    />
+    <assign-loan-officer-modal @refreshList="oTable.draw()" />
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import CommentModal from "@/views/comments/components/CommentModal"
-import AssignLoanOfficerModal from "@/views/borrows/_components/AssignLoanOfficerModal";
+import { mapState } from 'vuex'
+import CommentModal from '@/views/comments/components/CommentModal'
+import AssignLoanOfficerModal from '@/views/borrows/_components/AssignLoanOfficerModal'
+import Permissions from '@/permissions'
 
 export default {
   name: 'List',
-  components: {AssignLoanOfficerModal, CommentModal},
-  metaInfo() {
+  components: { AssignLoanOfficerModal, CommentModal },
+  metaInfo () {
     return {
       title: this.$t('menu.trash'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       baseUrl: process.env.VUE_APP_API,
       oTable: null,
+      Permissions
     }
   },
   computed: {
     ...mapState({
       borrow_id: state => state.comment.borrow_id
     }),
-    columns() {
+    columns () {
       return [
         {
           data: 'action',
@@ -114,20 +145,20 @@ export default {
           name: 'loan_officers',
           title: this.$t('table.loan_officer'),
           titleKey: 'table.loan_officer',
-          width: "8%",
-          render: (data, type, row) => data || this.$t('string.na')
+          width: '8%',
+          render: (data) => data || this.$t('string.na')
         },
-        {data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%'},
-        {data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%'},
-        {data: 'amount_applies', name: 'amount_applies', titleKey: 'table.amount_applies', title: this.$t('table.amount_applies'), width: '8%'},
-        {data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%'},
+        { data: 'name', name: 'name', titleKey: 'table.name', title: this.$t('table.name'), width: '8%' },
+        { data: 'phone', name: 'phone', titleKey: 'table.phone', title: this.$t('table.phone'), width: '8%' },
+        { data: 'amount_applies', name: 'amount_applies', titleKey: 'table.amount_applies', title: this.$t('table.amount_applies'), width: '8%' },
+        { data: 'type', name: 'type', titleKey: 'table.type', title: this.$t('table.type'), width: '8%' },
         {
           data: 'amount',
           name: 'amount',
           titleKey: 'table.amount',
           title: this.$t('table.amount'),
           width: '8%',
-          render: (data, type, row) => `${this.currentFormat(data)}`
+          render: (data) => `${this.currentFormat(data)}`
         },
         {
           data: 'duration',
@@ -135,7 +166,7 @@ export default {
           titleKey: 'table.duration',
           title: this.$t('table.duration'),
           width: '8%',
-          render: (data, type, row) => row['loan_type'] === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
+          render: (data, type, row) => row.loan_type === 'Payday' ? `${data} Day(s)` : `${data} Month(s)`
         },
         {
           data: 'gross_monthly_income',
@@ -143,7 +174,7 @@ export default {
           titleKey: 'table.grossMonthlyIncome',
           title: this.$t('table.grossMonthlyIncome'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'gender',
@@ -151,7 +182,7 @@ export default {
           titleKey: 'table.gender',
           title: this.$t('table.gender'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'date_of_birth',
@@ -159,16 +190,16 @@ export default {
           titleKey: 'table.dateOfBirth',
           title: this.$t('table.dateOfBirth'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
-        {data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age'), width: '8%'},
+        { data: 'age', name: 'age', titleKey: 'table.age', title: this.$t('table.age'), width: '8%' },
         {
           data: 'marital_status',
           name: 'marital_status',
           titleKey: 'table.maritalStatus',
           title: this.$t('table.maritalStatus'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'loanTypeName',
@@ -176,7 +207,7 @@ export default {
           titleKey: 'table.purposeLoan',
           title: this.$t('table.purposeLoan'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'occupation',
@@ -184,7 +215,7 @@ export default {
           titleKey: 'table.occupation',
           title: this.$t('table.occupation'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'company_type',
@@ -192,7 +223,7 @@ export default {
           titleKey: 'table.companyType',
           title: this.$t('table.companyType'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'company_name',
@@ -200,7 +231,7 @@ export default {
           titleKey: 'table.companyName',
           title: this.$t('table.companyName'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'company_contact_name',
@@ -208,7 +239,7 @@ export default {
           titleKey: 'table.companyContactName',
           title: this.$t('table.companyContactName'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'company_contact_phone',
@@ -216,7 +247,7 @@ export default {
           titleKey: 'table.companyContactPhone',
           title: this.$t('table.companyContactPhone'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'relative_type',
@@ -224,7 +255,7 @@ export default {
           titleKey: 'table.relativeType',
           title: this.$t('table.relativeType'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'relative_name',
@@ -232,7 +263,7 @@ export default {
           titleKey: 'table.relativeName',
           title: this.$t('table.relativeName'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'relative_contact_phone',
@@ -240,7 +271,7 @@ export default {
           titleKey: 'table.relativeContactPhone',
           title: this.$t('table.relativeContactPhone'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'province',
@@ -248,7 +279,7 @@ export default {
           titleKey: 'table.province',
           title: this.$t('table.province'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'district',
@@ -256,7 +287,7 @@ export default {
           titleKey: 'table.district',
           title: this.$t('table.district'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'commune',
@@ -264,7 +295,7 @@ export default {
           titleKey: 'table.commune',
           title: this.$t('table.commune'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'borrowEducationName',
@@ -272,7 +303,7 @@ export default {
           titleKey: 'table.borrowEducationId',
           title: this.$t('table.borrowEducationId'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'school_name',
@@ -280,7 +311,7 @@ export default {
           titleKey: 'table.schoolName',
           title: this.$t('table.schoolName'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'study_major',
@@ -288,7 +319,7 @@ export default {
           titleKey: 'table.studyMajor',
           title: this.$t('table.studyMajor'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'graduate_year',
@@ -296,16 +327,15 @@ export default {
           titleKey: 'table.graduateYear',
           title: this.$t('table.graduateYear'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
-        // hidden
         {
           data: 'email',
           name: 'email',
           titleKey: 'table.email',
           title: this.$t('table.email'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'address',
@@ -313,7 +343,7 @@ export default {
           titleKey: 'table.address',
           title: this.$t('table.address'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'national_id_number',
@@ -321,7 +351,7 @@ export default {
           titleKey: 'table.nationalIdNumber',
           title: this.$t('table.nationalIdNumber'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'how_long_have_been_living_there',
@@ -329,7 +359,7 @@ export default {
           titleKey: 'table.howLongHaveBeenLivingThere',
           title: this.$t('table.howLongHaveBeenLivingThere'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'bank_name',
@@ -337,7 +367,7 @@ export default {
           titleKey: 'table.bankName',
           title: this.$t('table.bankName'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'bank_account_number',
@@ -345,7 +375,7 @@ export default {
           titleKey: 'table.bankAccountNumber',
           title: this.$t('table.bankAccountNumber'),
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'facebook_name',
@@ -354,27 +384,27 @@ export default {
           title: this.$t('table.facebookName'),
           visible: false,
           width: '8%',
-          render: (data, type, row) => data || this.$t('string.na')
-        },
+          render: (data) => data || this.$t('string.na')
+        }
       ]
     }
   },
   watch: {
-    "$i18n.locale"() {
+    '$i18n.locale' () {
       this.oTable.destroy()
       this.oTable = this.dataTable()
       this.oTable.draw(true)
     },
-    oTable() {
+    oTable () {
       this.enabledAction()
     }
   },
   methods: {
-    toggleColumn(column) {
-      column = this.oTable.column(column);
-      column.visible(!column.visible());
+    toggleColumn (column) {
+      column = this.oTable.column(column)
+      column.visible(!column.visible())
     },
-    dataTable() {
+    dataTable () {
       const self = this
       return $('#borrow-table').DataTable({
         stateSave: true,
@@ -398,7 +428,7 @@ export default {
             d.commentLabel = self.$t('string.comment')
             d.na = self.$t('string.na')
           },
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -411,10 +441,10 @@ export default {
         }
       })
     },
-    enabledAction() {
+    enabledAction () {
       this.clearEventHandlers([
         '.btn-comment',
-        '.btn-assign-loan-officer',
+        '.btn-assign-loan-officer'
       ])
       const self = this
       // comment
@@ -431,11 +461,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.dataTable()
     this.enabledAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

@@ -1,7 +1,7 @@
-import {userRouters} from "./user"
-import {roleRouters} from "./role"
-import {permissionRouters} from "./permission"
-import Permissions from "../../permissions"
+import { userRouters } from './user'
+import { roleRouters } from './role'
+import { permissionRouters } from './permission'
+import Permissions from '../../permissions'
 
 export const administrationRouters = {
   path: 'administration',

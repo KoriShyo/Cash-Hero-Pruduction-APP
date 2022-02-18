@@ -1,12 +1,12 @@
-import Permissions from "@/permissions"
-import List from "../../views/borrows/clients/List"
-import Show from "../../views/borrows/clients/Show"
-import Edit from "../../views/borrows/clients/Edit"
-import Client from "../../views/borrows/clients/Index"
-import NewLoan from "../../views/borrows/clients/NewLoan"
-import ChangeBorrowerId from "../../views/borrows/clients/ChangeBorrowerId"
-import SwitchTableColumn from "@/views/borrows/clients/SwitchTableColumn"
-import UploadLoanAndCollectionOfficer from "@/views/borrows/clients/UploadLoanAndCollectionOfficer"
+import Permissions from '@/permissions'
+import List from '../../views/borrows/clients/List'
+import Show from '../../views/borrows/clients/Show'
+import Edit from '../../views/borrows/clients/Edit'
+import Client from '../../views/borrows/clients/Index'
+import NewLoan from '../../views/borrows/clients/NewLoan'
+import ChangeBorrowerId from '../../views/borrows/clients/ChangeBorrowerId'
+import SwitchTableColumn from '@/views/borrows/clients/SwitchTableColumn'
+import UploadLoanAndCollectionOfficer from '@/views/borrows/clients/UploadLoanAndCollectionOfficer'
 
 export const clientRouters = {
   path: 'client',
@@ -51,7 +51,7 @@ export const clientRouters = {
           },
           {
             name_en: 'Upload Loan and Collection Officer',
-            name_km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់',
+            name_km: 'ផ្ទុកឡើងមន្រ្តីទទួលបន្ទុកមើលនិងប្រមូលប្រាក់'
           }
         ]
       }

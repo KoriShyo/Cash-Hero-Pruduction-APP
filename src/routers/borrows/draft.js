@@ -1,9 +1,9 @@
-import Permissions from "@/permissions"
-import List from "@/views/borrows/drafts/List"
-import Edit from "@/views/borrows/drafts/Edit"
-import Show from "@/views/borrows/drafts/Show"
-import Draft from "@/views/borrows/drafts/Index"
-import SwitchTableColumn from "@/views/borrows/drafts/SwitchTableColumn"
+import Permissions from '@/permissions'
+import List from '@/views/borrows/drafts/List'
+import Edit from '@/views/borrows/drafts/Edit'
+import Show from '@/views/borrows/drafts/Show'
+import Draft from '@/views/borrows/drafts/Index'
+import SwitchTableColumn from '@/views/borrows/drafts/SwitchTableColumn'
 
 export const draftRouters = {
   path: 'draft',

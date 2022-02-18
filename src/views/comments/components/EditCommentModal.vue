@@ -1,58 +1,88 @@
 <template>
-  <div class="modal fade"
-       id="editCommentModal"
-       tabindex="-1"
-       role="dialog"
-       aria-labelledby="editCommentModalLabel">
-    <div class="modal-dialog modal-lg" role="document">
+  <div
+    id="editCommentModal"
+    aria-labelledby="editCommentModalLabel"
+    class="modal fade"
+    role="dialog"
+    tabindex="-1"
+  >
+    <div
+      class="modal-dialog modal-lg"
+      role="document"
+    >
       <div class="modal-content">
         <div class="modal-header">
-          <button type="button"
-                  ref="close"
-                  @click="onResetForm"
-                  class="close"
-                  data-dismiss="modal"
-                  aria-label="Close"><span
-            aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title"
-              id="editCommentModalLabel">
+          <button
+            ref="close"
+            aria-label="Close"
+            class="close"
+            data-dismiss="modal"
+            type="button"
+            @click="onResetForm"
+          >
+            <span
+              aria-hidden="true"
+            >&times;</span>
+          </button>
+          <h4
+            id="editCommentModalLabel"
+            class="modal-title"
+          >
             {{ $t('string.editComment') }}
           </h4>
         </div>
         <div class="modal-body">
           <div>
             <x-textarea
-              name="comment"
               v-model="comment"
+              :label="$t('string.comment')"
+              :placeholder="$t('placeholder.comment')"
               :required="true"
               :rows="5"
               :validations="validations"
-              :label="$t('string.comment')"
-              :placeholder="$t('placeholder.comment')"></x-textarea>
+              name="comment"
+            />
           </div>
 
-          <div class="form-group" :class="{'has-error' : validations['files']}">
+          <div
+            :class="{'has-error' : validations['files']}"
+            class="form-group"
+          >
             <label for="files">
-              <input type="file"
-                     id="files"
-                     multiple
-                     ref="files"
-                     accept="image/png,image/jpeg,image/jpg,.doc,.docx,.pdf"/>
+              <input
+                id="files"
+                ref="files"
+                accept="image/png,image/jpeg,image/jpg,.doc,.docx,.pdf"
+                multiple
+                type="file"
+              >
               <template v-if="validations['files']">
                 <span class="help-block">{{ validations['files'][0] }}</span>
               </template>
             </label>
           </div>
 
-          <div class="from-group" v-if="Array.isArray(files) && files.length">
+          <div
+            v-if="Array.isArray(files) && files.length"
+            class="from-group"
+          >
             <label for="existedFiles">{{ $t('string.existedFiles') }}</label>
             <ul id="existedFiles">
-              <li v-for="(file, key) in files" :key="key">
-                <a :href="`${$base_api}/${file.src}`" target="_blank">
+              <li
+                v-for="(file, key) in files"
+                :key="key"
+              >
+                <a
+                  :href="`${$base_api}/${file.src}`"
+                  target="_blank"
+                >
                   {{ file.filename || 'N/A' }}
                   <template v-if="can([$Permissions.backend.comment.deleteFilesComment])">
                     -
-                    <span class="text-red" @click="onDeleteFile($event, file)">{{ $t('button.delete') }}</span>
+                    <span
+                      class="text-red"
+                      @click="onDeleteFile($event, file)"
+                    >{{ $t('button.delete') }}</span>
                   </template>
                 </a>
               </li>
@@ -60,9 +90,11 @@
           </div>
           <div class="form-group">
             <button
-              @click="onSave"
+              class="btn btn-success btn-sm margin-right-5"
               type="button"
-              class="btn btn-success btn-sm margin-right-5">{{ $t('button.update') }}
+              @click="onSave"
+            >
+              {{ $t('button.update') }}
             </button>
           </div>
         </div>
@@ -72,11 +104,11 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
-  name: "EditCommentModal",
-  data() {
+  name: 'EditCommentModal',
+  data () {
     return {
       validations: {},
       comment: '',
@@ -92,14 +124,14 @@ export default {
     })
   },
   watch: {
-    toggle_edit_comment_modal() {
+    toggle_edit_comment_modal () {
       if (this.comment_uuid) {
         this.getComment()
       }
     }
   },
   methods: {
-    onDeleteFile(e, file) {
+    onDeleteFile (e, file) {
       e.preventDefault()
       this.onConfirm().then((accept) => {
         if (accept) {
@@ -118,13 +150,13 @@ export default {
         }
       })
     },
-    onResetForm() {
+    onResetForm () {
       this.comment = ''
       this.validations = {}
       this.$refs.close.click()
       this.$refs.files.value = null
     },
-    onSave() {
+    onSave () {
       const params = new FormData()
       if (this.comment) {
         params.set('comment', this.comment)
@@ -143,7 +175,7 @@ export default {
       this.validations = {}
       this.isSaveWaiting = true
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/comment/update', params)
-        .then(({data}) => {
+        .then(({ data }) => {
           if (data.data) {
             this.comment = ''
             this.$store.commit('comment/setRefreshCommentList')
@@ -162,11 +194,11 @@ export default {
           this.isSaveWaiting = false
         })
     },
-    getComment() {
+    getComment () {
       this.isLoading = true
       this.$axios.post(this.$base_api + '/api/v4/backend/comment/show', {
         comment_uuid: this.comment_uuid
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.comment = data.data.comment
           if (data.data.files) {

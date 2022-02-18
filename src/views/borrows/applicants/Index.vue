@@ -1,11 +1,11 @@
 <template>
-  <router-view/>
+  <router-view />
 </template>
 
 <script>
-  export default {
-    name: "Applicant"
-  }
+export default {
+  name: 'Applicant'
+}
 </script>
 
 <style scoped>

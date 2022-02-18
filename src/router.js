@@ -1,16 +1,15 @@
 import Vue from 'vue'
-import axios from "axios"
+import axios from 'axios'
 import Router from 'vue-router'
 import cashhero from '@/plugins/cashhero'
-import {errorsRouters} from "@/routers/errors"
-import {primaryRouters} from "@/routers/primary"
-import {secondaryRouters} from "@/routers/secondary"
+import { errorsRouters } from '@/routers/errors'
+import { primaryRouters } from '@/routers/primary'
+import { secondaryRouters } from '@/routers/secondary'
 
 Vue.use(Router)
 Vue.use(cashhero)
 
 const getRouter = (store) => {
-
   const router = new Router({
     mode: 'history',
     base: process.env.BASE_URL,
@@ -26,7 +25,7 @@ const getRouter = (store) => {
      * If no user data, we need to fetch it first
      */
     if (!store.state.user.data) {
-      let _token = localStorage.getItem(process.env.VUE_APP_TOKEN)
+      const _token = localStorage.getItem(process.env.VUE_APP_TOKEN)
       /**
        * Token must be defined in localstorage in order to fetch user data,
        * Otherwise, it will redirect to login page
@@ -36,7 +35,7 @@ const getRouter = (store) => {
           .then((response) => {
             if (response.data && response.data.data) {
               const result = response.data.data
-              store.dispatch('user/setUser', {user: result.user})
+              store.dispatch('user/setUser', { user: result.user })
               // store roles
               store.dispatch('user/setRoles', result.roles)
               // store permission
@@ -52,12 +51,12 @@ const getRouter = (store) => {
                 localStorage.removeItem(process.env.VUE_APP_TOKEN)
                 localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
                 store.dispatch('user/clearUser')
-                next({name: 'login'})
+                next({ name: 'login' })
               } else {
                 localStorage.removeItem(process.env.VUE_APP_TOKEN)
                 localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
                 store.dispatch('user/clearUser')
-                next({name: 'login'})
+                next({ name: 'login' })
               }
             } else {
               next()
@@ -67,7 +66,7 @@ const getRouter = (store) => {
         localStorage.removeItem(process.env.VUE_APP_TOKEN)
         localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
         store.dispatch('user/clearUser')
-        next({name: 'login'})
+        next({ name: 'login' })
       }
     } else {
       callback()
@@ -82,7 +81,7 @@ const getRouter = (store) => {
      * User should go to login page when already login
      */
     if (to.name === 'login' && localStorage.getItem(process.env.VUE_APP_TOKEN)) {
-      next({name: 'dashboard', replace: true})
+      next({ name: 'dashboard', replace: true })
       return
     }
 
@@ -99,7 +98,7 @@ const getRouter = (store) => {
       const userRoles = store.state.user.data.roles || []
       let rolesQualified = true
       if (!store.getters['user/isAdmin']) {
-        for (let route of to.matched) {
+        for (const route of to.matched) {
           const qualifiedAtRoute = route.meta.roles ? userRoles.some(role => route.meta.roles.includes(role)) : true
           if (!qualifiedAtRoute) {
             rolesQualified = false
@@ -112,7 +111,7 @@ const getRouter = (store) => {
       if (rolesQualified) {
         const userPermissions = store.state.user.data.permissions || []
         if (!store.getters['user/isAdmin']) {
-          for (let route of to.matched) {
+          for (const route of to.matched) {
             const qualifiedAtRoute = route.meta.permissions ? userPermissions.some(permission => route.meta.permissions.includes(permission)) : true
             if (!qualifiedAtRoute) {
               permissionsQualified = false
@@ -125,12 +124,11 @@ const getRouter = (store) => {
       if (rolesQualified && permissionsQualified) {
         next()
       } else {
-        next({name: 'unauthorized'})
+        next({ name: 'unauthorized' })
       }
     })
   })
   return router
 }
 
-
-export default getRouter;
+export default getRouter

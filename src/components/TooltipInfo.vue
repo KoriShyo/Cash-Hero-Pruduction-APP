@@ -1,18 +1,18 @@
 <template>
   <div class="tool-tip">
     <span class="tool-tip__icon">
-      <i class="fa fa-info-circle"></i>
+      <i class="fa fa-info-circle" />
     </span>
     <p class="tool-tip__info">
-      <slot></slot>
+      <slot />
     </p>
   </div>
 </template>
 
 <script>
-  export default {
-    name: "TooltipInfo"
-  }
+export default {
+  name: 'TooltipInfo'
+}
 </script>
 
 <style scoped>

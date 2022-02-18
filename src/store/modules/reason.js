@@ -6,10 +6,10 @@ const state = {
 const getters = {}
 
 const mutations = {
-  setReasonId(state, reason_id) {
+  setReasonId (state, reason_id) {
     state.reason_id = reason_id
   },
-  toggleEditModal(state) {
+  toggleEditModal (state) {
     state.toggle_edit_modal = !state.toggle_edit_modal
   }
 }

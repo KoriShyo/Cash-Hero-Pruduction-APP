@@ -2,57 +2,62 @@
   <div class="background">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('list.background') }}</h3>
+        <h3 class="box-title">
+          {{ $t('list.background') }}
+        </h3>
         <div class="box-tools">
           <template v-if="can([$Permissions.backend.setting.background.store])">
-            <router-link :to="{name: 'create-background'}"
-                         class="btn btn-primary btn-sm">
-              <i class="fa fa-plus"></i> {{ $t('label.newBackground') }}
+            <router-link
+              :to="{name: 'create-background'}"
+              class="btn btn-primary btn-sm"
+            >
+              <i class="fa fa-plus" /> {{ $t('label.newBackground') }}
             </router-link>
           </template>
         </div>
       </div>
       <div class="box-body">
         <div>
-          <table id="background-table"
-                 class="table table-hover table-striped table-bordered">
+          <table
+            id="background-table"
+            class="table table-hover table-striped table-bordered"
+          >
             <thead>
-            <tr>
-              <th>{{ $t('table.action') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-              <th>{{ $t('table.status') }}</th>
-              <th>{{ $t('table.image') }}</th>
-              <th>{{ $t('table.titleEn') }}</th>
-              <th>{{ $t('table.titleKm') }}</th>
-            </tr>
+              <tr>
+                <th>{{ $t('table.action') }}</th>
+                <th>{{ $t('table.createdAt') }}</th>
+                <th>{{ $t('table.status') }}</th>
+                <th>{{ $t('table.image') }}</th>
+                <th>{{ $t('table.titleEn') }}</th>
+                <th>{{ $t('table.titleKm') }}</th>
+              </tr>
             </thead>
-            <tbody>
-            </tbody>
+            <tbody />
           </table>
         </div>
       </div>
     </div>
     <template v-if="can([$Permissions.backend.setting.whyUsImage.list])">
-      <ImageWhyUsList/>
+      <ImageWhyUsList />
     </template>
   </div>
 </template>
 
 <script>
-import ImageWhyUsList from "@/views/setting/background/components/ImageWhyUsList"
+import ImageWhyUsList from '@/views/setting/background/components/ImageWhyUsList'
 
 export default {
   name: 'List',
-  components: {ImageWhyUsList},
-  metaInfo() {
+  components: { ImageWhyUsList },
+  metaInfo () {
     return {
       title: this.$t('string.backgroundListing'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
-      oTable: null,
+      oTable: null
     }
   },
   watch: {
@@ -65,7 +70,7 @@ export default {
     }
   },
   methods: {
-    deleteBackground(uuid) {
+    deleteBackground (uuid) {
       const self = this
       this.$swal({
         title: self.$t('string.areYouSure?'),
@@ -93,7 +98,7 @@ export default {
         }
       })
     },
-    toggleBackground(uuid) {
+    toggleBackground (uuid) {
       const self = this
       this.$swal({
         title: self.$t('string.areYouSure?'),
@@ -121,7 +126,7 @@ export default {
         }
       })
     },
-    refreshTable() {
+    refreshTable () {
       return $('#background-table').DataTable({
         stateSave: true,
         processing: true,
@@ -132,7 +137,7 @@ export default {
         ajax: {
           method: 'POST',
           url: process.env.VUE_APP_API + '/api/v1/background/datatable',
-          error: (xhr, error, code) => {
+          error: (xhr) => {
             this.onAccessDenied(xhr)
           }
         },
@@ -181,7 +186,7 @@ export default {
             data: 'created_at',
             name: 'created_at',
             searchable: false,
-            title: this.$t('table.createdAt'),
+            title: this.$t('table.createdAt')
           },
           {
             data: 'active',
@@ -202,14 +207,14 @@ export default {
             title: this.$t('table.image'),
             render: (data, type, row) => {
               if (row.image !== null) {
-                return `<img src='${process.env.VUE_APP_API}/${row.image}' width="40px" height="40px"/>`
+                return `<img src='${process.env.VUE_APP_API}/${row.image}' width="40px" height="40px" alt="image"/>`
               } else {
                 return this.$t('string.na')
               }
             }
           },
-          {data: 'title_en', name: 'title_en', title: this.$t('table.titleEn'),},
-          {data: 'title_km', name: 'title_km', title: this.$t('table.titleKm'),},
+          { data: 'title_en', name: 'title_en', title: this.$t('table.titleEn') },
+          { data: 'title_km', name: 'title_km', title: this.$t('table.titleKm') }
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`
@@ -219,17 +224,17 @@ export default {
         ]
       })
     },
-    loadAction() {
+    loadAction () {
       this.clearEventHandlers([
         '.btn-edit',
         '.btn-toggle',
-        '.btn-delete',
+        '.btn-delete'
       ])
       const self = this
       $(document).on('click', '.btn-edit', function () {
         self.$router.push({
           name: 'edit-background',
-          params: {uuid: $(this).attr('data-uuid')}
+          params: { uuid: $(this).attr('data-uuid') }
         })
       })
       $(document).on('click', '.btn-delete', function () {
@@ -240,11 +245,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.loadAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

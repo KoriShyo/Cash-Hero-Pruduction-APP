@@ -9,22 +9,42 @@
                 <h3>{{ $t('string.availableColumns') }}</h3>
               </div>
               <div class="col-md-12">
-                <input type="text"
-                       class="form-control"
-                       :placeholder="$t('string.search')"
-                       v-model="invisible_filter_text"/>
+                <input
+                  type="text"
+                  class="form-control"
+                  :placeholder="$t('string.search')"
+                  v-model="invisible_filter_text"
+                >
               </div>
               <div class="col-md-12">
                 <template v-if="invisible_filter_text">
-                  <select multiple class="form-control" size="20" v-model="selected_invisible">
-                    <option v-for="(column, key) in invisibleSearchList" :key="key" :value="column">
+                  <select
+                    multiple
+                    class="form-control"
+                    size="20"
+                    v-model="selected_invisible"
+                  >
+                    <option
+                      v-for="(column, key) in invisibleSearchList"
+                      :key="key"
+                      :value="column"
+                    >
                       {{ key + 1 }} - {{ column['column_name_' + $i18n.locale] }}
                     </option>
                   </select>
                 </template>
                 <template v-else>
-                  <select multiple class="form-control" size="20" v-model="selected_invisible">
-                    <option v-for="(column, key) in invisible" :key="key" :value="column">
+                  <select
+                    multiple
+                    class="form-control"
+                    size="20"
+                    v-model="selected_invisible"
+                  >
+                    <option
+                      v-for="(column, key) in invisible"
+                      :key="key"
+                      :value="column"
+                    >
                       {{ key + 1 }} - {{ column['column_name_' + $i18n.locale] }}
                     </option>
                   </select>
@@ -34,11 +54,17 @@
           </div>
           <div class="col-md-2">
             <div class="switch-block-buttons">
-              <button class="btn btn-default btn-block text-center" @click="copyToVisible">
-                <i class="fa fa-chevron-right"></i>
+              <button
+                class="btn btn-default btn-block text-center"
+                @click="copyToVisible"
+              >
+                <i class="fa fa-chevron-right" />
               </button>
-              <button class="btn btn-default btn-block text-center" @click="copyToInvisible">
-                <i class="fa fa-chevron-left"></i>
+              <button
+                class="btn btn-default btn-block text-center"
+                @click="copyToInvisible"
+              >
+                <i class="fa fa-chevron-left" />
               </button>
             </div>
           </div>
@@ -48,22 +74,42 @@
                 <h3>{{ $t('string.shownColumns') }}</h3>
               </div>
               <div class="col-md-12">
-                <input type="text"
-                       class="form-control"
-                       :placeholder="$t('string.search')"
-                       v-model="visible_filter_text"/>
+                <input
+                  type="text"
+                  class="form-control"
+                  :placeholder="$t('string.search')"
+                  v-model="visible_filter_text"
+                >
               </div>
               <div class="col-md-12">
                 <template v-if="visible_filter_text">
-                  <select multiple class="form-control" size="20" v-model="selected_visible">
-                    <option v-for="(column, key) in visibleSearchList" :key="key" :value="column">
+                  <select
+                    multiple
+                    class="form-control"
+                    size="20"
+                    v-model="selected_visible"
+                  >
+                    <option
+                      v-for="(column, key) in visibleSearchList"
+                      :key="key"
+                      :value="column"
+                    >
                       {{ key + 1 }} - {{ column['column_name_' + $i18n.locale] }}
                     </option>
                   </select>
                 </template>
                 <template v-else>
-                  <select multiple class="form-control" size="20" v-model="selected_visible">
-                    <option v-for="(column, key) in visible" :key="key" :value="column">
+                  <select
+                    multiple
+                    class="form-control"
+                    size="20"
+                    v-model="selected_visible"
+                  >
+                    <option
+                      v-for="(column, key) in visible"
+                      :key="key"
+                      :value="column"
+                    >
                       {{ key + 1 }} - {{ column['column_name_' + $i18n.locale] }}
                     </option>
                   </select>
@@ -73,11 +119,17 @@
             <div class="row">
               <div class="col-md-12">
                 <div class="group-btn-move-up-and-down">
-                  <button class="btn btn-default text-center" @click="moveUp">
-                    <i class="fa fa-arrow-up"></i>
+                  <button
+                    class="btn btn-default text-center"
+                    @click="moveUp"
+                  >
+                    <i class="fa fa-arrow-up" />
                   </button>
-                  <button class="btn btn-default text-center" @click="moveDown">
-                    <i class="fa fa-arrow-down"></i>
+                  <button
+                    class="btn btn-default text-center"
+                    @click="moveDown"
+                  >
+                    <i class="fa fa-arrow-down" />
                   </button>
                 </div>
               </div>
@@ -86,29 +138,32 @@
         </div>
       </div>
       <div class="col-md-12">
-        <hr/>
+        <hr>
       </div>
       <div class="col-md-12">
         <div class="text-center">
           <button
             class="btn btn-default text-center margin-right-5"
-            @click="getList">
+            @click="getList"
+          >
             {{ $t('button.reset') }}
           </button>
           <button
             class="btn btn-info text-center"
-            @click="onSubmit">
+            @click="onSubmit"
+          >
             {{ $t('button.submit') }}
           </button>
         </div>
       </div>
       <div class="col-md-12">
-        <hr/>
+        <hr>
       </div>
       <div class="col-md-12">
         <button
           class="btn btn-default margin-r-5"
-          @click="$router.back()">
+          @click="$router.back()"
+        >
           {{ $t('button.back') }}
         </button>
       </div>
@@ -118,20 +173,20 @@
 
 <script>
 export default {
-  name: "TableColumnManager",
+  name: 'TableColumnManager',
   props: {
     modelType: {
       type: String,
       required: true
     }
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('string.switchTableColumn'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       visible: [],
       invisible: [],
@@ -142,13 +197,13 @@ export default {
     }
   },
   computed: {
-    invisibleSearchList() {
+    invisibleSearchList () {
       if (this.invisible_filter_text) {
         return this.invisible.filter(column => (column['column_name_' + this.$i18n.locale]).toLowerCase().includes((this.invisible_filter_text).toLowerCase()))
       }
       return this.invisible
     },
-    visibleSearchList() {
+    visibleSearchList () {
       if (this.visible_filter_text) {
         return this.visible.filter(column => (column['column_name_' + this.$i18n.locale]).toLowerCase().includes((this.visible_filter_text).toLowerCase()))
       }
@@ -156,11 +211,11 @@ export default {
     }
   },
   methods: {
-    async getList() {
+    async getList () {
       this.$isLoading(true)
       await this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/get-list', {
         model_type: this.modelType
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           const result = data.data
           this.visible = result.visible
@@ -170,12 +225,12 @@ export default {
         this.$isLoading(false)
       })
     },
-    onSubmit() {
+    onSubmit () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v4/backend/filter-table-column/order-list', {
         model_type: this.modelType,
         visible: this.visible.map(column => column.id)
-      }).then(({data}) => {
+      }).then(({ data }) => {
         if (data.data) {
           this.showToastr()
           switch (this.modelType) {
@@ -194,19 +249,19 @@ export default {
         this.$isLoading(false)
       })
     },
-    copyToInvisible() {
+    copyToInvisible () {
       this.invisible = [...this.invisible, ...this.selected_visible]
       this.selected_visible.forEach((column) => {
         this.visible.splice(this.visible.indexOf(column), 1)
       })
     },
-    copyToVisible() {
+    copyToVisible () {
       this.visible = [...this.visible, ...this.selected_invisible]
       this.selected_invisible.forEach((column) => {
         this.invisible.splice(this.invisible.indexOf(column), 1)
       })
     },
-    moveUp() {
+    moveUp () {
       if (this.selected_visible.length) {
         const index = this.visible.indexOf(this.selected_visible[0]) - 1
         this.selected_visible.forEach((column) => {
@@ -215,7 +270,7 @@ export default {
         this.visible = [...this.visible.slice(0, index), ...this.selected_visible, ...this.visible.slice(index)]
       }
     },
-    moveDown() {
+    moveDown () {
       const index = parseInt(this.visible.indexOf(this.selected_visible[this.selected_visible.length - 1])) + parseInt(1)
       this.selected_visible.forEach((column) => {
         this.visible.splice(this.visible.indexOf(column), 1)
@@ -223,7 +278,7 @@ export default {
       this.visible = [...this.visible.slice(0, index), ...this.selected_visible, ...this.visible.slice(index)]
     }
   },
-  mounted() {
+  mounted () {
     this.getList()
   }
 }

@@ -2,35 +2,50 @@
   <div>
     <div class="profile-scroing">
       <div class="row">
-        <div class="col-md-3" v-if="can([$Permissions.backend.profileScoring.list])">
+        <div
+          class="col-md-3"
+          v-if="can([Permissions.backend.profileScoring.list])"
+        >
           <div class="box box-primary">
             <div class="box-header with-border">
-              <h3 class="box-title">{{ $t('list.criteria') }}</h3>
+              <h3 class="box-title">
+                {{ $t('list.criteria') }}
+              </h3>
               <div class="box-tools">
-                <template v-if="can([$Permissions.backend.profileScoring.edit])">
-                  <button class="btn btn-primary btn-xs margin-right-5"
-                          data-toggle="modal"
-                          data-target="#criteriaModal">
-                    <i class="fa fa-edit"></i>
+                <template v-if="can([Permissions.backend.profileScoring.edit])">
+                  <button
+                    class="btn btn-primary btn-xs margin-right-5"
+                    data-toggle="modal"
+                    data-target="#criteriaModal"
+                  >
+                    <i class="fa fa-edit" />
                   </button>
                 </template>
-                <template v-if="can([$Permissions.backend.profileScoring.calculate])">
-                  <button class="btn btn-success btn-xs" @click="calculateScore">
-                    <i class="fa fa-refresh"></i> {{ $t('button.calculateScore') }}
+                <template v-if="can([Permissions.backend.profileScoring.calculate])">
+                  <button
+                    class="btn btn-success btn-xs"
+                    @click="calculateScore"
+                  >
+                    <i class="fa fa-refresh" /> {{ $t('button.calculateScore') }}
                   </button>
                 </template>
               </div>
             </div>
             <div class="box-body">
               <div class="list-group">
-                <a href="#"
-                   @click="changeActiveItem(item)"
-                   :key="key"
-                   :class="`list-group-item ${item.selected ? 'active' : null}`"
-                   v-for="(item, key) in criteria">
+                <a
+                  href="#"
+                  @click="changeActiveItem(item)"
+                  :key="key"
+                  :class="`list-group-item ${item.selected ? 'active' : null}`"
+                  v-for="(item, key) in criteria"
+                >
                   {{ item.name }}
                   <div class="pull-right">
-                    <i class="fa fa-circle" :style="`color:${item.active ? 'green': 'red'}`"></i>
+                    <i
+                      class="fa fa-circle"
+                      :style="`color:${item.active ? 'green': 'red'}`"
+                    />
                   </div>
                 </a>
               </div>
@@ -39,36 +54,49 @@
         </div>
         <div class="col-md-9">
           <div class="row">
-            <div class="col-md-12" v-if="can([$Permissions.backend.profileScoring.viewStatisticProfileScoring])">
-              <cash-hero-statistic/>
+            <div
+              class="col-md-12"
+              v-if="can([Permissions.backend.profileScoring.viewStatisticProfileScoring])"
+            >
+              <cash-hero-statistic />
             </div>
-            <div class="col-md-12" v-if="can([$Permissions.backend.criteriaScore.list])">
+            <div
+              class="col-md-12"
+              v-if="can([Permissions.backend.criteriaScore.list])"
+            >
               <div class="box box-primary">
                 <div class="box-header with-border">
-                  <h3 class="box-title">{{ $t('list.score') }}</h3>
+                  <h3 class="box-title">
+                    {{ $t('list.score') }}
+                  </h3>
                   <div class="box-tools">
-                    <template v-if="can([$Permissions.backend.criteriaScore.store])">
-                      <button class="btn btn-primary btn-sm"
-                              data-toggle="modal"
-                              @click="resetStateScoreModal"
-                              data-target="#newScoreModal">{{ $t('button.newScore') }}
+                    <template v-if="can([Permissions.backend.criteriaScore.store])">
+                      <button
+                        class="btn btn-primary btn-sm"
+                        data-toggle="modal"
+                        @click="resetStateScoreModal"
+                        data-target="#newScoreModal"
+                      >
+                        {{ $t('button.newScore') }}
                       </button>
                     </template>
                   </div>
                 </div>
                 <div class="box-body">
                   <div>
-                    <table id="criteria-table" class="table table-hover table-striped table-bordered">
+                    <table
+                      id="criteria-table"
+                      class="table table-hover table-striped table-bordered"
+                    >
                       <thead>
-                      <tr>
-                        <th>{{ $t('table.action') }}</th>
-                        <th>{{ $t('table.createdAt') }}</th>
-                        <th>{{ $t('table.value') }}</th>
-                        <th>{{ $t('table.score') }}</th>
-                      </tr>
+                        <tr>
+                          <th>{{ $t('table.action') }}</th>
+                          <th>{{ $t('table.createdAt') }}</th>
+                          <th>{{ $t('table.value') }}</th>
+                          <th>{{ $t('table.score') }}</th>
+                        </tr>
                       </thead>
-                      <tbody>
-                      </tbody>
+                      <tbody />
                     </table>
                   </div>
                 </div>
@@ -78,16 +106,23 @@
         </div>
       </div>
     </div>
-    <score-modal @refreshTable="refreshDataTable" ref="scoreModal"/>
-    <criteria-modal @refreshTable="getCriteria" ref="criteriaModal"/>
+    <score-modal
+      @refreshTable="refreshDataTable"
+      ref="scoreModal"
+    />
+    <criteria-modal
+      @refreshTable="getCriteria"
+      ref="criteriaModal"
+    />
   </div>
 </template>
 
 <script>
-import {mapState} from 'vuex'
-import ScoreModal from "./ScoreModal"
-import CriteriaModal from "./CriteriaModal"
-import CashHeroStatistic from "@/components/CashHeroStatistic"
+import ScoreModal from './ScoreModal'
+import CriteriaModal from './CriteriaModal'
+import CashHeroStatistic from '@/components/CashHeroStatistic'
+import Permissions from '@/permissions'
+import { mapFields } from 'vuex-map-fields'
 
 export default {
   name: 'List',
@@ -96,22 +131,23 @@ export default {
     CriteriaModal,
     ScoreModal
   },
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('string.listCriteria'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null,
-      scores: []
+      scores: [],
+      Permissions
     }
   },
   computed: {
-    ...mapState({
-      criteria: state => state.profileScoring.criteria,
-      selectedCriteria: state => state.profileScoring.selectedCriteria
+    ...mapFields('profileScoring', {
+      criteria: 'criteria',
+      selectedCriteria: 'selectedCriteria'
     })
   },
   watch: {
@@ -121,25 +157,25 @@ export default {
         this.oTable = this.refreshTable()
         this.oTable.draw(true)
         this.loadAction()
-        this.$store.dispatch('changeCriteriaLabel', this.$i18n.locale)
+        this.$store.dispatch('profileScoring/changeCriteriaLabel', this.$i18n.locale)
       }
     },
-    'selectedCriteria'() {
+    'selectedCriteria' () {
       if (this.can([this.$Permissions.backend.criteriaScore.list])) {
         this.oTable.draw(true)
       }
     }
   },
   methods: {
-    resetStateScoreModal() {
+    resetStateScoreModal () {
       this.$refs.scoreModal.resetState()
       this.$refs.criteriaModal.resetState()
     },
-    calculateScore() {
+    calculateScore () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/borrows/calculate-borrower-score', {
         status: ['Pending', 'Approved']
-      }).then((response) => {
+      }).then(() => {
         this.oTable.draw(true)
         this.$toastr(
           'success',
@@ -150,12 +186,12 @@ export default {
         this.$isLoading(false)
       })
     },
-    getCriteria() {
+    getCriteria () {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/get-criterias')
         .then((response) => {
           if (response.data.code === 1) {
-            let result = response.data.data
-            let lang = this.$i18n.locale
+            const result = response.data.data
+            const lang = this.$i18n.locale
             result.map((item, key) => {
               if (lang === 'en') {
                 this.$set(item, 'name', item.name_en)
@@ -171,18 +207,18 @@ export default {
               }
               return item
             })
-            this.$store.dispatch('setCriteria', result)
-            this.$store.dispatch('setSelectedCriteria', result[0])
+            this.$store.dispatch('profileScoring/setCriteria', result)
+            this.$store.dispatch('profileScoring/setSelectedCriteria', result[0])
           }
         })
     },
-    changeActiveItem(item) {
-      this.$store.dispatch('changeCriteriaSelected', item)
+    changeActiveItem (item) {
+      this.$store.dispatch('profileScoring/changeCriteriaSelected', item)
     },
-    refreshDataTable() {
+    refreshDataTable () {
       this.oTable.draw(true)
     },
-    deleteScore(id) {
+    deleteScore (id) {
       const self = this
       this.$swal({
         title: this.$t('string.areYouSure?'),
@@ -210,7 +246,7 @@ export default {
         }
       })
     },
-    refreshTable() {
+    refreshTable () {
       const self = this
       return $('#criteria-table').DataTable({
         stateSave: true,
@@ -249,10 +285,19 @@ export default {
           {
             data: 'value',
             name: 'value',
+            searchable: false,
+            orderable: false,
             width: '8%',
             title: this.$t('table.value')
           },
-          {data: 'score', name: 'score', width: '8%', title: this.$t('table.score')},
+          {
+            data: 'score',
+            name: 'score',
+            width: '8%',
+            title: this.$t('table.score'),
+            searchable: false,
+            orderable: false
+          }
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`
@@ -260,10 +305,10 @@ export default {
         fixedColumns: true
       })
     },
-    loadAction() {
+    loadAction () {
       this.clearEventHandlers([
         '.btn-edit',
-        '.btn-delete',
+        '.btn-delete'
       ])
       const self = this
       $(document).on('click', '.btn-delete', function () {
@@ -273,17 +318,17 @@ export default {
         self.getCriteriaScore($(this).attr('data-id'))
       })
     },
-    getCriteriaScore(criteria_score_id) {
+    getCriteriaScore (criteria_score_id) {
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/show-criteria-score', {
         criteria_score_id: criteria_score_id
       }).then((response) => {
         if (response.data.code === 1) {
-          this.$store.commit('setFormDataScore', response.data.data)
+          this.$store.commit('profileScoring/setFormDataScore', response.data.data)
         }
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.loadAction()
     this.getCriteria()

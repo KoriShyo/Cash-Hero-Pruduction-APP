@@ -1,9 +1,9 @@
-import Background from "../../views/setting/background/Index"
-import List from "../../views/setting/background/List"
-import Create from "../../views/setting/background/Create"
-import Edit from "../../views/setting/background/Edit"
-import Show from "../../views/setting/background/Show"
-import Permissions from "@/permissions"
+import Background from '../../views/setting/background/Index'
+import List from '../../views/setting/background/List'
+import Create from '../../views/setting/background/Create'
+import Edit from '../../views/setting/background/Edit'
+import Show from '../../views/setting/background/Show'
+import Permissions from '@/permissions'
 
 export const backgroundRouters = {
   path: 'background',
@@ -21,7 +21,7 @@ export const backgroundRouters = {
       meta: {
         permissions: [
           Permissions.backend.setting.background.list,
-          Permissions.backend.setting.whyUsImage.list,
+          Permissions.backend.setting.whyUsImage.list
         ],
         groups: 'background',
         breadcrumb: [

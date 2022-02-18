@@ -1,4 +1,4 @@
-import Permissions from "../../permissions"
+import Permissions from '../../permissions'
 
 export const permissionRouters = {
   path: 'permission',

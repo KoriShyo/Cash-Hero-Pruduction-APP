@@ -1,9 +1,9 @@
-import Layout from "../../views/interestRate/purchasingInterestRate/Index"
-import List from "../../views/interestRate/purchasingInterestRate/List"
-import Edit from "../../views/interestRate/purchasingInterestRate/Edit"
-import Create from "../../views/interestRate/purchasingInterestRate/Create"
-import Show from "../../views/interestRate/purchasingInterestRate/Show"
-import Permissions from "@/permissions"
+import Layout from '../../views/interestRate/purchasingInterestRate/Index'
+import List from '../../views/interestRate/purchasingInterestRate/List'
+import Edit from '../../views/interestRate/purchasingInterestRate/Edit'
+import Create from '../../views/interestRate/purchasingInterestRate/Create'
+import Show from '../../views/interestRate/purchasingInterestRate/Show'
+import Permissions from '@/permissions'
 
 export const purchasingInterestRateRouters = {
   path: 'purchasing-interest-rate',

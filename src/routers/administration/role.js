@@ -1,4 +1,4 @@
-import Permissions from "../../permissions"
+import Permissions from '../../permissions'
 
 export const roleRouters = {
   path: 'role',
@@ -43,7 +43,7 @@ export const roleRouters = {
           {
             name_en: 'Role',
             name_km: 'បញ្ជីតួនាទី',
-            route: {name: 'list-role'}
+            route: { name: 'list-role' }
           },
           {
             name_en: 'Create',
@@ -67,7 +67,7 @@ export const roleRouters = {
           {
             name_en: 'Role',
             name_km: 'បញ្ជីតួនាទី',
-            route: {name: 'list-role'}
+            route: { name: 'list-role' }
           },
           {
             name_en: 'Detail',
@@ -91,7 +91,7 @@ export const roleRouters = {
           {
             name_en: 'Role',
             name_km: 'បញ្ជីតួនាទី',
-            route: {name: 'list-role'}
+            route: { name: 'list-role' }
           },
           {
             name_en: 'Edit',

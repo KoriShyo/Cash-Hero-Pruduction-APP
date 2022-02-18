@@ -2,49 +2,65 @@
   <div class="user">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('label.resetPassword') }}</h3>
+        <h3 class="box-title">
+          {{ $t('label.resetPassword') }}
+        </h3>
       </div>
       <div class="box-body">
         <div class="form-horizontal">
           <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')">
+            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password') ? 'has-error' : '')"
+          >
             <label class="required col-sm-3 control-label">{{ $t('label.password') }}</label>
             <div class="col-sm-9">
-              <input v-model="user.password"
-                     :placeholder="$t('label.password')"
-                     class="form-control"
-                     type="password"/>
-              <span v-if="validations !== null && validations.hasOwnProperty('password')"
-                    class="label-error">
-              {{ validations['password'][0] }}
-            </span>
+              <input
+                v-model="user.password"
+                :placeholder="$t('label.password')"
+                class="form-control"
+                type="password"
+              >
+              <span
+                v-if="validations !== null && validations.hasOwnProperty('password')"
+                class="label-error"
+              >
+                {{ validations['password'][0] }}
+              </span>
             </div>
           </div>
 
           <div
-            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password_confirmation') ? 'has-error' : '')">
+            :class="'form-group ' + (validations !== null && validations.hasOwnProperty('password_confirmation') ? 'has-error' : '')"
+          >
             <label class="required col-sm-3 control-label">{{ $t('label.passwordConfirmation') }}</label>
             <div class="col-sm-9">
-              <input v-model="user.password_confirmation"
-                     :placeholder="$t('label.passwordConfirmation')"
-                     class="form-control"
-                     type="password"/>
-              <span v-if="validations !== null && validations.hasOwnProperty('password_confirmation')"
-                    class="label-error">
-              {{ validations['password_confirmation'][0] }}
-            </span>
+              <input
+                v-model="user.password_confirmation"
+                :placeholder="$t('label.passwordConfirmation')"
+                class="form-control"
+                type="password"
+              >
+              <span
+                v-if="validations !== null && validations.hasOwnProperty('password_confirmation')"
+                class="label-error"
+              >
+                {{ validations['password_confirmation'][0] }}
+              </span>
             </div>
           </div>
 
           <div class="form-group">
             <div class="col-sm-offset-3 col-sm-9">
-              <button class="btn btn-info btn-sm margin-r-5"
-                      @click="resetPassword">
-                <i class="fa fa-check-circle"></i> {{ $t('button.update') }}
+              <button
+                class="btn btn-info btn-sm margin-r-5"
+                @click="resetPassword"
+              >
+                <i class="fa fa-check-circle" /> {{ $t('button.update') }}
               </button>
-              <a class="btn btn-default btn-sm"
-                 @click="$router.back()">
-                <i class="fa fa-arrow-circle-left"></i> {{ $t('button.back') }}
+              <a
+                class="btn btn-default btn-sm"
+                @click="$router.back()"
+              >
+                <i class="fa fa-arrow-circle-left" /> {{ $t('button.back') }}
               </a>
             </div>
           </div>
@@ -57,43 +73,43 @@
 <script>
 
 export default {
-  name: "ResetPassword",
-  metaInfo() {
+  name: 'ResetPassword',
+  metaInfo () {
     return {
       title: this.$t('label.resetPassword'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       validations: null,
       user: {
         uuid: null,
         password: null,
-        password_confirmation: null,
+        password_confirmation: null
       }
     }
   },
   methods: {
-    resetPassword() {
+    resetPassword () {
       this.$isLoading(true)
       this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/reset-password', {
         ...this.user
       }).then(() => {
         this.showToastr()
-        this.$router.push({name: 'list-user'})
+        this.$router.push({ name: 'list-user' })
       }).catch((error) => {
         if (error.response && error.response.status && error.response.status === 422) {
           this.validations = error.response.data.errors
         } else {
           this.onResponseError(error)
         }
-      }).finally((response) => {
+      }).finally(() => {
         this.$isLoading(false)
       })
     }
   },
-  mounted() {
+  mounted () {
     this.user.uuid = this.$route.params.uuid
   }
 }

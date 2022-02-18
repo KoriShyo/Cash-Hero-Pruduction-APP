@@ -1,4 +1,4 @@
-import Dashboard from "../views/Dashboard"
+import Dashboard from '../views/Dashboard'
 
 export const dashboardRouters = {
   path: 'dashboard',
@@ -6,5 +6,5 @@ export const dashboardRouters = {
   component: Dashboard,
   meta: {
     groups: 'dashboard'
-  },
+  }
 }

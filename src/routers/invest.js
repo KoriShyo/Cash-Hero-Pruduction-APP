@@ -1,8 +1,8 @@
-import InvestLayout from "../views/invests/Index"
-import InvestList from "../views/invests/List"
-import InvestEdit from "../views/invests/Edit"
-import InvestShow from "../views/invests/Show"
-import Permissions from "@/permissions"
+import InvestLayout from '../views/invests/Index'
+import InvestList from '../views/invests/List'
+import InvestEdit from '../views/invests/Edit'
+import InvestShow from '../views/invests/Show'
+import Permissions from '@/permissions'
 
 export const investRouters = {
   path: 'invest',

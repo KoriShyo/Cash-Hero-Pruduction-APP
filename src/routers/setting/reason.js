@@ -1,6 +1,6 @@
-import Index from "../../views/setting/reason/Index"
-import List from "../../views/setting/reason/List"
-import Permissions from "@/permissions"
+import Index from '../../views/setting/reason/Index'
+import List from '../../views/setting/reason/List'
+import Permissions from '@/permissions'
 
 export const reasonRouters = {
   path: 'reason',

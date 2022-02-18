@@ -1,10 +1,10 @@
-import Applicant from "@/views/borrows/applicants/Index"
-import List from "@/views/borrows/applicants/List"
-import Show from "@/views/borrows/applicants/Show"
-import Edit from "@/views/borrows/applicants/Edit"
-import ShowComment from "@/views/borrows/applicants/ShowComment"
-import SwitchTableColumn from "@/views/borrows/applicants/SwitchTableColumn"
-import Permissions from "@/permissions"
+import Applicant from '@/views/borrows/applicants/Index'
+import List from '@/views/borrows/applicants/List'
+import Show from '@/views/borrows/applicants/Show'
+import Edit from '@/views/borrows/applicants/Edit'
+import ShowComment from '@/views/borrows/applicants/ShowComment'
+import SwitchTableColumn from '@/views/borrows/applicants/SwitchTableColumn'
+import Permissions from '@/permissions'
 
 export const applicantRouters = {
   path: 'applicant',

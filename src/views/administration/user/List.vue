@@ -2,13 +2,16 @@
   <div class="user">
     <div class="box box-primary">
       <div class="box-header with-border">
-        <h3 class="box-title">{{ $t('label.list.user') }}</h3>
+        <h3 class="box-title">
+          {{ $t('label.list.user') }}
+        </h3>
         <div class="pull-right box-tools">
           <router-link
             v-if="can([$Permissions.backend.administration.user.store])"
             :to="{name: 'create-user'}"
-            class="btn btn-primary btn-sm">
-            <i class="fa fa-plus-circle"></i> {{ $t('button.newUser') }}
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fa fa-plus-circle" /> {{ $t('button.newUser') }}
           </router-link>
         </div>
       </div>
@@ -16,23 +19,23 @@
         <div>
           <table
             id="user-table"
-            class="table table-hover table-full-width table-striped table-bordered">
+            class="table table-hover table-full-width table-striped table-bordered"
+          >
             <thead>
-            <tr>
-              <th>{{ $t('table.action') }}</th>
-              <th>Code</th>
-              <th>{{ $t('table.id_card') }}</th>
-              <th>{{ $t('label.loan_officer_access_id') }}</th>
-              <th>{{ $t('string.collection_officer_value') }}</th>
-              <th>{{ $t('table.email') }}</th>
-              <th>{{ $t('table.gender') }}</th>
-              <th>{{ $t('table.status') }}</th>
-              <th>{{ $t('table.role') }}</th>
-              <th>{{ $t('table.createdAt') }}</th>
-            </tr>
+              <tr>
+                <th>{{ $t('table.action') }}</th>
+                <th>Code</th>
+                <th>{{ $t('table.id_card') }}</th>
+                <th>{{ $t('label.loan_officer_access_id') }}</th>
+                <th>{{ $t('string.collection_officer_value') }}</th>
+                <th>{{ $t('table.email') }}</th>
+                <th>{{ $t('table.gender') }}</th>
+                <th>{{ $t('table.status') }}</th>
+                <th>{{ $t('table.role') }}</th>
+                <th>{{ $t('table.createdAt') }}</th>
+              </tr>
             </thead>
-            <tbody>
-            </tbody>
+            <tbody />
           </table>
         </div>
       </div>
@@ -43,13 +46,13 @@
 <script>
 export default {
   name: 'List',
-  metaInfo() {
+  metaInfo () {
     return {
       title: this.$t('menu.userList'),
-      titleTemplate: '%s | ' + process.env.VUE_APP_NAME,
+      titleTemplate: '%s | ' + process.env.VUE_APP_NAME
     }
   },
-  data() {
+  data () {
     return {
       oTable: null
     }
@@ -63,7 +66,7 @@ export default {
     }
   },
   computed: {
-    columns() {
+    columns () {
       return [
         {
           data: 'action',
@@ -73,8 +76,8 @@ export default {
           searchable: false,
           title: this.$t('table.action')
         },
-        {data: 'name', name: 'name', title: 'Code'},
-        {data: 'id_card', name: 'id_card', title: this.$t('table.id_card')},
+        { data: 'name', name: 'name', title: 'Code' },
+        { data: 'id_card', name: 'id_card', title: this.$t('table.id_card') },
         {
           data: 'loan_officer_access_id',
           name: 'loan_officer_access_id',
@@ -87,12 +90,12 @@ export default {
           title: this.$t('string.collection_officer_value'),
           render: (data) => data || this.$t('string.na')
         },
-        {data: 'email', name: 'email', title: this.$t('table.email')},
+        { data: 'email', name: 'email', title: this.$t('table.email') },
         {
           data: 'gender.name_en',
           name: 'gender.name_en',
           title: this.$t('table.gender'),
-          render: (data, type, row) => data || this.$t('string.na')
+          render: (data) => data || this.$t('string.na')
         },
         {
           data: 'active',
@@ -107,14 +110,14 @@ export default {
             }
           }
         },
-        {data: 'role', name: 'role', title: this.$t('table.role'), searchable: true, orderable: false},
+        { data: 'role', name: 'role', title: this.$t('table.role'), searchable: true, orderable: false },
         {
           data: 'created_at',
           name: 'created_at',
           width: '150px',
           searchable: false,
           title: this.$t('table.createdAt'),
-          render: (data, type, row) => {
+          render: (data) => {
             return this.getDateFormat(data)
           }
         }
@@ -122,8 +125,8 @@ export default {
     }
   },
   methods: {
-    refreshTable() {
-      let self = this
+    refreshTable () {
+      const self = this
       return $('#user-table').DataTable({
         stateSave: true,
         processing: true,
@@ -142,7 +145,7 @@ export default {
             d.changePassword = self.$t('label.changePassword')
             d.language = self.$i18n.locale || 'en'
           },
-          error: (xhr, error, thrown) => {
+          error: (xhr) => {
             self.onResponseError(xhr)
           }
         },
@@ -156,8 +159,8 @@ export default {
         ]
       })
     },
-    deleteUser(uuid) {
-      let self = this
+    deleteUser (uuid) {
+      const self = this
       this.$swal.fire({
         title: self.$t('label.swal.title'),
         text: self.$t('label.swal.desc'),
@@ -180,7 +183,7 @@ export default {
         }
       })
     },
-    toggleUserAccess(uuid) {
+    toggleUserAccess (uuid) {
       this.$swal.fire({
         title: this.$t('string.are_you_sure'),
         text: this.$t('string.the_action_will_toggle_user_access'),
@@ -194,7 +197,7 @@ export default {
         if (result.value) {
           this.$axios.post(process.env.VUE_APP_API + '/api/v1/user/toggle', {
             uuid: uuid
-          }).then((response) => {
+          }).then(() => {
             this.showToastr()
             this.oTable.draw(true)
           }).catch(error => {
@@ -203,8 +206,8 @@ export default {
         }
       })
     },
-    loadAction() {
-      let self = this
+    loadAction () {
+      const self = this
       this.clearEventHandler([
         '.btn-delete-user',
         '.btn-toggle-user',
@@ -251,11 +254,11 @@ export default {
       })
     }
   },
-  mounted() {
+  mounted () {
     this.oTable = this.refreshTable()
     this.loadAction()
   },
-  beforeDestroy() {
+  beforeDestroy () {
     this.oTable.clear()
     this.oTable.destroy()
   }

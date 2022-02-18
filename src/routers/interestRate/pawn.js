@@ -1,9 +1,9 @@
-import Layout from "../../views/interestRate/pawIntrestRate/Index"
-import List from "../../views/interestRate/pawIntrestRate/List"
-import Edit from "../../views/interestRate/pawIntrestRate/Edit"
-import Create from "../../views/interestRate/pawIntrestRate/Create"
-import Show from "../../views/interestRate/pawIntrestRate/Show"
-import Permissions from "@/permissions";
+import Layout from '../../views/interestRate/pawIntrestRate/Index'
+import List from '../../views/interestRate/pawIntrestRate/List'
+import Edit from '../../views/interestRate/pawIntrestRate/Edit'
+import Create from '../../views/interestRate/pawIntrestRate/Create'
+import Show from '../../views/interestRate/pawIntrestRate/Show'
+import Permissions from '@/permissions'
 
 export const pawnInterestRateRouters = {
   path: 'pawn-interest-rate',

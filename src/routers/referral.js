@@ -1,8 +1,8 @@
-import ReferralLayout from "../views/referrals/Index"
-import ReferralList from "../views/referrals/List"
-import ReferralEdit from "../views/referrals/Edit"
-import ReferralShow from "../views/referrals/Show"
-import Permissions from "@/permissions"
+import ReferralLayout from '../views/referrals/Index'
+import ReferralList from '../views/referrals/List'
+import ReferralEdit from '../views/referrals/Edit'
+import ReferralShow from '../views/referrals/Show'
+import Permissions from '@/permissions'
 
 export const referralRouters = {
   path: 'referral',
