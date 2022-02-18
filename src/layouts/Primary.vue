@@ -19,9 +19,6 @@ export default {
     Navbar,
     Header,
     Footer
-  },
-  mounted () {
-    this.onResizeWindow()
   }
 }
 </script>

@@ -60,6 +60,7 @@
                   :src="userAvatar"
                   class="img-circle"
                   alt="User Image"
+                  @error="(e) => {e.target.src='/img/avatar.png'}"
                 >
                 <p>
                   {{ currentUser.name || 'Unknown' }} - {{ currentUser.id_card || $t('string.na') }}
