@@ -177,7 +177,7 @@ export default {
         case 'Company Name':
           this.column = 'company_name'
           break
-        case 'Company Type':
+        case 'Type of Organization':
           this.column = 'company_type'
           break
         case 'Monthly Income':
@@ -185,6 +185,9 @@ export default {
           break
         case 'Study Major':
           this.column = 'study_major'
+          break
+        case 'Home Type':
+          this.column = 'home_type'
           break
         default:
           break
