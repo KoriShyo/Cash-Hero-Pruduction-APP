@@ -285,10 +285,19 @@ export default {
           {
             data: 'value',
             name: 'value',
+            searchable: false,
+            orderable: false,
             width: '8%',
             title: this.$t('table.value')
           },
-          { data: 'score', name: 'score', width: '8%', title: this.$t('table.score') }
+          {
+            data: 'score',
+            name: 'score',
+            width: '8%',
+            title: this.$t('table.score'),
+            searchable: false,
+            orderable: false
+          }
         ],
         language: {
           url: `/locale/${this.$i18n.locale}.json`
