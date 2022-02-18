@@ -71,24 +71,6 @@
               {{ validations['name_km'][0] }}
             </span>
           </div>
-          <div
-            class="form-group"
-            :class="{'has-error' : validations.default_score}"
-          >
-            <label class="required">{{ $t('label.defaultScore') }}</label>
-            <input
-              type="text"
-              v-model="selectedCriteria.default_score"
-              class="form-control"
-              :placeholder="$t('label.defaultScore')"
-            >
-            <span
-              class="label-error"
-              v-if="validations.default_score"
-            >
-              {{ validations['default_score'][0] }}
-            </span>
-          </div>
           <div class="form-group">
             <label>
               <input
@@ -135,7 +117,7 @@ export default {
       selectedCriteria: {
         name_en: null,
         name_km: null,
-        default_score: null,
+        default_score: 0,
         active: null,
         criteria_id: null
       }

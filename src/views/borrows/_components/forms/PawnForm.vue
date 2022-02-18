@@ -648,6 +648,46 @@
             </div>
             <div
               class="col-md-6 form-group"
+              :class="{'has-error' : validations['home_type']}"
+            >
+              <label
+                for="borrower_status"
+                class="required"
+              >{{ $t('fields.label.home_type') }}</label>
+              <select
+                class="form-control"
+                :disabled="disabled"
+                id="borrower_status"
+                v-model="borrow.home_type"
+              >
+                <option
+                  :value="null"
+                  selected
+                  disabled
+                >
+                  {{ $t('fields.pla.choose_a_home_type') }}
+                </option>
+                <template v-if="homeTypes && Array.isArray(homeTypes) && homeTypes.length > 0">
+                  <option
+                    v-for="(homeType, key) in homeTypes"
+                    :key="key"
+                    :value="homeType.value"
+                  >
+                    {{ homeType['name_' + $i18n.locale] }}
+                  </option>
+                </template>
+              </select>
+              <span
+                class="label-error"
+                v-if="validations['home_type']"
+              >
+                {{ validations['home_type'][0] }}
+              </span>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div
+              class="col-md-6 form-group"
               :class="{'has-error' : validations.hasOwnProperty('how_long_have_been_living_there')}"
             >
               <label class="required">{{ $t('fields.howLongHaveBeenLivingThere') }}?</label>
@@ -677,8 +717,6 @@
                 </span>
               </template>
             </div>
-          </div>
-          <div class="form-group row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error': validations.hasOwnProperty('borrow_education')}"
@@ -712,6 +750,8 @@
                 </span>
               </template>
             </div>
+          </div>
+          <div class="form-group row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error' : validations.hasOwnProperty('school_name')}"
@@ -730,8 +770,6 @@
                 </span>
               </template>
             </div>
-          </div>
-          <div class="form-group row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error' : validations.hasOwnProperty('graduate_year')}"
@@ -763,6 +801,8 @@
                 </span>
               </template>
             </div>
+          </div>
+          <div class="form-group row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error' : validations.hasOwnProperty('study_major')}"
@@ -794,8 +834,6 @@
                 </span>
               </template>
             </div>
-          </div>
-          <div class="form-group row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error' : validations.hasOwnProperty('source_of_information')}"
@@ -838,6 +876,8 @@
                 </span>
               </template>
             </div>
+          </div>
+          <div class="row">
             <div class="col-md-6 form-group">
               <label>{{ $t('fields.membership') }}</label>
               <select
@@ -863,8 +903,6 @@
                 </template>
               </select>
             </div>
-          </div>
-          <div class="row">
             <div
               class="col-md-6 form-group"
               :class="{'has-error' : validations['borrower_status']}"
@@ -901,44 +939,6 @@
                 v-if="validations['borrower_status']"
               >
                 {{ validations['borrower_status'][0] }}
-              </span>
-            </div>
-            <div
-              class="col-md-6 form-group"
-              :class="{'has-error' : validations['home_type']}"
-            >
-              <label
-                for="borrower_status"
-                class="required"
-              >{{ $t('fields.label.home_type') }}</label>
-              <select
-                class="form-control"
-                :disabled="disabled"
-                id="borrower_status"
-                v-model="borrow.home_type"
-              >
-                <option
-                  :value="null"
-                  selected
-                  disabled
-                >
-                  {{ $t('fields.pla.choose_a_home_type') }}
-                </option>
-                <template v-if="homeTypes && Array.isArray(homeTypes) && homeTypes.length > 0">
-                  <option
-                    v-for="(homeType, key) in homeTypes"
-                    :key="key"
-                    :value="homeType.value"
-                  >
-                    {{ homeType['name_' + $i18n.locale] }}
-                  </option>
-                </template>
-              </select>
-              <span
-                class="label-error"
-                v-if="validations['home_type']"
-              >
-                {{ validations['home_type'][0] }}
               </span>
             </div>
           </div>
