@@ -5,6 +5,7 @@
       <li>{{ $t('table.createdAt') }}</li>
       <li>{{ $t('table.loan_officer') }}</li>
       <li>{{ $t('table.borrowerId') }}</li>
+      <li>{{ $t('table.borrower_status') }}</li>
       <li>{{ $t('table.name') }}</li>
       <li>{{ $t('table.score') }}</li>
       <li>{{ $t('table.phone') }}</li>
