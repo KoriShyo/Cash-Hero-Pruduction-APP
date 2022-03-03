@@ -179,3 +179,7 @@ div.dataTables_paginate {
     justify-content: center;
   }
 }
+
+.popover {
+  min-width: 380px !important;
+}

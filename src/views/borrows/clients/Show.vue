@@ -210,7 +210,33 @@
                           </td>
                           <th>{{ $t('fields.borrower_status') }}</th>
                           <td class="text-muted">
-                            : {{ client.borrower_status || $t('string.na') }}
+                            <template v-if="client.borrower_status">
+                              <div style="display: flex; align-items: center;">
+                                <VMenu
+                                  v-if="borrower_status.instruction"
+                                >
+                                  <button
+                                    class="btn btn-xs btn-default"
+                                    style="border-radius: 50%;"
+                                  >
+                                    <i class="fa fa-info-circle" />
+                                  </button>
+
+                                  <template #popper>
+                                    <div
+                                      style="padding: 1.75rem;"
+                                      v-html="borrower_status.instruction"
+                                    />
+                                  </template>
+                                </VMenu>
+                                <div style="margin-left: 0.75rem;">
+                                  {{ client.borrower_status }}
+                                </div>
+                              </div>
+                            </template>
+                            <template v-else>
+                              {{ $t('string.na') }}
+                            </template>
                           </td>
                         </tr>
                         <tr>
@@ -502,7 +528,10 @@ export default {
         type_of_collateral_other: null
       },
       baseUrl: process.env.VUE_APP_API,
-      Permissions
+      Permissions,
+      borrower_status: {
+        instruction: null
+      }
     }
   },
   computed: {
@@ -630,14 +659,26 @@ export default {
         }
       })
     },
-    getClient () {
-      this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
+    async getClient () {
+      await this.$axios.post(process.env.VUE_APP_API + '/api/v1/client/show', {
         borrow_id: this.$route.params.borrow_id
       }).then((response) => {
         if (response.data.code === 1) {
           this.client = response.data.data
         }
       })
+    },
+    getBorrowerStatus () {
+      const { borrower_status } = this.client
+      if (!borrower_status) {
+        return 0
+      }
+      this.$axios.get(`${process.env.VUE_APP_API}/api/v1/borrower-statuses/${borrower_status}`)
+        .then(({ data }) => {
+          if (data.data) {
+            this.borrower_status = data.data
+          }
+        })
     },
     onSyncLoans () {
       this.$isLoading(true)
@@ -698,10 +739,12 @@ export default {
       })
     }
   },
-  mounted () {
+  async mounted () {
     this.oTable = this.dataTable()
     this.loanActions()
-    this.getClient()
+    await this.getClient().then(() => {
+      this.getBorrowerStatus()
+    })
   },
   beforeDestroy () {
     this.oTable.clear()
