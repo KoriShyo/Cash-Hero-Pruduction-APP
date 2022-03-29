@@ -45,6 +45,7 @@
 export default {
   name: 'TreeMenu',
   props: {
+    // eslint-disable-next-line vue/require-default-prop,vue/require-prop-types
     menu: {
       label: String,
       route: String,
