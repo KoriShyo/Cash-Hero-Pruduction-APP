@@ -29,7 +29,7 @@ axios.interceptors.request.use(function (config) {
 axios.interceptors.response.use(function (response) {
   return response
 }, function (error) {
-  if (error.response.status === 401) {
+  if (error.response && error.response.status && error.response.status === 401) {
     localStorage.removeItem(process.env.VUE_APP_TOKEN)
     localStorage.removeItem(process.env.VUE_APP_REFRESH_TOKEN)
     window.location.reload()

@@ -753,6 +753,7 @@
     "bankName": "Bank Name",
     "borrowEducationId": "Education Level",
     "borrower": "Borrower",
+    "borrower_status": "Borrower Status",
     "borrowerId": "Client ID",
     "cancelledAt": "Cancelled At",
     "collacteralNumber": "Collateral number",

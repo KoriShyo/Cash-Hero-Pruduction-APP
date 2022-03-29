@@ -20,6 +20,7 @@ import XBackend from 'x-backend'
 import Permissions, { copyPermission } from './permissions'
 import DatePicker from 'vue2-datepicker'
 import VueViewer from 'v-viewer'
+import FloatingVue from 'floating-vue'
 
 Vue.config.productionTip = false
 Vue.prototype.$axios = axios
@@ -37,6 +38,7 @@ Vue.use(vueNumeralFilterInstaller, { locale: 'en-gb' })
 Vue.use(XBackend)
 Vue.use(DatePicker)
 Vue.use(VueViewer)
+Vue.use(FloatingVue)
 
 // vue moment js
 const moment = require('moment')

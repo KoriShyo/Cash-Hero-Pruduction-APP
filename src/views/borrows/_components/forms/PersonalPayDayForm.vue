@@ -1387,7 +1387,6 @@ import option from '../../includes/options'
 import UploadPhoto from '../../includes/UploadPhoto'
 import UploadNationalIdCard from '../../includes/UploadNationalIdCard'
 import ChangeBorrowTypeModal from '@/views/borrows/_components/ChangeBorrowTypeModal'
-import { borrowerStatuses } from '@/plugins/borrowerStatus'
 
 export default {
   name: 'PersonalPayDayForm',
@@ -1458,7 +1457,7 @@ export default {
         loan_type: null,
         purpose_loan: null
       },
-      borrowerStatuses,
+      borrowerStatuses: [],
       homeTypes: []
     }
   },
@@ -1548,6 +1547,12 @@ export default {
       this.$axios.get(process.env.VUE_APP_API + '/api/v1/home-types')
         .then(({ data }) => {
           this.homeTypes = data.data
+        })
+    },
+    getBorrowerStatuses () {
+      this.$axios.get(process.env.VUE_APP_API + '/api/v1/borrower-statuses')
+        .then(({ data }) => {
+          this.borrowerStatuses = data.data
         })
     },
     getLoanTypes () {
@@ -1732,6 +1737,7 @@ export default {
       this.getBorrowEducations()
       this.getMemberships()
       this.getHomeTypes()
+      this.getBorrowerStatuses()
     })
   }
 }

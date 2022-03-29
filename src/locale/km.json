@@ -753,6 +753,7 @@
     "bankName": "ឈ្មោះធនាគារ",
     "borrowEducationId": "កម្រិតវប្បធម៌",
     "borrower": "ឈ្មោះអ្នកខ្ចី",
+    "borrower_status": "ស្ថានភាពអ្នកកម្ចី",
     "borrowerId": "លេខសម្គាល់អ្នកខ្ចី",
     "cancelledAt": "បោះបង់នៅ",
     "collacteralNumber": "លេខរួម",
