@@ -234,6 +234,18 @@ export default {
               this.$toastr('success', this.$t('string.theRequestHaveBeenProcessed'), this.$t('string.success'))
             } else {
               if (response.data.code === 0) {
+                const { data } = response.data
+                if (data) {
+                  const { createBorrower } = data
+                  if (createBorrower && Array.isArray(createBorrower) && createBorrower.length > 0) {
+                    let html = '<ul>'
+                    createBorrower.forEach((message) => {
+                      html += `<li>${message.toString()}</li>`
+                    })
+                    html += '</ul>'
+                    this.$toastr('error', html, this.$t('string.error'))
+                  }
+                }
                 if (typeof response.data.message === 'string') {
                   this.$toastr('error', response.data.message, this.$t('string.error'))
                 } else {
