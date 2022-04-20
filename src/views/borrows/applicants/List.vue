@@ -370,8 +370,9 @@ export default {
         e.preventDefault()
         self.$axios.post(process.env.VUE_APP_API + '/api/v1/profile-scoring/show-score-description', {
           borrow_uuid: $(this).attr('data-uuid')
-        }).then((response) => {
-          self.$store.commit('setScoreDescription', response.data.data)
+        }).then(async ({ data }) => {
+          $('#showScoreDesc').modal('toggle')
+          await self.$store.commit('profileScoring/setScoreDescription', data.data)
         })
       })
       $(document).on('click', '.btn-approved-repeated-client', function (e) {

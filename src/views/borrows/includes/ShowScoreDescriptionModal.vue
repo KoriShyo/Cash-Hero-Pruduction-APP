@@ -46,16 +46,21 @@
                 <td>{{ criteria.criteria.name_en }}</td>
                 <td>{{ criteria.value || 'N/A' }}</td>
                 <td>
-                  <template v-if="criteria.score === null">
-                    {{ criteria.criteria.default_score }}
+                  <template v-if="criteria.score">
+                    {{ criteria.score.score || 0 }}
                   </template>
                   <template v-else>
-                    {{ criteria.score.score }}
+                    {{ $t('string.na') }}
                   </template>
                 </td>
               </tr>
             </tbody>
           </table>
+          <div>
+            <h3 class="text-right">
+              {{ $t('table.score') }}: {{ scores }}
+            </h3>
+          </div>
         </div>
         <div class="modal-footer">
           <button
@@ -78,7 +83,17 @@ export default {
   computed: {
     ...mapState({
       scoreDescription: state => state.profileScoring.scoreDescription
-    })
+    }),
+    scores () {
+      if (this.scoreDescription && Array.isArray(this.scoreDescription) && this.scoreDescription.length > 0) {
+        const scores = this.scoreDescription.map(item => item.score || {})
+        if (scores && Array.isArray(scores) && scores.length > 0) {
+          const total_score = scores.map(item => item.score || 0).reduce((prev, curr) => parseFloat(prev) + parseFloat(curr))
+          return parseFloat(total_score).toFixed(4)
+        }
+      }
+      return 0
+    }
   }
 }
 </script>
